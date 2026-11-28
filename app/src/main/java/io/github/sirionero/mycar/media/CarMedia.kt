@@ -3,6 +3,7 @@ package io.github.sirionero.mycar.media
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.ServiceConnection
 import android.graphics.Bitmap
 import android.media.MediaMetadata
 import android.media.Rating
@@ -18,6 +19,7 @@ import android.media.session.PlaybackState
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
 import io.github.sirionero.mycar.MyCarLog
@@ -276,6 +278,7 @@ class CarMedia(private val context: Context) {
             override fun onConnected() = this@CarMedia.onConnected(app)
             override fun onConnectionFailed() {
                 MyCarLog.w("media: ${app.label} refused the connection to its library")
+                holdService(app)
                 attachToSession(app)
             }
             override fun onConnectionSuspended() {
@@ -298,6 +301,40 @@ class CarMedia(private val context: Context) {
             browser = null
             attachToSession(app)
         }, CONNECT_WAIT_MS)
+    }
+
+    /** A direct binding to a refusing app's service, which keeps that service and its session alive. */
+    private var keepAlive: ServiceConnection? = null
+
+    /**
+     * An app that refuses its library (Audiobookshelf lets only Google's packages browse it) is
+     * still started by the attempt: binding its browser service creates its session. As the refused
+     * browser lets go, the service and that session end again - myCar had just attached to it, saw
+     * it close, reconnected, and after the second time said the app keeps closing. Binding the
+     * service directly, without the browser action, holds it while myCar plays it, and works with the
+     * phone locked, where opening the app can't.
+     */
+    private fun holdService(app: MediaApp) {
+        if (keepAlive != null) return
+        val conn = object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName?, service: IBinder?) {}
+            override fun onServiceDisconnected(name: ComponentName?) {}
+            override fun onNullBinding(name: ComponentName?) {}
+        }
+        val bound = runCatching {
+            context.bindService(Intent().setComponent(app.component), conn, Context.BIND_AUTO_CREATE)
+        }.onFailure { MyCarLog.w("media: could not hold ${app.label}'s service: ${it.message}") }.getOrDefault(false)
+        if (bound) {
+            keepAlive = conn
+            MyCarLog.i("media: holding ${app.label}'s service for its session")
+        } else {
+            runCatching { context.unbindService(conn) }
+        }
+    }
+
+    private fun releaseService() {
+        keepAlive?.let { runCatching { context.unbindService(it) } }
+        keepAlive = null
     }
 
     /**
@@ -913,6 +950,7 @@ class CarMedia(private val context: Context) {
         runCatching { controller?.unregisterCallback(callback) }
         runCatching { subscribed?.let { browser?.unsubscribe(it) } }
         runCatching { browser?.disconnect() }
+        releaseService()
         controller = null
         browser = null
         subscribed = null
