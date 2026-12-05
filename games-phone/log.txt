@@ -1,0 +1,29 @@
+--------- beginning of main
+12-05 21:39:38.168  5224  5224 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261205-213938.log (process 5224)
+12-05 21:39:38.185  5224  5255 I myCar   : last exit: stopped on request at 2026-12-05 21:39:36 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 135 MB, rss 232 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 5176
+12-05 21:39:38.315  5224  5224 I myCar   : projecting 800x480 @ 160dpi
+12-05 21:39:38.316  5224  5224 I myCar   : preview: displayId=4
+12-05 21:39:39.938  5224  5284 I myCar   : prefetch done in 1438ms
+12-05 21:39:40.531  5224  5356 I myCar   : weather: loaded
+12-05 21:39:42.580  5224  5224 E myCar   : preview: no frame yet for step 0
+12-05 21:39:42.622  5224  5224 I myCar   : preview: test (GB) in the games' library as file-cc6c399be707bbbd
+12-05 21:39:44.074  5224  5224 I myCar   : assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-05 21:39:44.180  5224  5224 I myCar   : games: file-cc6c399be707bbbd on the phone's screen
+12-05 21:39:44.213  5224  5224 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-05 21:39:44.239  5224  5439 I myCar   : games: file-cc6c399be707bbbd running (GB, 160x144, 59.73 fps)
+12-05 21:39:44.931  5224  5224 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-05 21:39:45.809  5224  5224 I myCar   : host: bound; requesting app info
+12-05 21:39:45.872  5224  5224 I myCar   : host: app api 1..7 (library 1.4.0), host 8 -> 7
+12-05 21:39:45.881  5224  5224 I myCar   : host: handshake accepted; creating the app
+12-05 21:39:46.040  5224  5224 I myCar   : host: created; starting
+12-05 21:39:46.082  5224  5277 I myCar   : host: app asked for a surface (callback=true)
+12-05 21:39:46.397  5224  5224 I myCar   : ============================================================
+12-05 21:39:46.406  5224  5224 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-05 21:39:46.406  5224  5224 I myCar   : Handshake completed at car API level 7.
+12-05 21:39:46.407  5224  5224 I myCar   : ============================================================
+12-05 21:39:46.639  5224  5224 I myCar   : stage: surface ready at 704x480
+12-05 21:39:46.806  5224  5224 I myCar   : preview: wrote preview-0.png
+12-05 21:39:46.822  5224  5224 I myCar   : host: template = NavigationTemplate
+12-05 21:39:46.824  5224  5224 I myCar   : host: lent the app a 704x480 @160dpi surface
+12-05 21:39:49.176  5224  5224 I myCar   : preview: wrote preview-1.png
+12-05 21:39:51.755  5224  5224 I myCar   : preview: wrote preview-2.png

@@ -1,0 +1,68 @@
+--------- beginning of main
+12-05 21:39:05.449  4554  4554 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261205-213905.log (process 4554)
+12-05 21:39:05.680  4554  4554 I myCar   : preview: Compose's composition stack traces on
+12-05 21:39:05.882  4554  4554 I myCar   : projecting 1920x720 @ 240dpi
+12-05 21:39:05.883  4554  4554 I myCar   : preview: displayId=2
+12-05 21:39:05.892  4554  4554 I myCar   : preview: script of 9 steps, seed 7
+12-05 21:39:07.594  4554  4636 I myCar   : prefetch done in 1370ms
+12-05 21:39:10.438  4554  4608 I myCar   : games: a GB game added from the phone's files (32768 bytes)
+12-05 21:39:10.820  4554  4554 E myCar   : preview: no frame yet for step 0
+12-05 21:39:10.892  4554  4554 I myCar   : preview: test (GB) in the games' library as file-cc6c399be707bbbd
+12-05 21:39:10.892  4554  4554 I myCar   : games: the phone asked the car's screen for file-cc6c399be707bbbd
+12-05 21:39:11.399  4554  4714 I myCar   : weather: loaded
+12-05 21:39:11.562  4554  4714 I myCar   : weather: loaded
+12-05 21:39:13.222  4554  4554 I myCar   : assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-05 21:39:13.435  4554  4804 I myCar   : games: file-cc6c399be707bbbd running (GB, 160x144, 59.73 fps)
+12-05 21:39:13.891  4554  4554 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-05 21:39:13.920  4554  4554 I myCar   : games: file-cc6c399be707bbbd on the car's screen
+12-05 21:39:13.925  4554  4554 W myCar   : preview: focus nothing -> AndroidComposeView@f5f0c39 [1/2]
+12-05 21:39:13.925  4554  4554 W myCar   :   io.github.sirionero.mycar.CrashProbe$$ExternalSyntheticLambda0.onGlobalFocusChanged(D8$$SyntheticClass:0)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.view.ViewTreeObserver.dispatchOnGlobalFocusChange(ViewTreeObserver.java:1121)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.view.View.handleFocusGainInternal(View.java:8000)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.view.ViewGroup.handleFocusGainInternal(ViewGroup.java:847)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.view.View.requestFocusNoSearch(View.java:14509)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.view.View.requestFocus(View.java:14483)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.view.ViewGroup.requestFocus(ViewGroup.java:3322)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.platform.AndroidComposeView.requestOwnerFocus-7o62pno(AndroidComposeView.android.kt:1409)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusOwnerImpl.requestOwnerFocus-7o62pno(FocusOwnerImpl.kt:111)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusTransactionsKt.requestOwnerFocus-Etdf9zw(FocusTransactions.kt:305)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusTransactionsKt.requestOwnerFocus-Etdf9zw$default(FocusTransactions.kt:302)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusTransactionsKt.performRequestFocus(FocusTransactions.kt:70)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusTargetNode.assignFocus-3ESFkO8(FocusTargetNode.kt:117)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusTargetNode.requestFocus-3ESFkO8(FocusTargetNode.kt:106)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusRequester.requestFocus-3ESFkO8(FocusRequester.kt:84)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.focus.FocusRequester.requestFocus-3ESFkO8$default(FocusRequester.kt:83)
+12-05 21:39:13.925  4554  4554 W myCar   :   io.github.sirionero.mycar.car.GamesAppKt$GamePlay$8$1.invokeSuspend(GamesApp.kt:386)
+12-05 21:39:13.925  4554  4554 W myCar   :   kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-05 21:39:13.925  4554  4554 W myCar   :   kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+12-05 21:39:13.925  4554  4554 W myCar   :   androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.os.Handler.handleCallback(Handler.java:958)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.os.Handler.dispatchMessage(Handler.java:99)
+12-05 21:39:13.925  4554  4554 W myCar   :   android.os.Looper.loopOnce(Looper.java:205)
+12-05 21:39:13.927  4554  4554 W myCar   : preview: focus nothing -> AndroidComposeView@f5f0c39 [2/2]
+12-05 21:39:13.927  4554  4554 W myCar   :   android.os.Looper.loop(Looper.java:294)
+12-05 21:39:13.927  4554  4554 W myCar   :   android.app.ActivityThread.main(ActivityThread.java:8177)
+12-05 21:39:13.927  4554  4554 W myCar   :   java.lang.reflect.Method.invoke(Method.java:-2)
+12-05 21:39:13.927  4554  4554 W myCar   :   com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-05 21:39:13.927  4554  4554 W myCar   :   com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-05 21:39:14.073  4554  4554 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-05 21:39:15.227  4554  4554 I myCar   : host: bound; requesting app info
+12-05 21:39:15.419  4554  4554 I myCar   : host: app api 1..7 (library 1.4.0), host 8 -> 7
+12-05 21:39:15.522  4554  4554 I myCar   : host: handshake accepted; creating the app
+12-05 21:39:15.762  4554  4627 I myCar   : preview: step 2: wrote 1-open.png
+12-05 21:39:15.779  4554  4554 I myCar   : host: created; starting
+12-05 21:39:15.800  4554  4813 I myCar   : host: app asked for a surface (callback=true)
+12-05 21:39:15.959  4554  4554 I myCar   : ============================================================
+12-05 21:39:15.960  4554  4554 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-05 21:39:15.962  4554  4554 I myCar   : Handshake completed at car API level 7.
+12-05 21:39:15.962  4554  4554 I myCar   : ============================================================
+12-05 21:39:16.129  4554  4554 I myCar   : stage: surface ready at 1776x720
+12-05 21:39:16.308  4554  4554 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-05 21:39:16.308  4554  4554 I myCar   : host: template = NavigationTemplate
+12-05 21:39:18.561  4554  4627 I myCar   : preview: step 4: wrote 2-running.png
+12-05 21:39:18.562  4554  4627 I myCar   : preview: step 5: tap at (500,432)
+12-05 21:39:21.127  4554  4627 I myCar   : preview: step 7: wrote 3-after-right.png
+12-05 21:39:24.282  4554  4627 I myCar   : preview: step 9: wrote 4-later.png
+12-05 21:39:24.282  4554  4627 I myCar   : preview: script done after 9 steps

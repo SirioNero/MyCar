@@ -1,0 +1,28 @@
+21:39:38.171 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261205-213938.log (process 5224)
+21:39:38.185 I APP   last exit: stopped on request at 2026-12-05 21:39:36 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 135 MB, rss 232 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 5176
+21:39:38.315 I APP   projecting 800x480 @ 160dpi
+21:39:38.316 I APP   preview: displayId=4
+21:39:39.939 I APP   prefetch done in 1438ms
+21:39:40.532 I APP   weather: loaded
+21:39:42.580 E APP   preview: no frame yet for step 0
+21:39:42.622 I APP   preview: test (GB) in the games' library as file-cc6c399be707bbbd
+21:39:44.074 I APP   assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+21:39:44.187 I APP   games: file-cc6c399be707bbbd on the phone's screen
+21:39:44.214 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+21:39:44.240 I APP   games: file-cc6c399be707bbbd running (GB, 160x144, 59.73 fps)
+21:39:44.931 I APP   host: binding to app.vela/.car.VelaCarAppService
+21:39:45.810 I APP   host: bound; requesting app info
+21:39:45.874 I APP   host: app api 1..7 (library 1.4.0), host 8 -> 7
+21:39:45.884 I APP   host: handshake accepted; creating the app
+21:39:46.057 I APP   host: created; starting
+21:39:46.082 I APP   host: app asked for a surface (callback=true)
+21:39:46.406 I APP   ============================================================
+21:39:46.406 I APP   VERDICT: app.vela accepted myCar as a template host
+21:39:46.406 I APP   Handshake completed at car API level 7.
+21:39:46.407 I APP   ============================================================
+21:39:46.640 I APP   stage: surface ready at 704x480
+21:39:46.806 I APP   preview: wrote preview-0.png
+21:39:46.822 I APP   host: template = NavigationTemplate
+21:39:46.824 I APP   host: lent the app a 704x480 @160dpi surface
+21:39:49.177 I APP   preview: wrote preview-1.png
+21:39:51.755 I APP   preview: wrote preview-2.png

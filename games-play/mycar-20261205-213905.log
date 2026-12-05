@@ -1,0 +1,35 @@
+21:39:05.451 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261205-213905.log (process 4554)
+21:39:05.681 I APP   preview: Compose's composition stack traces on
+21:39:05.882 I APP   projecting 1920x720 @ 240dpi
+21:39:05.883 I APP   preview: displayId=2
+21:39:05.893 I APP   preview: script of 9 steps, seed 7
+21:39:07.596 I APP   prefetch done in 1370ms
+21:39:10.438 I APP   games: a GB game added from the phone's files (32768 bytes)
+21:39:10.821 E APP   preview: no frame yet for step 0
+21:39:10.892 I APP   preview: test (GB) in the games' library as file-cc6c399be707bbbd
+21:39:10.892 I APP   games: the phone asked the car's screen for file-cc6c399be707bbbd
+21:39:11.400 I APP   weather: loaded
+21:39:11.562 I APP   weather: loaded
+21:39:13.222 I APP   assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+21:39:13.437 I APP   games: file-cc6c399be707bbbd running (GB, 160x144, 59.73 fps)
+21:39:13.893 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+21:39:13.921 I APP   games: file-cc6c399be707bbbd on the car's screen
+21:39:14.075 I APP   host: binding to app.vela/.car.VelaCarAppService
+21:39:15.230 I APP   host: bound; requesting app info
+21:39:15.419 I APP   host: app api 1..7 (library 1.4.0), host 8 -> 7
+21:39:15.522 I APP   host: handshake accepted; creating the app
+21:39:15.763 I APP   preview: step 2: wrote 1-open.png
+21:39:15.779 I APP   host: created; starting
+21:39:15.800 I APP   host: app asked for a surface (callback=true)
+21:39:15.959 I APP   ============================================================
+21:39:15.961 I APP   VERDICT: app.vela accepted myCar as a template host
+21:39:15.962 I APP   Handshake completed at car API level 7.
+21:39:15.963 I APP   ============================================================
+21:39:16.129 I APP   stage: surface ready at 1776x720
+21:39:16.308 I APP   host: lent the app a 1776x720 @240dpi surface
+21:39:16.308 I APP   host: template = NavigationTemplate
+21:39:18.561 I APP   preview: step 4: wrote 2-running.png
+21:39:18.562 I APP   preview: step 5: tap at (500,432)
+21:39:21.127 I APP   preview: step 7: wrote 3-after-right.png
+21:39:24.282 I APP   preview: step 9: wrote 4-later.png
+21:39:24.282 I APP   preview: script done after 9 steps
