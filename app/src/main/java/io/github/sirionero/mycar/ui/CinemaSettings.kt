@@ -84,6 +84,8 @@ internal fun CinemaSection() {
             SettingsDivider()
             SiteRow(site)
         }
+        // The sites allowed the phone's location in the car, to take it back.
+        WebLocationRows()
         SettingsDivider()
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedTextField(

@@ -2018,6 +2018,20 @@ Tutti i token in un solo posto, `car/design/`:
   NewPipe) restano senza domanda. "Continue" riapre una pagina condivisa senza scheda (è già un tocco del
   guidatore). Scatti anche `open-with-home`, `open-with-twice`; il video di prova di internet è quello di MDN (i
   video d'esempio di Google rispondono 403).
+- **Posizione del telefono nelle pagine web** (0.7.7, branch `feature/web-location`; issue #26: il sito di ABRP,
+  aggiunto a Cinema perché l'app rifiuta myCar come host, diceva che la posizione non era permessa). Nessun WebView di
+  myCar rispondeva a `onGeolocationPermissionsShowPrompt`: sempre no. Ora Cinema (`CinemaChrome`) e il browser
+  (`WebLocationChrome`, prima senza chrome client) passano la domanda a `car/WebLocation.kt`: sullo schermo dell'auto
+  la scheda `WebLocationCard` (come quella di Cinema per le condivisioni: domanda, host, "Not now" / "Allow"; Indietro
+  con lo slot `CardBack.webLocation`; senza risposta in 2 minuti è un no). "Allow" vale per quel sito da allora (origini
+  in preferenze `mycar_web_location`, non nel motore web: `invoke(…, retain = false)`), "Not now" è un no per mezz'ora
+  (regole pure in `WebLocationRule` + `WebLocationTest`); una domanda di un altro sito prende il posto della prima, che
+  riceve no. Senza il permesso della posizione di myCar nessuna pagina la riceve e non si chiede niente. Sul telefono,
+  Impostazioni > Cinema, sotto i siti, ogni sito con la posizione e un tasto che la toglie (`ui/WebLocationSettings.kt`).
+  Il motore web la dà solo alle origini sicure (https, o localhost): un sito http di casa non la riceve comunque. Nel log
+  della release niente host. Scatto `web-location` (pagina del runner come localhost con `adb reverse`, "Allow" con
+  `tapText`, la pagina scrive la posizione nel log, tag chromium). La seconda richiesta della #26 (un sito come tessera
+  nella griglia, non solo in Cinema) non è fatta.
 - **Griglia delle app in elenco e impostazioni dell'auto che restano al loro posto** (0.7.6,
   `feature/grid-vertical`; dal forum di GrapheneOS: «lo scorrimento da sinistra a destra è meno comodo di quello
   dal basso in alto di Android Auto»; un tester con Ioniq 5 2023 e Ottocast: «le impostazioni tornavano su molte

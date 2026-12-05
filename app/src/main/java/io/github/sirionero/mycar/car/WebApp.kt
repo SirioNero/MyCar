@@ -124,6 +124,8 @@ internal fun WebApp(content: String, tile: WebTile?) {
                             fieldText = null
                             generation++
                         }
+                        // A page asking for the phone's location: the driver answers on the car's screen (WebLocation).
+                        webChromeClient = WebLocationChrome(context)
                         addJavascriptInterface(
                             FieldFocusBridge(onFocus = { fieldText = it }, onBlur = { fieldText = null }),
                             "MyCarField",
