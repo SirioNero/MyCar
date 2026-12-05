@@ -1883,9 +1883,12 @@ Tutti i token in un solo posto, `car/design/`:
   (`vpnActive`) i tentativi tornano subito sulla rete dell'auto; la sonda col legame rifiutato non prova le
   porte. Aiuto "How to connect": passo VPN solo con una VPN che porta myCar (`Tailnet.reach` IN_VPN), con "Open
   settings" alle impostazioni VPN di Android. Tutto questo scatta solo dopo un EPERM: con myCar esclusa da
-  Tailscale (le auto dell'utente) il legame riesce e niente cambia (controllato nel codice). Da fare se serve:
-  «Blocca connessioni senza VPN» con myCar esclusa dà EACCES, non EPERM, e non è riconosciuto (lo dice solo il
-  testo). Non provato con una VPN vera né in auto.
+  Tailscale (le auto dell'utente) il legame riesce e niente cambia (controllato nel codice). Fatto nella 0.7.7:
+  «Blocca connessioni senza VPN» con myCar esclusa dà EACCES, non EPERM (issue #34, Toyota Camry: ogni tentativo
+  "connect failed: EACCES" e l'avvio non diceva perché): dalla 0.7.7 (branch `fix/vpn-eacces`) due tentativi di fila
+  negati così (`VpnBlock.denied`/`deniedDue` + test) fanno dire, sotto "Connecting" per tutto l'avvio,
+  `wireless_link_blocked_detail` (VPN con «Blocca connessioni senza VPN», o su GrapheneOS il permesso Rete di myCar
+  tolto, che nega allo stesso modo), e a fine tentativi l'avvio finisce con quel motivo senza ripartire. Non provato con una VPN vera né in auto.
 - **App che rifiutano myCar come host** (0.7.5, `fix/refusing-apps`; dal forum: ABRP su una Hyundai Inster col
   cavo, "It failed at onHandshakeCompleted: Unknown host 'io.github.sirionero.mycar', uid:…"). Il controllo
   dell'host della Car App Library di alcune app (`HostValidator` con un elenco suo) non accetta il permesso

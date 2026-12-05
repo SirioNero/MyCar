@@ -33,6 +33,18 @@ internal object VpnBlock {
         carWifiOnPhone && error?.contains("ECONNREFUSED") == true
 
     /**
+     * Whether Android denied the try outright (EACCES), on the car's network and on the ordinary route
+     * alike: with "Block connections without VPN" it blocks the apps left out of the VPN too
+     * (Vpn.setVpnForcedLocked), and on GrapheneOS an app without the Network permission is denied the
+     * same way. No route reaches the car then (issue #34: a Camry, every try "connect failed: EACCES",
+     * and the start-up never said why). A refusal of the car's network alone is EPERM, above.
+     */
+    fun denied(error: String?): Boolean = error?.contains("EACCES") == true
+
+    /** Whether to say the denial now: [deniedInARow] tries denied one after the other, not said yet in this start-up. */
+    fun deniedDue(deniedInARow: Int, said: Boolean): Boolean = !said && deniedInARow >= SAY_AFTER_TRIES
+
+    /**
      * Whether to say it now. [sinceRefusedMs]: since Android first refused myCar the car's network in
      * this start-up, null if it never did; [unanswered]: the tries over the ordinary route since then
      * that the car didn't answer; [answered]: it answered one; [said]: said already in this start-up.
