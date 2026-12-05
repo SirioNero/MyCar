@@ -2020,7 +2020,7 @@ Tutti i token in un solo posto, `car/design/`:
   video d'esempio di Google rispondono 403).
 - **Posizione del telefono nelle pagine web** (0.7.7, branch `feature/web-location`; issue #26: il sito di ABRP,
   aggiunto a Cinema perché l'app rifiuta myCar come host, diceva che la posizione non era permessa). Nessun WebView di
-  myCar rispondeva a `onGeolocationPermissionsShowPrompt`: sempre no. Ora Cinema (`CinemaChrome`) e il browser
+  myCar rispondeva a `onGeolocationPermissionsShowPrompt`: sempre no. Ora Cinema e le pagine dei servizi musicali (`CinemaChrome`) e il browser
   (`WebLocationChrome`, prima senza chrome client) passano la domanda a `car/WebLocation.kt`: sullo schermo dell'auto
   la scheda `WebLocationCard` (come quella di Cinema per le condivisioni: domanda, host, "Not now" / "Allow"; Indietro
   con lo slot `CardBack.webLocation`; senza risposta in 2 minuti è un no). "Allow" vale per quel sito da allora (origini
