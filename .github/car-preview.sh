@@ -32,7 +32,7 @@ installed() { adb shell pm list packages "$1" | tr -d '\r' | grep -qx "package:$
 grid=(phone)
 installed $VELA && grid+=(vela)
 installed $XONOS && grid+=(xonos)
-grid+=(ytmusic ytmusic-browse messages browser cinema screen)
+grid+=(ytmusic ytmusic-browse messages browser cinema screen games)
 installed $PLANCIA && grid+=(plancia)
 grid+=(settings exit)
 echo "1920x720 grid: ${grid[*]}"
@@ -249,10 +249,12 @@ EXTRA="--es appGrid list" shoot grid-vertical-800x480 800 480 160 "48,436;400,40
 GRID_KNOB="wait:6000;tap:48,436;wait:2500;snap:0-grid;rep:8;knob:-1;wait:700;snap:;end"
 GRID_KNOB="$GRID_KNOB;rep:4;knob:-1;wait:400;end;wait:700;snap:up-a-row;rep:4;knob:-1;wait:400;end;wait:700;snap:up-two-rows"
 EXTRA="--es appGrid list --es script '$GRID_KNOB'" shoot grid-vertical-knob 800 480 160 "" "sleep 18"
-# The choice itself, at 800x480: Settings from the grid's second page (its third tile, at 532,110: found by
-# its name it was taken mid-turn, where Exit is), scrolled down to "App grid", "List (up and down)" tapped,
-# then the grid from the dock's foot - a list now, with its bar instead of the dots.
-GRID_CHOICE="wait:6000;tap:48,436;wait:2500;snap:0-pages;drag:650,250,150,250,250;wait:2500;tap:532,110;wait:3000"
+# The choice itself, at 800x480: Settings from the grid's second page (after screen sharing, Games and
+# Plancia: its fourth tile at 712,110, its third without Plancia; found by its name it was taken mid-turn,
+# where Exit is), scrolled down to "App grid", "List (up and down)" tapped, then the grid from the dock's
+# foot - a list now, with its bar instead of the dots.
+SETTINGS_800=$(installed $PLANCIA && echo 712,110 || echo 536,110)
+GRID_CHOICE="wait:6000;tap:48,436;wait:2500;snap:0-pages;drag:650,250,150,250,250;wait:2500;tap:$SETTINGS_800;wait:3000"
 GRID_CHOICE="$GRID_CHOICE;drag:500,440,500,40,700;wait:1200"
 GRID_CHOICE="$GRID_CHOICE;drag:500,400,500,150,600;wait:2000;snap:1-row;tapText:List (up and down);wait:2000;snap:2-chosen"
 GRID_CHOICE="$GRID_CHOICE;tap:48,436;wait:3000;snap:3-grid"
@@ -388,6 +390,42 @@ EXTRA="--ez moving true" shoot cinema-moving 1920 720 240 "$GRID_BUTTON;$(at cin
 # "Continue" (car/CinemaContinue.kt): YouTube opened, a look at the map, Cinema again - the first
 # tile is now "Continue: YouTube", and a tap on it opens the site again at the page it was on.
 shoot cinema-continue 1920 720 240 "$GRID_BUTTON;$(at cinema);$WAIT;$CINEMA_SECOND;$WAIT;$WAIT;$DOCK_MAP;$WAIT;$GRID_BUTTON;$(at cinema);$WAIT;$CINEMA_PHONE;$WAIT;$WAIT"
+
+# Games (car/GamesApp.kt, games/): myCar's test ROMs (tools/test-roms: not games, they draw stripes, play
+# a tone, count their starts in the cartridge's memory and scroll while RIGHT is held), piped into myCar's
+# files with run-as and added to the library as from the phone's files (--es gameFile, GamesPreview).
+# games: from the grid, the library with the test game and "Free games"; the catalog of Homebrew Hub
+# (pictures from raw.githubusercontent.com); 2048gb (the first, 32 KB) downloaded, checked and playing.
+# games-play: the test game sent from the phone to the car's screen (--ez gameOpen), keys beside the
+# picture, RIGHT held 1.5 s on the screen's cross (its right arm: 145,244 dp in the game's area, under the
+# 44 dp bar, right of the 96 dp dock). games-800x480: keys over the picture; games-gba: the GBA test ROM,
+# with L and R; games-moving: covered, "Games only when parked"; games-phone: on the phone, upright.
+GAME_ROMS=/tmp/game-roms
+if [ -z "${ONLY:-}" ] || [[ " $ONLY " == *" games"* ]]; then
+    mkdir -p "$GAME_ROMS"
+    python3 tools/test-roms/make_gb.py "$GAME_ROMS/test.gb" || echo "games: no GB test ROM"
+    sh tools/test-roms/make_gba.sh "$GAME_ROMS/test.gba" "$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin" \
+        || echo "games: no GBA test ROM"
+    for rom in "$GAME_ROMS"/test.*; do [ -f "$rom" ] && adb push "$rom" /data/local/tmp/ > /dev/null; done
+fi
+# put_rom <file>: a test ROM in myCar's own files (filesDir/games-preview), where --es gameFile finds it.
+put_rom() { adb shell "cat /data/local/tmp/$1 | run-as $PKG sh -c 'mkdir -p files/games-preview && cat > files/games-preview/$1'"; }
+GAME_GB="--es gameFile games-preview/test.gb"
+GAMES_TOUR="wait:6000;tap:$GRID_BUTTON;wait:2500;tap:$(at games);wait:3000;snap:1-library;tapText:Free games;wait:8000"
+GAMES_TOUR="$GAMES_TOUR;snap:2-catalog;tapText:2048gb;wait:12000;snap:3-playing;wait:3000;snap:4-playing"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --es script '$GAMES_TOUR'" shoot games 1920 720 240 "" "sleep 22"
+GAMES_RIGHT="wait:9000;snap:1-open;wait:2000;snap:2-running;tap:362,432,1500;wait:500;snap:3-after-right;wait:3000;snap:4-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true --es script '$GAMES_RIGHT'" shoot games-play 1920 720 240 "" "sleep 12"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true" shoot games-800x480 800 480 160 "$WAIT;$WAIT;$WAIT;$WAIT"
+BEFORE="put_rom test.gba" EXTRA="--es gameFile games-preview/test.gba --ez gameOpen true" shoot games-gba 1920 720 240 "$WAIT;$WAIT;$WAIT;$WAIT"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true --ez moving true" shoot games-moving 1920 720 240 "$WAIT;$WAIT;$WAIT"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gamePhone true" shoot games-phone 800 480 160 "$WAIT;$WAIT;$WAIT" \
+    "sleep 6; adb exec-out screencap -p > previews/games-phone/phone-1.png; sleep 4; adb exec-out screencap -p > previews/games-phone/phone-2.png"
+case " ${ONLY:-games} " in *" games"*)
+    echo "--- games: what myCar said ---"
+    grep -h "games:\|preview: .*games\|GameNative\|mGBA" previews/games*/log.txt 2>/dev/null | cut -c1-200 | head -40 || echo "games: nothing"
+    for d in previews/games*; do [ -s "$d/crash.txt" ] && { echo "$d crashed:"; head -20 "$d/crash.txt"; }; done ;;
+esac
 
 # Cinema's shelves on Android's own player: a minute of test picture and tone on the phone (in
 # Movies), and a TV list from the runner (10.0.2.2:8001) with a stream (HLS) and a film file, a
