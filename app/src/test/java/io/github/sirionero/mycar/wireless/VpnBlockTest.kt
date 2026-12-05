@@ -69,4 +69,17 @@ class VpnBlockTest {
             assertFalse(VpnBlock.answered(error, carWifiOnPhone = false))
         }
     }
+
+    @Test
+    fun `Android denying every try - said after two in a row, once`() {
+        // Issue #34: "Block connections without VPN" with myCar left out of the VPN, every try EACCES.
+        assertTrue(VpnBlock.denied(denied))
+        assertFalse(VpnBlock.denied(refused))
+        assertFalse(VpnBlock.denied(timedOut))
+        assertFalse(VpnBlock.denied(unreachable))
+        assertFalse(VpnBlock.denied(null))
+        assertFalse(VpnBlock.deniedDue(deniedInARow = 1, said = false))
+        assertTrue(VpnBlock.deniedDue(deniedInARow = 2, said = false))
+        assertFalse(VpnBlock.deniedDue(deniedInARow = 5, said = true))
+    }
 }

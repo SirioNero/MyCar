@@ -176,6 +176,8 @@ object WirelessLink {
      */
     @Volatile private var vpnRefusedAt = 0L
     @Volatile private var vpnUnanswered = 0
+    /** Tries in a row that Android denied outright (EACCES, [VpnBlock.denied]) in this start-up. */
+    @Volatile private var vpnDenied = 0
     @Volatile private var vpnAnswered = false
     /** Said: a VPN keeps myCar off the car's Wi-Fi. Home's line for the rest of the start-up ([connecting]); null until then. */
     @Volatile private var vpnSaid: VpnSaid? = null
@@ -1217,6 +1219,7 @@ object WirelessLink {
     private fun forgetVpn() {
         vpnRefusedAt = 0L
         vpnUnanswered = 0
+        vpnDenied = 0
         vpnAnswered = false
         vpnSaid = null
     }
@@ -1242,6 +1245,24 @@ object WirelessLink {
      * notification say a VPN keeps myCar off the car's Wi-Fi, and what to do: once, for the rest of
      * the start-up. The tries go on - they get through as soon as the VPN lets myCar go.
      */
+    /**
+     * A try failed: [denied] says whether Android denied it outright (EACCES). Two in a row, and the
+     * start-up says why ([VpnBlock.deniedDue]) under "Connecting" until it ends, as for a VPN.
+     */
+    private fun deniedTry(context: Context, denied: Boolean, name: String, run: Int, mine: Int) {
+        // An older start-up's tries, ending: not this one's to count.
+        if (mine != startRun) return
+        vpnDenied = if (denied) vpnDenied + 1 else 0
+        if (run != tcpRun || !VpnBlock.deniedDue(vpnDenied, said = vpnSaid != null)) return
+        val said = VpnSaid(R.string.wireless_link_blocked_detail, name)
+        vpnSaid = said
+        log.w(
+            "TCP: Android denies myCar the network ($vpnDenied tries in a row, EACCES) - \"Block connections " +
+                "without VPN\" with myCar left out of the VPN, or no Network permission: telling the driver",
+        )
+        SessionStatus.connecting(said.detail, said.car)
+    }
+
     private fun ordinaryTryFailed(context: Context, error: String?, verdict: CarNetwork.Verdict?, name: String, run: Int, mine: Int) {
         // An older start-up's tries, ending: not this one's to count.
         if (mine != startRun) return
@@ -1420,6 +1441,7 @@ object WirelessLink {
                     log.i("TCP: Android won't let myCar use the car's network directly; trying the phone's ordinary route")
                 }
                 if (behindVpn) ordinaryTryFailed(context, e.message, verdict, name, run, mine)
+                deniedTry(context, VpnBlock.denied(e.message), name, run, mine)
                 if (viaCar) {
                     refusedSince = if (e.message?.contains("ECONNREFUSED") != true) 0L
                     else refusedSince.takeIf { it != 0L } ?: SystemClock.elapsedRealtime()
@@ -1440,6 +1462,12 @@ object WirelessLink {
             if (noStartOver) retriesLeft = 0
             saidWhy = true
             releaseNetwork(context)
+        }
+        // Android denied the tries outright (VpnBlock.denied), with no VPN carrying myCar: no start-over mends that either.
+        if (!stale && vpnSaid?.detail == R.string.wireless_link_blocked_detail) {
+            SessionStatus.failed(R.string.wireless_link_no_connection, R.string.wireless_link_blocked_detail, name)
+            endJoin(noStartOver = true)
+            return
         }
         // A car that refused the port is reachable: neither a VPN nor Android's local-network rule is in the way.
         if (!stale && vpnActive(context)) {
