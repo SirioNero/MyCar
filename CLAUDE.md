@@ -1135,8 +1135,10 @@ Tutti i token in un solo posto, `car/design/`:
   out" con 1522 e 914 MB liberi, dove Gearslip, che non guardava la memoria, lo caricava. Le righe "stays
   out" / "no room" scrivono anche la soglia di Android e quanto chiede il modello. Un finale piccolo si precarica con Kroko,
   20 s dopo il collegamento (`SpeechEngine.smallFinal`), non dopo 2 minuti; i grandi restano a 2 minuti. A fine
-  viaggio non parte più nessun caricamento, ma i modelli caricati restano 2 minuti (`unloadAfterDrive`,
-  `AFTER_DRIVE_MS`): un'auto che torna entro allora li trova (`keep` in `CarServices.init`). Stesso log: Kroko
+  viaggio non parte più nessun caricamento, ma Kroko e un finale piccolo restano 2 minuti (`unloadAfterDrive`,
+  `AFTER_DRIVE_MS`): un'auto che torna entro allora li trova (`keep` in `CarServices.init`). Un finale grande
+  (Parakeet, Whisper) va subito, come prima (`unloadBigFinal`, anche uno che sta finendo di caricare): tenuto
+  con myCar in secondo piano è la memoria che i limiti di Android prendono per prima (revisione della PR #30). Stesso log: Kroko
   8 s e Canary 13 s, caricati da zero a ogni pressione perché il cavo cadeva ogni 4-80 s. Ogni caricamento scrive la memoria libera e l'heap nativo. L'anteprima dell'auto sul telefono, senza
   viaggio, non li carica.
 - **Motore da Gearslip** (0.5.18, branch `fix/engine`): delle 116 modifiche di Gearslip dopo il fork

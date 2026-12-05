@@ -208,15 +208,36 @@ object SpeechEngine {
     }
 
     /**
-     * The car went away: nothing more starts loading for it, but what is loaded stays [AFTER_DRIVE_MS]
-     * in case it comes back (a new drive's [keep], [warm] or press keeps it), then goes ([unload]).
+     * The car went away: nothing more starts loading for it, but Kroko and a small final model stay
+     * [AFTER_DRIVE_MS] in case it comes back (a new drive's [keep], [warm] or press keeps them), then go
+     * ([unload]). A big final model (Parakeet, Whisper: ~450-800 MB) goes at once, as before: held with
+     * myCar in the background, it's the memory Android's limits take first.
      */
-    fun unloadAfterDrive() {
+    fun unloadAfterDrive(context: Context?) {
         generation.incrementAndGet()
         // A phrase still being heard belongs to the drive that ended, as with [unload].
         run++
+        unloadBigFinal(context?.applicationContext, "at the end of the drive")
         main.removeCallbacks(driveEndUnload)
         main.postDelayed(driveEndUnload, AFTER_DRIVE_MS)
+    }
+
+    /**
+     * Drops the final model unless it's small ([SpeechRoom.SMALL_MODEL]); without [context] to weigh it,
+     * whatever it is. On the final model's worker, so one still loading goes once it's loaded.
+     */
+    private fun unloadBigFinal(context: Context?, why: String) {
+        finalWorker.execute {
+            synchronized(finalLock) {
+                val model = loadedFinal?.takeIf { finalRecognizer != null } ?: return@execute
+                if (context != null && need(context, model) <= SpeechRoom.SMALL_MODEL) return@execute
+                finalRecognizer?.release()
+                finalRecognizer = null
+                loadedFinal = null
+                loadedLanguage = null
+                MyCarLog.i("speech: unloaded ${model.label} $why")
+            }
+        }
     }
 
     /** A car is here again: the models left from the drive before stay. */

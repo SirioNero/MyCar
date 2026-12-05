@@ -879,11 +879,11 @@ object CarServices {
         xonosHeld = false
         // The way Plancia's page came through the Plancia app, this drive.
         io.github.sirionero.mycar.bridge.BridgeProxy.stop()
-        // Up to about 900 MB that nothing needs once the car's gone - not loaded after it, and what is
-        // loaded goes a couple of minutes later, unless the car is back by then (SpeechEngine).
+        // Up to about 900 MB that nothing needs once the car's gone - not loaded after it. A big final
+        // model goes now; Kroko and a small one a couple of minutes later, unless the car is back by then.
         speechWarm.removeCallbacks(warmSpeech)
         speechWarm.removeCallbacks(warmFinal)
-        io.github.sirionero.mycar.speech.SpeechEngine.unloadAfterDrive()
+        io.github.sirionero.mycar.speech.SpeechEngine.unloadAfterDrive(context)
         CarAudio.release()
         _mediaApp.value = null
         _mediaDecided.value = false
