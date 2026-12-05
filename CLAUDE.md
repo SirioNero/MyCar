@@ -1893,6 +1893,17 @@ Tutti i token in un solo posto, `car/design/`:
   `Status.refused`). Pagina della mappa: ultima mappa che non parte da sola e nessun'altra → "Scegli un'app di
   navigazione." invece di "Mappa chiusa." con un "Riapri" a vuoto. Le copie modificate (Waze con Morphe) restano
   col loro testo. Golf e Tayron: nessuna delle loro app rifiuta myCar. Non provato con un'app vera che rifiuta.
+- **App musicali che rifiutano la libreria e chiudono la sessione** (0.7.7, PR #35 di CptWaikiki, branch
+  `fix/refused-app-session`): Audiobookshelf lascia sfogliare la libreria solo ai pacchetti di Google; il tentativo
+  di myCar avvia il suo servizio e con lui la sessione, ma il browser rifiutato si stacca subito e servizio e sessione
+  finiscono: myCar si attaccava, la vedeva chiudere, ricollegava e alla seconda diceva che l'app continua a chiudersi.
+  Ora, dopo il rifiuto (`onConnectionFailed`), myCar si lega direttamente al servizio (`CarMedia.holdService`,
+  `BIND_AUTO_CREATE`) finché lo comanda (lo lascia `disconnect()`, quindi anche a fine viaggio): la sessione resta,
+  anche col telefono bloccato. Il legame usa l'azione dei browser (`MediaBrowserService.SERVICE_INTERFACE`), che ogni
+  servizio del genere conosce (il controllo del pacchetto arriva dopo, alla richiesta della radice): un intent senza
+  azione poteva far cadere un servizio che legge l'azione senza controllarla. Provato dall'autore della PR (senza
+  azione) su una Skoda Superb iV; con l'azione non provato in auto. Vale solo per le app che rifiutano, non per quelle
+  che myCar comanda già dalla sessione senza chiedere (Spotify, `KnownApps.playerWorks`).
 - **Svolte sul quadro strumenti** (0.7.6, branch `fix/cluster-images`; issue #23: una MG ZS 2024 ibrida, unità
   SAIC "ZS32 Color Radio" con adattatore senza fili, chiudeva la sessione mezzo secondo dopo la prima svolta, a
   ogni destinazione in Vela o Organic Maps). Il NavigationStatusService (campo 8 del Service) si legge in
