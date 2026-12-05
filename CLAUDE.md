@@ -240,11 +240,12 @@ Modulo unico `:app` (cartella `app/`), package `io.github.sirionero.mycar`. UI *
 | Package | Ruolo |
 |---|---|
 | radice | Protocollo AA: `MyCarRunner` (sessione, canali, video/audio), `SessionService` (servizio in primo piano del viaggio), `Tailnet` (Tailscale/VPN per i messaggi di Plancia e Xonos), `Framing`, `Protobuf`, `PhoneTls`, `ServiceDiscovery`, `CertProvider` / `CertDownloader`, `VideoSource` (encoder), `ScreenProjector` (VirtualDisplay + `Presentation` con Compose → encoder → auto), `MyCarActivity` (possiede la sessione USB/wireless), `PermissionActivity` (la domanda di Android sul telefono per un tocco sull'auto), `MyCarLog`, `AppLanguage` (la lingua di myCar) e `Words` (i suoi testi fuori dalle schermate), `MyCarApplication` |
-| `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), template Car App Library (`Template*`) |
+| `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `GamesApp` / `GamesAsks` (Giochi in auto), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), template Car App Library (`Template*`) |
 | `car/theme/` | Design system attuale dei controlli: `GsTheme` / `ControlLook` (temi Flat/Tactile/Keycap), `GsControls` (`GsButton`, `GsIconButton`, `gsColors`), `GsSeekBar`, `GsSwitch` |
-| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
+| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
 | `host/` | Host Car App Library per app di terze parti (`CarAppConnection`, `KnownApps`) |
 | `cinema/` | Cinema: `Cinema` (i siti, "solo a macchina ferma", `MORE` suggeriti), `SiteIcons` (l'icona che ogni sito dà di sé, scaricata e tenuta sul telefono), `PhoneVideos` (video del telefono), `TvLists` + `M3u` (liste IPTV), `ChannelLogos` |
+| `games/` | Giochi: `GameNative` (ponte JNI verso mGBA, `app/src/main/cpp/`), `GameCatalog` (Homebrew Hub), `GameLibrary` (giochi sul telefono), `GameShots`, `GameSession` (il gioco in corso), `FrameSlots`, `PadLayout` / `GameControls` (tasti sullo schermo, tasti fisici), `Games` ("solo a macchina ferma") |
 | `home/` | Home Assistant di Plancia integrata: `HomeAssistant` (account, collegamento per tutto il viaggio, plance, import dall'app Plancia), `HaClient` (WebSocket, OkHttp), `Panels` (plance e titoli), `Assist` + `AssistPlan` (le domande all'assistente vocale di Home Assistant) |
 | `audio/` | Audio verso l'auto (`AudioLink`, cattura `AudioCaptureService`, `DirectFeed` per la musica di myCar stesso, `CarMic`) |
 | `bridge/` | Il ponte verso le app Plancia e Xonos per myCar lasciata fuori da Tailscale: `AppBridge` (legame e richiesta di una connessione), `Bridges` (quali connessioni passano dal ponte), `BridgedSockets` (`BridgeDns`, `BridgeSocketFactory` per OkHttp), `BridgeProxy` (la pagina di Plancia: proxy SOCKS5 nel WebView) |
@@ -2048,8 +2049,49 @@ Tutti i token in un solo posto, `car/design/`:
   dp per il viaggio e `CarServices.shutdown` la azzera. Da verificare con un log del tester: tocchi a raffica da
   un adattatore senza fili presi per lanci veloci. I tocchi hanno l'ora d'arrivo, non quella dell'auto (campo 1
   dell'InputReport, mai letto). Dashboard e Meteo restano com'erano: mostrano "adesso" in cima.
+- **Giochi** (dopo la 0.7.7, branch `feature/games`; richiesta dell'utente: "app Games con giochi gratuiti, da
+  giocare sullo schermo dell'auto o del telefono, una libreria, un emulatore tipo Game Boy coi controlli sul
+  telefono, scaricare comodamente i giochi"; scelte dell'utente: mGBA, catalogo gratuito più i file del telefono,
+  in marcia come Cinema). **Emulatore**: mGBA 0.10.5 (MPL-2.0, dipendenza approvata) come submodule
+  `third-party/mgba` al tag, compilato dal sorgente (`LIBMGBA_ONLY`, solo i core GB e GBA) in `libmycargames.so`
+  con `games_core.c` (senza Android: fotogrammi RGBA, tasti, audio stereo 48 kHz, stati, memoria della cartuccia)
+  e `games_jni.c` → `games/GameNative.kt`; arm64-v8a, più x86_64 nel debug per l'emulatore. Dentro mGBA: inih
+  (BSD-3), blip_buf (LGPL-2.1), parti di pubblico dominio; testi in `licenses/`, NOTICE, «Riconoscimenti per i
+  giochi» in Informazioni. I workflow scaricano il submodule. Prova del nucleo su Linux: `tools/games-test/run.sh`
+  (passo "Games core" di Build) con le ROM di prova di `tools/test-roms` (GB da `make_gb.py`, GBA da
+  `make_gba.sh` col clang dell'NDK: righe, un tono, avvii contati nella memoria della cartuccia, DESTRA che
+  scorre). **Catalogo** (`assets/games/catalog.json`, fatto da `tools/games_catalog.py` su gbdev/database e
+  gbadev-org/games): solo giochi con licenza libera o il segno "thirdparty" di Homebrew Hub (fuori hackrom,
+  demo, commerciali, NSFW), ogni ROM fissata con dimensione, SHA-256 e il commit da cui si scarica; 88 giochi
+  (72 GB/GBC, 16 GBA). Nessun ROM nell'APK, nessun downloader di giochi commerciali. **Libreria**
+  (`GameLibrary`, `filesDir/games/{roms,saves,states,covers}` + `library.json`): dal catalogo (OkHttp, SHA-256 in
+  streaming, mai oltre la dimensione dichiarata) o dai file del telefono (SAF, `*/*`: .gb/.gbc/.gba o il primo
+  dentro uno .zip, al massimo 32 MiB, controllato con `GameNative.kind`, id `file-<sha16>`). **Sessione**
+  (`GameSession`/`RunningGame`, un gioco alla volta): thread suo col ritmo delle scritture bloccanti di un
+  AudioTrack (USAGE_GAME, 48 kHz, 80 ms), immagini ruotate per due schermi (`FrameSlots`), tasti in OR da tocchi
+  dell'auto, tasti dell'auto, tocchi del telefono e gamepad (direzioni opposte si annullano); focus audio (LOSS
+  → pausa, chiamata → pausa, abbassa → volume 0,3, mai ripartenza da sola: riparte con un tocco); stato salvato a
+  ogni pausa, ogni 60 s e alla chiusura; senza schermi per 60 s si ferma. **Tasti sullo schermo**
+  (`PadLayout` puro + `PadLayoutTest`): largo, ai lati dell'immagine (176 dp) se resta almeno al 72%, se no
+  sopra; verticale, immagine sopra e tasti sotto; croce a 8 direzioni; L/R solo per il GBA; scala intera dei
+  pixel se perde poco. **In auto** (`car/GamesApp.kt`, tessera verde acqua `MyCarPalette.Teal`, gruppo Altro
+  della griglia, anche "apri i giochi" a voce in 9 lingue): libreria, «Giochi gratuiti» (un tocco scarica e
+  avvia), gioco a tutto schermo con barra (pausa, riavvio col secondo tocco), tasti dell'auto e manopola
+  (`HardKeys`, CAR_KEYS: ENTER = A). Come Cinema prende le casse (`CinemaMusic`, `CarAudio.captureNow`).
+  **«Giochi solo a macchina ferma»** (chiave `games_parked_only`, acceso di predefinito, `rememberVideoAllowed`):
+  in marcia il gioco è coperto e in pausa; si spegne solo dal telefono, dopo un avviso (i tasti dell'avviso di
+  Cinema). **Sul telefono** (Impostazioni > Giochi, `ui/GamesSettings.kt`; `ui/GameActivity.kt`): catalogo,
+  file del telefono, giochi (gioca qui, gioca sull'auto, ricomincia da capo, rimuovi); il gioco a tutto schermo
+  in verticale o orizzontale coi tasti sullo schermo (vibrazione) e il gamepad (anche X/Z/Canc); «Gioca
+  sull'auto» (`GamesAsks`, solo con uno schermo dell'auto su) porta l'auto a Giochi e apre lo stesso gioco sul
+  telefono, che fa da controller. Anteprima: `--es gameFile <file in filesDir>` (la ROM di prova, messa con
+  run-as), `--ez gameOpen`, `--ez gamePhone` (`GamesPreview`, solo debug); scatti `games` (libreria, catalogo,
+  2048gb scaricato e in gioco), `games-play`, `games-800x480`, `games-gba`, `games-moving`, `games-phone`.
+  Giochi sta nella griglia dopo la condivisione dello schermo e prima di Plancia (in tedesco e russo dopo:
+  l'ordine è per nome): a 800x480 Impostazioni è la quarta della seconda pagina. Non provato: in auto, con un
+  gamepad vero.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
-  e `common` (Xonos integrato: Apache 2.0, nessuna telemetria).
+  e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.
 - F-Droid: per ora variante **senza** voce offline (sherpa-onnx).
 - Auto-updater delle build GitHub: rilasci di `sirionero/mycar`; disattivato nella build F-Droid.
@@ -2123,3 +2165,6 @@ Punti da risolvere (branch dedicato): `app/src/main/jniLibs/.../libsherpa-onnx-j
 `speech-models/*.bin` non usati, auto-updater (`REQUEST_INSTALL_PACKAGES`) da disattivare nella
 build F-Droid, voce `play-services-oss-licenses` inutilizzata in `libs.versions.toml`, toolchain
 JetBrains via foojay. Già fatto: nessun server di statistiche (`myCarStatsUrl` vuoto).
+Giochi: `libmycargames.so` (mGBA) si compila dal sorgente del submodule `third-party/mgba` con CMake e
+l'NDK, nessun binario precompilato; i giochi del catalogo si scaricano solo a richiesta (il catalogo nell'APK
+è solo un elenco di link).
