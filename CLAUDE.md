@@ -1993,7 +1993,7 @@ Tutti i token in un solo posto, `car/design/`:
   Impostazioni > Cinema, sotto i siti, ogni sito con la posizione e un tasto che la toglie (`ui/WebLocationSettings.kt`).
   Il motore web la dà solo alle origini sicure (https, o localhost): un sito http di casa non la riceve comunque. Nel log
   della release niente host. Scatto `web-location` (pagina del runner come localhost con `adb reverse`, "Allow" con
-  `tapText`, la pagina scrive la posizione nel log, tag chromium). La seconda richiesta della #26 (un sito come tessera
+  `tapText`, la pagina scrive la posizione nel log, tag chromium). Verificato in CI (API 34, 0.7.7): domanda sull'auto, "Allow", la pagina riceve la posizione dell'emulatore. La seconda richiesta della #26 (un sito come tessera
   nella griglia, non solo in Cinema) non è fatta.
 - **Griglia delle app in elenco e impostazioni dell'auto che restano al loro posto** (0.7.6,
   `feature/grid-vertical`; dal forum di GrapheneOS: «lo scorrimento da sinistra a destra è meno comodo di quello
