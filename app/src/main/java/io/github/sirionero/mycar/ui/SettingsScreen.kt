@@ -188,6 +188,7 @@ fun SettingsScreen(
                         CinemaSection()
                         CinemaTvSection()
                     }
+                    SettingsPage.GAMES -> GamesSection()
                     SettingsPage.HELP -> {
                         HelpSection(onOpenHelp, onOpenLogs)
                         if (SHOW_RECOMMENDED_APPS) AppsSection(onOpenRecommendedApps)
@@ -215,7 +216,7 @@ fun SettingsScreen(
 }
 
 /** The groups of Settings, in the order listed. */
-enum class SettingsPage { GENERAL, CAR, MUSIC, CONNECTION, VOICE, PLANCIA, CINEMA, HELP, ABOUT }
+enum class SettingsPage { GENERAL, CAR, MUSIC, CONNECTION, VOICE, PLANCIA, CINEMA, GAMES, HELP, ABOUT }
 
 private fun startPage(at: SettingsAt): SettingsPage? = when (at) {
     SettingsAt.TOP -> null
@@ -233,6 +234,7 @@ private fun pageTitle(page: SettingsPage): String = when (page) {
     SettingsPage.MUSIC -> stringResource(R.string.settings_group_music)
     SettingsPage.PLANCIA -> "Plancia"
     SettingsPage.CINEMA -> "Cinema"
+    SettingsPage.GAMES -> stringResource(R.string.car_apps_games)
     SettingsPage.HELP -> stringResource(R.string.settings_help_title)
     SettingsPage.ABOUT -> stringResource(R.string.settings_about_title)
 }
@@ -247,6 +249,7 @@ private fun pageDetail(page: SettingsPage): String = stringResource(
         SettingsPage.MUSIC -> R.string.settings_group_music_detail
         SettingsPage.PLANCIA -> R.string.settings_group_plancia_detail
         SettingsPage.CINEMA -> R.string.settings_group_cinema_detail
+        SettingsPage.GAMES -> R.string.settings_group_games_detail
         SettingsPage.HELP -> R.string.settings_group_help_detail
         SettingsPage.ABOUT -> R.string.settings_group_about_detail
     },
@@ -261,6 +264,7 @@ private fun pageIcon(page: SettingsPage): ImageVector = when (page) {
     SettingsPage.MUSIC -> ImageVector.vectorResource(R.drawable.sym_music_note)
     SettingsPage.PLANCIA -> ImageVector.vectorResource(R.drawable.sym_space_dashboard)
     SettingsPage.CINEMA -> ImageVector.vectorResource(R.drawable.sym_movie)
+    SettingsPage.GAMES -> ImageVector.vectorResource(R.drawable.sym_sports_esports)
     SettingsPage.HELP -> Icons.Filled.Build
     SettingsPage.ABOUT -> Icons.Filled.Info
 }
