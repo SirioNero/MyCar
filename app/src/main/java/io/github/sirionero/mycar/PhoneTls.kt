@@ -180,12 +180,23 @@ class PhoneTls(keyStore: KeyStore, password: CharArray) {
         return out.toByteArray()
     }
 
+    /**
+     * A short fingerprint of the head unit's own certificate, once TLS is done: the same for a model of
+     * head unit, not a car's identity. Null before, or with no certificate. Keys [SdrIconCars].
+     */
+    @Volatile var headUnitKey: String? = null
+        private set
+
+    private fun keyOf(der: ByteArray): String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(der).take(12).joinToString("") { "%02x".format(it) }
+
     private fun describeSession() {
         val session = engine.session
         log.i("TLS handshake COMPLETE - protocol=${session.protocol} cipher=${session.cipherSuite}")
         SessionReport.tls(session.protocol, session.cipherSuite)
         try {
             val peers = session.peerCertificates
+            headUnitKey = peers.firstOrNull()?.let { keyOf(it.encoded) }
             log.i("head unit presented ${peers.size} certificate(s):")
             peers.forEachIndexed { index, certificate ->
                 if (certificate is X509Certificate) {
