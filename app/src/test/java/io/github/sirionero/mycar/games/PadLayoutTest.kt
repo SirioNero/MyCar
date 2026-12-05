@@ -1,0 +1,94 @@
+package io.github.sirionero.mycar.games
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PadLayoutTest {
+
+    /** Screens in pixels with their density: the car's (beside the dock) and a phone's both ways. */
+    private val screens = listOf(
+        Triple(1150f, 436f, 1f), // 1920x720 car at 1.5, the dock taken off, under the bar
+        Triple(704f, 436f, 1f), // 800x480 car
+        Triple(560f, 380f, 1f), // 800x480 car at Extra large
+        Triple(1080f, 2200f, 2.75f), // phone upright
+        Triple(2200f, 1000f, 2.75f), // phone sideways
+        Triple(720f, 1280f, 2f), // small phone upright
+    )
+
+    private fun each(block: (PadLayout, Float, Float, Float, Boolean) -> Unit) {
+        for ((w, h, dp) in screens) {
+            for (advance in listOf(false, true)) {
+                val (pw, ph) = if (advance) 240 to 160 else 160 to 144
+                block(PadLayouts.layout(w, h, dp, pw, ph, advance), w, h, dp, advance)
+            }
+        }
+    }
+
+    private fun keys(l: PadLayout) = listOfNotNull(l.dpad, l.a, l.b, l.select, l.start, l.l, l.r)
+
+    @Test
+    fun keysStayOnScreen() = each { l, w, h, _, _ ->
+        for (k in keys(l)) {
+            assertTrue("$k off ${w}x$h", k.left >= -0.5f && k.top >= -0.5f && k.right <= w + 0.5f && k.bottom <= h + 0.5f)
+        }
+        assertTrue(l.picture.left >= -0.5f && l.picture.right <= w + 0.5f && l.picture.bottom <= h + 0.5f)
+    }
+
+    @Test
+    fun keysDontOverlap() = each { l, w, h, _, advance ->
+        val all = keys(l)
+        for (i in all.indices) for (j in i + 1 until all.size) {
+            assertFalse("keys $i and $j overlap on ${w}x$h (advance $advance)", all[i].overlaps(all[j]))
+        }
+    }
+
+    @Test
+    fun besideThePictureUnlessOverlay() = each { l, w, h, _, _ ->
+        if (!l.overlay) for (k in keys(l)) assertFalse("$k over the picture on ${w}x$h", k.overlaps(l.picture))
+    }
+
+    @Test
+    fun wideCarScreenPutsKeysBeside() {
+        val l = PadLayouts.layout(1150f, 436f, 1f, 160, 144, advance = false)
+        assertFalse(l.overlay)
+        assertTrue(l.picture.height > 400f)
+    }
+
+    @Test
+    fun keysAnswerWhereTheyAre() = each { l, _, _, _, advance ->
+        assertEquals(GameKeys.A, l.keysAt(l.a.centerX, l.a.centerY))
+        assertEquals(GameKeys.B, l.keysAt(l.b.centerX, l.b.centerY))
+        assertEquals(GameKeys.START, l.keysAt(l.start.centerX, l.start.centerY))
+        assertEquals(GameKeys.SELECT, l.keysAt(l.select.centerX, l.select.centerY))
+        if (advance) {
+            assertEquals(GameKeys.L, l.keysAt(l.l!!.centerX, l.l!!.centerY))
+            assertEquals(GameKeys.R, l.keysAt(l.r!!.centerX, l.r!!.centerY))
+        }
+        val r = l.dpad.width / 2
+        assertEquals(0, l.keysAt(l.dpad.centerX, l.dpad.centerY))
+        assertEquals(GameKeys.RIGHT, l.keysAt(l.dpad.centerX + r * 0.7f, l.dpad.centerY))
+        assertEquals(GameKeys.LEFT, l.keysAt(l.dpad.centerX - r * 0.7f, l.dpad.centerY))
+        assertEquals(GameKeys.UP, l.keysAt(l.dpad.centerX, l.dpad.centerY - r * 0.7f))
+        assertEquals(GameKeys.DOWN, l.keysAt(l.dpad.centerX, l.dpad.centerY + r * 0.7f))
+        assertEquals(GameKeys.UP or GameKeys.RIGHT, l.keysAt(l.dpad.centerX + r * 0.5f, l.dpad.centerY - r * 0.5f))
+        // Just outside the outline still counts; far away doesn't.
+        assertEquals(GameKeys.RIGHT, l.keysAt(l.dpad.centerX + r * 1.1f, l.dpad.centerY))
+        assertEquals(0, l.keysAt(l.dpad.centerX + r * 1.6f, l.dpad.centerY + r * 1.6f) and (GameKeys.RIGHT or GameKeys.DOWN))
+    }
+
+    @Test
+    fun keysAreBigEnoughToHit() = each { l, w, h, dp, _ ->
+        assertTrue("d-pad on ${w}x$h", l.dpad.width >= 100f * dp)
+        assertTrue("A on ${w}x$h", l.a.width >= 52f * dp)
+    }
+
+    @Test
+    fun wholePixelsWhenCloseEnough() {
+        // 436 high: 3.03 times 144 → exactly 3 (480x432), every pixel the same size.
+        val box = PadLayouts.fit(0f, 0f, 1000f, 436f, 160, 144)
+        assertEquals(432f, box.height, 0.01f)
+        assertEquals(480f, box.width, 0.01f)
+    }
+}
