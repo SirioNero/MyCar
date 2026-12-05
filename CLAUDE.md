@@ -1915,6 +1915,18 @@ Tutti i token in un solo posto, `car/design/`:
   azione poteva far cadere un servizio che legge l'azione senza controllarla. Provato dall'autore della PR (senza
   azione) su una Skoda Superb iV; con l'azione non provato in auto. Vale solo per le app che rifiutano, non per quelle
   che myCar comanda già dalla sessione senza chiedere (Spotify, `KnownApps.playerWorks`).
+- **Richiesta dei servizi con le icone per le autoradio che non rispondono** (0.7.7, branch `fix/sdr-icons`; issue
+  #37: Kia Telluride 2021, autoradio Hyundai Motor Group col cavo, certificato CarService accettato e poi nessuna
+  risposta alla ServiceDiscoveryRequest, fermo in WAIT_SDR finché non si stacca il cavo). È il sintomo delle Hyundai
+  2017-2018 (Gearslip #47), che rispondono solo con l'icona del telefono in tre misure e un id, come le manda Android
+  Auto; myCar li manda per versione solo a 1.0/1.1. Ora anche a un'autoradio che è rimasta zitta 10 s dopo la richiesta
+  senza (`MyCarRunner.noteSdrSilence`, dal controllo dei tempi, `SDR_SILENCE_MS`), dal collegamento dopo: ricordata per
+  l'impronta del suo certificato (`PhoneTls.headUnitKey`, SHA-256 accorciato: uguale per un modello di autoradio, non
+  identifica un'auto) in `SdrIconCars` (preferenze `mycar_sdr_icons`). Regole pure in `DiscoveryRequest.withIcons`,
+  `afterSilence` (zitta anche con le icone: di nuovo senza, le due si alternano), `afterAnswer` (la richiesta a cui
+  risponde resta; una lenta che risponde senza dopo i 10 s torna senza) + `DiscoveryRequestTest`. Col cavo l'aiuto di
+  45 s dice già di staccarlo e riattaccarlo; senza fili l'avvio ricomincia da solo dopo 30 s. Le auto che rispondono
+  subito non cambiano. Non provato con la Telluride (manca la riga della versione nel pezzo di log).
 - **Svolte sul quadro strumenti** (0.7.6, branch `fix/cluster-images`; issue #23: una MG ZS 2024 ibrida, unità
   SAIC "ZS32 Color Radio" con adattatore senza fili, chiudeva la sessione mezzo secondo dopo la prima svolta, a
   ogni destinazione in Vela o Organic Maps). Il NavigationStatusService (campo 8 del Service) si legge in
