@@ -111,6 +111,10 @@ object PadLayouts {
         val overlay = between.height < full.height * BESIDE_MIN || width - 2 * side < full.width * BESIDE_MIN
         val picture = if (overlay) full else between
         val room = if (overlay) min(side, width * 0.24f) else side
+        // The keys in the middle of the room beside the picture, which is wider than [side] where
+        // the picture is narrower than the space between; over the picture, in the edge's [room].
+        val leftX = if (overlay) room / 2 else picture.left / 2
+        val rightX = if (overlay) width - room / 2 else (picture.right + width) / 2
         val dpadSize = min(room * 0.86f, height * 0.46f).coerceAtLeast(MIN_DPAD_DP * dp)
         val round = min(room * 0.22f, height * 0.12f).coerceAtLeast(MIN_ROUND_DP * dp)
         val pillW = PILL_W_DP * dp
@@ -118,16 +122,16 @@ object PadLayouts {
         val bottomY = height - pillH / 2 - EDGE_DP * dp
         val dpadY = (height * 0.56f).coerceAtMost(bottomY - pillH - dpadSize / 2)
             .coerceAtLeast(dpadSize / 2 + (if (advance) pillH + EDGE_DP * dp * 2 else EDGE_DP * dp))
-        val dpad = PadBox.around(room / 2, dpadY, dpadSize, dpadSize)
-        val aX = width - room * 0.28f
-        val bX = width - room * 0.72f
+        val dpad = PadBox.around(leftX, dpadY, dpadSize, dpadSize)
+        val aX = rightX + room * 0.22f
+        val bX = rightX - room * 0.22f
         val a = PadBox.around(aX, dpadY - round * 0.55f, round * 2, round * 2)
         val b = PadBox.around(bX, dpadY + round * 0.55f, round * 2, round * 2)
-        val select = PadBox.around(room / 2, bottomY, pillW, pillH)
-        val start = PadBox.around(width - room / 2, bottomY, pillW, pillH)
+        val select = PadBox.around(leftX, bottomY, pillW, pillH)
+        val start = PadBox.around(rightX, bottomY, pillW, pillH)
         val topY = pillH / 2 + EDGE_DP * dp
-        val l = if (advance) PadBox.around(room / 2, topY, pillW * 1.2f, pillH) else null
-        val r = if (advance) PadBox.around(width - room / 2, topY, pillW * 1.2f, pillH) else null
+        val l = if (advance) PadBox.around(leftX, topY, pillW * 1.2f, pillH) else null
+        val r = if (advance) PadBox.around(rightX, topY, pillW * 1.2f, pillH) else null
         return PadLayout(picture, dpad, a, b, select, start, l, r, overlay)
     }
 

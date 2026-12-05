@@ -15,10 +15,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
@@ -64,6 +69,7 @@ fun GameSurface(
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
         val layout = remember(w, h, pw, ph, advance, density) { PadLayouts.layout(w, h, density, pw, ph, advance) }
+        val cross = remember(layout) { Cross(layout.dpad) }
         Canvas(
             Modifier
                 .fillMaxSize()
@@ -107,7 +113,7 @@ fun GameSurface(
                     filterQuality = FilterQuality.None,
                 )
             }
-            drawKeys(layout, pressed, measurer, density)
+            drawKeys(layout, cross, pressed, measurer, density)
         }
     }
 }
@@ -117,27 +123,76 @@ private val KeyFillOver = Color.White.copy(alpha = 0.16f)
 private val KeyEdge = Color.White.copy(alpha = 0.32f)
 private val KeyLabel = Color.White.copy(alpha = 0.85f)
 
-private fun DrawScope.drawKeys(layout: PadLayout, pressed: Int, measurer: androidx.compose.ui.text.TextMeasurer, density: Float) {
+/**
+ * The arrows' cross as one shape (two see-through bars, one over the other, left the middle
+ * lighter), with a small arrowhead in each arm. Made once for each layout, not at each frame.
+ */
+private class Cross(d: PadBox) {
+    private val r = d.width / 2
+    private val arm = r * 0.62f
+    private val thick = r * 0.62f
+    val cx = d.centerX
+    val cy = d.centerY
+
+    val outline: Path = Path().apply {
+        val corner = CornerRadius(thick * 0.22f)
+        val across = Path().apply { addRoundRect(RoundRect(Rect(cx - arm, cy - thick / 2, cx + arm, cy + thick / 2), corner)) }
+        val down = Path().apply { addRoundRect(RoundRect(Rect(cx - thick / 2, cy - arm, cx + thick / 2, cy + arm), corner)) }
+        op(across, down, PathOperation.Union)
+    }
+
+    /** The part of the cross an arrow lights: its arm, from the edge of the middle out. */
+    fun arm(bit: Int): Rect = when (bit) {
+        GameKeys.RIGHT -> Rect(cx + thick / 2, cy - thick / 2, cx + arm, cy + thick / 2)
+        GameKeys.LEFT -> Rect(cx - arm, cy - thick / 2, cx - thick / 2, cy + thick / 2)
+        GameKeys.UP -> Rect(cx - thick / 2, cy - arm, cx + thick / 2, cy - thick / 2)
+        else -> Rect(cx - thick / 2, cy + thick / 2, cx + thick / 2, cy + arm)
+    }
+
+    /** A small arrowhead in the middle of each arm, pointing out. */
+    val heads: Path = Path().apply {
+        val size = thick * 0.2f
+        val at = (thick / 2 + arm) / 2
+        for ((dx, dy) in listOf(1f to 0f, -1f to 0f, 0f to -1f, 0f to 1f)) {
+            val tipX = cx + dx * (at + size * 0.6f)
+            val tipY = cy + dy * (at + size * 0.6f)
+            val baseX = cx + dx * (at - size * 0.6f)
+            val baseY = cy + dy * (at - size * 0.6f)
+            moveTo(tipX, tipY)
+            lineTo(baseX - dy * size, baseY + dx * size)
+            lineTo(baseX + dy * size, baseY - dx * size)
+            close()
+        }
+    }
+}
+
+private val CrossFill = Color.White.copy(alpha = 0.28f)
+private val CrossHead = Color.White.copy(alpha = 0.5f)
+
+private fun DrawScope.drawKeys(
+    layout: PadLayout,
+    cross: Cross,
+    pressed: Int,
+    measurer: androidx.compose.ui.text.TextMeasurer,
+    density: Float,
+) {
     val fill = if (layout.overlay) KeyFillOver else KeyFill
     val down = MyCarPalette.Accent.copy(alpha = if (layout.overlay) 0.7f else 0.9f)
     // The arrows: a cross on a round pad, the pressed arm lit.
     val d = layout.dpad
-    val r = d.width / 2
-    drawCircle(fill, r, Offset(d.centerX, d.centerY))
-    val arm = r * 0.62f
-    val thick = r * 0.62f
-    val corner = CornerRadius(thick * 0.22f)
-    fun armRect(dx: Int, dy: Int, bit: Int) {
-        val (x, y, w, h) = when {
-            dx != 0 -> listOf(d.centerX + (if (dx > 0) 0f else -arm), d.centerY - thick / 2, arm, thick)
-            else -> listOf(d.centerX - thick / 2, d.centerY + (if (dy > 0) 0f else -arm), thick, arm)
+    drawCircle(fill, d.width / 2, Offset(d.centerX, d.centerY))
+    drawPath(cross.outline, CrossFill)
+    val lit = pressed and (GameKeys.RIGHT or GameKeys.LEFT or GameKeys.UP or GameKeys.DOWN)
+    if (lit != 0) {
+        clipPath(cross.outline) {
+            for (bit in listOf(GameKeys.RIGHT, GameKeys.LEFT, GameKeys.UP, GameKeys.DOWN)) {
+                if (lit and bit == 0) continue
+                val arm = cross.arm(bit)
+                drawRect(down, arm.topLeft, arm.size)
+            }
         }
-        drawRoundRect(if (pressed and bit != 0) down else Color.White.copy(alpha = 0.28f), Offset(x, y), Size(w, h), corner)
     }
-    armRect(1, 0, GameKeys.RIGHT)
-    armRect(-1, 0, GameKeys.LEFT)
-    armRect(0, -1, GameKeys.UP)
-    armRect(0, 1, GameKeys.DOWN)
+    drawPath(cross.heads, CrossHead)
     // A and B: round, lettered.
     fun round(box: PadBox, label: String, bit: Int) {
         val on = pressed and bit != 0

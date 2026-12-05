@@ -57,6 +57,17 @@ class PadLayoutTest {
     }
 
     @Test
+    fun keysInTheMiddleOfTheRoomBeside() = each { l, w, h, _, _ ->
+        if (l.overlay || h > w) return@each
+        val left = l.picture.left / 2
+        val right = (l.picture.right + w) / 2
+        assertEquals("d-pad on ${w}x$h", left, l.dpad.centerX, 0.5f)
+        assertEquals("A and B on ${w}x$h", right, (l.a.centerX + l.b.centerX) / 2, 0.5f)
+        assertEquals(left, l.select.centerX, 0.5f)
+        assertEquals(right, l.start.centerX, 0.5f)
+    }
+
+    @Test
     fun keysAnswerWhereTheyAre() = each { l, _, _, _, advance ->
         assertEquals(GameKeys.A, l.keysAt(l.a.centerX, l.a.centerY))
         assertEquals(GameKeys.B, l.keysAt(l.b.centerX, l.b.centerY))
