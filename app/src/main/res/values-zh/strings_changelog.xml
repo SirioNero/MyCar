@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>车上的网页可以请求手机的位置，例如 Cinema 中的 ABRP 网站：你在车机屏幕上回答，手机上的“设置 &gt; Cinema”会列出你允许过的网站，可以撤回。</item>
+        <item>接受证书后立刻没了回应的车机（例如 2021 款起亚 Telluride 的车机）会换一种方式尝试：拔下数据线再插上。</item>
+        <item>无线连接：当 Android 不让 myCar 使用网络时（“屏蔽未使用 VPN 的所有连接”，或 GrapheneOS 上的“网络”权限），myCar 会在几秒内说明。</item>
+        <item>Audiobookshelf 等只把媒体库留给 Google 的应用，现在仍可控制，不会自行关闭。</item>
+        <item>语音：Canary 模型在可用内存较少的手机上也能加载，准备得更早，数据线或 WLAN 短暂断开时也会保留。</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>需要在仪表盘（方向盘后面的表盘）上显示每个转弯图片的车辆，现在能收到图片了，且只按它们要求的频率发送：MG ZS 2024 以前在路线一开始时就会断开连接。如果某辆车在路线开始时仍连续两次断开连接，myCar 将不再向它发送转弯，并会告诉你；可在车上的“设置 &gt; 连接”中重新发送。</item>

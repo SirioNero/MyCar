@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_53">
+        <item>Las páginas web a bordo pueden pedir la ubicación del teléfono, como la web de ABRP en Cinema: respondes en la pantalla del barco, y en el teléfono, en Cinema, ves los sitios a los que se la diste, para quitársela.</item>
+        <item>Las radios que enmudecen justo después de aceptar el certificado, como la de un Kia Telluride 2021, se abordan de otra forma: desconecta el cable y vuelve a conectarlo.</item>
+        <item>Inalámbrico: cuando Android deja a myCar sin red («Bloquear conexiones sin VPN», o el permiso Red en GrapheneOS), myCar lo dice en pocos segundos.</item>
+        <item>Audiobookshelf y las demás apps que guardan su bodega solo para Google siguen a tus órdenes en vez de hundirse solas.</item>
+        <item>Voz: el modelo Canary se carga también en teléfonos con menos memoria libre, está listo antes y sigue a bordo si el cable o el Wi-Fi se caen un momento.</item>
+    </string-array>
+
     <string-array name="changelog_52">
         <item>Los barcos que quieren una imagen de cada giro en el cuadro de instrumentos (los indicadores detrás del volante) ahora la reciben, solo con la frecuencia que piden: el MG ZS 2024 cerraba la conexión en cuanto se fijaba un rumbo. Si aun así un barco la cierra dos veces seguidas al fijar un rumbo, myCar ya no le envía giros y te lo dice; a bordo se vuelven a enviar desde Aparejos &gt; Abordaje.</item>
         <item>Cinema reproduce vídeos de NewPipe y apps similares: elige «myCar · Cinema» como reproductor externo, o comparte un enlace con myCar. Una página web compartida, o un vídeo de tu red de casa, solo se iza después de que digas que sí en la pantalla del barco.</item>

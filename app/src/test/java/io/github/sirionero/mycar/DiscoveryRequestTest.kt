@@ -47,4 +47,29 @@ class DiscoveryRequestTest {
         val none = DiscoveryRequest.body("myCar", "x", emptyList(), "id")
         assertEquals(listOf(4, 5, 6), Wire.fields(none).map { it.number })
     }
+    @Test fun `a head unit that was silent without the icons gets them, whatever its version`() {
+        assertFalse(DiscoveryRequest.withIcons(1, 4, learned = false))
+        assertTrue(DiscoveryRequest.withIcons(1, 4, learned = true))
+        assertTrue(DiscoveryRequest.withIcons(1, 1, learned = false))
+    }
+
+    @Test fun `silence after the request - the other request next time, the version decides for 1_0 and 1_1`() {
+        // Kia Telluride 2021 (issue #37): the plain request, no answer -> the icons next time.
+        assertEquals(true, DiscoveryRequest.afterSilence(1, 4, sentIcons = false))
+        // No answer with the icons either -> plain again: the two take turns.
+        assertEquals(false, DiscoveryRequest.afterSilence(1, 4, sentIcons = true))
+        // A car on 1.0 or 1.1 always gets them: nothing to learn.
+        assertNull(DiscoveryRequest.afterSilence(1, 1, sentIcons = true))
+        assertNull(DiscoveryRequest.afterSilence(1, 0, sentIcons = true))
+    }
+
+    @Test fun `an answer keeps the request it answered, only when it settles something`() {
+        // Every car that answers at once, as ever: nothing written.
+        assertNull(DiscoveryRequest.afterAnswer(1, 4, sentIcons = false, learned = false, noted = false))
+        // Answered the icons it got for its silence: they stay.
+        assertEquals(true, DiscoveryRequest.afterAnswer(1, 4, sentIcons = true, learned = true, noted = false))
+        // A slow head unit that answered the plain request after the silence was noted: plain it stays.
+        assertEquals(false, DiscoveryRequest.afterAnswer(1, 4, sentIcons = false, learned = false, noted = true))
+        assertNull(DiscoveryRequest.afterAnswer(1, 1, sentIcons = true, learned = false, noted = true))
+    }
 }

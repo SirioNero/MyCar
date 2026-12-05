@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>As páginas web no carro podem pedir a localização do telefone, como o site do ABRP no Cinema: você responde na tela do carro, e no telefone Configurações &gt; Cinema lista os sites a que você a deu, para tirá-la.</item>
+        <item>As centrais que ficam em silêncio logo depois de aceitar o certificado, como a de um Kia Telluride 2021, são tentadas de outro jeito: desconecte o cabo e conecte de novo.</item>
+        <item>Sem fio: quando o Android deixa o myCar fora da rede (“Bloquear conexões sem VPN”, ou a permissão Rede no GrapheneOS), o myCar avisa em poucos segundos.</item>
+        <item>O Audiobookshelf e outros apps que reservam a biblioteca para o Google continuam controláveis em vez de fechar.</item>
+        <item>Voz: o modelo Canary carrega também em telefones com menos memória livre, fica pronto antes e continua lá se o cabo ou o Wi-Fi caírem por um momento.</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>Os carros que querem uma imagem de cada conversão no painel de instrumentos (os mostradores atrás do volante) agora a recebem, só na frequência que pedem: o MG ZS 2024 encerrava a conexão assim que uma rota começava. Se um carro ainda encerrar a conexão duas vezes seguidas no início de uma rota, o myCar não lhe envia mais conversões e avisa você; no carro, Configurações &gt; Conexão as envia de novo.</item>

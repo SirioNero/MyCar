@@ -12,6 +12,7 @@ and some don't say.
 | Car | Year | Head unit |
 |---|---|---|
 | Aftermarket, any car | | Pioneer SPH-DA77DAB (wireless, reported by a myCar driver) |
+| Aftermarket, any car | | Pioneer SPH-DA360DAB (wireless adapter, with the CarService certificate, reported by a myCar driver) |
 | Audi | | MIB2+ (Alpine) |
 | Audi | | Harman |
 | Chevrolet, with myChevrolet | 2019, 2020, 2021 | myChevrolet |
@@ -23,10 +24,14 @@ and some don't say.
 | Ford Fusion | 2018 | SYNC 3.1 (Panasonic) |
 | Hyundai Inster | 2026 | Wired, with the CarService certificate (reported by a myCar driver) |
 | Hyundai Ioniq 5 | 2023 | Wireless through an Ottocast Mini adapter, with the CarService certificate (reported by a myCar driver) |
+| Hyundai Santa Fe | 2017 | Wired (reported by a myCar driver) |
 | Jeep Cherokee | 2019 | Uconnect 8.4 (Delphi) |
 | Jeep Cherokee | 2027 | (reported by a myCar driver) |
+| Mazda 6 | 2015 | MZD Connect with firmware 74.00 and the newer USB hub (sold as a retrofit kit); needs the phone's Bluetooth address in Settings > Connection (reported by a myCar driver) |
 | MG | 2019 | Desay SV |
+| MG ZS hybrid | 2024 | Wireless adapter, since myCar 0.7.6 (reported by a myCar driver) |
 | Ram 1500 | 2018 | Uconnect 8.4 (Panasonic) |
+| Renault Arkana | 2024 | Wireless adapter (reported by a myCar driver) |
 | Renault Clio V | 2019-2024 | Easy Link |
 | Škoda | 2018 | MIB Standard2 (TechniSat) |
 | Subaru Outback | 2020 | Denso |
@@ -45,7 +50,6 @@ and some don't say.
 | Honda | 2016 | The connection drops before Gearslip reaches the screen. |
 | Honda | 2019 | The connection drops before Gearslip reaches the screen. |
 | Mitsubishi Attrage | 2020 | The connection drops before Gearslip reaches the screen. |
-| MG ZS hybrid | 2024 | The connection drops when a map starts navigating; 0.7.6 should fix it. |
 
 Some cars reject the certificate before they say what they are, so they can't appear
 here by name. Most of these are from around 2020 or later.

@@ -513,6 +513,7 @@ internal class WebMusicPage(
         // Full screen when its player asks (camera and microphone never; protected audio, which most
         // of these need, yes), and the site's own icon kept for its tile: as Cinema's sites.
         webView.webChromeClient = CinemaChrome(
+            context = context,
             onShow = { view, callback -> fullScreen.value = view to callback },
             onHide = { fullScreen.value = null },
             onIcon = { SiteIcons.offer(context, service.host, it) },

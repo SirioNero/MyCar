@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.webkit.PermissionRequest
 import android.webkit.RenderProcessGoneDetail
+import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -389,6 +390,7 @@ private fun CinemaSiteView(site: CinemaSite, startAt: String?, shared: Boolean, 
                             },
                         )
                         webChromeClient = CinemaChrome(
+                            context = ctx,
                             onShow = { view, callback -> fullScreen = view to callback },
                             onHide = { fullScreen = null },
                             // For its tile: a shared link's site has none, and leaves no icon behind on the phone.
@@ -614,6 +616,7 @@ private class CinemaClient(
  * is kept for its tile.
  */
 internal class CinemaChrome(
+    private val context: android.content.Context,
     private val onShow: (View, WebChromeClient.CustomViewCallback) -> Unit,
     private val onHide: () -> Unit,
     private val onIcon: (Bitmap) -> Unit,
@@ -630,6 +633,12 @@ internal class CinemaChrome(
     override fun onReceivedIcon(view: WebView?, icon: Bitmap?) {
         icon?.let(onIcon)
     }
+
+    // A site that asks for the phone's location (ABRP's) gets the driver's answer on the car's screen.
+    override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) =
+        WebLocation.ask(context, origin, callback)
+
+    override fun onGeolocationPermissionsHidePrompt() = WebLocation.withdraw()
 }
 
 /** The phone's videos' shelf, where CinemaScreen keeps which shelf is open. */

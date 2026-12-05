@@ -750,6 +750,8 @@ class MyCarActivity : ComponentActivity(), Projection {
             onCertVerdict = { identity, verdict -> CertRotation.report(applicationContext, identity, verdict) },
             certAcceptedBefore = { CertRotation.acceptedBefore(applicationContext, it) },
             phoneIcons = { PhoneIcons.pngs(applicationContext) },
+            sdrIconsLearned = { SdrIconCars.learned(applicationContext, it) },
+            rememberSdrIcons = { key, icons -> SdrIconCars.remember(applicationContext, key, icons) },
         )
         this.runner = runner
         worker = runSession(runner)
@@ -818,6 +820,8 @@ class MyCarActivity : ComponentActivity(), Projection {
             certAcceptedBefore = { CertRotation.acceptedBefore(applicationContext, it) },
             closeTransport = { socket.close() },
             phoneIcons = { PhoneIcons.pngs(applicationContext) },
+            sdrIconsLearned = { SdrIconCars.learned(applicationContext, it) },
+            rememberSdrIcons = { key, icons -> SdrIconCars.remember(applicationContext, key, icons) },
         )
         this.runner = runner
         worker = runSession(runner)

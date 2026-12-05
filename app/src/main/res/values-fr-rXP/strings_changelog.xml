@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_53">
+        <item>Les pages web à bord peuvent demander la position du téléphone, comme le site d’ABRP dans Cinema : vous répondez sur l’écran de bord, et sur le téléphone, dans Cinema, la liste des sites à qui vous l’avez donnée permet de la leur reprendre.</item>
+        <item>Les autoradios qui se taisent juste après avoir accepté le certificat, comme celui d’un Kia Telluride 2021, sont abordés autrement : débranchez le câble et rebranchez-le.</item>
+        <item>Sans fil : quand Android tient myCar à l’écart du réseau (« Bloquer les connexions sans VPN », ou l’autorisation Réseau sous GrapheneOS), myCar le dit en quelques secondes.</item>
+        <item>Audiobookshelf et les autres apps qui gardent leur cale pour Google seul restent à vos ordres au lieu de se saborder.</item>
+        <item>Voix : le modèle Canary se charge aussi sur les téléphones avec moins de mémoire libre, est prêt plus tôt et reste à bord si le câble ou le Wi-Fi tombe un instant.</item>
+    </string-array>
+
     <string-array name="changelog_52">
         <item>Les navires qui veulent une image de chaque manœuvre sur le combiné d’instruments (les cadrans derrière le volant) la reçoivent maintenant, pas plus souvent qu’ils ne la demandent : la MG ZS 2024 coupait la connexion dès qu’un itinéraire commençait. Si un navire coupe encore la connexion deux fois de suite au début d’un itinéraire, myCar ne lui envoie plus de manœuvres et vous le dit ; à bord, Timonerie &gt; Abordage les renvoie.</item>
         <item>Cinema lit les vidéos de NewPipe et des applis semblables : choisissez « myCar · Cinema » comme lecteur externe, ou partagez un lien avec myCar. Une page web partagée, ou une vidéo du réseau de la maison, n’est hissée qu’après votre oui sur l’écran de bord.</item>

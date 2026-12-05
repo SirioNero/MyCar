@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_53">
+        <item>Web pages aboard can ask for the phone\'s position, such as ABRP\'s website in Cinema: ye answer at the helm, and on the phone Rigging &gt; Cinema lists the sites ye allowed, to take it back.</item>
+        <item>Head units that fall silent right after accepting the certificate, such as a Kia Telluride 2021\'s, are hailed another way: unplug the cable and plug it in again.</item>
+        <item>Wireless: when Android keeps myCar off the network (\"Block connections without VPN\", or the Network permission on GrapheneOS), myCar says so within seconds.</item>
+        <item>Audiobookshelf and other apps that keep their treasure hold for Google alone stay at yer command instead of scuttling themselves.</item>
+        <item>Voice: the Canary model loads on phones with less free memory, is ready sooner, and stays aboard through a short drop of the cable or Wi-Fi.</item>
+    </string-array>
+
     <string-array name="changelog_52">
         <item>Ships that want a picture of each turn on the instrument cluster (the dials behind the wheel) now get one, only as often as they ask: the MG ZS 2024 cut the connection as soon as a course began. If a ship still cuts it twice in a row as a course begins, myCar sends her no more turns and tells ye; aboard, Rigging &gt; Boarding sends them again.</item>
         <item>Cinema plays videos from NewPipe and its kin: pick \"myCar · Cinema\" as the external player, or share a link to myCar. A shared web page, or a video from yer home network, is hoisted only after ye say aye at the helm.</item>

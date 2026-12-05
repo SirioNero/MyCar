@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_53">
+        <item>Webseiten an Bord können nach dem Standort des Telefons fragen, etwa die Website von ABRP in Cinema: Du antwortest auf dem Bordbildschirm, und auf dem Telefon listet Cinema die Seiten, denen du ihn gegeben hast, um ihn wieder einzuholen.</item>
+        <item>Autoradios, die direkt nach dem Annehmen des Zertifikats verstummen, etwa das eines Kia Telluride 2021, werden anders geentert: Zieh das Kabel ab und steck es wieder ein.</item>
+        <item>Kabellos: Wenn Android myCar vom Netz fernhält („Verbindungen ohne VPN blockieren“ oder die Berechtigung Netzwerk unter GrapheneOS), sagt myCar das innerhalb von Sekunden.</item>
+        <item>Audiobookshelf und andere Apps, die ihren Laderaum nur für Google öffnen, bleiben unter deinem Kommando, statt sich selbst zu versenken.</item>
+        <item>Sprache: Das Modell Canary lädt auch auf Telefonen mit weniger freiem Speicher, ist früher bereit und bleibt an Bord, wenn Kabel oder WLAN kurz wegfallen.</item>
+    </string-array>
+
     <string-array name="changelog_52">
         <item>Schiffe, die zu jeder Abbiegung ein Bild im Kombiinstrument (den Anzeigen hinter dem Lenkrad) wollen, bekommen jetzt eins, nur so oft, wie sie danach fragen: Der MG ZS 2024 kappte die Verbindung, sobald ein Kurs begann. Kappt ein Schiff beim Start eines Kurses trotzdem zweimal hintereinander die Verbindung, schickt myCar ihm keine Abbiegungen mehr und sagt es dir; an Bord lassen sie sich unter Takelage &gt; Entern wieder senden.</item>
         <item>Cinema spielt Videos aus NewPipe und ähnlichen Apps ab: Wähle „myCar · Cinema“ als externen Player oder teile einen Link mit myCar. Eine geteilte Webseite oder ein Video aus deinem Heimnetz wird erst gehisst, wenn du auf dem Bordbildschirm Aye sagst.</item>

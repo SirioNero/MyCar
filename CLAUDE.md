@@ -1128,7 +1128,18 @@ Tutti i token in un solo posto, `car/design/`:
   caricamenti in attesa), e prima del primo comando (`warm`) il finale solo se resta memoria
   abbondante (`roomForFinal`: libera meno 5/4 del modello sopra 4 volte la soglia di Android e 2 GB).
   Dalla 0.7.4 il finale si precarica solo dopo 2 minuti di viaggio, e alla pressione decide `SpeechRoom`
-  (vedi "Viaggio 0.7.4"). Ogni caricamento scrive la memoria libera e l'heap nativo. L'anteprima dell'auto sul telefono, senza
+  (vedi "Viaggio 0.7.4"). Dalla 0.7.7 (`fix/speech-room`) un modello piccolo (fino a 300 MB in memoria,
+  `SpeechRoom.SMALL_MODEL`: Canary, Parakeet small) ha un margine suo, prima e alla pressione: dopo di lui il
+  doppio della soglia di Android e almeno 512 MB; i margini da 2 GB / 1 GB restano a Parakeet large e
+  multilingue e a Whisper. Nato dal log di un Pixel 8 con GrapheneOS (17/11, Hyundai col cavo): "Canary stays
+  out" con 1522 e 914 MB liberi, dove Gearslip, che non guardava la memoria, lo caricava. Le righe "stays
+  out" / "no room" scrivono anche la soglia di Android e quanto chiede il modello. Un finale piccolo si precarica con Kroko,
+  20 s dopo il collegamento (`SpeechEngine.smallFinal`), non dopo 2 minuti; i grandi restano a 2 minuti. A fine
+  viaggio non parte più nessun caricamento, ma Kroko e un finale piccolo restano 2 minuti (`unloadAfterDrive`,
+  `AFTER_DRIVE_MS`): un'auto che torna entro allora li trova (`keep` in `CarServices.init`). Un finale grande
+  (Parakeet, Whisper) va subito, come prima (`unloadBigFinal`, anche uno che sta finendo di caricare): tenuto
+  con myCar in secondo piano è la memoria che i limiti di Android prendono per prima (revisione della PR #30). Stesso log: Kroko
+  8 s e Canary 13 s, caricati da zero a ogni pressione perché il cavo cadeva ogni 4-80 s. Ogni caricamento scrive la memoria libera e l'heap nativo. L'anteprima dell'auto sul telefono, senza
   viaggio, non li carica.
 - **Motore da Gearslip** (0.5.18, branch `fix/engine`): delle 116 modifiche di Gearslip dopo il fork
   (0.3.01 → 0.3.31) si portano solo quelle che non possono cambiare come si collega un'auto che oggi va
@@ -1872,9 +1883,12 @@ Tutti i token in un solo posto, `car/design/`:
   (`vpnActive`) i tentativi tornano subito sulla rete dell'auto; la sonda col legame rifiutato non prova le
   porte. Aiuto "How to connect": passo VPN solo con una VPN che porta myCar (`Tailnet.reach` IN_VPN), con "Open
   settings" alle impostazioni VPN di Android. Tutto questo scatta solo dopo un EPERM: con myCar esclusa da
-  Tailscale (le auto dell'utente) il legame riesce e niente cambia (controllato nel codice). Da fare se serve:
-  «Blocca connessioni senza VPN» con myCar esclusa dà EACCES, non EPERM, e non è riconosciuto (lo dice solo il
-  testo). Non provato con una VPN vera né in auto.
+  Tailscale (le auto dell'utente) il legame riesce e niente cambia (controllato nel codice). Fatto nella 0.7.7:
+  «Blocca connessioni senza VPN» con myCar esclusa dà EACCES, non EPERM (issue #34, Toyota Camry: ogni tentativo
+  "connect failed: EACCES" e l'avvio non diceva perché): dalla 0.7.7 (branch `fix/vpn-eacces`) due tentativi di fila
+  negati così (`VpnBlock.denied`/`deniedDue` + test) fanno dire, sotto "Connecting" per tutto l'avvio,
+  `wireless_link_blocked_detail` (VPN con «Blocca connessioni senza VPN», o su GrapheneOS il permesso Rete di myCar
+  tolto, che nega allo stesso modo), e a fine tentativi l'avvio finisce con quel motivo senza ripartire. Non provato con una VPN vera né in auto.
 - **App che rifiutano myCar come host** (0.7.5, `fix/refusing-apps`; dal forum: ABRP su una Hyundai Inster col
   cavo, "It failed at onHandshakeCompleted: Unknown host 'io.github.sirionero.mycar', uid:…"). Il controllo
   dell'host della Car App Library di alcune app (`HostValidator` con un elenco suo) non accetta il permesso
@@ -1893,6 +1907,29 @@ Tutti i token in un solo posto, `car/design/`:
   `Status.refused`). Pagina della mappa: ultima mappa che non parte da sola e nessun'altra → "Scegli un'app di
   navigazione." invece di "Mappa chiusa." con un "Riapri" a vuoto. Le copie modificate (Waze con Morphe) restano
   col loro testo. Golf e Tayron: nessuna delle loro app rifiuta myCar. Non provato con un'app vera che rifiuta.
+- **App musicali che rifiutano la libreria e chiudono la sessione** (0.7.7, PR #35 di CptWaikiki, branch
+  `fix/refused-app-session`): Audiobookshelf lascia sfogliare la libreria solo ai pacchetti di Google; il tentativo
+  di myCar avvia il suo servizio e con lui la sessione, ma il browser rifiutato si stacca subito e servizio e sessione
+  finiscono: myCar si attaccava, la vedeva chiudere, ricollegava e alla seconda diceva che l'app continua a chiudersi.
+  Ora, dopo il rifiuto (`onConnectionFailed`), myCar si lega direttamente al servizio (`CarMedia.holdService`,
+  `BIND_AUTO_CREATE`) finché lo comanda (lo lascia `disconnect()`, quindi anche a fine viaggio): la sessione resta,
+  anche col telefono bloccato. Il legame usa l'azione dei browser (`MediaBrowserService.SERVICE_INTERFACE`), che ogni
+  servizio del genere conosce (il controllo del pacchetto arriva dopo, alla richiesta della radice): un intent senza
+  azione poteva far cadere un servizio che legge l'azione senza controllarla. Provato dall'autore della PR (senza
+  azione) su una Skoda Superb iV; con l'azione non provato in auto. Vale solo per le app che rifiutano, non per quelle
+  che myCar comanda già dalla sessione senza chiedere (Spotify, `KnownApps.playerWorks`).
+- **Richiesta dei servizi con le icone per le autoradio che non rispondono** (0.7.7, branch `fix/sdr-icons`; issue
+  #37: Kia Telluride 2021, autoradio Hyundai Motor Group col cavo, certificato CarService accettato e poi nessuna
+  risposta alla ServiceDiscoveryRequest, fermo in WAIT_SDR finché non si stacca il cavo). È il sintomo delle Hyundai
+  2017-2018 (Gearslip #47), che rispondono solo con l'icona del telefono in tre misure e un id, come le manda Android
+  Auto; myCar li manda per versione solo a 1.0/1.1. Ora anche a un'autoradio che è rimasta zitta 10 s dopo la richiesta
+  senza (`MyCarRunner.noteSdrSilence`, dal controllo dei tempi, `SDR_SILENCE_MS`), dal collegamento dopo: ricordata per
+  l'impronta del suo certificato (`PhoneTls.headUnitKey`, SHA-256 accorciato: uguale per un modello di autoradio, non
+  identifica un'auto) in `SdrIconCars` (preferenze `mycar_sdr_icons`). Regole pure in `DiscoveryRequest.withIcons`,
+  `afterSilence` (zitta anche con le icone: di nuovo senza, le due si alternano), `afterAnswer` (la richiesta a cui
+  risponde resta; una lenta che risponde senza dopo i 10 s torna senza) + `DiscoveryRequestTest`. Col cavo l'aiuto di
+  45 s dice già di staccarlo e riattaccarlo; senza fili l'avvio ricomincia da solo dopo 30 s. Le auto che rispondono
+  subito non cambiano. Non provato con la Telluride (manca la riga della versione nel pezzo di log).
 - **Svolte sul quadro strumenti** (0.7.6, branch `fix/cluster-images`; issue #23: una MG ZS 2024 ibrida, unità
   SAIC "ZS32 Color Radio" con adattatore senza fili, chiudeva la sessione mezzo secondo dopo la prima svolta, a
   ogni destinazione in Vela o Organic Maps). Il NavigationStatusService (campo 8 del Service) si legge in
@@ -1981,6 +2018,20 @@ Tutti i token in un solo posto, `car/design/`:
   NewPipe) restano senza domanda. "Continue" riapre una pagina condivisa senza scheda (è già un tocco del
   guidatore). Scatti anche `open-with-home`, `open-with-twice`; il video di prova di internet è quello di MDN (i
   video d'esempio di Google rispondono 403).
+- **Posizione del telefono nelle pagine web** (0.7.7, branch `feature/web-location`; issue #26: il sito di ABRP,
+  aggiunto a Cinema perché l'app rifiuta myCar come host, diceva che la posizione non era permessa). Nessun WebView di
+  myCar rispondeva a `onGeolocationPermissionsShowPrompt`: sempre no. Ora Cinema e le pagine dei servizi musicali (`CinemaChrome`) e il browser
+  (`WebLocationChrome`, prima senza chrome client) passano la domanda a `car/WebLocation.kt`: sullo schermo dell'auto
+  la scheda `WebLocationCard` (come quella di Cinema per le condivisioni: domanda, host, "Not now" / "Allow"; Indietro
+  con lo slot `CardBack.webLocation`; senza risposta in 2 minuti è un no). "Allow" vale per quel sito da allora (origini
+  in preferenze `mycar_web_location`, non nel motore web: `invoke(…, retain = false)`), "Not now" è un no per mezz'ora
+  (regole pure in `WebLocationRule` + `WebLocationTest`); una domanda di un altro sito prende il posto della prima, che
+  riceve no. Senza il permesso della posizione di myCar nessuna pagina la riceve e non si chiede niente. Sul telefono,
+  Impostazioni > Cinema, sotto i siti, ogni sito con la posizione e un tasto che la toglie (`ui/WebLocationSettings.kt`).
+  Il motore web la dà solo alle origini sicure (https, o localhost): un sito http di casa non la riceve comunque. Nel log
+  della release niente host. Scatto `web-location` (pagina del runner come localhost con `adb reverse`, "Allow" con
+  `tapText`, la pagina scrive la posizione nel log, tag chromium). Verificato in CI (API 34, 0.7.7): domanda sull'auto, "Allow", la pagina riceve la posizione dell'emulatore. La seconda richiesta della #26 (un sito come tessera
+  nella griglia, non solo in Cinema) non è fatta.
 - **Griglia delle app in elenco e impostazioni dell'auto che restano al loro posto** (0.7.6,
   `feature/grid-vertical`; dal forum di GrapheneOS: «lo scorrimento da sinistra a destra è meno comodo di quello
   dal basso in alto di Android Auto»; un tester con Ioniq 5 2023 e Ottocast: «le impostazioni tornavano su molte

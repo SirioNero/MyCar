@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>Las páginas web en el coche pueden pedir la ubicación del teléfono, como la web de ABRP en Cinema: respondes en la pantalla del coche, y en el teléfono Ajustes &gt; Cinema muestra los sitios a los que se la diste, para quitársela.</item>
+        <item>Las radios que se quedan calladas justo después de aceptar el certificado, como la de un Kia Telluride 2021, se prueban de otra forma: desconecta el cable y vuelve a conectarlo.</item>
+        <item>Inalámbrico: cuando Android deja a myCar sin red («Bloquear conexiones sin VPN», o el permiso Red en GrapheneOS), myCar lo dice en pocos segundos.</item>
+        <item>Audiobookshelf y las demás apps que reservan su biblioteca para Google siguen pudiéndose controlar en vez de cerrarse.</item>
+        <item>Voz: el modelo Canary se carga también en teléfonos con menos memoria libre, está listo antes y sigue ahí si el cable o el Wi-Fi se caen un momento.</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>Los coches que quieren una imagen de cada giro en el cuadro de instrumentos (los indicadores detrás del volante) ahora la reciben, solo con la frecuencia que piden: el MG ZS 2024 colgaba en cuanto empezaba una ruta. Si aun así un coche cuelga dos veces seguidas al empezar una ruta, myCar ya no le envía giros y te lo dice; en el coche se vuelven a enviar desde Ajustes &gt; Conexión.</item>
