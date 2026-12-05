@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -51,6 +52,9 @@ object CarApps {
         },
         CarApp("cinema", "Cinema", Icons.Filled.PlayArrow) {
             CinemaScreen()
+        },
+        CarApp("games", "Games", Icons.Filled.Star, R.string.car_apps_games) {
+            GamesScreen()
         },
     )
 

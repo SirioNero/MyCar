@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -93,6 +94,8 @@ internal object BuiltInApps {
     val Web = BuiltInApp("web", "Browser", Icons.Filled.Search, CarScreen.App("web"), R.string.car_apps_browser) { it.open("web") }
     /** Cinema, the video sites chosen on the phone, each in a browser made for video (see CinemaApp). */
     val Cinema = BuiltInApp("cinema", "Cinema", Icons.Filled.PlayArrow, CarScreen.App("cinema")) { it.open("cinema") }
+    /** Games, Game Boy and Game Boy Advance games run by mGBA inside myCar (see GamesApp). */
+    val Games = BuiltInApp("games", "Games", Icons.Filled.Star, CarScreen.App("games"), R.string.car_apps_games) { it.open("games") }
     val ScreenSharing = BuiltInApp("phone", "Screen sharing", Icons.Filled.Share, CarScreen.App("phone"), R.string.car_apps_screen_sharing) { it.open("phone") }
     val Phone = BuiltInApp("dialer", "Phone", Icons.Filled.Call, CarScreen.App("dialer"), R.string.car_apps_phone) { it.open("dialer") }
     val VehicleData = BuiltInApp("vehicle", "Vehicle data", Icons.Filled.Info, CarScreen.VehicleData, R.string.car_apps_vehicle_data) { it.vehicleData() }
@@ -101,7 +104,7 @@ internal object BuiltInApps {
     /** Hands the screen back to the car's own interface, like Android Auto's Exit. */
     val Exit = BuiltInApp("exit", "Exit", CarGlyph, screen = null, title = R.string.car_apps_exit) { CarFocus.exitToCar() }
 
-    val all = listOf(Web, Cinema, ScreenSharing, Phone, VehicleData, Settings, Exit)
+    val all = listOf(Web, Cinema, Games, ScreenSharing, Phone, VehicleData, Settings, Exit)
     val entries: List<Entry> = all.map { Entry(it.label, icon = null, builtIn = it) }
 
     /**
