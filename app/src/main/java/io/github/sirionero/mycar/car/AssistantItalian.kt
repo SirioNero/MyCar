@@ -63,6 +63,7 @@ internal object ItalianPhrases : Phrasebook() {
         "condivisione schermo", "condivisione dello schermo" -> "screen sharing"
         "dati dell'auto", "dati del veicolo", "dati della macchina" -> "vehicle data"
         "impostazioni" -> "settings"
+        "giochi", "videogiochi" -> "games"
         else -> name
     }
 

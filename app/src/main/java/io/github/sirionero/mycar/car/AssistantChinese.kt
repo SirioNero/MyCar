@@ -138,6 +138,7 @@ internal object ChinesePhrases : Phrasebook() {
         "车辆数据", "汽车数据", "车辆信息", "车况" -> "vehicle data"
         "设置", "设定" -> "settings"
         "影院", "电影院" -> "cinema"
+        "游戏", "遊戲", "电子游戏", "小游戏" -> "games"
         else -> name
     }
 
@@ -357,7 +358,8 @@ internal object ChinesePhrases : Phrasebook() {
 
     /** myCar's own apps, which the car's screen labels in English, in Chinese. */
     private val OWN_APPS = mapOf(
-        "Browser" to "浏览器", "Phone" to "电话", "Screen sharing" to "屏幕共享", "Cinema" to "影院", "Vehicle data" to "车辆数据", "Settings" to "设置",
+        "Browser" to "浏览器", "Phone" to "电话", "Screen sharing" to "屏幕共享", "Cinema" to "影院", "Games" to "游戏", "Vehicle data" to "车辆数据",
+        "Settings" to "设置",
     )
 
     /** A kind of number, as the phone's Chinese labels have it ("手机", "住宅", "单位"). */

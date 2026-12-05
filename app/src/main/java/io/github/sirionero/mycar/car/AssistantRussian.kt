@@ -359,6 +359,7 @@ internal object RussianPhrases : Phrasebook() {
         Regex("данные (?:автомобиля|машины|авто)") to "vehicle data",
         Regex("настройки") to "settings",
         Regex("кино|кинотеатр|синема") to "cinema",
+        Regex("игр[ыу]|видеоигр[ыу]") to "games",
         Regex("планч[аиуя]") to "plancia",
     )
 

@@ -51,6 +51,7 @@ internal object FrenchPhrases : Phrasebook() {
         "données du véhicule", "donnees du vehicule", "données de la voiture", "donnees de la voiture" -> "vehicle data"
         "paramètres", "parametres", "réglages", "reglages" -> "settings"
         "navigateur" -> "browser"
+        "jeux", "jeux vidéo", "jeux video" -> "games"
         else -> name
     }
 
