@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>Les pages web dans la voiture peuvent demander la position du téléphone, comme le site d’ABRP dans Cinema : vous répondez sur l’écran de la voiture, et sur le téléphone Paramètres &gt; Cinema liste les sites à qui vous l’avez donnée, pour la leur retirer.</item>
+        <item>Les autoradios qui se taisent juste après avoir accepté le certificat, comme celui d’un Kia Telluride 2021, sont essayés autrement : débranchez le câble et rebranchez-le.</item>
+        <item>Sans fil : quand Android tient myCar à l’écart du réseau (« Bloquer les connexions sans VPN », ou l’autorisation Réseau sous GrapheneOS), myCar le dit en quelques secondes.</item>
+        <item>Audiobookshelf et les autres apps qui réservent leur bibliothèque à Google restent pilotables au lieu de se fermer.</item>
+        <item>Voix : le modèle Canary se charge aussi sur les téléphones avec moins de mémoire libre, est prêt plus tôt et reste si le câble ou le Wi-Fi tombe un instant.</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>Les voitures qui veulent une image de chaque manœuvre sur le combiné d’instruments (les cadrans derrière le volant) la reçoivent maintenant, pas plus souvent qu’elles ne la demandent : la MG ZS 2024 raccrochait dès qu’un itinéraire commençait. Si une voiture raccroche encore deux fois de suite au début d’un itinéraire, myCar ne lui envoie plus de manœuvres et vous le dit ; dans la voiture, Paramètres &gt; Connexion les renvoie.</item>

@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_53">
+        <item>Le pagine web a bordo possono chiedere la posizione del telefono, come il sito di ABRP in Cinema: rispondi sullo schermo di bordo, e sul telefono Timone &gt; Cinema elenca i siti a cui l\'hai data, per riprendertela.</item>
+        <item>Le autoradio che ammutoliscono subito dopo aver accettato il certificato, come quella di una Kia Telluride 2021, vengono abbordate in un altro modo: stacca il cavo e riattaccalo.</item>
+        <item>Senza fili: quando Android tiene myCar fuori dalla rete («Blocca connessioni senza VPN», o il permesso Rete su GrapheneOS), myCar lo dice in pochi secondi.</item>
+        <item>Audiobookshelf e le altre app che tengono la loro stiva solo per Google restano ai tuoi ordini invece di affondarsi da sole.</item>
+        <item>Voce: il modello Canary si carica anche sui telefoni con meno memoria libera, è pronto prima e resta a bordo se il cavo o il Wi-Fi cadono per un momento.</item>
+    </string-array>
+
     <string-array name="changelog_52">
         <item>Le navi che vogliono un\'immagine di ogni svolta sul quadro strumenti (gli indicatori dietro il volante) ora la ricevono, non più spesso di quanto la chiedono: la MG ZS 2024 chiudeva la connessione appena si metteva in rotta. Se una nave chiude ancora la connessione due volte di fila quando si mette in rotta, myCar non le manda più svolte e te lo dice; a bordo si rimandano da Timone &gt; Abbordaggio.</item>
         <item>Cinema riproduce i video di NewPipe e delle app simili: scegli «myCar · Cinema» come lettore esterno, oppure condividi un link con myCar. Una pagina web condivisa, o un video dalla rete di casa, si issa solo dopo il tuo sì sullo schermo di bordo.</item>

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>Webseiten im Auto können nach dem Standort des Telefons fragen, etwa die Website von ABRP in Cinema: Du antwortest auf dem Bildschirm des Autos, und auf dem Telefon listet Einstellungen &gt; Cinema die Seiten, denen du ihn gegeben hast, um ihn wieder zu entziehen.</item>
+        <item>Autoradios, die direkt nach dem Annehmen des Zertifikats verstummen, etwa das eines Kia Telluride 2021, werden auf einem anderen Weg versucht: Zieh das Kabel ab und steck es wieder ein.</item>
+        <item>Kabellos: Wenn Android myCar vom Netz fernhält („Verbindungen ohne VPN blockieren“ oder die Berechtigung Netzwerk unter GrapheneOS), sagt myCar das innerhalb von Sekunden.</item>
+        <item>Audiobookshelf und andere Apps, die ihre Mediathek nur für Google freigeben, bleiben steuerbar, statt sich zu schließen.</item>
+        <item>Sprache: Das Modell Canary lädt auch auf Telefonen mit weniger freiem Speicher, ist früher bereit und bleibt, wenn Kabel oder WLAN kurz wegfallen.</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>Autos, die zu jeder Abbiegung ein Bild im Kombiinstrument (den Anzeigen hinter dem Lenkrad) wollen, bekommen jetzt eins, nur so oft, wie sie danach fragen: Der MG ZS 2024 legte auf, sobald eine Route begann. Legt ein Auto beim Start einer Route trotzdem zweimal hintereinander auf, schickt myCar ihm keine Abbiegungen mehr und sagt es dir; im Auto lassen sie sich unter Einstellungen &gt; Verbindung wieder senden.</item>

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>Le pagine web in auto possono chiedere la posizione del telefono, come il sito di ABRP in Cinema: rispondi sullo schermo dell\'auto, e sul telefono Impostazioni &gt; Cinema elenca i siti a cui l\'hai data, per toglierla.</item>
+        <item>Le autoradio che tacciono subito dopo aver accettato il certificato, come quella di una Kia Telluride 2021, vengono provate in un altro modo: stacca il cavo e riattaccalo.</item>
+        <item>Senza fili: quando Android tiene myCar fuori dalla rete («Blocca connessioni senza VPN», o il permesso Rete su GrapheneOS), myCar lo dice in pochi secondi.</item>
+        <item>Audiobookshelf e le altre app che tengono la libreria solo per Google restano comandabili invece di chiudersi.</item>
+        <item>Voce: il modello Canary si carica anche sui telefoni con meno memoria libera, è pronto prima e resta se il cavo o il Wi-Fi cadono per un momento.</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>Le auto che vogliono un\'immagine di ogni svolta sul quadro strumenti (gli indicatori dietro il volante) ora la ricevono, non più spesso di quanto la chiedono: la MG ZS 2024 chiudeva la connessione appena iniziava un percorso. Se un\'auto chiude ancora la connessione due volte di fila all\'inizio di un percorso, myCar non le manda più svolte e te lo dice; in auto si rimandano da Impostazioni &gt; Connessione.</item>

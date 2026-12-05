@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_53">
+        <item>船上的网页可以请求手机的位置，例如 Cinema 中的 ABRP 网站：你在船上屏幕上回答，手机上的 Cinema 会列出你允许过的网站，可以收回。</item>
+        <item>接受证书后立刻沉默的车机（例如 2021 款起亚 Telluride 的车机）会换一种方式登船：拔下数据线再插上。</item>
+        <item>无线连接：当 Android 不让 myCar 使用网络时（“屏蔽未使用 VPN 的所有连接”，或 GrapheneOS 上的“网络”权限），myCar 会在几秒内说明。</item>
+        <item>Audiobookshelf 等只把船舱留给 Google 的应用，现在仍听你号令，不会自沉。</item>
+        <item>语音：Canary 模型在可用内存较少的手机上也能加载，准备得更早，数据线或 WLAN 短暂断开时也会留在船上。</item>
+    </string-array>
+
     <string-array name="changelog_52">
         <item>需要在仪表盘（方向盘后面的表盘）上显示每个转弯图片的船，现在能收到图片了，且只按它们要求的频率发送：MG ZS 2024 以前在航线一开始时就会断开连接。如果某艘船在航线开始时仍连续两次断开连接，myCar 将不再向它发送转弯，并会告诉你；可在船上的“舵轮 &gt; 登船”中重新发送。</item>
         <item>Cinema 可以播放 NewPipe 及类似应用中的视频：把“myCar · Cinema”选为外部播放器，或把链接分享给 myCar。分享来的网页或家庭网络中的视频，只有在你于船上屏幕上同意后才会扬帆打开。</item>

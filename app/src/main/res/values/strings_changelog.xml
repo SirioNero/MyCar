@@ -5,6 +5,15 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.7.7-alpha -->
+    <string-array name="changelog_53">
+        <item>Web pages in the car can ask for the phone\'s location, such as ABRP\'s website in Cinema: you answer on the car\'s screen, and on the phone Settings &gt; Cinema lists the sites you allowed, to take it back.</item>
+        <item>Head units that go quiet right after accepting the certificate, such as a Kia Telluride 2021\'s, are tried another way: unplug the cable and plug it in again.</item>
+        <item>Wireless: when Android keeps myCar off the network (\"Block connections without VPN\", or the Network permission on GrapheneOS), myCar says so within seconds.</item>
+        <item>Audiobookshelf and other apps that keep their library for Google stay playable instead of closing.</item>
+        <item>Voice: the Canary model loads on phones with less free memory, is ready sooner, and stays through a short drop of the cable or Wi-Fi.</item>
+    </string-array>
+
     <!-- 0.7.6-alpha -->
     <string-array name="changelog_52">
         <item>Cars that want a picture of each turn on the instrument cluster (the dials behind the steering wheel) now get one, only as often as they ask: the MG ZS 2024 hung up as soon as a route started. If a car still hangs up twice in a row as a route starts, myCar sends it no more turns and tells you; Settings &gt; Connection on the car sends them again.</item>
