@@ -12,6 +12,7 @@ import android.support.v4.media.session.MediaControllerCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.media.browse.MediaBrowser
+import android.service.media.MediaBrowserService
 import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
@@ -311,8 +312,10 @@ class CarMedia(private val context: Context) {
      * still started by the attempt: binding its browser service creates its session. As the refused
      * browser lets go, the service and that session end again - myCar had just attached to it, saw
      * it close, reconnected, and after the second time said the app keeps closing. Binding the
-     * service directly, without the browser action, holds it while myCar plays it, and works with the
-     * phone locked, where opening the app can't.
+     * service directly holds it while myCar plays it, and works with the phone locked, where opening
+     * the app can't. With the browser's own action, which every browser service answers (the package
+     * check comes later, when a browser asks for the root): an intent with no action could trip a
+     * service that reads its action without checking, and crash the app myCar is about to play.
      */
     private fun holdService(app: MediaApp) {
         if (keepAlive != null) return
@@ -322,7 +325,7 @@ class CarMedia(private val context: Context) {
             override fun onNullBinding(name: ComponentName?) {}
         }
         val bound = runCatching {
-            context.bindService(Intent().setComponent(app.component), conn, Context.BIND_AUTO_CREATE)
+            context.bindService(Intent(MediaBrowserService.SERVICE_INTERFACE).setComponent(app.component), conn, Context.BIND_AUTO_CREATE)
         }.onFailure { MyCarLog.w("media: could not hold ${app.label}'s service: ${it.message}") }.getOrDefault(false)
         if (bound) {
             keepAlive = conn
