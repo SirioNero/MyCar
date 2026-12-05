@@ -27,6 +27,9 @@ jobs:
             build-mode: manual
     steps:
       - uses: actions/checkout@v4
+        with:
+          # mGBA (third-party/mgba), compiled into the app for Games.
+          submodules: true
 
       - uses: github/codeql-action/init@v4
         with:

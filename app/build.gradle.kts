@@ -74,6 +74,8 @@ android {
             applicationIdSuffix = ".dev"
             signingConfigs.findByName("release")?.let { signingConfig = it }
             manifestPlaceholders["appLabel"] = "myCar Debug"
+            // The car preview's emulator is x86_64: Games' native library for it too.
+            ndk { abiFilters += "x86_64" }
             // -Pr8 shrinks a debug build like a release one, to test R8 in the debug install.
             if (project.hasProperty("r8")) {
                 isMinifyEnabled = true
@@ -85,6 +87,14 @@ android {
 
     buildFeatures {
         buildConfig = true
+    }
+
+    // Games: mGBA (third-party/mgba, a git submodule) and its JNI bridge, in src/main/cpp.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     compileOptions {
