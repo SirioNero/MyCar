@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_54">
+        <item>Nueva bodega a bordo: Juegos. Juegos de Game Boy, Game Boy Color y Game Boy Advance en la pantalla del barco o en el teléfono, con botones en la pantalla, los botones y el mando giratorio del barco, o un mando de juegos. Navegan dentro de myCar con el emulador mGBA, y cada juego sigue donde echaste el ancla.</item>
+        <item>Juegos gratis para el abordaje con un toque (Juegos gratis, a bordo o en el teléfono, en Juegos), o tus propios archivos .gb, .gbc y .gba con «Añadir juegos del teléfono». No sube nada a bordo hasta que lo pides.</item>
+        <item>En el teléfono, «Jugar en la pantalla del coche» iza el juego en las dos pantallas y el teléfono hace de mando. «Juegos solo con el coche aparcado» monta guardia: mientras el barco navega el juego espera, y un compañero de tripulación puede jugarlo en el teléfono. Juegos también se abre por voz.</item>
+    </string-array>
+
     <string-array name="changelog_53">
         <item>Las páginas web a bordo pueden pedir la ubicación del teléfono, como la web de ABRP en Cinema: respondes en la pantalla del barco, y en el teléfono, en Cinema, ves los sitios a los que se la diste, para quitársela.</item>
         <item>Las radios que enmudecen justo después de aceptar el certificado, como la de un Kia Telluride 2021, se abordan de otra forma: desconecta el cable y vuelve a conectarlo.</item>

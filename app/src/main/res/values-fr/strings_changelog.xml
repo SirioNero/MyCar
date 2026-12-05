@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.8-alpha -->
+    <string-array name="changelog_54">
+        <item>Nouvelle appli : Jeux. Des jeux Game Boy, Game Boy Color et Game Boy Advance sur l’écran de la voiture ou sur le téléphone, avec des touches à l’écran, les boutons et la molette de la voiture, ou une manette. Ils tournent dans myCar avec l’émulateur mGBA, et chaque jeu reprend là où vous l’avez laissé.</item>
+        <item>Des jeux gratuits à obtenir d’un toucher (Jeux gratuits, dans la voiture ou sur le téléphone dans Paramètres &gt; Jeux), ou vos propres fichiers .gb, .gbc et .gba avec « Ajouter des jeux du téléphone ». Rien n’est téléchargé tant que vous ne le demandez pas.</item>
+        <item>Sur le téléphone, « Jouer sur l’écran de la voiture » ouvre le jeu sur les deux écrans et le téléphone devient la manette. « Jeux uniquement à l’arrêt » est activé : pendant que la voiture roule, le jeu attend, et un passager peut y jouer sur le téléphone. Jeux s’ouvre aussi à la voix.</item>
+    </string-array>
+
     <!-- 0.7.7-alpha -->
     <string-array name="changelog_53">
         <item>Les pages web dans la voiture peuvent demander la position du téléphone, comme le site d’ABRP dans Cinema : vous répondez sur l’écran de la voiture, et sur le téléphone Paramètres &gt; Cinema liste les sites à qui vous l’avez donnée, pour la leur retirer.</item>

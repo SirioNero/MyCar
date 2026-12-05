@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_54">
+        <item>Nouvelle cale à bord : Jeux. Des jeux Game Boy, Game Boy Color et Game Boy Advance sur l’écran de bord ou sur le téléphone, avec des touches à l’écran, les boutons et la molette de bord, ou une manette. Ils naviguent dans myCar avec l’émulateur mGBA, et chaque jeu reprend là où vous avez jeté l’ancre.</item>
+        <item>Des jeux gratuits à rafler d’un toucher (Jeux gratuits, à bord ou sur le téléphone, dans Jeux), ou vos propres fichiers .gb, .gbc et .gba avec « Ajouter des jeux du téléphone ». Rien ne monte à bord tant que vous ne le demandez pas.</item>
+        <item>Sur le téléphone, « Jouer sur l’écran de la voiture » hisse le jeu sur les deux écrans et le téléphone devient la manette. « Jeux uniquement à l’arrêt » monte la garde : pendant que le navire file, le jeu attend, et un matelot peut y jouer sur le téléphone. Jeux s’ouvre aussi à la voix.</item>
+    </string-array>
+
     <string-array name="changelog_53">
         <item>Les pages web à bord peuvent demander la position du téléphone, comme le site d’ABRP dans Cinema : vous répondez sur l’écran de bord, et sur le téléphone, dans Cinema, la liste des sites à qui vous l’avez donnée permet de la leur reprendre.</item>
         <item>Les autoradios qui se taisent juste après avoir accepté le certificat, comme celui d’un Kia Telluride 2021, sont abordés autrement : débranchez le câble et rebranchez-le.</item>

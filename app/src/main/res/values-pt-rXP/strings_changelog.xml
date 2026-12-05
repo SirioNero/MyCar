@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_54">
+        <item>Novo porão a bordo: Jogos. Jogos de Game Boy, Game Boy Color e Game Boy Advance na tela de bordo ou no telefone, com botões na tela, os botões e o botão giratório de bordo, ou um controle. Eles navegam dentro do myCar com o emulador mGBA, e cada jogo continua de onde você lançou âncora.</item>
+        <item>Jogos grátis para pilhar com um toque (Jogos grátis, a bordo ou no telefone, em Jogos), ou seus próprios arquivos .gb, .gbc e .gba com «Adicionar jogos do celular». Nada sobe a bordo até você pedir.</item>
+        <item>No telefone, «Jogar na tela do carro» iça o jogo nas duas telas e o telefone vira o controle. «Jogos só com o carro parado» monta guarda: enquanto o navio navega, o jogo espera, e um companheiro de tripulação pode jogá-lo no telefone. Jogos também abre por voz.</item>
+    </string-array>
+
     <string-array name="changelog_53">
         <item>As páginas web a bordo podem pedir a localização do telefone, como o site do ABRP no Cinema: você responde na tela de bordo, e no telefone, no Cinema, vê os sites a que você a deu, para tirá-la de volta.</item>
         <item>As centrais que emudecem logo depois de aceitar o certificado, como a de um Kia Telluride 2021, são abordadas de outro jeito: desconecte o cabo e conecte de novo.</item>

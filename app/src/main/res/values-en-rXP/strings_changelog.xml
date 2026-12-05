@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_54">
+        <item>A new hold aboard: Games. Game Boy, Game Boy Color and Game Boy Advance games at the helm or on the phone, with keys on the screen, the ship\'s keys and rotary knob, or a gamepad. They sail inside myCar on the mGBA emulator, and every game picks up where ye dropped anchor.</item>
+        <item>Free games for the taking with one tap (Free games, aboard or on the phone in Rigging &gt; Games), or yer own .gb, .gbc and .gba files with \"Add games from the phone\". Nothing comes aboard till ye ask.</item>
+        <item>On the phone, \"Play on the car\'s screen\" hoists the game on both screens and the phone becomes the controller. \"Games only when parked\" stands guard: while the ship sails the game waits, and a shipmate can play it on the phone. Games also opens at a spoken word.</item>
+    </string-array>
+
     <string-array name="changelog_53">
         <item>Web pages aboard can ask for the phone\'s position, such as ABRP\'s website in Cinema: ye answer at the helm, and on the phone Rigging &gt; Cinema lists the sites ye allowed, to take it back.</item>
         <item>Head units that fall silent right after accepting the certificate, such as a Kia Telluride 2021\'s, are hailed another way: unplug the cable and plug it in again.</item>

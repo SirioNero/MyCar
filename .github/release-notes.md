@@ -1,27 +1,27 @@
-myCar 0.7.7-alpha: the phone's location for web pages, another way in for head units that go quiet, a clear message when Android keeps myCar off the network, apps like Audiobookshelf that stay playable, and voice models that fit more phones. From your reports and pull requests on GitHub.
+myCar 0.7.8-alpha: Games. Game Boy, Game Boy Color and Game Boy Advance games on the car's screen or on the phone, a library of free games to download with one tap, your own files, and the phone as the controller.
 
-## Location for web pages (issue #26)
-- Web pages in the car can now ask for the phone's location, such as ABRP's website added to Cinema. The question shows on the car's screen: "Allow" lets that site have it from then on, "Not now" answers no for half an hour. On the phone, Settings > Cinema lists the sites you allowed, each with a button to take it back.
-- Only for secure pages (https), as the web engine requires; nothing is asked if myCar has no location permission.
+## Games
+- A new app in the car's app grid and on the phone in Settings > Games. The games run inside myCar with the [mGBA](https://mgba.io) emulator (MPL-2.0), built from source into the app: Game Boy, Game Boy Color and Game Boy Advance.
+- In the car: keys on the screen beside the picture (or over it, where there's no room), the car's own keys, and the rotary knob (OK is A). On the phone: keys on the screen, upright or sideways, with a short buzz for each key, or a gamepad.
+- Each game picks up where you left it: myCar keeps its saves and the point where you stopped, when you pause, every minute, and when you close it. "Start over" on the phone clears them.
+- Games take the car's speakers like Cinema does, and pause for a call or when the car takes its speakers back. They never start again by themselves: a tap does.
+- Games also opens by voice, in every language of myCar.
 
-## Head units that go quiet (issue #37)
-- Some head units accept the certificate and then never answer the request for the phone's services (a Kia Telluride 2021, an older Hyundai). Android Auto sends that request with the phone's icons and an id, and some units answer only to that. myCar now remembers a unit that stayed silent for 10 seconds and, from the next connection, asks it the way Android Auto does. With the cable, unplug it and plug it in again; wireless, myCar starts over by itself.
-- Units that answer straight away don't change.
+## A library of free games
+- "Free games" lists 88 games (72 for Game Boy and Game Boy Color, 16 for Game Boy Advance) from [Homebrew Hub](https://hh.gbdev.io) by gbdev: games their authors share under a free licence, or let Homebrew Hub share. A tap downloads one and starts it. Each download is checked against the size and SHA-256 written in myCar's list, from a fixed commit.
+- No game is inside the app, and myCar downloads nothing until you ask. There is no way to look for commercial games.
+- "Add games from the phone" adds your own .gb, .gbc and .gba files, or a .zip with one inside (up to 32 MB).
 
-## When Android keeps myCar off the network (issue #34)
-- With "Block connections without VPN" on (even with myCar excluded from the VPN), or with myCar's Network permission off on GrapheneOS, every wireless attempt was denied and myCar didn't say why. Now, after two attempts denied like that, myCar says so under "Connecting" and stops trying, instead of starting over.
+## Playing on the car from the phone
+- On the phone, "Play on the car's screen" opens the game on both screens, and the phone becomes the controller: a passenger can play while the picture is on the car's screen.
 
-## Apps that keep their library for Google (pull request #35, thanks to CptWaikiki)
-- Audiobookshelf lets only Google's apps browse its library. myCar's attempt started its player and then the player closed, and myCar said the app kept closing. Now, when an app refuses, myCar keeps its player running while it controls it, so play, pause and skip keep working, also with the phone locked.
-
-## Voice (pull request #30, thanks to pedrogarrett)
-- The Canary model (and Parakeet small) need less free memory to load: on a Pixel 8 with 1.5 GB free myCar used to keep it out, where Gearslip loaded it. Bigger models keep their margins.
-- A small model is ready 20 seconds after connecting, and the voice models stay for 2 minutes after a drive: a cable or Wi-Fi that drops for a moment no longer means loading them again. The large models (Parakeet large and multilingual, Whisper) still go as soon as the drive ends.
-
-## Cars
-- Pioneer SPH-DA360DAB (wireless adapter), Hyundai Santa Fe 2017 (wired), Mazda 6 2015 (MZD Connect firmware 74.00 with the newer USB hub, with the phone's Bluetooth address) and Renault Arkana 2024 (wireless adapter) join the list of cars that work, and the MG ZS hybrid 2024 works since 0.7.6. Thanks for the reports.
+## Games only when parked
+- On by default, as for Cinema: while the car moves, the game on the car's screen waits under a cover, and a passenger can keep playing on the phone. It can be turned off only on the phone, after a warning: playing while driving is dangerous and against the law in many countries.
 
 ## Checked
-- Built and unit-tested in CI, with new tests for the location rules, the service request with icons, and the denied network. The car preview in CI shows a page asking for the location, the card on the car's screen and the page receiving it.
-- Not tried with a real car: not the Kia Telluride, not a VPN with "Block connections without VPN", not Audiobookshelf in this exact form (the pull request's author tried it on a Skoda Superb iV), not ABRP's website.
-- Nothing changes for head units that answer straight away, without a VPN, and for apps that let myCar browse their library.
+- Built and unit-tested in CI. mGBA's core is tested on Linux in CI with small test games that myCar makes itself (picture, sound, keys, saved state and the cartridge's memory), and the car preview in CI shows the library, the free games, a game downloaded and played on the car's screen at 1920x720 and 800x480, a Game Boy Advance game, the cover while the car moves, and the phone as the controller.
+- Not tried with a real car, nor with a real gamepad.
+- Nothing else changes from 0.7.7.
+
+## Credits
+- mGBA by Jeffrey Pfau and contributors (MPL-2.0), with blip_buf (LGPL-2.1) and inih (BSD-3-Clause); the free games' list from Homebrew Hub by gbdev, each game under its own licence. Their notices are in Settings > About > Games credits and in NOTICE.md.

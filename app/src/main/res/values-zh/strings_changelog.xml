@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.8-alpha -->
+    <string-array name="changelog_54">
+        <item>新应用：游戏。在车机屏幕或手机上玩 Game Boy、Game Boy Color 和 Game Boy Advance 游戏，可以用屏幕上的按键、汽车的按键和旋钮，或手柄。游戏在 myCar 里用 mGBA 模拟器运行，每个游戏都会从你离开的地方继续。</item>
+        <item>一键获取免费游戏（车上的“免费游戏”，或手机上的“设置 &gt; 游戏”），也可以用“从手机添加游戏”加入你自己的 .gb、.gbc 和 .gba 文件。你不要求，就不会下载任何东西。</item>
+        <item>在手机上，“在车机屏幕上玩”会在两块屏幕上打开游戏，手机变成手柄。“仅停车时玩游戏”已开启：车辆行驶时游戏会等待，乘客可以在手机上玩。也可以用语音打开游戏。</item>
+    </string-array>
+
     <!-- 0.7.7-alpha -->
     <string-array name="changelog_53">
         <item>车上的网页可以请求手机的位置，例如 Cinema 中的 ABRP 网站：你在车机屏幕上回答，手机上的“设置 &gt; Cinema”会列出你允许过的网站，可以撤回。</item>
