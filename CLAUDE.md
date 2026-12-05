@@ -2049,7 +2049,7 @@ Tutti i token in un solo posto, `car/design/`:
   dp per il viaggio e `CarServices.shutdown` la azzera. Da verificare con un log del tester: tocchi a raffica da
   un adattatore senza fili presi per lanci veloci. I tocchi hanno l'ora d'arrivo, non quella dell'auto (campo 1
   dell'InputReport, mai letto). Dashboard e Meteo restano com'erano: mostrano "adesso" in cima.
-- **Giochi** (dopo la 0.7.7, branch `feature/games`; richiesta dell'utente: "app Games con giochi gratuiti, da
+- **Giochi** (0.7.8, branch `feature/games`; richiesta dell'utente: "app Games con giochi gratuiti, da
   giocare sullo schermo dell'auto o del telefono, una libreria, un emulatore tipo Game Boy coi controlli sul
   telefono, scaricare comodamente i giochi"; scelte dell'utente: mGBA, catalogo gratuito più i file del telefono,
   in marcia come Cinema). **Emulatore**: mGBA 0.10.5 (MPL-2.0, dipendenza approvata) come submodule
@@ -2073,7 +2073,9 @@ Tutti i token in un solo posto, `car/design/`:
   → pausa, chiamata → pausa, abbassa → volume 0,3, mai ripartenza da sola: riparte con un tocco); stato salvato a
   ogni pausa, ogni 60 s e alla chiusura; senza schermi per 60 s si ferma. **Tasti sullo schermo**
   (`PadLayout` puro + `PadLayoutTest`): largo, ai lati dell'immagine (176 dp) se resta almeno al 72%, se no
-  sopra; verticale, immagine sopra e tasti sotto; croce a 8 direzioni; L/R solo per il GBA; scala intera dei
+  sopra; ai lati i tasti stanno al centro della colonna, più larga di 176 dp dove l'immagine è stretta (GBA a
+  1920x720); verticale, immagine sopra e tasti sotto; croce a 8 direzioni, disegnata come un solo contorno
+  (`Cross`: due barre trasparenti sovrapposte schiarivano il centro); L/R solo per il GBA; scala intera dei
   pixel se perde poco. **In auto** (`car/GamesApp.kt`, tessera verde acqua `MyCarPalette.Teal`, gruppo Altro
   della griglia, anche "apri i giochi" a voce in 9 lingue): libreria, «Giochi gratuiti» (un tocco scarica e
   avvia), gioco a tutto schermo con barra (pausa, riavvio col secondo tocco), tasti dell'auto e manopola
