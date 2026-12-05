@@ -3,6 +3,8 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(gamestest C)
 set(ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../..)
+# mGBA still says cmake_minimum_required(VERSION 3.1), which CMake 4 refuses.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 set(LIBMGBA_ONLY ON)
 add_subdirectory(${ROOT}/third-party/mgba mgba EXCLUDE_FROM_ALL)
 add_executable(gamestest ${ROOT}/app/src/main/cpp/games_core.c main.c)
