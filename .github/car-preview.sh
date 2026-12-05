@@ -673,6 +673,29 @@ echo "--- a dropdown in the car's browser ---"
 if [ -s previews/browser-select/crash.txt ]; then head -20 previews/browser-select/crash.txt; else echo "browser-select: no crash"; fi
 grep -h "change " previews/browser-select/log.txt previews/browser-select/stream.txt 2>/dev/null | head -3 || true
 
+# A page in the car's browser asking for the phone's location (car/WebLocation.kt, issue #26): the card on
+# the car's screen, "Allow", and the page writes the position it got (the emulator's geo fix, above) in its
+# log ("position 45.46,9.19", tag chromium). The web engine gives the location only to secure origins
+# (https, or localhost), so the page comes from the runner as localhost, through adb reverse.
+cat > /tmp/select-page/location.html <<'HTML'
+<html><body style="margin:0;background:#202830;color:#fff;font:48px sans-serif"><div id="o" style="padding:40px">asking</div><script>
+function say(t){document.getElementById('o').textContent=t;console.log(t)}
+navigator.geolocation.getCurrentPosition(function(p){say('position '+p.coords.latitude.toFixed(2)+','+p.coords.longitude.toFixed(2))},function(e){say('no position: '+e.code+' '+e.message)},{timeout:30000});
+</script></body></html>
+HTML
+case " ${ONLY:-web-location} " in *" web-location "*)
+    adb shell pm grant $PKG android.permission.ACCESS_FINE_LOCATION || true
+    adb reverse tcp:8002 tcp:8002 || true ;;
+esac
+WEB_LOCATION="wait:3000;tap:$GRID_BUTTON;wait:2500;tap:$(at browser);wait:8000;snap:1-asked;tapText:Allow;wait:6000;snap:2-allowed"
+EXTRA="--es startUrl http://localhost:8002/location.html --es script '$WEB_LOCATION'" LOGTAGS="chromium" \
+    shoot web-location 1920 720 240 "" "sleep 30"
+case " ${ONLY:-web-location} " in *" web-location "*)
+    echo "--- a page asking for the phone's location ---"
+    grep -h "web location\|position" previews/web-location/log.txt previews/web-location/stream.txt 2>/dev/null | cut -c1-200 | head -8 || echo "web-location: nothing"
+    if [ -s previews/web-location/crash.txt ]; then head -20 previews/web-location/crash.txt; fi ;;
+esac
+
 # The app grid over each kind of moving wallpaper: the same screen shot 2.5s apart, to compare.
 EXTRA="--es wallpaper mycar" shoot motion-mycar 1920 720 240 "$GRID_BUTTON;$WAIT;$WAIT"
 EXTRA="--es wallpaper mycar" shoot motion-mycar-800x480 800 480 160 "48,436;$WAIT;$WAIT"

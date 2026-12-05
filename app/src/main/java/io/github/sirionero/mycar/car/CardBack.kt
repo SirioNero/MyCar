@@ -18,6 +18,9 @@ internal object CardBack {
 
     /** Cinema's question before what another app sent opens (CinemaAskCard): Back is "Not now". */
     var cinemaAsk: (() -> Unit)? = null
+
+    /** A page asking for the phone's location (WebLocationCard): Back is "Not now". */
+    var webLocation: (() -> Unit)? = null
 }
 
 /** Holds [slot] while composed, with [action] for the car's Back; lets go when the card goes. */
