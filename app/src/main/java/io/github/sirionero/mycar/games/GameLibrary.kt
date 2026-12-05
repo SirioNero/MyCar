@@ -176,8 +176,10 @@ object GameLibrary {
                 extension = GameFiles.extensionFor(kind, head),
                 addedAt = System.currentTimeMillis(),
             )
+            // Measured before keep(), which moves the file away.
+            val size = temp.length()
             val added = keep(app, installed, temp)
-            MyCarLog.i("games: a ${installed.platform} game added from the phone's files (${temp.length()} bytes)")
+            MyCarLog.i("games: a ${installed.platform} game added from the phone's files ($size bytes)")
             added
         } catch (e: Exception) {
             ensureActive()
