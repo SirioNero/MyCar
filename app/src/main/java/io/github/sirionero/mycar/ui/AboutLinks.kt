@@ -194,4 +194,10 @@ internal fun AboutLinkRows() {
         subtitle = stringResource(R.string.about_cert_credits_detail),
         icon = Icons.Filled.Favorite,
     )
+    SettingsDivider()
+    SettingsRow(
+        stringResource(R.string.about_games_credits),
+        subtitle = stringResource(R.string.about_games_credits_detail),
+        icon = Icons.Filled.Favorite,
+    )
 }

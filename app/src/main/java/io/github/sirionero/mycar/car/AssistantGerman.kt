@@ -42,6 +42,7 @@ internal object GermanPhrases : Phrasebook() {
         "bildschirmfreigabe", "bildschirm teilen" -> "screen sharing"
         "fahrzeugdaten", "autodaten" -> "vehicle data"
         "einstellungen" -> "settings"
+        "spiele", "videospiele" -> "games"
         else -> name
     }
 

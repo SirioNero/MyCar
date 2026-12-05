@@ -231,7 +231,7 @@ internal object GreekPhrases : Phrasebook() {
         "δεδομένα του αυτοκινήτου" to "vehicle data", "στοιχεία οχήματος" to "vehicle data", "στοιχεία του οχήματος" to "vehicle data",
         "ρυθμίσεις" to "settings",
         "πρόγραμμα περιήγησης" to "browser", "φυλλομετρητής" to "browser", "μπράουζερ" to "browser", "ίντερνετ" to "browser",
-        "διαδίκτυο" to "browser", "σινεμά" to "cinema", "κινηματογράφος" to "cinema", "χάρτης" to "χάρτες", "χάρτες" to "χάρτες",
+        "διαδίκτυο" to "browser", "σινεμά" to "cinema", "παιχνίδια" to "games", "βιντεοπαιχνίδια" to "games", "κινηματογράφος" to "cinema", "χάρτης" to "χάρτες", "χάρτες" to "χάρτες",
     ).mapKeys { bare(it.key) }
 
     private fun app(name: String) = OWN_APPS[bare(name)] ?: name

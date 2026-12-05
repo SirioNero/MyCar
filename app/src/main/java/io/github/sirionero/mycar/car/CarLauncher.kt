@@ -263,7 +263,7 @@ private fun groupOf(entry: Entry, mediaPackages: Set<String>): AppGroup {
             BuiltInApps.Web, BuiltInApps.Cinema -> AppGroup.WEB
             BuiltInApps.ScreenSharing -> AppGroup.SCREEN_SHARING
             BuiltInApps.Exit -> AppGroup.EXIT
-            BuiltInApps.Plancia -> AppGroup.OTHER
+            BuiltInApps.Plancia, BuiltInApps.Games -> AppGroup.OTHER
             else -> AppGroup.SETTINGS
         }
     }

@@ -55,6 +55,7 @@ internal object SpanishPhrases : Phrasebook() {
         "datos del coche", "datos del vehículo", "datos del vehiculo", "datos del auto" -> "vehicle data"
         "ajustes", "configuración", "configuracion" -> "settings"
         "navegador" -> "browser"
+        "juegos", "videojuegos" -> "games"
         else -> name
     }
 

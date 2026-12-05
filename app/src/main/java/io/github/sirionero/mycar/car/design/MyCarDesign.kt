@@ -63,6 +63,8 @@ object MyCarPalette {
     val Graphite = Color(0xFF6B6B72)
     /** The Jolly key's: a touch of magic, apart from every app's colour in the dock. */
     val Violet = Color(0xFFA855F7)
+    /** Games' (and a Game Boy game's tile): apart from Cinema's red and the browser's blue. */
+    val Teal = Color(0xFF14B8A6)
 }
 
 /** Corner radii. App icons use [Icon] as a fraction of their side, the rest are fixed. */

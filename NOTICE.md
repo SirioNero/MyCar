@@ -34,6 +34,17 @@ Gearslip only. myCar is available under the AGPL-3.0 alone.
   (`ic_xonos.xml`, `xonos_*.xml`) and its words (`values/xonos.xml`) are adapted from
   [Xonos](https://github.com/SirioNero/Music-Assistant-on-Gearslip), by myCar's author, under the
   AGPL-3.0 (or later).
+- `third-party/mgba` (a git submodule) and `libmycargames.so`: the Game Boy and Game Boy Advance
+  emulator [mGBA](https://mgba.io) 0.10.5, Copyright © 2013–2022 Jeffrey Pfau, Mozilla Public
+  License 2.0 ([licenses/mGBA-MPL-2.0.txt](licenses/mGBA-MPL-2.0.txt)), built from its source with
+  myCar's JNI bridge (`app/src/main/cpp/`). Inside it: blip_buf, Copyright © 2003–2009 Shay Green,
+  GNU Lesser General Public License 2.1 ([licenses/blip_buf-LGPL-2.1.txt](licenses/blip_buf-LGPL-2.1.txt));
+  inih, Copyright © 2009 Ben Hoyt, BSD 3-Clause ([licenses/inih-BSD-3-Clause.txt](licenses/inih-BSD-3-Clause.txt));
+  and the LZMA SDK, MurmurHash3, getopt and SQLite3, in the public domain.
+- The catalog of free games (`app/src/main/assets/games/catalog.json`) lists games from
+  [Homebrew Hub](https://hh.gbdev.io) by [gbdev](https://gbdev.io), with their authors and licences.
+  The games themselves are downloaded on the phone only when you ask, never shipped with myCar,
+  and each keeps its own licence; myCar checks each against its size and SHA-256 before keeping it.
 - Voice models, downloaded on the phone when you choose them: Kroko ASR by Banafo
   (CC BY-SA 4.0), and Parakeet and Canary by NVIDIA (CC BY 4.0).
 - Car certificates, downloaded on the phone only when you ask and never shipped with myCar: the

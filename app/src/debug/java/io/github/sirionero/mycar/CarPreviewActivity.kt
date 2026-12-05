@@ -213,6 +213,14 @@ class CarPreviewActivity : ComponentActivity() {
             intent.getBooleanExtra("jollyKey", true),
             intent.getStringExtra("jollyHome"),
         )
+        // --es gameFile games-preview/test.gb: that file (in filesDir) in the games' library; --ez
+        // gameOpen true opens it on the car's screen, --ez gamePhone true on the phone's (GamesPreview).
+        io.github.sirionero.mycar.car.GamesPreview.set(
+            this,
+            intent.getStringExtra("gameFile"),
+            intent.getBooleanExtra("gameOpen", false),
+            intent.getBooleanExtra("gamePhone", false),
+        )
         // --ez webMusicPlay true: a music service's page presses its first "Play" a few seconds in (no
         // account plays here). Set every run.
         io.github.sirionero.mycar.car.WebMusicPreview.play = intent.getBooleanExtra("webMusicPlay", false)

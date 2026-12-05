@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_54">
+        <item>船上新开一个货舱：游戏。在船上屏幕或手机上玩 Game Boy、Game Boy Color 和 Game Boy Advance 游戏，可以用屏幕上的按键、船上的按键和旋钮，或手柄。游戏在 myCar 里用 mGBA 模拟器航行，每个游戏都会从你抛锚的地方继续。</item>
+        <item>一键夺取免费游戏（船上的“免费游戏”，或手机上的“游戏”），也可以用“从手机添加游戏”加入你自己的 .gb、.gbc 和 .gba 文件。你不下令，什么都不会上船。</item>
+        <item>在手机上，“在车机屏幕上玩”会在两块屏幕上扬起游戏，手机变成手柄。“仅停车时玩游戏”在站岗：船航行时游戏会等待，船员伙伴可以在手机上玩。也可以用语音打开游戏。</item>
+    </string-array>
+
     <string-array name="changelog_53">
         <item>船上的网页可以请求手机的位置，例如 Cinema 中的 ABRP 网站：你在船上屏幕上回答，手机上的 Cinema 会列出你允许过的网站，可以收回。</item>
         <item>接受证书后立刻沉默的车机（例如 2021 款起亚 Telluride 的车机）会换一种方式登船：拔下数据线再插上。</item>

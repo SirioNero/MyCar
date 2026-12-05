@@ -5,6 +5,13 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.7.8-alpha -->
+    <string-array name="changelog_54">
+        <item>New app: Games. Game Boy, Game Boy Color and Game Boy Advance games on the car\'s screen or on the phone, with keys on the screen, the car\'s keys and rotary knob, or a gamepad. They run in myCar with the mGBA emulator, and each game picks up where you left it.</item>
+        <item>Free games to get with one tap (Free games, in the car or on the phone in Settings &gt; Games), or your own .gb, .gbc and .gba files with \"Add games from the phone\". Nothing is downloaded until you ask.</item>
+        <item>On the phone, \"Play on the car\'s screen\" opens the game on both screens and the phone becomes the controller. \"Games only when parked\" is on: while the car moves the game waits, and a passenger can play it on the phone. Games also opens by voice.</item>
+    </string-array>
+
     <!-- 0.7.7-alpha -->
     <string-array name="changelog_53">
         <item>Web pages in the car can ask for the phone\'s location, such as ABRP\'s website in Cinema: you answer on the car\'s screen, and on the phone Settings &gt; Cinema lists the sites you allowed, to take it back.</item>

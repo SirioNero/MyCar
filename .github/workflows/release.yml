@@ -12,6 +12,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          # mGBA (third-party/mgba), compiled into the app for Games.
+          submodules: true
 
       - uses: actions/setup-java@v4
         with:

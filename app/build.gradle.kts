@@ -38,9 +38,9 @@ android {
         applicationId = "io.github.sirionero.mycar"
         minSdk = 31
         targetSdk = 37
-        versionCode = 53
+        versionCode = 54
         // -PmyCarVersionName=0.1.99-test makes a build that thinks it's older, to try the updater.
-        versionName = project.findProperty("myCarVersionName")?.toString() ?: "0.7.7-alpha"
+        versionName = project.findProperty("myCarVersionName")?.toString() ?: "0.7.8-alpha"
         manifestPlaceholders["appLabel"] = "myCar"
         // Where opted-in phones send their daily usage note: the stats-worker/ Worker's address,
         // set as myCarStatsUrl in gradle.properties. Left empty, nothing is ever sent.
@@ -74,6 +74,8 @@ android {
             applicationIdSuffix = ".dev"
             signingConfigs.findByName("release")?.let { signingConfig = it }
             manifestPlaceholders["appLabel"] = "myCar Debug"
+            // The car preview's emulator is x86_64: Games' native library for it too.
+            ndk { abiFilters += "x86_64" }
             // -Pr8 shrinks a debug build like a release one, to test R8 in the debug install.
             if (project.hasProperty("r8")) {
                 isMinifyEnabled = true
@@ -85,6 +87,14 @@ android {
 
     buildFeatures {
         buildConfig = true
+    }
+
+    // Games: mGBA (third-party/mgba, a git submodule) and its JNI bridge, in src/main/cpp.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     compileOptions {

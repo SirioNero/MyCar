@@ -244,6 +244,8 @@ fun CarUi() {
     }
     // A video or a link another app sent to Cinema ("Open with", "Share"): the screen turns to Cinema, which opens it.
     LaunchedEffect(navigator) { CinemaAsks.watch(navigator) }
+    // A game the phone sends to the car's screen ("Play on the car"): the screen turns to Games, which opens it.
+    LaunchedEffect(navigator) { GamesAsks.watch(navigator) }
 
     // A "play X" the music app played nothing for (Spotify ignores most): said here when the
     // player's screen isn't up to say it. On Home, "Looking for X on Spotify." was the last word.

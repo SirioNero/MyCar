@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="changelog_54">
+        <item>Neuer Laderaum an Bord: Spiele. Spiele für Game Boy, Game Boy Color und Game Boy Advance auf dem Bordbildschirm oder auf dem Telefon, mit Tasten auf dem Bildschirm, den Tasten und dem Drehknopf an Bord oder einem Gamepad. Sie segeln in myCar mit dem Emulator mGBA, und jedes Spiel geht dort weiter, wo du den Anker geworfen hast.</item>
+        <item>Kostenlose Spiele als Beute mit einem Tippen (Kostenlose Spiele, an Bord oder auf dem Telefon in Spiele) oder deine eigenen .gb-, .gbc- und .gba-Dateien mit „Spiele vom Handy hinzufügen“. An Bord kommt nur, was du verlangst.</item>
+        <item>Auf dem Telefon hisst „Auf dem Bildschirm des Autos spielen“ das Spiel auf beiden Bildschirmen, und das Telefon wird zum Controller. „Spiele nur im Stand“ hält Wache: Während das Schiff segelt, wartet das Spiel, und ein Mitsegler kann es auf dem Telefon spielen. Spiele öffnet sich auch per Sprache.</item>
+    </string-array>
+
     <string-array name="changelog_53">
         <item>Webseiten an Bord können nach dem Standort des Telefons fragen, etwa die Website von ABRP in Cinema: Du antwortest auf dem Bordbildschirm, und auf dem Telefon listet Cinema die Seiten, denen du ihn gegeben hast, um ihn wieder einzuholen.</item>
         <item>Autoradios, die direkt nach dem Annehmen des Zertifikats verstummen, etwa das eines Kia Telluride 2021, werden anders geentert: Zieh das Kabel ab und steck es wieder ein.</item>

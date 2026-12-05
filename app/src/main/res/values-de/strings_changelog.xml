@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.8-alpha -->
+    <string-array name="changelog_54">
+        <item>Neue App: Spiele. Spiele für Game Boy, Game Boy Color und Game Boy Advance auf dem Bildschirm des Autos oder auf dem Telefon, mit Tasten auf dem Bildschirm, den Tasten und dem Drehknopf des Autos oder einem Gamepad. Sie laufen in myCar mit dem Emulator mGBA, und jedes Spiel geht dort weiter, wo du aufgehört hast.</item>
+        <item>Kostenlose Spiele mit einem Tippen (Kostenlose Spiele, im Auto oder auf dem Telefon unter Einstellungen &gt; Spiele) oder deine eigenen .gb-, .gbc- und .gba-Dateien mit „Spiele vom Handy hinzufügen“. Heruntergeladen wird nur, was du verlangst.</item>
+        <item>Auf dem Telefon öffnet „Auf dem Bildschirm des Autos spielen“ das Spiel auf beiden Bildschirmen, und das Telefon wird zum Controller. „Spiele nur im Stand“ ist an: Während das Auto fährt, wartet das Spiel, und ein Mitfahrer kann es auf dem Telefon spielen. Spiele öffnet sich auch per Sprache.</item>
+    </string-array>
+
     <!-- 0.7.7-alpha -->
     <string-array name="changelog_53">
         <item>Webseiten im Auto können nach dem Standort des Telefons fragen, etwa die Website von ABRP in Cinema: Du antwortest auf dem Bildschirm des Autos, und auf dem Telefon listet Einstellungen &gt; Cinema die Seiten, denen du ihn gegeben hast, um ihn wieder zu entziehen.</item>

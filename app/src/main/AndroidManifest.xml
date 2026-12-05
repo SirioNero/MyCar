@@ -297,6 +297,21 @@
             </intent-filter>
         </activity>
 
+        <!--
+          A game on the phone (ui/GameActivity.kt): upright or sideways as the phone is held, and it
+          stays itself when the phone turns or a gamepad comes and goes.
+        -->
+        <activity
+            android:name=".ui.GameActivity"
+            android:exported="false"
+            android:screenOrientation="fullUser"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
+
+        <!-- The free games of Homebrew Hub, to download (ui/GameActivity.kt). -->
+        <activity
+            android:name=".ui.GamesCatalogActivity"
+            android:exported="false" />
+
         <!-- Dev builds' test message: its Reply and Mark as read actions land here. -->
         <receiver
             android:name=".notify.TestMessageReceiver"
