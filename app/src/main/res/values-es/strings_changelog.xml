@@ -6,6 +6,7 @@
         <item>La música que está sonando sigue cuando empieza un juego: el juego queda en silencio sobre ella hasta que activas su sonido con el botón de su barra.</item>
         <item>«Controles en el teléfono», junto a cada juego en el coche, abre el teléfono como mando del juego (también sobre la pantalla de bloqueo), y el coche muestra solo la imagen. En el teléfono, «Jugar aquí» vuelve a traer todo el juego.</item>
         <item>«Junto al mapa» ahora también puede ser «Nada, solo el mapa». Y un coche cuyo adaptador inalámbrico cierra el viaje pero deja abierto el Bluetooth (por ejemplo mientras se ve la cámara de marcha atrás) ya no se queda desconectado: con «Conectar sin cable automáticamente» activado, myCar vuelve a escucharlo tras 20 s.</item>
+        <item>El botón Jolly tiene el color y el icono que elijas (mantenlo pulsado en el coche, o en el teléfono en Ajustes &gt; Pantalla del coche &gt; Color e icono) y una pequeña animación al tocarlo. Y el icono de myCar en el teléfono también se puede cambiar: Clásico, Blanco y negro, Blanco, Monokai o Roger, en Ajustes &gt; General &gt; Icono de la app.</item>
     </string-array>
     <!-- 0.7.8-alpha -->
     <string-array name="changelog_54">

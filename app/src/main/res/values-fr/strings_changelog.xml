@@ -6,6 +6,7 @@
         <item>La musique en cours continue quand un jeu démarre : le jeu reste muet par-dessus jusqu’à ce que vous activiez son son avec la touche de sa barre.</item>
         <item>« Commandes sur le téléphone », à côté de chaque jeu dans la voiture, ouvre le téléphone comme manette du jeu (même par-dessus l’écran de verrouillage), et la voiture n’affiche que l’image. Sur le téléphone, « Jouer ici » y ramène tout le jeu.</item>
         <item>« À côté de la carte » peut maintenant être aussi « Rien, la carte seule ». Et une voiture dont l’adaptateur sans fil termine le trajet mais garde son Bluetooth ouvert (par exemple pendant que la caméra de recul s’affiche) ne reste plus déconnectée : avec « Connexion sans fil automatique » activée, myCar l’écoute à nouveau après 20 s.</item>
+        <item>Le bouton Jolly prend la couleur et l\'icône de votre choix (maintenez-le appuyé dans la voiture, ou sur le téléphone dans Paramètres &gt; Écran de la voiture &gt; Couleur et icône), avec une petite animation quand vous le touchez. L\'icône de myCar sur le téléphone peut aussi changer : Classique, Noir et blanc, Blanc, Monokai ou Roger, dans Paramètres &gt; Général &gt; Icône de l\'app.</item>
     </string-array>
     <!-- 0.7.8-alpha -->
     <string-array name="changelog_54">

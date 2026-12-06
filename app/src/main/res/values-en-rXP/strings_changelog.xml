@@ -6,6 +6,7 @@
         <item>Music that\'s playing sails on when a game starts: the game holds its tongue over it till ye turn its sound on with the key in its bar.</item>
         <item>\"Control on phone\", beside every game aboard, hoists the phone as the game\'s controller (over the lock screen too), and the ship\'s screen shows the picture alone. On the phone, \"Play here\" brings the whole game back.</item>
         <item>\"Beside the chart\" can now be \"Nothing, the map alone\". And a ship whose wireless adapter ends the voyage but keeps its Bluetooth open (say, while the reversing camera shows) no longer drifts off: with \"Board wirelessly by itself\" on, myCar listens for it again after 20 s.</item>
+        <item>The Jolly Roger flies the colours and emblem ye choose (hold it aboard, or on the phone in Rigging &gt; Helm &gt; Colours and emblem), and gives a wee flourish when ye tap it. And myCar\'s own flag on the phone can change its colours too: Classic, Black and white, White, Monokai or Roger, in Rigging &gt; All hands &gt; App icon.</item>
     </string-array>
     <string-array name="changelog_54">
         <item>A new hold aboard: Games. Game Boy, Game Boy Color and Game Boy Advance games at the helm or on the phone, with keys on the screen, the ship\'s keys and rotary knob, or a gamepad. They sail inside myCar on the mGBA emulator, and every game picks up where ye dropped anchor.</item>
