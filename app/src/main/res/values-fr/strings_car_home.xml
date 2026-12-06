@@ -66,6 +66,7 @@
     <string name="car_side_close_player">Fermer le lecteur</string>
     <string name="car_side_title">À côté de la carte</string>
     <string name="car_side_music">Musique</string>
+    <string name="car_side_nothing">Rien, la carte seule</string>
     <string name="car_side_explained">« Musique » place le lecteur à côté de la carte quand quelque chose joue. Une app reste à côté de la carte ; fermez-la pour le trajet, et le bouton en bas du dock la ramène depuis la grille des apps.</string>
 
     <string name="car_pages_agenda">Agenda</string>

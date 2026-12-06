@@ -65,6 +65,7 @@
     <string name="car_side_close_player">关闭播放器</string>
     <string name="car_side_title">地图旁显示</string>
     <string name="car_side_music">音乐</string>
+    <string name="car_side_nothing">不显示，仅地图</string>
     <string name="car_side_explained">选“音乐”时，播放期间播放器会显示在地图旁。选应用时，它会一直显示在地图旁；你可以在本次行程中关闭它，之后在应用网格中点按停靠栏底部的按钮就能让它回来。</string>
 
     <string name="car_pages_agenda">日程</string>

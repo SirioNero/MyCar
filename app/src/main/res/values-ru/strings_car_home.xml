@@ -68,6 +68,7 @@
     <string name="car_side_close_player">Закрыть плеер</string>
     <string name="car_side_title">Рядом с картой</string>
     <string name="car_side_music">Музыка</string>
+    <string name="car_side_nothing">Ничего, только карта</string>
     <string name="car_side_explained">«Музыка» показывает плеер рядом с картой, пока что-то играет. Приложение остаётся рядом с картой постоянно: его можно закрыть до конца поездки, а кнопка внизу дока на сетке приложений вернёт его.</string>
 
     <string name="car_pages_agenda">Расписание</string>

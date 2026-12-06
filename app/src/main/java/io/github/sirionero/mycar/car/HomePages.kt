@@ -59,6 +59,9 @@ internal object PageContent {
 
     /** Plancia inside myCar, Home Assistant always ready (see [PlanciaWeb]). */
     const val PLANCIA = BUILT_IN_PREFIX + "plancia"
+
+    /** Games, the game playing or the one played last, playable right there (see GamesPart). */
+    const val GAMES = BUILT_IN_PREFIX + "games"
 }
 
 /**

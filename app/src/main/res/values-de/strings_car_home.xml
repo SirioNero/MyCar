@@ -66,6 +66,7 @@
     <string name="car_side_close_player">Player schließen</string>
     <string name="car_side_title">Neben der Karte</string>
     <string name="car_side_music">Musik</string>
+    <string name="car_side_nothing">Nichts, nur die Karte</string>
     <string name="car_side_explained">„Musik“ zeigt den Player neben der Karte, solange etwas läuft. Eine App bleibt neben der Karte; schließt du sie für die Fahrt, holt die Taste unten im Dock sie aus der App-Übersicht zurück.</string>
 
     <string name="car_pages_agenda">Termine</string>

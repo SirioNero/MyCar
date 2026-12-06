@@ -98,6 +98,10 @@ fun CarHome() {
     // Beside the map: the app chosen for it in the car's settings, always; or, by default, the
     // music player while something plays.
     val sideApp = rememberSidePaneApp()
+    val sideChoice by SidePaneChoice.current.collectAsStateWithLifecycle()
+    // Games beside the map, or nothing: the music goes on over the map, in the mini player.
+    val gamesBeside = sideApp?.builtIn == BuiltInApps.Games
+    val nothingBeside = sideChoice == SidePaneChoice.NOTHING
     // The music's column closes only after a short hold: an app that relinks, a change of music app,
     // the gap between two songs or a web page that reloads would otherwise close it and open it again,
     // and every width of the map is a new surface for its app (two hand-overs: Vela redraws the map).
@@ -118,7 +122,7 @@ fun CarHome() {
     val holding = sideApp == null && musicShown && !musicOn
     val shownNow = if (holding && !now.isActive && lastActive[0].isActive) lastActive[0].playingAs(now) else now
     // The music beside the map (the player, the lyrics), not an app's own screen there.
-    val music = sideApp?.template == null && sideApp?.builtIn != BuiltInApps.Plancia
+    val music = sideApp?.template == null && sideApp?.builtIn != BuiltInApps.Plancia && !gamesBeside && !nothingBeside
     // Lyrics that gave the column back for a song without any come back with the next song that has some,
     // until the driver closes them (their X, the dock's song, the player's X). Not looked up with an app
     // beside the map, where they can't show (no searches in the background).
@@ -138,11 +142,10 @@ fun CarHome() {
     // own width. Not for music that won't connect. After the musicShown effect above: as the song comes,
     // musicShown is true before the wait ends, and no frame closes the column.
     val starting by CarServices.musicStarting.collectAsStateWithLifecycle()
-    val sideChoice by SidePaneChoice.current.collectAsStateWithLifecycle()
     LaunchedEffect(musicOn) { if (musicOn) CarServices.musicCame() }
     val reserved = starting && sideChoice == SidePaneChoice.MUSIC && sideApp == null && mediaApp != null &&
         phase != CarMedia.Phase.REJECTED
-    val splitScreen = panel != SidePanel.NONE && (sideApp != null || musicShown || reserved)
+    val splitScreen = panel != SidePanel.NONE && !nothingBeside && (sideApp != null || musicShown || reserved)
     // The music beside the map at the size chosen for it (Small, Medium, Large): an app's own screen
     // there keeps its size.
     val playerSize by CarSettings.playerSize.collectAsStateWithLifecycle()
@@ -180,7 +183,8 @@ fun CarHome() {
                 // it: that hole keeps to the panel's rounded clip, and the wallpaper covers the rest.
                 .then(if (split) Modifier.raisedPanel().background(MaterialTheme.colorScheme.surface) else Modifier),
         ) {
-            MapPane(navStatus, frame, inView, mini = miniNow.takeIf { miniPlayerShows(miniOn, navigator.miniPlayerHidden, musicShown, split, inView, panning) })
+            // Beside Games the music has no column: the mini player is its place, over the map.
+            MapPane(navStatus, frame, inView, mini = miniNow.takeIf { miniPlayerShows(miniOn, navigator.miniPlayerHidden, musicShown, split && !gamesBeside, inView, panning) })
         }
         // The column's panel at the screen's own density, outside the player's size: its corners, rim and
         // shadow match the map's at any size. Painted over at the corners for Plancia's web page.
@@ -199,6 +203,8 @@ fun CarHome() {
                     sideTemplate != null ->
                         if (inView) SideAppPane(sideTemplate, frame, side) else AppPlaceholder(sideApp?.shownLabel.orEmpty(), sideApp?.icon, side, raised = false)
                     sideApp?.builtIn == BuiltInApps.Plancia -> AppPlaceholder("Plancia", null, side, builtInId = BuiltInApps.Plancia.id, raised = false)
+                    // At the screen's own density (sideScale is 1 for it): plays while the map's page is in view.
+                    gamesBeside -> GamesPart(runs = inView, onHold = {}, modifier = side, raised = false, onClose = navigator::closeSidePanel)
                     panel == SidePanel.LYRICS -> SideLyrics(shownNow, side)
                     sideMedia != null -> SideMediaPane(sideMedia, shownNow, side)
                     else -> GlassDockedPlayer(shownNow, side, startingApp = mediaApp?.label?.takeIf { reserved && !shownNow.isActive })

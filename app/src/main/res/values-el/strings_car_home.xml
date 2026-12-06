@@ -66,6 +66,7 @@
     <string name="car_side_close_player">Κλείσιμο του προγράμματος αναπαραγωγής</string>
     <string name="car_side_title">Δίπλα στον χάρτη</string>
     <string name="car_side_music">Μουσική</string>
+    <string name="car_side_nothing">Τίποτα, μόνο ο χάρτης</string>
     <string name="car_side_explained">Με τη «Μουσική», το πρόγραμμα αναπαραγωγής μπαίνει δίπλα στον χάρτη όσο παίζει κάτι. Μια εφαρμογή μένει δίπλα στον χάρτη· κλείστε την για τη διαδρομή, και το κουμπί στο κάτω μέρος του Dock την επαναφέρει από το πλέγμα εφαρμογών.</string>
 
     <string name="car_pages_agenda">Ατζέντα</string>

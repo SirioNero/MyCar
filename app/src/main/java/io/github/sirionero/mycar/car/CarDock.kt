@@ -363,11 +363,26 @@ private fun DockNowPlaying(navigator: CarNavigator) {
     // the song used to hide it and leave the map alone.
     val sideApp = rememberSidePaneApp()
     val appBesideMap = sideApp?.template != null || sideApp?.builtIn == BuiltInApps.Plancia
+    // Games or nothing beside the map: the music is in the mini player over it. The song brings a mini
+    // player put away back, or else opens the full player.
+    val choice by SidePaneChoice.current.collectAsState()
+    val musicOverMap = sideApp?.builtIn == BuiltInApps.Games || choice == SidePaneChoice.NOTHING
     val nowPlaying = stringResource(R.string.car_dock_now_playing)
     DockItem(
         selected = navigator.current == CarScreen.Media ||
-            (!appBesideMap && navigator.current == CarScreen.Home && navigator.onMapPage && navigator.sidePanel == SidePanel.CONTROLS),
-        onClick = { if (appBesideMap) navigator.media() else navigator.togglePlayerDock() },
+            (!appBesideMap && !musicOverMap && navigator.current == CarScreen.Home && navigator.onMapPage && navigator.sidePanel == SidePanel.CONTROLS),
+        onClick = {
+            when {
+                appBesideMap -> navigator.media()
+                musicOverMap -> if (navigator.miniPlayerHidden) {
+                    navigator.showMiniPlayer()
+                    navigator.home()
+                } else {
+                    navigator.media()
+                }
+                else -> navigator.togglePlayerDock()
+            }
+        },
         description = listOf(now.title, now.artist).filter { it.isNotBlank() }.joinToString(" - ").ifEmpty { nowPlaying },
         onLongClick = { navigator.media() },
     ) {

@@ -66,6 +66,7 @@
     <string name="car_side_close_player">Chiudi il lettore</string>
     <string name="car_side_title">Accanto alla mappa</string>
     <string name="car_side_music">Musica</string>
+    <string name="car_side_nothing">Niente, solo la mappa</string>
     <string name="car_side_explained">«Musica» mette il lettore accanto alla mappa mentre qualcosa suona. Un\'app invece resta sempre accanto alla mappa; chiudila per il viaggio, e il tasto in fondo al dock la riporta dalla griglia delle app.</string>
 
     <string name="car_pages_agenda">Agenda</string>
