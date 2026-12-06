@@ -144,14 +144,18 @@ private fun GamesPartBar(game: InstalledGame?, running: RunningGame?, width: Dp,
                 horizontalArrangement = Arrangement.spacedBy(MyCarSpace.XS),
             ) {
                 Icon(painterResource(R.drawable.sym_sports_esports), null, Modifier.size(20.dp), tint = MyCarPalette.Teal)
-                Text(
-                    game?.title ?: stringResource(R.string.car_apps_games),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
+                // Narrow (beside the map): the keys keep their words; the game's name, which would be
+                // cut to "…" there, is in the list the arrow opens.
+                if (width >= TITLE_WIDTH || running == null) {
+                    Text(
+                        game?.title ?: stringResource(R.string.car_apps_games),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
                 if (game != null) Icon(painterResource(R.drawable.sym_expand_more), stringResource(R.string.games_pick), Modifier.size(20.dp))
             }
             if (running != null) {
@@ -327,3 +331,5 @@ private val KEYS_MIN_HEIGHT = 200.dp
 private val COMPACT_PILL_WIDTH = 300.dp
 /** Wider bars have room for Pause too (leaving the page pauses the game anyway). */
 private val PAUSE_KEY_WIDTH = 440.dp
+/** The game's name in the bar from this width: under it, the icon and the arrow only. */
+private val TITLE_WIDTH = 440.dp
