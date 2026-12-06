@@ -101,12 +101,20 @@ object PadLayouts {
     /**
      * The layout for a screen [width] by [height] pixels with [dp] pixels to a dp, for a picture of
      * [pictureW] by [pictureH] (160x144 or 240x160). Without [keys], the picture alone, as big as fits.
+     * [part]: a part of a page (the Home's, beside the map), where keys over the picture would hide
+     * much of a small game: on a wide one the keys keep beside the picture down to half its size, in
+     * narrower columns ([PART_SIDE_DP]), and the keys keep above the strip at the bottom where the
+     * page's dots are ([PART_DOTS_DP]: Start was under them). An upright part keeps its keys as
+     * they are: there Select and Start sit in its middle, off the dots, and the room is short.
      */
-    fun layout(width: Float, height: Float, dp: Float, pictureW: Int, pictureH: Int, advance: Boolean, keys: Boolean = true): PadLayout =
+    fun layout(
+        width: Float, height: Float, dp: Float, pictureW: Int, pictureH: Int, advance: Boolean,
+        keys: Boolean = true, part: Boolean = false,
+    ): PadLayout =
         when {
             !keys -> pictureOnly(width, height, pictureW, pictureH)
             height > width * 1.1f -> upright(width, height, dp, pictureW, pictureH, advance)
-            else -> wide(width, height, dp, pictureW, pictureH, advance)
+            else -> wide(width, height, dp, pictureW, pictureH, advance, part)
         }
 
     private fun pictureOnly(width: Float, height: Float, pw: Int, ph: Int): PadLayout {
@@ -143,12 +151,13 @@ object PadLayouts {
         return PadLayout(PadBox(0f, 0f, 0f, 0f), dpad, a, b, select, start, l, r, overlay = false)
     }
 
-    private fun wide(width: Float, height: Float, dp: Float, pw: Int, ph: Int, advance: Boolean): PadLayout {
-        val side = SIDE_DP * dp
+    private fun wide(width: Float, height: Float, dp: Float, pw: Int, ph: Int, advance: Boolean, part: Boolean): PadLayout {
+        val side = (if (part) PART_SIDE_DP else SIDE_DP) * dp
+        val besideMin = if (part) BESIDE_MIN_PART else BESIDE_MIN
         val full = fit(0f, 0f, width, height, pw, ph)
         val between = fit(side, 0f, width - side, height, pw, ph)
         // Beside the picture if it stays big enough there (the keys need their room), else over it.
-        val overlay = between.height < full.height * BESIDE_MIN || width - 2 * side < full.width * BESIDE_MIN
+        val overlay = between.height < full.height * besideMin || width - 2 * side < full.width * besideMin
         val picture = if (overlay) full else between
         val room = if (overlay) min(side, width * 0.24f) else side
         // The keys in the middle of the room beside the picture, which is wider than [side] where
@@ -159,8 +168,10 @@ object PadLayouts {
         val round = min(room * 0.22f, height * 0.12f).coerceAtLeast(MIN_ROUND_DP * dp)
         val pillW = PILL_W_DP * dp
         val pillH = PILL_H_DP * dp
-        val bottomY = height - pillH / 2 - EDGE_DP * dp
-        val dpadY = (height * 0.56f).coerceAtMost(bottomY - pillH - dpadSize / 2)
+        // The keys' floor: over the page's dots in a part (the picture may go under them).
+        val floor = height - (if (part) PART_DOTS_DP * dp else 0f)
+        val bottomY = floor - pillH / 2 - EDGE_DP * dp
+        val dpadY = (floor * 0.56f).coerceAtMost(bottomY - pillH - dpadSize / 2)
             .coerceAtLeast(dpadSize / 2 + (if (advance) pillH + EDGE_DP * dp * 2 else EDGE_DP * dp))
         val dpad = PadBox.around(leftX, dpadY, dpadSize, dpadSize)
         val aX = rightX + room * 0.22f
@@ -225,6 +236,15 @@ object PadLayouts {
 
     private const val SIDE_DP = 176f
     private const val BESIDE_MIN = 0.72f
+
+    /** In a part of a page: the keys beside a picture down to half its size... */
+    const val BESIDE_MIN_PART = 0.5f
+
+    /** ...in columns this wide, where A and B are still some 64 dp across. */
+    private const val PART_SIDE_DP = 148f
+
+    /** The strip at the bottom of a page where its dots and pencil are (HomePager). */
+    private const val PART_DOTS_DP = 48f
     private const val PICTURE_SHARE = 0.52f
     private const val MIN_KEYS_DP = 220f
     private const val MIN_DPAD_DP = 104f

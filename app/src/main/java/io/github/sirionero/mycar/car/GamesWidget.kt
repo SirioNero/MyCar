@@ -199,7 +199,7 @@ private fun GameHere(running: RunningGame, keysFit: Boolean) {
         onDispose { running.detach(GameScreen.CAR) }
     }
     LaunchedEffect(running, allowed) { running.allow(GameScreen.CAR, allowed) }
-    GameStage(running, allowed, Modifier.fillMaxSize(), keysFit = keysFit)
+    GameStage(running, allowed, Modifier.fillMaxSize(), keysFit = keysFit, part = true)
 }
 
 /** The game not playing here: its picture and a big Play (out of view, the picture alone). */

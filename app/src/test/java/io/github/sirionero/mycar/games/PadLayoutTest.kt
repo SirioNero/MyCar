@@ -26,7 +26,10 @@ class PadLayoutTest {
         for ((w, h, dp) in screens) {
             for (advance in listOf(false, true)) {
                 val (pw, ph) = if (advance) 240 to 160 else 160 to 144
-                block(PadLayouts.layout(w, h, dp, pw, ph, advance), w, h, dp, advance)
+                // Full screen, and in a part of a page, which keeps the keys beside a smaller picture.
+                for (part in listOf(false, true)) {
+                    block(PadLayouts.layout(w, h, dp, pw, ph, advance, part = part), w, h, dp, advance)
+                }
             }
         }
     }
@@ -59,6 +62,32 @@ class PadLayoutTest {
         val l = PadLayouts.layout(1150f, 436f, 1f, 160, 144, advance = false)
         assertFalse(l.overlay)
         assertTrue(l.picture.height > 400f)
+    }
+
+    @Test
+    fun aPartOfAPageKeepsTheKeysBesideThePicture() {
+        // Half a page of the 1920x720 car under its bar (the preview's games-widget): full screen
+        // rules put the keys over the picture, hiding a third of the game; a part keeps them beside it.
+        val full = PadLayouts.layout(579f, 416f, 1f, 160, 144, advance = false)
+        val part = PadLayouts.layout(579f, 416f, 1f, 160, 144, advance = false, part = true)
+        assertTrue(full.overlay)
+        assertFalse(part.overlay)
+        for (k in keys(part)) assertFalse("$k over the picture", k.overlaps(part.picture))
+        assertTrue(part.picture.height >= full.picture.height * PadLayouts.BESIDE_MIN_PART)
+        // A and B still big enough to hit in a car (the 64 dp touch target, give or take).
+        assertTrue(part.a.right - part.a.left >= 62f)
+    }
+
+    @Test
+    fun aPartOfAPageKeepsTheKeysOffThePageDots() {
+        // The page's dots and pencil take the bottom of the Home's pages: Start was under them. An
+        // upright part has Select and Start in its middle, off the dots.
+        for ((w, h, dp) in screens) for (advance in listOf(false, true)) {
+            if (h > w * 1.1f) continue
+            val (pw, ph) = if (advance) 240 to 160 else 160 to 144
+            val l = PadLayouts.layout(w, h, dp, pw, ph, advance, part = true)
+            for (k in keys(l)) assertTrue("$k in the dots' strip on ${w}x$h", k.bottom <= h - 48f * dp + 0.5f)
+        }
     }
 
     @Test

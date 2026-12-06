@@ -55,6 +55,8 @@ fun GameSurface(
     /** A buzz under the finger for each key: only on the phone (in the car it would buzz the phone in a pocket). */
     haptics: Boolean = false,
     showKeys: Boolean = true,
+    /** In a part of a page: see [PadLayouts.layout]. */
+    part: Boolean = false,
     onTapAway: () -> Unit = {},
 ) {
     val density = LocalDensity.current.density
@@ -74,7 +76,9 @@ fun GameSurface(
     BoxWithConstraints(modifier) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
-        val layout = remember(w, h, pw, ph, advance, density, showKeys) { PadLayouts.layout(w, h, density, pw, ph, advance, showKeys) }
+        val layout = remember(w, h, pw, ph, advance, density, showKeys, part) {
+            PadLayouts.layout(w, h, density, pw, ph, advance, showKeys, part)
+        }
         val cross = remember(layout) { Cross(layout.dpad) }
         Canvas(
             Modifier

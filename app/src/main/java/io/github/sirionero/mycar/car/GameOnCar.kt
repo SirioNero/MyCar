@@ -78,7 +78,13 @@ internal fun openPhoneController(context: android.content.Context, running: Runn
  * "Games only when parked" on, a game that didn't open). A tap where there's no key goes on.
  */
 @Composable
-internal fun GameStage(running: RunningGame, allowed: Boolean, modifier: Modifier = Modifier, keysFit: Boolean = true) {
+internal fun GameStage(
+    running: RunningGame,
+    allowed: Boolean,
+    modifier: Modifier = Modifier,
+    keysFit: Boolean = true,
+    part: Boolean = false,
+) {
     // The keys back on the car too, while the phone is the controller: until the phone stops being it.
     var carKeysToo by remember(running) { mutableStateOf(false) }
     val phoneKeys = running.phoneKeys
@@ -88,6 +94,7 @@ internal fun GameStage(running: RunningGame, allowed: Boolean, modifier: Modifie
         GameSurface(
             running, GameScreen.CAR, KeySource.CAR_TOUCH, Modifier.fillMaxSize(),
             showKeys = keysFit && (!phoneKeys || carKeysToo),
+            part = part,
             onTapAway = { if (running.hold != RunningGame.Hold.NONE) running.resume() },
         )
         Column(
