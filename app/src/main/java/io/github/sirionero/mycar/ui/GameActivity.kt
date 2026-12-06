@@ -3,7 +3,10 @@ package io.github.sirionero.mycar.ui
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.app.ActivityOptions
+import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.view.Display
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.WindowManager
@@ -91,13 +94,17 @@ import kotlinx.coroutines.launch
 
 /**
  * A game on the phone: its picture and keys, upright or sideways, for a passenger (on the phone a
- * game always plays) or as the controller of the game on the car's screen - the same game, both at
- * once. A gamepad or keyboard on the phone plays it too.
+ * game always plays) - or, as "Control on phone", the controller of the game on the car's screen:
+ * its keys alone, big, the phone held sideways, over the lock screen when the car asked for it. A
+ * key switches between the two. A gamepad or keyboard on the phone plays it too.
  */
 class GameActivity : ComponentActivity() {
 
     private var running: RunningGame? = null
     private val keys = HardKeys(KeySource.GAMEPAD) { running }
+    /** Keys only, for the game on the car's screen; else the game here, picture and keys. */
+    private var controller by mutableStateOf(false)
+    private var started = false
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -111,6 +118,11 @@ class GameActivity : ComponentActivity() {
             finish()
             return
         }
+        // Asked from the car's screen: up over the lock screen, the screen lit - a game's keys, nothing more.
+        if (intent.getBooleanExtra(EXTRA_FROM_CAR, false)) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        }
         // The screen stays on while a game is up; the system's bars only on a swipe.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -119,23 +131,71 @@ class GameActivity : ComponentActivity() {
             hide(WindowInsetsCompat.Type.systemBars())
         }
         val playing = GameSession.open(this, game).also { running = it }
+        setMode(savedInstanceState?.getBoolean(STATE_CONTROLLER) ?: intent.getBooleanExtra(EXTRA_CONTROLLER, false))
         setContent {
             MyCarTheme {
-                PhoneGame(playing, onClose = ::finish)
+                if (controller) {
+                    PhoneController(playing, onClose = ::finish, onPlayHere = { setMode(false) })
+                } else {
+                    PhoneGame(playing, onClose = ::finish, onController = { setMode(true) })
+                }
             }
         }
-        MyCarLog.i("games: ${game.id} on the phone's screen")
+        MyCarLog.i("games: ${game.id} on the phone's screen${if (controller) " as the controller" else ""}")
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val id = intent.getStringExtra(EXTRA_GAME)
+        if (id != null && id != running?.game?.id) {
+            // Another game: this screen starts again on it.
+            setIntent(intent)
+            recreate()
+            return
+        }
+        if (intent.getBooleanExtra(EXTRA_FROM_CAR, false)) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        }
+        if (intent.getBooleanExtra(EXTRA_CONTROLLER, false)) setMode(true)
+    }
+
+    /** Controller or game here, as the phone's place in the session: while started, the old one is left first. */
+    private fun setMode(keysOnly: Boolean) {
+        if (started && keysOnly != controller) leave()
+        controller = keysOnly
+        // Sideways like a gamepad; the game here as the phone is held.
+        requestedOrientation = if (keysOnly) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+        if (started) join()
+    }
+
+    /** The controller doesn't show the game: the car's screen says whether it may play (the car moving). */
+    private fun join() {
+        val game = running ?: return
+        if (controller) game.controller(true) else game.attach(GameScreen.PHONE, true)
+    }
+
+    private fun leave() {
+        val game = running ?: return
+        keys.release()
+        if (controller) game.controller(false) else game.detach(GameScreen.PHONE)
     }
 
     override fun onStart() {
         super.onStart()
-        running?.attach(GameScreen.PHONE, true)
+        started = true
+        join()
     }
 
     override fun onStop() {
-        keys.release()
-        running?.detach(GameScreen.PHONE)
+        leave()
+        started = false
         super.onStop()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_CONTROLLER, controller)
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -151,6 +211,9 @@ class GameActivity : ComponentActivity() {
 
     companion object {
         private const val EXTRA_GAME = "game"
+        private const val EXTRA_CONTROLLER = "controller"
+        private const val EXTRA_FROM_CAR = "from_car"
+        private const val STATE_CONTROLLER = "controller"
 
         fun open(context: Context, id: String) {
             context.startActivity(
@@ -159,11 +222,37 @@ class GameActivity : ComponentActivity() {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK.takeIf { context !is android.app.Activity } ?: 0),
             )
         }
+
+        /** The phone as the controller of game [id] on the car's screen, from the phone. */
+        fun openControllerHere(context: Context, id: String) {
+            context.startActivity(
+                Intent(context, GameActivity::class.java)
+                    .putExtra(EXTRA_GAME, id)
+                    .putExtra(EXTRA_CONTROLLER, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK.takeIf { context !is android.app.Activity } ?: 0),
+            )
+        }
+
+        /**
+         * The phone as the controller of game [id], asked on the car's screen ("Control on phone"):
+         * opened on the phone's own screen, over the lock screen.
+         */
+        fun openController(context: Context, id: String) {
+            val intent = Intent(context, GameActivity::class.java)
+                .putExtra(EXTRA_GAME, id)
+                .putExtra(EXTRA_CONTROLLER, true)
+                .putExtra(EXTRA_FROM_CAR, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            val options = ActivityOptions.makeBasic().setLaunchDisplayId(Display.DEFAULT_DISPLAY)
+            runCatching { context.applicationContext.startActivity(intent, options.toBundle()) }
+                .onFailure { MyCarLog.w("games: could not open the controller on the phone: ${it.message}") }
+        }
     }
 }
 
 @Composable
-private fun PhoneGame(running: RunningGame, onClose: () -> Unit) {
+private fun PhoneGame(running: RunningGame, onClose: () -> Unit, onController: () -> Unit) {
     // Opened with a tap: it plays (from where it was left).
     LaunchedEffect(running) { running.resume() }
     var restartAt by remember { mutableLongStateOf(0L) }
@@ -187,15 +276,8 @@ private fun PhoneGame(running: RunningGame, onClose: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            if (GamesAsks.carUp) {
-                Text(
-                    stringResource(R.string.games_also_on_car),
-                    color = Color.White.copy(alpha = 0.6f),
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.padding(end = 8.dp),
-                )
-            }
             if (running.problem == null) {
+                PhoneSoundKey(running)
                 val paused = hold != RunningGame.Hold.NONE
                 IconButton(onClick = { running.toggle() }) {
                     Icon(
@@ -219,6 +301,23 @@ private fun PhoneGame(running: RunningGame, onClose: () -> Unit) {
                         tint = if (restartAt != 0L) MaterialTheme.colorScheme.error else Color.White,
                     )
                 }
+            }
+        }
+        // On the car's screen too: the phone can be its controller instead, keys alone and big.
+        if (running.onCar && running.problem == null) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.games_also_on_car),
+                    color = Color.White.copy(alpha = 0.7f),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                ControllerPill(stringResource(R.string.games_phone_keys), onController)
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -345,7 +444,7 @@ private fun CatalogScreen(onBack: () -> Unit) {
                         }
                     },
                     onPlay = { GameActivity.open(context, game.id) },
-                    onCar = { if (GamesAsks.ask(game.id)) GameActivity.open(context, game.id) },
+                    onCar = { if (GamesAsks.ask(game.id)) GameActivity.openControllerHere(context, game.id) },
                 )
             }
             item { Spacer(Modifier.height(24.dp)) }

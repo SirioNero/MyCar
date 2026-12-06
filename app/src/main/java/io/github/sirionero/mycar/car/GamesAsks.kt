@@ -33,12 +33,32 @@ internal object GamesAsks {
         flow.compareAndSet(id, null)
     }
 
+    private val catalogFlow = MutableStateFlow(false)
+
+    /** Games' free games asked for from the Home screen, until Games shows them. */
+    val catalog: StateFlow<Boolean> = catalogFlow.asStateFlow()
+
+    /** From the Home screen's games: Games full screen on [id]. */
+    fun show(id: String) {
+        MyCarLog.i("games: $id full screen")
+        flow.value = id
+    }
+
+    /** From the Home screen's games: Games full screen on its free games. */
+    fun showCatalog() {
+        catalogFlow.value = true
+    }
+
+    fun catalogTaken() {
+        catalogFlow.value = false
+    }
+
     /** On a car's screen, for as long as it's up: turns it to Games for a game the phone sends. */
     suspend fun watch(navigator: CarNavigator) {
         screens++
         try {
-            flow.collect { id ->
-                if (id == null) return@collect
+            kotlinx.coroutines.flow.merge<Any?>(flow, catalogFlow).collect { asked ->
+                if (asked == null || asked == false) return@collect
                 val at = navigator.trail.indexOfLast { it.screen == GAMES }
                 if (at >= 0) navigator.jumpTo(at) else navigator.open(GAMES.id)
             }
