@@ -1,27 +1,25 @@
-myCar 0.7.8-alpha: Games. Game Boy, Game Boy Color and Game Boy Advance games on the car's screen or on the phone, a library of free games to download with one tap, your own files, and the phone as the controller.
+myCar 0.7.9-alpha: games without opening Games. A game can sit on a page beside the map or right beside the map, music that's playing keeps playing, and "Control on phone" turns the phone into the game's controller with one tap.
 
-## Games
-- A new app in the car's app grid and on the phone in Settings > Games. The games run inside myCar with the [mGBA](https://mgba.io) emulator (MPL-2.0), built from source into the app: Game Boy, Game Boy Color and Game Boy Advance.
-- In the car: keys on the screen beside the picture (or over it, where there's no room), the car's own keys, and the rotary knob (OK is A). On the phone: keys on the screen, upright or sideways, with a short buzz for each key, or a gamepad.
-- Each game picks up where you left it: myCar keeps its saves and the point where you stopped, when you pause, every minute, and when you close it. "Start over" on the phone clears them.
-- Games take the car's speakers like Cinema does, and pause for a call or when the car takes its speakers back. They never start again by themselves: a tap does.
-- Games also opens by voice, in every language of myCar.
+## Games on the pages beside the map
+- "Games" is a new choice for a part of a page beside the map (in the car: the pencil by the page's dots, then a tap on a part; on the phone: Settings > Car screen > Pages beside the map). The game you played last plays right there, without opening Games; the arrow by its name picks another, or gets a free one.
+- A bar over the game has its sound, "Control on phone", full screen and, where there's room, Pause. Where the part is big enough, the keys sit beside the picture, clear of the page's dots; in a small part the picture shows alone and the phone plays it.
+- A game plays only on the page in view: turning the page pauses it, and it picks up where it was.
 
-## A library of free games
-- "Free games" lists 88 games (72 for Game Boy and Game Boy Color, 16 for Game Boy Advance) from [Homebrew Hub](https://hh.gbdev.io) by gbdev: games their authors share under a free licence, or let Homebrew Hub share. A tap downloads one and starts it. Each download is checked against the size and SHA-256 written in myCar's list, from a fixed commit.
-- No game is inside the app, and myCar downloads nothing until you ask. There is no way to look for commercial games.
-- "Add games from the phone" adds your own .gb, .gbc and .gba files, or a .zip with one inside (up to 32 MB).
+## Games beside the map (a choice, not the default)
+- "Beside the map" can now be Games, so the map, the game and the music share the screen: the music goes on in the small player over the map. The music player stays the default.
+- "Beside the map" can also be "Nothing, the map alone": the map by itself, with the music, when it plays, in the small player over the map.
 
-## Playing on the car from the phone
-- On the phone, "Play on the car's screen" opens the game on both screens, and the phone becomes the controller: a passenger can play while the picture is on the car's screen.
+## Music keeps playing
+- A game no longer stops music that's playing (the car's music app, or any player on the phone): the game keeps quiet over it, says so for a moment, and its sound key turns its own sound on when you want it, over the music too.
+- A call still pauses the game. It never starts again by itself: a tap does.
 
-## Games only when parked
-- On by default, as for Cinema: while the car moves, the game on the car's screen waits under a cover, and a passenger can keep playing on the phone. It can be turned off only on the phone, after a warning: playing while driving is dangerous and against the law in many countries.
+## Control on phone
+- Next to every game in the car, full screen, on a page or beside the map, a "Control on phone" key opens the phone as the game's controller: its keys alone, big, with a short buzz, over the lock screen too. The car then shows the picture alone, bigger, with "Keys here too" to bring the car's keys back.
+- On the phone, while a game is on the car's screen, Home has a card with "Control on phone", and the game full screen has it too. "Play here" turns the phone back into a whole screen of the game.
+
+## Connection
+- A car whose wireless adapter ends the drive but keeps its Bluetooth channel open (a Honda CR-V's did so when the reversing camera showed, #40) no longer stays disconnected until Connect: with "Connect wirelessly by itself" on, myCar closes that silent channel after 20 s and listens for the car again by itself, as Connect would.
 
 ## Checked
-- Built and unit-tested in CI. mGBA's core is tested on Linux in CI with small test games that myCar makes itself (picture, sound, keys, saved state and the cartridge's memory), and the car preview in CI shows the library, the free games, a game downloaded and played on the car's screen at 1920x720 and 800x480, a Game Boy Advance game, the cover while the car moves, and the phone as the controller.
-- Not tried with a real car, nor with a real gamepad.
-- Nothing else changes from 0.7.7.
-
-## Credits
-- mGBA by Jeffrey Pfau and contributors (MPL-2.0), with blip_buf (LGPL-2.1) and inih (BSD-3-Clause); the free games' list from Homebrew Hub by gbdev, each game under its own licence. Their notices are in Settings > About > Games credits and in NOTICE.md.
+- Built and unit-tested in CI (the layout of the keys in a part of a page, and the rule for the Bluetooth channel after a drive). The car preview in CI shows a game in half a page at 1920x720 and 800x480, Games beside the map with music playing on (the game quiet, the music in the small player), and "Control on phone" from the car with the controller on the phone and the picture alone on the car.
+- Not tried with a real car. The fix for #40 isn't tried with the Honda CR-V.

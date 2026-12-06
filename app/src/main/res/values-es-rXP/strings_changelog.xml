@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Juegos en las cubiertas junto a la carta: elige Juegos para una parte de una cubierta, o en «Junto a la carta» (allí la música sigue en su puesto). El último juego al que jugaste zarpa ahí mismo, sin abrir Juegos, y su flecha aborda otro.</item>
+        <item>La música que está sonando mantiene el rumbo cuando empieza un juego: el juego se muerde la lengua sobre ella hasta que activas su sonido con el botón de su barra.</item>
+        <item>«Controles en el teléfono», junto a cada juego a bordo, iza el teléfono como mando del juego (también sobre la pantalla de bloqueo), y la pantalla del barco muestra solo la imagen. En el teléfono, «Jugar aquí» vuelve a traer todo el juego.</item>
+        <item>«Junto a la carta» ahora también puede ser «Nada, solo el mapa». Y un barco cuyo adaptador inalámbrico cierra el viaje pero deja abierto el Bluetooth (por ejemplo mientras se ve la cámara de marcha atrás) ya no queda a la deriva: con «Abordar sin cable automáticamente» activado, myCar vuelve a escucharlo tras 20 s.</item>
+    </string-array>
     <string-array name="changelog_54">
         <item>Nueva bodega a bordo: Juegos. Juegos de Game Boy, Game Boy Color y Game Boy Advance en la pantalla del barco o en el teléfono, con botones en la pantalla, los botones y el mando giratorio del barco, o un mando de juegos. Navegan dentro de myCar con el emulador mGBA, y cada juego sigue donde echaste el ancla.</item>
         <item>Juegos gratis para el abordaje con un toque (Juegos gratis, a bordo o en el teléfono, en Juegos), o tus propios archivos .gb, .gbc y .gba con «Añadir juegos del teléfono». No sube nada a bordo hasta que lo pides.</item>

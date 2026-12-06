@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Juegos en las páginas junto al mapa: elige Juegos para una parte de una página, o en «Junto al mapa» (allí la música sigue siendo la opción predeterminada). El último juego al que jugaste se juega ahí mismo, sin abrir Juegos, y su flecha elige otro.</item>
+        <item>La música que está sonando sigue cuando empieza un juego: el juego queda en silencio sobre ella hasta que activas su sonido con el botón de su barra.</item>
+        <item>«Controles en el teléfono», junto a cada juego en el coche, abre el teléfono como mando del juego (también sobre la pantalla de bloqueo), y el coche muestra solo la imagen. En el teléfono, «Jugar aquí» vuelve a traer todo el juego.</item>
+        <item>«Junto al mapa» ahora también puede ser «Nada, solo el mapa». Y un coche cuyo adaptador inalámbrico cierra el viaje pero deja abierto el Bluetooth (por ejemplo mientras se ve la cámara de marcha atrás) ya no se queda desconectado: con «Conectar sin cable automáticamente» activado, myCar vuelve a escucharlo tras 20 s.</item>
+    </string-array>
     <!-- 0.7.8-alpha -->
     <string-array name="changelog_54">
         <item>Nueva app: Juegos. Juegos de Game Boy, Game Boy Color y Game Boy Advance en la pantalla del coche o en el teléfono, con botones en la pantalla, los botones y el mando giratorio del coche, o un mando de juegos. Funcionan dentro de myCar con el emulador mGBA, y cada juego sigue donde lo dejaste.</item>

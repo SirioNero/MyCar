@@ -5,6 +5,13 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Games on the pages beside the map: choose Games for a part of a page, or in \"Beside the map\" (there the music stays the default). The game you played last plays right there without opening Games, and its arrow picks another.</item>
+        <item>Music that\'s playing goes on when a game starts: the game keeps quiet over it until you turn its sound on with the key in its bar.</item>
+        <item>\"Control on phone\", next to every game in the car, opens the phone as the game\'s controller (over the lock screen too), and the car shows the picture alone. On the phone, \"Play here\" brings the whole game back to it.</item>
+        <item>\"Beside the map\" can now be \"Nothing, the map alone\". And a car whose wireless adapter ends the drive but keeps its Bluetooth open (for instance while the reversing camera shows) no longer stays disconnected: with \"Connect wirelessly by itself\" on, myCar listens for it again after 20 s.</item>
+    </string-array>
     <!-- 0.7.8-alpha -->
     <string-array name="changelog_54">
         <item>New app: Games. Game Boy, Game Boy Color and Game Boy Advance games on the car\'s screen or on the phone, with keys on the screen, the car\'s keys and rotary knob, or a gamepad. They run in myCar with the mGBA emulator, and each game picks up where you left it.</item>
