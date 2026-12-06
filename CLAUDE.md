@@ -1931,6 +1931,16 @@ Tutti i token in un solo posto, `car/design/`:
   risponde resta; una lenta che risponde senza dopo i 10 s torna senza) + `DiscoveryRequestTest`. Col cavo l'aiuto di
   45 s dice già di staccarlo e riattaccarlo; senza fili l'avvio ricomincia da solo dopo 30 s. Le auto che rispondono
   subito non cambiano. Non provato con la Telluride (manca la riga della versione nel pezzo di log).
+- **Canale Bluetooth aperto dopo il viaggio** (dopo la 0.7.8, branch `fix/channel-after-drive`; issue #40: Honda CR-V
+  2025 con un adattatore senza fili, che con la telecamera della retromarcia chiude il viaggio e spegne il suo Wi-Fi ma
+  tiene aperto il canale Bluetooth, zitto per minuti; nel log, dopo la fine, nessuna riga "Bluetooth: the drive is
+  over - listening…"). `sessionEnded` con il canale aperto aspetta che l'auto riparta su di lui (ZLink); ora, 20 s
+  dopo un viaggio mostrato (`ChannelAfterDrive.WAIT_MS`, regola pura + `ChannelAfterDriveTest`), se l'auto non ha
+  rimandato i dati del Wi-Fi (`releaseWithChannel` ancora vero) e non ci sono tentativi TCP in corso (`triesUnderWay`,
+  contati attorno a `connectTcp`; con tentativi in corso si riguarda dopo altri 20 s), myCar chiude il canale e dalla
+  sua fine parte l'ascolto dopo il viaggio (`listenAgain`), come fa Connetti. Solo se l'ascolto seguirebbe
+  (`WirelessAuto.mayConnect`, myCar accesa): se no il canale resta come prima. Wake lock di 25 s per il controllo.
+  Non provato in auto.
 - **Svolte sul quadro strumenti** (0.7.6, branch `fix/cluster-images`; issue #23: una MG ZS 2024 ibrida, unità
   SAIC "ZS32 Color Radio" con adattatore senza fili, chiudeva la sessione mezzo secondo dopo la prima svolta, a
   ogni destinazione in Vela o Organic Maps). Il NavigationStatusService (campo 8 del Service) si legge in
