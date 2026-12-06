@@ -38,9 +38,12 @@ data class PadLayout(
     val r: PadBox?,
     /** The keys are over the picture, drawn see-through. */
     val overlay: Boolean,
+    /** False for the picture alone, while another screen holds the keys (the phone as controller). */
+    val hasKeys: Boolean = true,
 ) {
     /** The keys a finger at [x], [y] presses: a little more than each key's own outline counts. */
     fun keysAt(x: Float, y: Float): Int {
+        if (!hasKeys) return 0
         var keys = 0
         keys = keys or dpadKeys(x, y)
         if (inCircle(a, x, y, ROUND_GRACE)) keys = keys or GameKeys.A
@@ -97,11 +100,48 @@ object PadLayouts {
 
     /**
      * The layout for a screen [width] by [height] pixels with [dp] pixels to a dp, for a picture of
-     * [pictureW] by [pictureH] (160x144 or 240x160).
+     * [pictureW] by [pictureH] (160x144 or 240x160). Without [keys], the picture alone, as big as fits.
      */
-    fun layout(width: Float, height: Float, dp: Float, pictureW: Int, pictureH: Int, advance: Boolean): PadLayout =
-        if (height > width * 1.1f) upright(width, height, dp, pictureW, pictureH, advance)
-        else wide(width, height, dp, pictureW, pictureH, advance)
+    fun layout(width: Float, height: Float, dp: Float, pictureW: Int, pictureH: Int, advance: Boolean, keys: Boolean = true): PadLayout =
+        when {
+            !keys -> pictureOnly(width, height, pictureW, pictureH)
+            height > width * 1.1f -> upright(width, height, dp, pictureW, pictureH, advance)
+            else -> wide(width, height, dp, pictureW, pictureH, advance)
+        }
+
+    private fun pictureOnly(width: Float, height: Float, pw: Int, ph: Int): PadLayout {
+        val picture = fit(0f, 0f, width, height, pw, ph)
+        val none = PadBox(0f, 0f, 0f, 0f)
+        return PadLayout(picture, none, none, none, none, none, null, null, overlay = false, hasKeys = false)
+    }
+
+    /**
+     * The phone as a controller for the game on the car's screen: no picture, only the keys, big,
+     * the arrows under the left thumb and A and B under the right one, either way the phone is held.
+     */
+    fun controller(width: Float, height: Float, dp: Float, advance: Boolean): PadLayout {
+        val edge = EDGE_DP * dp
+        val pillW = PILL_W_DP * dp * CONTROLLER_PILLS
+        val pillH = PILL_H_DP * dp * CONTROLLER_PILLS
+        val lrRoom = if (advance) pillH + edge * 2 else 0f
+        val bottomY = height - pillH / 2 - edge * 2
+        val keysTop = lrRoom + edge
+        val keysBottom = bottomY - pillH / 2 - edge
+        val middle = (keysTop + keysBottom) / 2
+        val tall = keysBottom - keysTop
+        val dpadSize = min(width * 0.4f, tall * 0.95f).coerceAtLeast(MIN_DPAD_DP * dp)
+        val round = min(width * 0.1f, tall * 0.24f).coerceAtLeast(MIN_ROUND_DP * dp)
+        val rightX = width * 0.75f
+        val dpad = PadBox.around(width * 0.25f, middle, dpadSize, dpadSize)
+        val a = PadBox.around(rightX + round * 1.2f, middle - round * 0.6f, round * 2, round * 2)
+        val b = PadBox.around(rightX - round * 1.2f, middle + round * 0.6f, round * 2, round * 2)
+        val select = PadBox.around(width / 2 - pillW * 0.62f, bottomY, pillW, pillH)
+        val start = PadBox.around(width / 2 + pillW * 0.62f, bottomY, pillW, pillH)
+        val lrY = edge + pillH / 2
+        val l = if (advance) PadBox(edge, lrY - pillH / 2, edge + pillW * 1.6f, lrY + pillH / 2) else null
+        val r = if (advance) PadBox(width - edge - pillW * 1.6f, lrY - pillH / 2, width - edge, lrY + pillH / 2) else null
+        return PadLayout(PadBox(0f, 0f, 0f, 0f), dpad, a, b, select, start, l, r, overlay = false)
+    }
 
     private fun wide(width: Float, height: Float, dp: Float, pw: Int, ph: Int, advance: Boolean): PadLayout {
         val side = SIDE_DP * dp
@@ -193,4 +233,5 @@ object PadLayouts {
     private const val PILL_H_DP = 30f
     private const val EDGE_DP = 8f
     private const val WHOLE_PIXELS = 0.86f
+    private const val CONTROLLER_PILLS = 1.3f
 }

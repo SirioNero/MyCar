@@ -15,6 +15,11 @@ class PadLayoutTest {
         Triple(1080f, 2200f, 2.75f), // phone upright
         Triple(2200f, 1000f, 2.75f), // phone sideways
         Triple(720f, 1280f, 2f), // small phone upright
+        // Games in a part of a page or beside the map (GamesWidget): a half page and the column beside
+        // the map on a 1920x720 car, half a page on an 800x480 one. Smaller parts show the picture alone.
+        Triple(545f, 420f, 1f),
+        Triple(360f, 640f, 1f),
+        Triple(330f, 390f, 1f),
     )
 
     private fun each(block: (PadLayout, Float, Float, Float, Boolean) -> Unit) {
@@ -101,5 +106,50 @@ class PadLayoutTest {
         val box = PadLayouts.fit(0f, 0f, 1000f, 436f, 160, 144)
         assertEquals(432f, box.height, 0.01f)
         assertEquals(480f, box.width, 0.01f)
+    }
+
+    @Test
+    fun pictureAloneFillsTheScreenWithNoKeys() {
+        for ((w, h, dp) in screens) {
+            val l = PadLayouts.layout(w, h, dp, 160, 144, advance = false, keys = false)
+            assertFalse(l.hasKeys)
+            assertEquals(0, l.keysAt(l.picture.centerX, l.picture.centerY))
+            assertEquals(0, l.keysAt(w / 2, h - 2f))
+            // As big as fits: one way the picture meets the edges (but for whole pixels).
+            val meets = l.picture.width >= w * 0.86f - 1f || l.picture.height >= h * 0.86f - 1f
+            assertTrue("picture alone on ${w}x$h is ${l.picture}", meets)
+            assertTrue(l.picture.left >= 0f && l.picture.right <= w && l.picture.top >= 0f && l.picture.bottom <= h)
+            // Bigger than with the keys round it.
+            val withKeys = PadLayouts.layout(w, h, dp, 160, 144, advance = false)
+            assertTrue(l.picture.width >= withKeys.picture.width - 0.5f)
+        }
+    }
+
+    /** Phones both ways, as the controller of a game on the car's screen. */
+    private val phones = listOf(Triple(2200f, 1000f, 2.75f), Triple(1080f, 2200f, 2.75f), Triple(1280f, 720f, 2f), Triple(720f, 1280f, 2f))
+
+    @Test
+    fun controllerKeysAreBigApartAndOnScreen() {
+        for ((w, h, dp) in phones) {
+            for (advance in listOf(false, true)) {
+                val l = PadLayouts.controller(w, h, dp, advance)
+                assertEquals(0f, l.picture.width, 0f)
+                val all = keys(l)
+                for (k in all) assertTrue("$k on ${w}x$h", k.left >= 0f && k.top >= 0f && k.right <= w && k.bottom <= h)
+                for (i in all.indices) for (j in i + 1 until all.size) {
+                    assertFalse("${all[i]} over ${all[j]} on ${w}x$h", all[i].overlaps(all[j]))
+                }
+                // Arrows on the left half, A and B on the right one.
+                assertTrue(l.dpad.right <= w / 2)
+                assertTrue(l.a.left >= w / 2 && l.b.left >= w / 2)
+                assertTrue("d-pad on ${w}x$h", l.dpad.width >= 104f * dp)
+                assertTrue("A on ${w}x$h", l.a.width >= 52f * dp)
+                assertEquals(GameKeys.A, l.keysAt(l.a.centerX, l.a.centerY))
+                assertEquals(GameKeys.B, l.keysAt(l.b.centerX, l.b.centerY))
+                assertEquals(GameKeys.START, l.keysAt(l.start.centerX, l.start.centerY))
+                assertEquals(GameKeys.RIGHT, l.keysAt(l.dpad.centerX + l.dpad.width * 0.35f, l.dpad.centerY))
+                if (advance) assertEquals(GameKeys.L, l.keysAt(l.l!!.centerX, l.l!!.centerY))
+            }
+        }
     }
 }
