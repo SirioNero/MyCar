@@ -832,6 +832,11 @@ esac
 # - jolly-phone: on the phone, Settings > Car screen: the section, the kinds, a ready-made command picked
 #   and saved, a place written with the phone's keyboard and saved, the contacts (after jolly-contacts)
 #   and a number chosen.
+# - jolly-look / jolly-look-800x480: the key in the driver's colour and picture (pink, the skull), its
+#   flourish when tapped (in slow motion, eight times slower: squash, picture turning, ring and sparks), the
+#   chooser it opens (nothing chosen yet), scrolled down to its colours and pictures, pink and the skull ringed.
+# - jolly-look-phone: on the phone, Settings > Car screen > Colour and icon: the window with the key at the
+#   top, then the pink swatch and the rocket tapped (the key plays its flourish), and the row after Done.
 JOLLY_KEY="72,444"         # at 1920x720
 JOLLY_KEY_800="48,296"
 JOLLY_TILE_CALL="314,222"  # the kinds, one row at 1920x720
@@ -845,7 +850,8 @@ case " ${ONLY:-} " in *" jolly "*)
     ONLY="$ONLY jolly-800x480 jolly-1920x720 jolly-choose jolly-say-it jolly-light jolly-large-800x480 jolly-xl-800x480"
     ONLY="$ONLY jolly-ai jolly-navigate jolly-apps jolly-contacts jolly-home jolly-unlock jolly-lock jolly-lock-stuck"
     ONLY="$ONLY jolly-it-800x480 jolly-de jolly-en-XP"
-    ONLY="$ONLY jolly-settings jolly-phone jolly-ru-800x480 jolly-el-800x480 jolly-pt-XP-800x480" ;;
+    ONLY="$ONLY jolly-settings jolly-phone jolly-ru-800x480 jolly-el-800x480 jolly-pt-XP-800x480"
+    ONLY="$ONLY jolly-look jolly-look-800x480 jolly-look-phone" ;;
 esac
 EXTRA="--es jolly say" shoot jolly-800x480 800 480 160 "$WAIT;$JOLLY_KEY_800;$WAIT;$WAIT;$JOLLY_KEY_800,long;$WAIT"
 shoot jolly-1920x720 1920 720 240 "$WAIT;$JOLLY_KEY;$WAIT;$JOLLY_KEY;$WAIT"
@@ -870,6 +876,16 @@ jolly_lang jolly-ru-800x480 ru 800 480 160 "$JOLLY_KEY_800"
 jolly_lang jolly-el-800x480 el 800 480 160 "$JOLLY_KEY_800"
 jolly_lang jolly-pt-XP-800x480 pt-XP 800 480 160 "$JOLLY_KEY_800"
 shoot jolly-apps 1920 720 240 "$WAIT;$JOLLY_KEY;$JOLLY_TILE_APP;$WAIT"
+# The emulator runs with animations off (the runner's default): on for these shots, eight times slower,
+# so the flourish's 650 ms spread over the snaps (each takes a while to write), then off again.
+JOLLY_FLOURISH="wait:200;snap:2-flourish-a;wait:300;snap:3-flourish-b;wait:300;snap:4-flourish-c;wait:300;snap:5-flourish-d;wait:4000;snap:6-chooser"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
+EXTRA="--es jollyColor pink --es jollyIcon skull --es script 'wait:6000;snap:1-key;tap:72,444;$JOLLY_FLOURISH;fling:1000,620,1000,120,300;wait:3000;snap:7-look'" \
+    shoot jolly-look 1920 720 240 "" "sleep 30"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
+EXTRA="--es jollyColor pink --es jollyIcon skull --es script 'wait:6000;snap:1-key;tap:48,296;$JOLLY_FLOURISH;fling:450,420,450,60,300;wait:3000;snap:7-look'" \
+    shoot jolly-look-800x480 800 480 160 "" "sleep 30"
+adb shell settings put global animator_duration_scale 0
 case " ${ONLY:-jolly-contacts} " in *" jolly-contacts "*)
     if adb root >/dev/null 2>&1; then
         sleep 3; adb wait-for-device
@@ -1402,6 +1418,43 @@ phone_jolly() {
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "jolly-phone: no crash"
 }
 phone_jolly
+
+# The Jolly key's look on the phone (ui/JollyLookDialog.kt): the swatches and pictures are radio buttons
+# without text, tapped by their place in the list (pink the 10th, the rocket the 5th picture: the 17th).
+tap_nth_radio() {
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    local b
+    b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -F 'class="android.widget.RadioButton"' | sed -n "${1}p" |
+        sed -nE 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/p')
+    if [ -z "$b" ]; then echo "jolly-look-phone: no radio button $1 on screen"; return 1; fi
+    set -- $b
+    adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+phone_jolly_look() {
+    case " ${ONLY:-jolly-look-phone} " in *" jolly-look-phone "*) ;; *) return ;; esac
+    local d=previews/jolly-look-phone
+    mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "Car screen"; sleep 3
+    scroll_to "Colour and icon"; sleep 1; adb exec-out screencap -p > $d/01-row.png
+    # Animations on (the runner has them off), so the window's key plays its flourish.
+    adb shell settings put global animator_duration_scale 1
+    tap_text "Colour and icon"; sleep 0.25; adb exec-out screencap -p > $d/02-opening.png
+    sleep 1.5; adb exec-out screencap -p > $d/03-window.png
+    tap_nth_radio 10; sleep 0.2; adb exec-out screencap -p > $d/04-pink-flourish.png
+    sleep 1; adb exec-out screencap -p > $d/05-pink.png
+    tap_nth_radio 17; sleep 1.2; adb exec-out screencap -p > $d/06-rocket.png
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/07-row-after.png
+    adb shell settings put global animator_duration_scale 0
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- the Jolly key's look on the phone ---"
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "jolly-look-phone: no crash"
+}
+phone_jolly_look
 
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.

@@ -169,6 +169,9 @@ private fun Kinds(current: JollyAction?, onKind: (JollyKind) -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = scheme.onSurfaceVariant,
         )
+        // How the key looks, under what it does: the dock shows each choice at once.
+        Text(stringResource(R.string.jolly_look), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = MyCarSpace.S))
+        JollyLookChoices(item = MyCarSize.TouchTarget, gap = MyCarSpace.M)
     }
 }
 

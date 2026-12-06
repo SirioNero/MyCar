@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Kommando</string>
     <string name="settings_jolly_phrase_note">Schreib es so, wie du es dem Papagei von myCar sagen würdest, in der Sprache von myCar: „spiel Radio Deejay auf Spotify“, „öffne das Tor“. An Bord zeigt die Flagge es an, und der Papagei antwortet.</string>
+    <string name="jolly_look">Farben und Wappen</string>
+    <string name="settings_jolly_look_detail">So weht der %1$s am Mast</string>
 </resources>

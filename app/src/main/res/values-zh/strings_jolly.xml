@@ -139,4 +139,8 @@
     <string name="settings_jolly_phrase_note">按你对 myCar 助手说话的方式来写，用 myCar 的语言：“用Spotify播放Radio Deejay”、“打开大门”。在车上，按钮会显示这条指令，并由助手回答。</string>
     <!-- Home Assistant didn't give its list. %1$s: why, in its own words -->
     <string name="settings_jolly_home_failed">Home Assistant 没有回应：%1$s</string>
+    <string name="jolly_look">颜色和图标</string>
+    <string name="jolly_look_color">颜色</string>
+    <string name="jolly_look_icon">图标</string>
+    <string name="settings_jolly_look_detail">%1$s 按钮在车机停靠栏中的样子</string>
 </resources>

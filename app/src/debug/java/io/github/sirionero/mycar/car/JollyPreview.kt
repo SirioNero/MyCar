@@ -17,11 +17,14 @@ import io.github.sirionero.mycar.car.design.MyCarCarTheme
  * that kind - call, ai, home, unlock, navigate, say, app - or to nothing (none, or no extra), so its
  * first tap opens the chooser. `--es jollySay <phrase>` (with `--es jollyLang <code>`, English by
  * default) is the command "say" runs; `--es jollyHome lock.jolly_door` the thing "home" or "unlock"
- * acts on, named after its id; `--ez jollyKey false` takes the key off the dock. Set every run.
+ * acts on, named after its id; `--ez jollyKey false` takes the key off the dock; `--es jollyColor
+ * pink --es jollyIcon skull` its look (JollyLook ids; violet with the sparkles without). Set every run.
  */
 internal object JollyPreview {
-    fun set(kind: String?, phrase: String?, lang: String?, shown: Boolean, entity: String? = null) {
+    fun set(kind: String?, phrase: String?, lang: String?, shown: Boolean, entity: String? = null, color: String? = null, icon: String? = null) {
         JollySetting.setShown(shown)
+        JollySetting.setColor(JollyLooks.color(color))
+        JollySetting.setGlyph(JollyLooks.glyph(icon))
         // "lock.jolly_door" is called "Jolly door".
         val named = entity?.substringAfter('.')?.replace('_', ' ')?.replaceFirstChar { it.uppercase() }
         JollySetting.set(

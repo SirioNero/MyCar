@@ -80,6 +80,7 @@ fun GlassTile(
     size: Dp,
     modifier: Modifier = Modifier,
     glyphSize: Dp = size * 0.56f,
+    glyphModifier: Modifier = Modifier,
 ) {
     Box(
         modifier
@@ -91,8 +92,8 @@ fun GlassTile(
     ) {
         val painter = painterResource(glyph)
         // A faint shadow a hair below the glyph lifts it off the glass.
-        Icon(painter, contentDescription = null, modifier = Modifier.size(glyphSize).offset(y = 1.dp), tint = Color.Black.copy(alpha = 0.22f))
-        Icon(painter, contentDescription = null, modifier = Modifier.size(glyphSize), tint = Color.White)
+        Icon(painter, contentDescription = null, modifier = Modifier.size(glyphSize).offset(y = 1.dp).then(glyphModifier), tint = Color.Black.copy(alpha = 0.22f))
+        Icon(painter, contentDescription = null, modifier = Modifier.size(glyphSize).then(glyphModifier), tint = Color.White)
     }
 }
 

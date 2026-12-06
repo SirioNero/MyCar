@@ -140,4 +140,8 @@
     <string name="settings_jolly_phrase_note">Écrivez-la comme vous la diriez à l’assistant de myCar, dans la langue de myCar : « mets Radio Deejay sur Spotify », « ouvre le portail ». Dans la voiture, le bouton l’affiche et l’assistant répond.</string>
     <!-- Home Assistant didn't give its list. %1$s: why, in its own words -->
     <string name="settings_jolly_home_failed">Home Assistant n’a pas répondu : %1$s</string>
+    <string name="jolly_look">Couleur et icône</string>
+    <string name="jolly_look_color">Couleur</string>
+    <string name="jolly_look_icon">Icône</string>
+    <string name="settings_jolly_look_detail">L\'aspect du bouton %1$s dans le dock de la voiture</string>
 </resources>
