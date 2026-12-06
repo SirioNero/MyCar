@@ -426,7 +426,7 @@ BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gamePhone true" shoot games-phone 
 # games-widget: Games in the half of the page left of the map (--es pageParts games,...): the test game's
 # picture and Play, played with a tap in the half's middle, then "Control on phone" in its bar - the car
 # shows the picture alone, and the phone its keys (phone-controller.png).
-# games-widget-800x480: the same half on a small screen, the picture alone (no room for keys).
+# games-widget-800x480: the same half on a small screen, the keys under the picture.
 # games-side: Games beside the map (--es sidePane mycar:games, a choice, never the default) with the
 # made-up song: the music goes on in the mini player over the map and the game keeps quiet (the log).
 # games-controller: the test game full screen, then "Control on phone": the picture alone on the car,
@@ -436,7 +436,9 @@ GW_TOUR="wait:6000;tap:$DOCK_MAP;wait:2500;tap:966,675;wait:3500;snap:1-widget;t
 GW_TOUR="$GW_TOUR;tapText:Control on phone;wait:5000;snap:3-keys-on-phone;wait:2000;snap:4-later"
 BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE --es script '$GW_TOUR'" shoot games-widget 1920 720 240 "" \
     "sleep 26; adb exec-out screencap -p > previews/games-widget/phone-controller.png"
-BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE" shoot games-widget-800x480 800 480 160 "48,116;404,450;$WAIT;274,250;$WAIT;$WAIT"
+# With the script's waits: the plain taps came before the page's dots were awake, and the shot stayed on the map.
+GW_SMALL="wait:6000;tap:48,116;wait:2500;tap:404,450;wait:3500;snap:1-widget;tap:274,250;wait:3500;snap:2-playing;wait:3000;snap:3-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE --es script '$GW_SMALL'" shoot games-widget-800x480 800 480 160 "" "sleep 22"
 GS_TOUR="wait:10000;snap:1-side;tap:1640,420;wait:3500;snap:2-playing;wait:3000;snap:3-later"
 BEFORE="put_rom test.gb" EXTRA="$GAME_GB --es sidePane mycar:games --ez demoSong true --es script '$GS_TOUR'" shoot games-side 1920 720 240 "" "sleep 24"
 GC_TOUR="wait:9000;snap:1-open;tapText:Control on phone;wait:5000;snap:2-picture-alone;wait:4000;snap:3-later"
