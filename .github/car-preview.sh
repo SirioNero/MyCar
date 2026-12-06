@@ -1456,6 +1456,44 @@ phone_jolly_look() {
 }
 phone_jolly_look
 
+# myCar's icon in the launcher (ui/AppIconSettings.kt), Settings > General > App icon: the window, Roger
+# picked (the launcher entry that answers and myCar's process before and after go in the log: the
+# screen stays, nothing is killed), the row after Done, the phone's app list, then Classic again.
+phone_app_icon() {
+    case " ${ONLY:-app-icon} " in *" app-icon "*) ;; *) return ;; esac
+    local d=previews/app-icon
+    mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "General"; sleep 3
+    scroll_to "App icon"; sleep 1; adb exec-out screencap -p > $d/01-row.png
+    echo "app-icon: launcher entry before: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
+    tap_text "Classic"; sleep 1.5; adb exec-out screencap -p > $d/02-window.png
+    local before after
+    before=$(adb shell pidof "$PKG" | tr -d '\r')
+    tap_text "Roger"; sleep 2; adb exec-out screencap -p > $d/03-roger.png
+    after=$(adb shell pidof "$PKG" | tr -d '\r')
+    echo "app-icon: launcher entry with Roger: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
+    echo "app-icon: myCar's process before $before, after $after"
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/04-row-roger.png
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    adb shell input swipe 160 600 160 150 300; sleep 3; adb exec-out screencap -p > $d/05-launcher.png
+    adb shell input keyevent KEYCODE_HOME; sleep 1
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "General"; sleep 3
+    scroll_to "App icon"; sleep 1
+    tap_text "Roger"; sleep 1.5; tap_text "Classic"; sleep 2; adb exec-out screencap -p > $d/06-classic-again.png
+    tap_text "Done"; sleep 1
+    echo "app-icon: launcher entry back to Classic: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "app-icon: no crash"
+}
+phone_app_icon
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
