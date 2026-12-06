@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Orden de a bordo</string>
     <string name="settings_jolly_phrase_note">Escríbela como se la dirías al loro de myCar, en la lengua de myCar: «pon Radio Deejay en Spotify», «abre el portón». A bordo la bandera la muestra y el loro responde.</string>
+    <string name="jolly_look">Colores y emblema</string>
+    <string name="settings_jolly_look_detail">Cómo luce el %1$s en el mástil</string>
 </resources>

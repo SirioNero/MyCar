@@ -142,4 +142,8 @@
     <string name="settings_jolly_phrase_note">Напишите её так, как сказали бы помощнику myCar, на языке myCar: «включить Radio Deejay в Spotify», «открыть ворота». В автомобиле кнопка покажет её, а помощник ответит.</string>
     <!-- Home Assistant didn't give its list. %1$s: why, in its own words -->
     <string name="settings_jolly_home_failed">Home Assistant не ответил: %1$s</string>
+    <string name="jolly_look">Цвет и значок</string>
+    <string name="jolly_look_color">Цвет</string>
+    <string name="jolly_look_icon">Значок</string>
+    <string name="settings_jolly_look_detail">Как выглядит кнопка %1$s в доке автомобиля</string>
 </resources>

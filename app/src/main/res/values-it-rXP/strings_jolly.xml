@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Ordine</string>
     <string name="settings_jolly_phrase_note">Scrivilo come lo diresti al pappagallo di myCar, nella lingua di myCar: «metti Radio Deejay su Spotify», «apri il cancello». A bordo la bandiera lo mostra e il pappagallo risponde.</string>
+    <string name="jolly_look">Colori ed emblema</string>
+    <string name="settings_jolly_look_detail">Come si presenta il %1$s sul molo</string>
 </resources>

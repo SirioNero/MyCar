@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Ordem</string>
     <string name="settings_jolly_phrase_note">Escreva como você diria ao papagaio do myCar, no idioma do myCar: “toca Radio Deejay no Spotify”, “abra o portão”. A bordo, a bandeira mostra a ordem e o papagaio responde.</string>
+    <string name="jolly_look">Cores e emblema</string>
+    <string name="settings_jolly_look_detail">Como o %1$s aparece no mastro</string>
 </resources>

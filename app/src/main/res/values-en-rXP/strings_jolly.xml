@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Order</string>
     <string name="settings_jolly_phrase_note">Write it as you would say it to myCar\'s parrot, in myCar\'s tongue: “play Radio Deejay on Spotify”, “open the gate”. Aboard, the flag shows it and the parrot answers.</string>
+    <string name="jolly_look">Colours and emblem</string>
+    <string name="settings_jolly_look_detail">How the %1$s looks on the mast</string>
 </resources>

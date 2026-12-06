@@ -140,4 +140,10 @@
     <string name="settings_jolly_phrase_note">Write it as you would say it to myCar\'s assistant, in myCar\'s language: “play Radio Deejay on Spotify”, “open the gate”. In the car the key shows it, and the assistant answers.</string>
     <!-- Home Assistant didn't give its list. %1$s: why, in its own words -->
     <string name="settings_jolly_home_failed">Home Assistant didn\'t answer: %1$s</string>
+    <!-- The Jolly key's colour and picture (car/JollyLookPicker.kt, ui/JollyLookDialog.kt). -->
+    <string name="jolly_look">Colour and icon</string>
+    <string name="jolly_look_color">Colour</string>
+    <string name="jolly_look_icon">Icon</string>
+    <!-- %1$s: the key's name (Jolly) -->
+    <string name="settings_jolly_look_detail">How the %1$s key looks in the car\'s dock</string>
 </resources>

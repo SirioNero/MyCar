@@ -55,4 +55,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Διαταγή</string>
     <string name="settings_jolly_phrase_note">Γράψτε την όπως θα τη λέγατε στον παπαγάλο του myCar, στη γλώσσα του myCar: «βάλε Radio Deejay στο Spotify», «άνοιξε την καγκελόπορτα». Στο καράβι η σημαία τη δείχνει και ο παπαγάλος απαντά.</string>
+    <string name="jolly_look">Χρώματα και έμβλημα</string>
+    <string name="settings_jolly_look_detail">Η όψη του κουμπιού %1$s στον μόλο</string>
 </resources>
