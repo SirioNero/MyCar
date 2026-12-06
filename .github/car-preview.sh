@@ -422,6 +422,26 @@ BEFORE="put_rom test.gba" EXTRA="--es gameFile games-preview/test.gba --ez gameO
 BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true --ez moving true" shoot games-moving 1920 720 240 "$WAIT;$WAIT;$WAIT"
 BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gamePhone true" shoot games-phone 800 480 160 "$WAIT;$WAIT;$WAIT" \
     "sleep 6; adb exec-out screencap -p > previews/games-phone/phone-1.png; sleep 4; adb exec-out screencap -p > previews/games-phone/phone-2.png"
+# Games on Home (car/GamesWidget.kt, car/GameOnCar.kt, ui/GameControllerScreen.kt).
+# games-widget: Games in the half of the page left of the map (--es pageParts games,...): the test game's
+# picture and Play, played with a tap in the half's middle, then "Control on phone" in its bar - the car
+# shows the picture alone, and the phone its keys (phone-controller.png).
+# games-widget-800x480: the same half on a small screen, the picture alone (no room for keys).
+# games-side: Games beside the map (--es sidePane mycar:games, a choice, never the default) with the
+# made-up song: the music goes on in the mini player over the map and the game keeps quiet (the log).
+# games-controller: the test game full screen, then "Control on phone": the picture alone on the car,
+# the keys on the phone (phone-controller.png).
+GW_PAGE="--es pageLayout half-quarters --es pageParts games,agenda,weather"
+GW_TOUR="wait:6000;tap:$DOCK_MAP;wait:2500;tap:966,675;wait:3500;snap:1-widget;tap:591,420;wait:3500;snap:2-playing"
+GW_TOUR="$GW_TOUR;tapText:Control on phone;wait:5000;snap:3-keys-on-phone;wait:2000;snap:4-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE --es script '$GW_TOUR'" shoot games-widget 1920 720 240 "" \
+    "sleep 26; adb exec-out screencap -p > previews/games-widget/phone-controller.png"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE" shoot games-widget-800x480 800 480 160 "48,116;404,450;$WAIT;274,250;$WAIT;$WAIT"
+GS_TOUR="wait:10000;snap:1-side;tap:1640,420;wait:3500;snap:2-playing;wait:3000;snap:3-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --es sidePane mycar:games --ez demoSong true --es script '$GS_TOUR'" shoot games-side 1920 720 240 "" "sleep 24"
+GC_TOUR="wait:9000;snap:1-open;tapText:Control on phone;wait:5000;snap:2-picture-alone;wait:4000;snap:3-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true --es script '$GC_TOUR'" shoot games-controller 1920 720 240 "" \
+    "sleep 16; adb exec-out screencap -p > previews/games-controller/phone-controller.png"
 case " ${ONLY:-games} " in *" games"*)
     echo "--- games: what myCar said ---"
     grep -h "games:\|preview: .*games\|GameNative\|mGBA" previews/games*/log.txt 2>/dev/null | cut -c1-200 | head -40 || echo "games: nothing"
