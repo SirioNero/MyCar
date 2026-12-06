@@ -206,12 +206,15 @@ class CarPreviewActivity : ComponentActivity() {
         )
         // --es jolly say: the Jolly key set to a made-up command of that kind (see JollyPreview); nothing
         // every other run, so a tap on it opens its chooser. --ez jollyKey false: off the dock.
+        // --es jollyColor pink --es jollyIcon skull: its look.
         io.github.sirionero.mycar.car.JollyPreview.set(
             intent.getStringExtra("jolly"),
             intent.getStringExtra("jollySay"),
             intent.getStringExtra("jollyLang"),
             intent.getBooleanExtra("jollyKey", true),
             intent.getStringExtra("jollyHome"),
+            intent.getStringExtra("jollyColor"),
+            intent.getStringExtra("jollyIcon"),
         )
         // --es gameFile games-preview/test.gb: that file (in filesDir) in the games' library; --ez
         // gameOpen true opens it on the car's screen, --ez gamePhone true on the phone's (GamesPreview).
