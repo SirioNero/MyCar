@@ -2390,6 +2390,10 @@ Tutti i token in un solo posto, `car/design/`:
   Assistant si ricollega; il token di Home Assistant confrontato per host e non per origine
   (`PlanciaWeb`); cavo staccato a viaggio in corso che non passa da solo al senza fili (fattibile con
   guardie, ma è un comportamento nuovo: da proporre all'utente).
+- **Scatto `phone-settings` che fa cadere l'emulatore** (visto con la 0.8.1): dopo la finestra "Apps on the car's app
+  grid", al primo scorrimento verso Jolly, aspetto e sfondi, l'emulatore della CI (SwiftShader) se ne va; uguale su
+  `main` con la 0.8.0, quindi non viene dalla 0.8.1. Da cercare (i campioni degli sfondi in movimento disegnati insieme,
+  il tasto Jolly, i disegni del dock); non segnalato su un telefono vero.
 - Scatti `lang-*` per controllare le lingue.
 - Fatto nella 0.6.0: impostazioni del telefono in gruppi (`SettingsPage` in `ui/SettingsScreen.kt`;
   dalla 0.6.6, sotto la scheda dell'anteprima: Generali, Schermo dell'auto, Musica, Connessione, Voce,
