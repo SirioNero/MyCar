@@ -67,6 +67,7 @@
     <string name="car_media_connecting">正在登上 %1$s…</string>
     <string name="car_media_library_closed">%1$s 不向其他应用开放它的船歌库。</string>
     <string name="car_media_library_closed_detail">请先在手机上的应用里唱起船歌。在这里可以播放、暂停、切歌和调整进度。</string>
+    <string name="car_media_library_closed_search">搜寻之后，%1$s 会唱起它找到的歌；也可以先在手机上的应用里唱起船歌。在这里可以播放、暂停、切歌和调整进度。</string>
     <string name="car_media_not_running">%1$s 还没起锚。</string>
     <string name="car_media_not_running_detail">%1$s 通过 myCar 自己的船歌匣开唱，但只有在手机上打开时才行。打开一次，它就会在船上一直唱下去。</string>
     <string name="car_media_refused">%1$s 不让 myCar 巡览它。</string>

@@ -181,6 +181,8 @@
     <string name="car_media_needs_notification_access">myCar can still control it once it has Notification access on the phone. Allow it under Settings > Notifications > Notification access.</string>
     <!-- Under car_media_library_closed, on the Browse tab -->
     <string name="car_media_library_closed_detail">Start music in the app on your phone. Play, pause, skip and seek work from here.</string>
+    <!-- Instead of car_media_library_closed_detail when the app takes searches to play: a Search button under it -->
+    <string name="car_media_library_closed_search">Search, and %1$s plays what it finds. Or start music in the app on your phone. Play, pause, skip and seek work from here.</string>
     <!-- Button: opens the phone's settings for Notification access -->
     <string name="car_media_open_on_phone">Open on phone</string>
     <string name="car_media_not_running">%1$s isn\'t running.</string>

@@ -116,6 +116,7 @@
     <string name="car_media_library_closed">%1$s no comparte su biblioteca.</string>
     <string name="car_media_needs_notification_access">myCar puede controlarla igualmente cuando tenga acceso a las notificaciones en el teléfono. Permítelo en Ajustes > Notificaciones > Acceso a notificaciones.</string>
     <string name="car_media_library_closed_detail">Pon la música en la app del teléfono. Desde aquí puedes reproducir, pausar, saltar y moverte por la canción.</string>
+    <string name="car_media_library_closed_search">Busca y %1$s reproducirá lo que encuentre, o pon la música en la app del teléfono. Desde aquí puedes reproducir, pausar, saltar y moverte por la canción.</string>
     <string name="car_media_open_on_phone">Abrir en el teléfono</string>
     <string name="car_media_not_running">%1$s no se está ejecutando.</string>
     <string name="car_media_not_running_detail">%1$s suena con el reproductor de myCar, pero solo mientras está abierta en el teléfono. Ábrela una vez y seguirá sonando aquí en el coche.</string>

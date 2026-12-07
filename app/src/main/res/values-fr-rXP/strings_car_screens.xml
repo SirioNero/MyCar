@@ -68,6 +68,7 @@
     <string name="car_media_library_closed">%1$s garde sa bibliothèque pour lui, à fond de cale.</string>
     <string name="car_media_needs_notification_access">myCar peut quand même le piloter une fois qu’il a l’accès aux notifications sur le téléphone. Autorisez-le dans Paramètres &gt; Notifications &gt; Accès aux notifications.</string>
     <string name="car_media_library_closed_detail">Lancez les chants dans l’app sur votre téléphone. D’ici, vous pouvez lire, mettre en pause, passer un chant et avancer dans le chant.</string>
+    <string name="car_media_library_closed_search">Fouillez, et %1$s lit ce qu’il déniche, ou lancez les chants dans l’app sur votre téléphone. D’ici, vous pouvez lire, mettre en pause, passer un chant et avancer dans le chant.</string>
     <string name="car_media_not_running">%1$s n’a pas levé l’ancre.</string>
     <string name="car_media_not_running_detail">%1$s chante via le phono de myCar, mais seulement s’il est ouvert sur le téléphone. Ouvrez-le une fois et il continue de chanter ici, à bord.</string>
     <string name="car_media_refused">%1$s n’a pas laissé myCar l’explorer.</string>

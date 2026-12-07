@@ -116,6 +116,7 @@
     <string name="car_media_library_closed">%1$s garde sa bibliothèque pour lui.</string>
     <string name="car_media_needs_notification_access">myCar peut quand même le contrôler une fois qu’il a l’accès aux notifications sur le téléphone. Autorisez-le dans Paramètres &gt; Notifications &gt; Accès aux notifications.</string>
     <string name="car_media_library_closed_detail">Lancez la musique dans l’app sur votre téléphone. D’ici, vous pouvez lire, mettre en pause, passer un titre et avancer dans le titre.</string>
+    <string name="car_media_library_closed_search">Lancez une recherche et %1$s lit ce qu’il trouve, ou lancez la musique dans l’app sur votre téléphone. D’ici, vous pouvez lire, mettre en pause, passer un titre et avancer dans le titre.</string>
     <string name="car_media_open_on_phone">Ouvrir sur le téléphone</string>
     <string name="car_media_not_running">%1$s n’est pas lancé.</string>
     <string name="car_media_not_running_detail">%1$s joue via le lecteur de myCar, mais seulement s’il est ouvert sur le téléphone. Ouvrez-le une fois et il continue de jouer ici, dans la voiture.</string>
