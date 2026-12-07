@@ -7,8 +7,10 @@ name: Stats
 # page shows nothing without it. The encrypted file is also kept on the ci/stats branch.
 
 on:
+  # Merged on 7 December, GitHub never started this schedule (only the push run, at 05:27 UTC):
+  # changing the cron line on main registers it again. If the forum stops updating, look here first.
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '11,41 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

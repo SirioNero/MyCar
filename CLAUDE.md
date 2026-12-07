@@ -268,7 +268,11 @@ Rispondi sempre in **italiano**.
   repository pubblico è pubblica: i dati sono cifrati (`openssl enc -aes-256-cbc -pbkdf2 -iter 200000`) con il
   segreto `STATS_KEY`, la frase che l'utente scrive nella pagina (ricordata nel dispositivo); senza il segreto il
   workflow non pubblica niente. Il file cifrato sta anche su `ci/stats`, da cui il giro dopo rilegge lo storico.
-  Aggiorna rilegge GitHub dal browser (download, issue, commenti: 60 letture l'ora senza token) e il file cifrato.
+  Aggiorna rilegge GitHub dal browser (download, issue, commenti: 60 letture l'ora senza token) e il file cifrato
+  (il forum no: lo copia solo il workflow). Unito il 7 dicembre, GitHub non ha mai fatto partire la corsa ogni 30 minuti
+  (solo quella del push, alle 05:27 UTC: il forum restava fermo); cambiare la riga `cron` in `main` la registra di nuovo
+  (`11,41 * * * *`). Se il forum non si aggiorna, guardare prima le corse di **Stats**; a mano si lancia con
+  `gh api -X POST repos/SirioNero/MyCar/actions/workflows/stats.yml/dispatches -f ref=main`.
   Regole (`logic.js`): sul forum un messaggio aspetta finché un messaggio dopo di SirioNero non menziona l'autore
   (@nome o Rispondi a un suo messaggio); su GitHub finché l'ultimo messaggio non è di SirioNero o la issue non è
   chiusa dopo; i messaggi brevi di solo grazie a parte; issue aperte dove SirioNero ha scritto per ultimo "in
