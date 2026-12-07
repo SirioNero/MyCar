@@ -266,7 +266,9 @@ EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-800x480 800 480 
 # where the map started) to the bottom right, the grid let go over the map's bubble (it moves aside); the
 # song held and let go without moving (the full player, as holding it in the dock), Back; the grid tapped,
 # the screen beside now as wide as the car's. Then the same places on an 800x480 screen.
-BUBBLE_MOVES="wait:7000;snap:1-start;drag:84,174,960,120,700,16,900;wait:2500;snap:2-map-moved"
+# Not before 12 s: at 7 s, with the map still starting, the emulator was busy and the first hold
+# came through as a swipe.
+BUBBLE_MOVES="wait:12000;snap:1-start;drag:84,174,960,120,700,16,900;wait:2500;snap:2-map-moved"
 BUBBLE_MOVES="$BUBBLE_MOVES;drag:84,174,1500,560,700,16,900;wait:2500;snap:3-song-moved"
 BUBBLE_MOVES="$BUBBLE_MOVES;drag:84,654,980,140,700,16,900;wait:2500;snap:4-grid-over-the-map"
 BUBBLE_MOVES="$BUBBLE_MOVES;tap:1500,560,1300;wait:3000;snap:5-song-held;key:4;wait:2500;snap:6-back"

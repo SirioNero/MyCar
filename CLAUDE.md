@@ -2245,7 +2245,11 @@ Tutti i token in un solo posto, `car/design/`:
   per il riquadro acceso (`LocalDockItemShape`). "Rimetti a posto le nuvolette" in auto e sul telefono. Anteprima
   `--es dockPlace right|top|bottom|bubbles`, `--es bubbles "map=0.5,0;…"` (solo debug); scatti `dock-right`,
   `dock-top`, `dock-bottom` (anche `-800x480`), `dock-choice`, `bubbles`, `bubbles-800x480`, `bubbles-move`,
-  `bubbles-kept-800x480`. Non provato in auto.
+  `bubbles-kept-800x480`. Verificato in CI: dock nelle quattro posizioni (anche 800x480), la scelta nelle
+  impostazioni dell'auto che restano dove erano, nuvolette alla partenza, trascinate, lasciate sopra un'altra (va
+  accanto), tenute e lasciate (menu dell'app), posti tenuti a 800x480, la striscia con lo sfondo. In `bubbles-move` una
+  presa a 7 s dall'avvio, con la mappa che partiva, è arrivata come scorrimento (emulatore occupato): parte a 12 s.
+  Non provato in auto.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
   e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.
