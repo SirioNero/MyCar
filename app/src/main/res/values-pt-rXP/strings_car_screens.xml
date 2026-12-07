@@ -55,6 +55,7 @@
     <string name="car_media_connecting">Abordando %1$s…</string>
     <string name="car_media_library_closed">%1$s guarda a biblioteca a sete chaves.</string>
     <string name="car_media_library_closed_detail">Comece as cantigas no app do telefone. Tocar, pausar, pular e avançar ou voltar na cantiga funcionam daqui de bordo.</string>
+    <string name="car_media_library_closed_search">Busque, e %1$s toca o que achar, ou comece as cantigas no app do telefone. Tocar, pausar, pular e avançar ou voltar na cantiga funcionam daqui de bordo.</string>
     <string name="car_media_not_running">%1$s ainda não zarpou.</string>
     <string name="car_media_not_running_detail">%1$s toca pela própria vitrola do myCar, mas só enquanto está aberto no telefone. Abra-o uma vez e ele continua tocando aqui a bordo.</string>
     <string name="car_media_keeps_closing">%1$s continua naufragando no telefone.</string>

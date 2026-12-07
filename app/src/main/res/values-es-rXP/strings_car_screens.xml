@@ -57,6 +57,7 @@
     <string name="car_media_nothing_playing">Ni una tonada</string>
     <string name="car_media_library_closed">%1$s guarda su biblioteca bajo siete llaves.</string>
     <string name="car_media_library_closed_detail">Pon a sonar las tonadas en la app del teléfono. Desde aquí puedes reproducir, pausar, saltar y moverte por la tonada.</string>
+    <string name="car_media_library_closed_search">Busca y %1$s hará sonar lo que encuentre, o pon a sonar las tonadas en la app del teléfono. Desde aquí puedes reproducir, pausar, saltar y moverte por la tonada.</string>
     <string name="car_media_not_running">%1$s no ha zarpado.</string>
     <string name="car_media_not_running_detail">%1$s suena con la gramola de myCar, pero solo mientras está abierta en el teléfono. Ábrela una vez y seguirá sonando aquí a bordo.</string>
     <string name="car_media_refused">%1$s no ha dejado que myCar suba a bordo a explorarla.</string>

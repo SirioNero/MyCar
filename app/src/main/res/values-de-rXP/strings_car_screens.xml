@@ -66,6 +66,7 @@
     <string name="car_media_connecting">Entere %1$s…</string>
     <string name="car_media_library_closed">%1$s hütet die Bibliothek wie einen Schatz.</string>
     <string name="car_media_library_closed_detail">Starte die Musik in der App auf deinem Telefon. Aufspielen, Flaute, Überspringen und Spulen gehen von hier aus.</string>
+    <string name="car_media_library_closed_search">Such das Meer ab, dann spielt %1$s auf, was es findet, oder starte die Musik in der App auf deinem Telefon. Aufspielen, Flaute, Überspringen und Spulen gehen von hier aus.</string>
     <string name="car_media_not_running">%1$s liegt vor Anker.</string>
     <string name="car_media_not_running_detail">%1$s spielt über die Drehorgel von myCar, aber nur, solange die App auf dem Telefon geöffnet ist. Öffne sie einmal, dann spielt sie hier an Bord weiter.</string>
     <string name="car_media_refused">%1$s lässt sich von myCar nicht erkunden.</string>

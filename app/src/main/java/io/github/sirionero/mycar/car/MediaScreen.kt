@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -78,6 +80,7 @@ import io.github.sirionero.mycar.xonos.Xonos
 import io.github.sirionero.mycar.media.MediaEntry
 import io.github.sirionero.mycar.media.NowPlaying
 import io.github.sirionero.mycar.media.QueueTrack
+import io.github.sirionero.mycar.host.KnownApps
 import android.media.session.PlaybackState
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.clickable
@@ -212,7 +215,13 @@ fun MediaScreen(app: MediaApp, onExit: () -> Unit) {
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     when (tab) {
                         Tab.NOW_PLAYING -> NowPlayingControls(now, media, Modifier.fillMaxSize())
-                        Tab.BROWSE -> BrowsePanel(browse, media, app.label, Modifier.fillMaxSize())
+                        Tab.BROWSE -> BrowsePanel(
+                            browse, media, app.label, Modifier.fillMaxSize(),
+                            // A library kept closed (Roon ARC, Audiobookshelf): what still works, a tap
+                            // away. Not the search for Spotify, which takes searches only from Google's.
+                            onSearch = { searching = true }.takeIf { now.canSearch && !KnownApps.playerWorks(app.component.packageName) },
+                            onQueue = { tab = Tab.QUEUE }.takeIf { queue.isNotEmpty() },
+                        )
                         Tab.QUEUE -> QueuePanel(queue, now, media, Modifier.fillMaxSize())
                         Tab.LYRICS -> LyricsPanel(now, Modifier.fillMaxSize(), onPlayer = { tab = Tab.NOW_PLAYING })
                     }
@@ -598,8 +607,14 @@ private fun LyricsNotice(title: String, detail: String?, action: Pair<String, ()
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Notice(title: String, detail: String?, action: Pair<String, () -> Unit>? = null) {
+private fun Notice(
+    title: String,
+    detail: String?,
+    action: Pair<String, () -> Unit>? = null,
+    second: Pair<String, () -> Unit>? = null,
+) {
     Column(
         Modifier.fillMaxSize().padding(horizontal = 24.dp),
         verticalArrangement = Arrangement.Center,
@@ -612,9 +627,16 @@ private fun Notice(title: String, detail: String?, action: Pair<String, () -> Un
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
-        action?.let { (label, run) ->
+        val buttons = listOfNotNull(action, second)
+        if (buttons.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
-            GsButton(onClick = run, tone = GsTone.Tonal) { Text(label) }
+            // Side by side where they fit, one under the other where they don't (800x480, larger sizes).
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                buttons.forEach { (label, run) -> GsButton(onClick = run, tone = GsTone.Tonal) { Text(label) } }
+            }
         }
     }
 }
@@ -711,7 +733,14 @@ private fun CompactPlayer(now: NowPlaying, media: CarMedia, art: android.graphic
 // --- browsing --------------------------------------------------------------------------------
 
 @Composable
-private fun BrowsePanel(browse: io.github.sirionero.mycar.media.BrowseState, media: CarMedia, appLabel: String, modifier: Modifier) {
+private fun BrowsePanel(
+    browse: io.github.sirionero.mycar.media.BrowseState,
+    media: CarMedia,
+    appLabel: String,
+    modifier: Modifier,
+    onSearch: (() -> Unit)? = null,
+    onQueue: (() -> Unit)? = null,
+) {
     Column(modifier) {
         // At the library root there's no trail and nowhere to go up to, so there's nothing this
         // row could say that the app's name in the top-left corner hasn't already - showing it
@@ -734,7 +763,10 @@ private fun BrowsePanel(browse: io.github.sirionero.mycar.media.BrowseState, med
             browse.loading -> Notice(stringResource(R.string.common_loading), null)
             browse.unavailable -> Notice(
                 stringResource(R.string.car_media_library_closed, appLabel),
-                stringResource(R.string.car_media_library_closed_detail),
+                if (onSearch != null) stringResource(R.string.car_media_library_closed_search, appLabel)
+                else stringResource(R.string.car_media_library_closed_detail),
+                action = onSearch?.let { stringResource(R.string.car_media_search_app, appLabel) to it },
+                second = onQueue?.let { stringResource(R.string.car_media_tab_queue) to it },
             )
             // Coming back didn't load it again (the same app stays connected): a way to, here.
             browse.failed -> Notice(stringResource(R.string.car_media_list_failed), null, action = stringResource(R.string.common_retry) to media::reload)
