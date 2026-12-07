@@ -50,9 +50,25 @@ class CarProfileRulesTest {
         assertNull(CarProfileRules.valueFor(null, "car_scale"))
     }
 
-    /** Settings never changed for the car follow every car's. */
-    @Test fun unsetFollowsEveryCar() =
-        assertNull(CarProfileRules.valueFor(car("a", own = true, values = mapOf("car_scale" to "1.25")), "car_wallpaper"))
+    /** A setting the car has no value for is at its default for the car: never every car's. */
+    @Test fun unsetIsTheDefaultNotEveryCars() {
+        val golf = car("a", own = true, values = mapOf("car_scale" to "1.25"))
+        assertTrue(CarProfileRules.owns(golf, "car_wallpaper"))
+        assertNull(CarProfileRules.valueFor(golf, "car_wallpaper"))
+    }
+
+    @Test fun withoutOwnSettingsEveryCarsDecide() {
+        assertTrue(!CarProfileRules.owns(car("a", own = false), "car_scale"))
+        assertTrue(!CarProfileRules.owns(null, "car_scale"))
+        assertTrue(!CarProfileRules.owns(car("a", own = true), "car_assistant"))
+    }
+
+    /** Turned on, a car takes every car's settings as stored, and none of the driver's own. */
+    @Test fun theCopyTakesTheCarSettingsOnly() =
+        assertEquals(
+            mapOf("car_scale" to "1.5", "car_wallpaper" to "waves"),
+            CarProfileRules.snapshot(mapOf("car_scale" to "1.5", "car_wallpaper" to "waves", "car_assistant" to "gemini", "startup_url" to "x")),
+        )
 
     /** The driver's settings stay every car's even if a value was ever stored. */
     @Test fun notACarSetting() =

@@ -6,8 +6,9 @@ import java.security.MessageDigest
  * Car profiles without Android: which settings a car can keep for itself, how a car is named, and
  * how its profile is stored (see [CarProfiles]).
  *
- * A car keeps only the settings changed for it while it had its own settings on ("sparse"): the
- * others follow every car's, so a change for every car still reaches it.
+ * A car with settings of its own keeps a whole copy of them: taken from every car's when they are
+ * turned on, then changed only for it. A change for every car never reaches it (the driver's wish:
+ * "general settings can't change a car's own"); a setting it has no value for is the setting's default.
  */
 object CarProfileRules {
 
@@ -70,9 +71,17 @@ object CarProfileRules {
         return headUnitName.trim()
     }
 
-    /** The setting [key] for [car]: its own value, or null to follow every car's. */
-    fun valueFor(car: Car?, key: String): String? =
-        if (car != null && car.own && key in PER_CAR) car.values[key] else null
+    /** Whether [car] decides the setting [key] itself, with its own value or the setting's default. */
+    fun owns(car: Car?, key: String): Boolean = car != null && car.own && key in PER_CAR
+
+    /** The setting [key] for [car]: its own value; null for every car's (or, if it [owns] it, the default). */
+    fun valueFor(car: Car?, key: String): String? = if (owns(car, key)) car!!.values[key] else null
+
+    /**
+     * The values a car takes when its own settings are turned on: every car's, as they are now
+     * ([everyCar]: the stored ones; a setting not stored is at its default, and stays so for the car).
+     */
+    fun snapshot(everyCar: Map<String, String>): Map<String, String> = everyCar.filterKeys { it in PER_CAR }
 
     // Stored keys, one preference each, in their own file: "key.<id>", "name.<id>" and so on.
     fun keyKey(id: String) = "key.$id"

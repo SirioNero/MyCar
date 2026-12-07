@@ -29,7 +29,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
-import io.github.sirionero.mycar.AppSettings
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.audio.AudioRoute
 import io.github.sirionero.mycar.audio.CarRoutes
@@ -86,7 +85,6 @@ private fun CarList(cars: List<CarProfileRules.Car>, onOpen: (String) -> Unit) {
 
 @Composable
 private fun CarPage(car: CarProfileRules.Car, onEditScreen: (String) -> Unit) {
-    val context = LocalContext.current
     val drive by CarProfiles.drive.collectAsState()
     val connected = car.id == drive
     var renaming by remember { mutableStateOf(false) }
@@ -131,10 +129,7 @@ private fun CarPage(car: CarProfileRules.Car, onEditScreen: (String) -> Unit) {
         }
         if (car.own) {
             SettingsDivider()
-            val radioFirst = (
-                CarProfiles.valueOf(car.id, CarProfileRules.RADIO_FIRST)
-                    ?: AppSettings.everyCar(context, CarProfileRules.RADIO_FIRST, "false")
-                ) == "true"
+            val radioFirst = CarProfiles.valueOf(car.id, CarProfileRules.RADIO_FIRST) == "true"
             SwitchRow(
                 stringResource(R.string.car_settings_radio_first),
                 radioFirst,
@@ -158,14 +153,12 @@ private fun CarPage(car: CarProfileRules.Car, onEditScreen: (String) -> Unit) {
                 titleColor = if (canEdit) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                 trailing = { if (canEdit) Chevron() },
             )
-            if (car.values.isNotEmpty()) {
-                SettingsDivider()
-                SettingsRow(
-                    stringResource(R.string.cars_clear),
-                    Modifier.clickable { clearing = true },
-                    subtitle = stringResource(R.string.cars_clear_detail),
-                )
-            }
+            SettingsDivider()
+            SettingsRow(
+                stringResource(R.string.cars_clear),
+                Modifier.clickable { clearing = true },
+                subtitle = stringResource(R.string.cars_clear_detail),
+            )
         }
     }
 
@@ -185,7 +178,7 @@ private fun CarPage(car: CarProfileRules.Car, onEditScreen: (String) -> Unit) {
         Confirm(
             stringResource(R.string.cars_clear_confirm, name),
             stringResource(R.string.cars_clear_yes),
-            onYes = { CarProfiles.clearOwnValues(car.id) },
+            onYes = { CarProfiles.copyEveryCarAgain(car.id) },
             onDone = { clearing = false },
         )
     }

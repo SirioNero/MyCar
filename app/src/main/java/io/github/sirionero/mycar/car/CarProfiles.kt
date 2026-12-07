@@ -122,15 +122,29 @@ object CarProfiles {
         return true
     }
 
-    /** Whether the car [id] keeps settings of its own. Off, its own values stay, for when it's on again. */
+    /**
+     * Whether the car [id] keeps settings of its own. Turned on the first time, the car takes a copy of
+     * every car's settings and audio route as they are, and from then on changes for every car don't
+     * reach it. Off, its own values stay, for when it's on again.
+     */
     fun setOwn(id: String, on: Boolean) {
         val prefs = prefs() ?: return
+        val car = car(id) ?: return
         synchronized(lock) {
-            prefs.edit().putBoolean(CarProfileRules.ownKey(id), on).apply()
+            val edit = prefs.edit().putBoolean(CarProfileRules.ownKey(id), on)
+            if (on && car.values.isEmpty()) copyEveryCar(edit, id)
+            edit.apply()
             load()
         }
+        if (on && CarRoutes.routeFor(car.key) == null) CarRoutes.keepFor(car.key, CarSettings.everyCarRoute())
         if (!on && editingFlow.value == id) editingFlow.value = null
-        settle()
+        settle(force = on && active?.id == id)
+    }
+
+    private fun copyEveryCar(edit: android.content.SharedPreferences.Editor, id: String) {
+        val context = app ?: return
+        CarProfileRules.snapshot(io.github.sirionero.mycar.AppSettings.everyCarValues(context, CarProfileRules.PER_CAR))
+            .forEach { (key, value) -> edit.putString(CarProfileRules.valueKey(id, key), value) }
     }
 
     fun rename(id: String, name: String) {
@@ -162,22 +176,25 @@ object CarProfiles {
         settle()
     }
 
-    /** Back to every car's settings: the car [id]'s own values are dropped. */
-    fun clearOwnValues(id: String) {
+    /** Starts the car [id] again from every car's settings: its own become a fresh copy of them. */
+    fun copyEveryCarAgain(id: String) {
         val prefs = prefs() ?: return
+        val car = car(id) ?: return
         synchronized(lock) {
             val edit = prefs.edit()
             prefs.all.keys.filter { it.startsWith("v.$id.") }.forEach(edit::remove)
+            copyEveryCar(edit, id)
             edit.apply()
             load()
         }
+        CarRoutes.keepFor(car.key, CarSettings.everyCarRoute())
         if (active?.id == id) settle(force = true)
     }
 
     /** The keys ([CarRoutes]) of the cars with settings of their own. */
     fun ownKeys(): Set<String> = carsFlow.value.filter { it.own }.map { it.key }.toSet()
 
-    /** The setting [key] of the car [id] as it would be in use there: its own value, or every car's. */
+    /** The car [id]'s own value for [key] (null: the setting's default, if it has settings of its own). */
     fun valueOf(id: String, key: String): String? = CarProfileRules.valueFor(car(id), key)
 
     /** Sets the car [id]'s own value for [key], whether or not it's the active car. */
@@ -191,7 +208,10 @@ object CarProfiles {
         if (active?.id == id) settle(force = true)
     }
 
-    /** For AppSettings: the active car's own value for [key], or null to read every car's. */
+    /** For AppSettings: whether the active car decides [key] itself (its own value, or the default). */
+    fun owns(key: String): Boolean = CarProfileRules.owns(active, key)
+
+    /** For AppSettings: the active car's own value for [key] (null: the default, if it [owns] it). */
     fun read(key: String): String? = CarProfileRules.valueFor(active, key)
 
     /** For AppSettings: keeps [value] as the active car's own; false when it's every car's. */
