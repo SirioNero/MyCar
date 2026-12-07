@@ -3,6 +3,7 @@ package io.github.sirionero.mycar
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import io.github.sirionero.mycar.car.CarProfiles
 
 /** User-facing preferences. Read fresh on every session, so changes apply on the next connect. */
 object AppSettings {
@@ -16,10 +17,13 @@ object AppSettings {
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    // A car with settings of its own, while it's the drive's car or edited on the phone, has its own
+    // values for the car's settings (CarProfiles); every other read and write is every car's.
     fun getString(context: Context, key: String, default: String): String =
-        prefs(context).getString(key, default) ?: default
+        CarProfiles.read(key) ?: prefs(context).getString(key, default) ?: default
 
     fun putString(context: Context, key: String, value: String) {
+        if (CarProfiles.write(key, value)) return
         prefs(context).edit().putString(key, value).apply()
     }
 
