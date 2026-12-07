@@ -58,6 +58,9 @@ Rispondi sempre in **italiano**.
 - Icona: logo in `docs/icon/mycar-logo.jpg`; `python3 docs/icon/make_icons.py docs/icon/mycar-logo.jpg .`
   rigenera i PNG `mipmap-*/ic_launcher_foreground.png` (main: lucchetto azzurro, debug: ambra) e
   `docs/icon/mycar-icon.png`. La sagoma a tema è il vettoriale `drawable/ic_launcher_monochrome.xml`.
+  Lo stesso script scrive `mipmap-*/ic_launcher_foreground_bw.png` (il lucchetto argento su nero, icona
+  "Black and white"); le icone White, Monokai e Roger sono vettoriali (`drawable/ic_launcher_fg_*`,
+  `ic_launcher_bg_*`), vedi "Icona dell'app a scelta".
 - Il debug ha `applicationIdSuffix = ".dev"`. Nel debug esiste `CarPreviewActivity`, che
   renderizza la UI auto in PNG senza auto (utile per verificare il restyling).
 - Anteprima in CI: il workflow **Car preview** (`.github/workflows/car-preview.yml` +
@@ -176,7 +179,14 @@ Rispondi sempre in **italiano**.
   0.7.4: `portrait-*` (schermi verticali, `shots: portrait`), `charging-no-car` (la scheda della carica su
   Home: Home scorre solo sopra la scheda in fondo, il trascinamento parte dalla scheda di stato),
   `setup-phone/04b-04d` (il passo dell'audio).
-  Ogni esecuzione sovrascrive `ci/car-preview`: con più branch in CI, scaricarlo appena finisce.
+  0.7.9: `jolly-look`, `jolly-look-800x480` (il tasto Jolly rosa col teschio, l'animazione al tocco al
+  rallentatore, la scelta), `jolly-look-phone` (la finestra sul telefono), `app-icon` (Roger e ritorno a
+  Classica, nel log l'alias del launcher e il pid di myCar prima e dopo). L'emulatore della CI ha le
+  animazioni spente (`animator_duration_scale 0`): le animazioni di Compose finiscono subito. Uno scatto che
+  le deve vedere le accende in `BEFORE` (`settings put global animator_duration_scale 8`, al rallentatore,
+  così gli `snap` di `PreviewScript`, ~0,7 s l'uno, prendono i passi) e le rimette a 0 dopo.
+  Ogni esecuzione sovrascrive `ci/car-preview` (il workflow non ha un gruppo di concorrenza): con più branch
+  in CI, una corsa alla volta, e scaricarlo appena finisce.
 - Prova della release in CI: il workflow **Release check** (`.github/workflows/release-check.yml` +
   `.github/release-check.sh`, `.github/tailscale.sh`) installa una release pubblicata (o il branch
   firmato come release, `tag=branch`) in un emulatore, accanto a un Home Assistant e a un Music
@@ -224,6 +234,9 @@ Rispondi sempre in **italiano**.
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
   scritti: `https://github.com/SirioNero/MyCar/releases/new?tag=v<versionName>&target=<branch>&title=myCar%20<versionName>`
   (es. `…?tag=v0.5.14-alpha&target=main&title=myCar%200.5.14-alpha`): gli resta solo Publish.
+  Insieme ai link, **sempre** quante volte sono state scaricate le ultime 4 versioni (richiesta dell'utente,
+  "anche in futuro"): `gh api repos/SirioNero/MyCar/releases?per_page=4`, somma dei `download_count` degli
+  APK (`assets`) di ogni rilascio.
   L'utente l'ha chiesto più volte: **ogni volta che c'è qualcosa da rilasciare, i link**, senza
   aspettare che li chieda. Anche per le app Plancia e Xonos, che si pubblicano da sole a ogni push
   su `main` che cambia l'app: il link per unire il ramo
@@ -240,9 +253,9 @@ Modulo unico `:app` (cartella `app/`), package `io.github.sirionero.mycar`. UI *
 | Package | Ruolo |
 |---|---|
 | radice | Protocollo AA: `MyCarRunner` (sessione, canali, video/audio), `SessionService` (servizio in primo piano del viaggio), `Tailnet` (Tailscale/VPN per i messaggi di Plancia e Xonos), `Framing`, `Protobuf`, `PhoneTls`, `ServiceDiscovery`, `CertProvider` / `CertDownloader`, `VideoSource` (encoder), `ScreenProjector` (VirtualDisplay + `Presentation` con Compose → encoder → auto), `MyCarActivity` (possiede la sessione USB/wireless), `PermissionActivity` (la domanda di Android sul telefono per un tocco sull'auto), `MyCarLog`, `AppLanguage` (la lingua di myCar) e `Words` (i suoi testi fuori dalle schermate), `MyCarApplication` |
-| `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `GamesApp` / `GamesAsks` / `GamesWidget` / `GameOnCar` (Giochi in auto: app, parte di pagina, accanto alla mappa), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), template Car App Library (`Template*`) |
+| `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `Jolly` / `JollyScreen` / `JollyLook` / `JollyKey` / `JollyLookPicker` (il tasto Jolly: comando, scelta, colore e simbolo, animazione al tocco), `GamesApp` / `GamesAsks` / `GamesWidget` / `GameOnCar` (Giochi in auto: app, parte di pagina, accanto alla mappa), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), template Car App Library (`Template*`) |
 | `car/theme/` | Design system attuale dei controlli: `GsTheme` / `ControlLook` (temi Flat/Tactile/Keycap), `GsControls` (`GsButton`, `GsIconButton`, `gsColors`), `GsSeekBar`, `GsSwitch` |
-| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` / `GameControllerScreen` / `GameOnCarCard` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo, controller), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
+| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` / `GameControllerScreen` / `GameOnCarCard` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo, controller), `JollySettings` / `JollyLookDialog` (il tasto Jolly dal telefono), `AppIcons` / `AppIconSettings` (l'icona di myCar nel launcher), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
 | `host/` | Host Car App Library per app di terze parti (`CarAppConnection`, `KnownApps`) |
 | `cinema/` | Cinema: `Cinema` (i siti, "solo a macchina ferma", `MORE` suggeriti), `SiteIcons` (l'icona che ogni sito dà di sé, scaricata e tenuta sul telefono), `PhoneVideos` (video del telefono), `TvLists` + `M3u` (liste IPTV), `ChannelLogos` |
 | `games/` | Giochi: `GameNative` (ponte JNI verso mGBA, `app/src/main/cpp/`), `GameCatalog` (Homebrew Hub), `GameLibrary` (giochi sul telefono), `GameShots`, `GameSession` (il gioco in corso), `OtherMusic` (altra musica che suona), `FrameSlots`, `PadLayout` / `GameControls` (tasti sullo schermo, tasti fisici), `Games` ("solo a macchina ferma") |
@@ -1830,6 +1843,17 @@ Tutti i token in un solo posto, `car/design/`:
   (voluto dall'utente). Non provato con un telefono e un'auto veri. Idee per dopo: dettare posto o comando a
   macchina ferma, più tasti o un Jolly per auto, lo stato di Home Assistant sul tasto, "portami a casa" dalla
   zona home, una sequenza di azioni.
+  **Aspetto** (0.7.9, `feature/jolly-look`; richiesta dell'utente: "colore e disegno icona personalizzabile e
+  quando cliccato deve fare una animazione"): 12 colori (`JollyColor`, viola di predefinito) e 21 simboli
+  (`JollyGlyph`, Material Symbols Rounded copiati come `sym_*`; scintille di predefinito) in `car/JollyLook.kt`
+  (+ `JollyLookTest`), chiavi `car_jolly_color` e `car_jolly_icon` (`JollySetting.look`, `setColor`,
+  `setGlyph`; un id sconosciuto torna al predefinito). Si scelgono in auto nella scelta del Jolly (tenerlo
+  premuto: sotto i tipi, "Colour and icon") e sul telefono in Schermo dell'auto > Jolly > "Colour and icon"
+  (`ui/JollyLookDialog.kt`, anteprima grande che fa l'animazione all'apertura, a ogni scelta e al tocco);
+  la griglia è la stessa (`car/JollyLookPicker.kt`, pulsanti radio). Animazione al tocco (`car/JollyKey.kt`,
+  `JollyFlourish`, `JollyTile`, `Modifier.jollyBurst`): il tasto si schiaccia e torna (580 ms), il simbolo fa
+  un giro e un balzo, un lampo, un anello arrotondato e 8 scintille nel suo colore escono dal tasto (650 ms);
+  tutto nella fase di disegno, fuori dal ritaglio del `DockItem`, e il comando parte subito, non dopo.
 - **Copertina video** (0.7.4, `feature/video-cover`; richiesta dell'utente: "se attivo Spotify Web, la
   possibilità di scelta fra locandina fissa e locandina video", poi "un video anche in marcia, se abilitato; lo
   attiva la prima volta un tasto nel lettore condiviso, poi resta così finché non lo ritocca"). Dove la musica
@@ -2129,6 +2153,23 @@ Tutti i token in un solo posto, `car/design/`:
   dell'auto, una scheda sulla Home (`GameOnCarCard`) e la pillola nel gioco a tutto schermo; "Gioca sull'auto" apre
   il controller. Testi nelle 9 lingue (in italiano "Controlli sul telefono"), non in piratesco. Scatti
   `games-widget`, `games-widget-800x480`, `games-side`, `games-controller` (con `phone-controller.png`).
+- **Icona dell'app a scelta** (0.7.9, `feature/app-icon`; richiesta dell'utente: "l'icona dell'app vera e propria
+  di myCar deve poter essere personalizzabile, es. bianco e nero, color Monokai, color Roger"): Impostazioni >
+  Generali > "App icon" (`ui/AppIconSettings.kt`, finestra a tre per riga coi disegni veri; testi
+  `strings_app_icon.xml`, Monokai e Roger nomi uguali in ogni lingua): Classica (il logo di sempre), Bianco e nero
+  (il lucchetto argento su nero, PNG da `make_icons.py`), Bianca, Monokai (lucchetto coi colori del tema
+  Monokai) e Roger (lucchetto con le tibie incrociate e due occhi), le ultime tre vettoriali; la sagoma a tema
+  (`ic_launcher_monochrome`) è la stessa per tutte. Ogni icona è un `activity-alias` di `MyCarActivity` con
+  MAIN/LAUNCHER (`.IconClassic` acceso nel manifest, gli altri spenti), e `MyCarActivity` non ha più l'intent
+  filter del launcher (resta esportata: auto, sistema, notifiche e adb la aprono per nome). `ui/AppIcons.kt`:
+  la scelta sono gli alias (`PackageManager.setComponentEnabledSetting`, `DONT_KILL_APP`; nessuna preferenza a
+  parte), prima si accende la nuova e poi si spengono le altre, ognuna rimessa "come nel manifest" dove coincide
+  (`AppIconPlan` + `AppIconPlanTest`). Controllato in AOSP: un alias spento non chiude la schermata che ha aperto
+  (`ActivityRecord.mActivityComponent` è la `targetActivity`, e `FinishDisabledPackageActivitiesHelper` filtra
+  per quella); Launcher3, quando il componente di un'icona sulla home sparisce, la ripunta all'intent di avvio
+  del pacchetto, quindi una vecchia icona sulla home può restare col disegno vecchio: la finestra dice di
+  toglierla e rimetterla dall'elenco delle app. Non si cambia durante un viaggio (`SessionService.running`: il
+  launcher si ridisegnerebbe a metà viaggio). Scatto `app-icon`.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
   e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.

@@ -1468,7 +1468,8 @@ phone_app_icon() {
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
     sleep 4
     tap_text "General"; sleep 3
-    scroll_to "App icon"; sleep 1; adb exec-out screencap -p > $d/01-row.png
+    # The row is under the section's title, and says the icon it has now.
+    scroll_to "Classic"; sleep 1; adb exec-out screencap -p > $d/01-row.png
     echo "app-icon: launcher entry before: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
     tap_text "Classic"; sleep 1.5; adb exec-out screencap -p > $d/02-window.png
     local before after
@@ -1484,7 +1485,7 @@ phone_app_icon() {
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
     sleep 4
     tap_text "General"; sleep 3
-    scroll_to "App icon"; sleep 1
+    scroll_to "Roger"; sleep 1
     tap_text "Roger"; sleep 1.5; tap_text "Classic"; sleep 2; adb exec-out screencap -p > $d/06-classic-again.png
     tap_text "Done"; sleep 1
     echo "app-icon: launcher entry back to Classic: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
