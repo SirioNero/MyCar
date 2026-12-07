@@ -340,21 +340,30 @@ fun CarUi() {
                 LaunchedEffect(screen) { WebSelect.cancel() }
                 val safetyWarningSeen by CarSettings.hasSeenSafetyWarning.collectAsState()
                 Box(Modifier.fillMaxSize().padding(pad)) {
-                Row(Modifier.fillMaxSize()) {
-                    if (!safetyWarningSeen) {
-                        CarSafetyWizard(onDone = CarSettings::markSafetyWarningSeen)
-                        return@Row
-                    }
+                val dockPlace by DockSetting.place.collectAsState()
+                if (!safetyWarningSeen) {
+                    CarSafetyWizard(onDone = CarSettings::markSafetyWarningSeen)
+                } else DockBeside(dockPlace, dock = {
                     // Header navigation (breadcrumb trail) - off for now, kept to tweak later.
                     // BreadcrumbBar(navigator)
-                    // The dock stays put down the left, the keyboard included: it takes no height
-                    // from the screen beside it, so there is nothing to give back while typing.
-                    CarDock(navigator)
-                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                    // The dock stays put on its side (the left, unless the driver moved it), the
+                    // keyboard included: down a side it takes no height from the screen beside it, so
+                    // there is nothing to give back while typing.
+                    // As bubbles there's no bar: the screen has all of it, and the bubbles float over it.
+                    if (dockPlace.bar) CarDock(navigator)
+                }) {
+                    // As bubbles (Roger) there's no bar and no strip: Home goes on under them, its map's cards,
+                    // buttons and pages keeping clear of the ones along an edge (LocalBubbleRoom); off Home they
+                    // gather in one maxi bubble across the foot, which the screen keeps clear of.
+                    val bubbles = !dockPlace.bar
+                    val packFoot = if (bubbles) BubblePackFoot else 0.dp
+                    Box(Modifier.fillMaxSize()) {
                         // Home never leaves the composition; other screens cover it. Dropping it
                         // would tear down the map's surface, and coming back would then show black
                         // while the nav app redrew on a new one.
-                        CarHome()
+                        CompositionLocalProvider(LocalBubbleRoom provides if (bubbles) BubbleRoom.room else BubblePlaces.Room()) {
+                            CarHome()
+                        }
                         if (screen != CarScreen.Home) {
                             // Each new screen settles in: a short fade and a slight grow, over an
                             // opaque background that's there at once, so the map never flashes
@@ -363,6 +372,9 @@ fun CarUi() {
                             LaunchedEffect(screen) {
                                 enter.animateTo(1f, tween(MyCarMotion.ScreenMs, easing = MyCarMotion.Decelerate))
                             }
+                            // The app grid, the dashboard and the player paint their own picture under the maxi
+                            // bubble and keep only their controls clear of it; the others end above it.
+                            val ownFoot = screen == CarScreen.Apps || screen == CarScreen.Dashboard || screen == CarScreen.Media
                             Box(
                                 Modifier
                                     .fillMaxSize()
@@ -374,8 +386,10 @@ fun CarUi() {
                                         val grow = SCREEN_ENTER_SCALE + (1f - SCREEN_ENTER_SCALE) * enter.value
                                         scaleX = grow
                                         scaleY = grow
-                                    },
+                                    }
+                                    .padding(bottom = if (ownFoot) 0.dp else packFoot),
                             ) {
+                              CompositionLocalProvider(LocalScreenFoot provides if (ownFoot) packFoot else 0.dp) {
                                 when (screen) {
                                     CarScreen.Home -> Unit
                                     CarScreen.Apps -> CarLauncher()
@@ -386,7 +400,7 @@ fun CarUi() {
                                             // No music app (closed from its menu): nothing to show, so back.
                                             app == null -> LaunchedEffect(Unit) { navigator.back() }
                                             // A music service's web player: its own page is its full player.
-                                            web != null -> WebMusicScreen(web)
+                                            web != null -> Box(Modifier.padding(bottom = LocalScreenFoot.current)) { WebMusicScreen(web) }
                                             // The header's arrow closes the player, not a folder of its list (Back does that).
                                             else -> MediaScreen(app) { navigator.close() }
                                         }
@@ -401,12 +415,15 @@ fun CarUi() {
                                     is CarScreen.Messages -> MessagesScreen(screen.packageName)
                                     is CarScreen.App -> CarApps.find(screen.id)?.content?.invoke()
                                 }
+                              }
                             }
                         }
+                        // The dock as bubbles, over every screen and the map: under the call's pill and the cards.
+                        if (!dockPlace.bar) DockBubbles(navigator)
                         // A call under way: its pill over every screen, the map's included, until it ends; under
                         // the toasts, the cards and the questions that come up over the screens.
                         CallPill()
-                        CarToastOverlay(Modifier.align(Alignment.BottomCenter))
+                        CarToastOverlay(Modifier.align(Alignment.BottomCenter).padding(bottom = if (screen != CarScreen.Home) packFoot else 0.dp))
                         // An app's alert (Waze: is the hazard still there?) across the top of any
                         // screen, under a call's question, which comes first (a call under way is a pill).
                         CarAlertOverlay(Modifier.align(Alignment.TopCenter))

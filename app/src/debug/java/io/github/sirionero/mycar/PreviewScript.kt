@@ -210,6 +210,13 @@ internal class PreviewScript(
                 MyCarLog.i("preview: step $n: the car's screen made again")
                 onMain { rebuild() }
             }
+            // The dock moved, as from the car's Settings or the phone's (car Settings > Dock position): from a bar
+            // to Roger, its welcome plays on the dashboards then, once the screen has long been up.
+            "dock" -> {
+                val place = io.github.sirionero.mycar.car.DockPlace.byId(args[0])
+                MyCarLog.i("preview: step $n: the dock to ${place.id}")
+                onMain { io.github.sirionero.mycar.car.DockSetting.set(place) }
+            }
             "demo" -> {
                 val done = onMain { demoSongAgain() } == true
                 MyCarLog.i("preview: step $n: the made-up song again${if (done) "" else " - no car media yet"}")

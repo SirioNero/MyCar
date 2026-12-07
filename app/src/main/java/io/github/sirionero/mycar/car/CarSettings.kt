@@ -258,19 +258,9 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
 
     fun init(context: Context) {
         app = context.applicationContext
-        scaleFlow.value = AppSettings.getString(app, KEY_SCALE, "1.0").toFloatOrNull() ?: 1f
-        playerSizeFlow.value = AppSettings.getString(app, KEY_PLAYER_SIZE, "").toFloatOrNull()?.takeIf { it in PLAYER_SIZES } ?: PLAYER_SMALL
-        openFlow.value = AppSettings.getString(app, KEY_OPEN, HOME)
+        CarProfiles.init(app)
         lastNavFlow.value = AppSettings.getString(app, KEY_LAST_NAV, "").ifEmpty { null }
         lastMediaFlow.value = AppSettings.getString(app, KEY_LAST_MEDIA, "").ifEmpty { null }
-        themeFlow.value = runCatching {
-            AppTheme.valueOf(AppSettings.getString(app, KEY_THEME, AppTheme.DARK.name))
-        }.getOrDefault(AppTheme.DARK)
-        uiThemeFlow.value = AppSettings.getString(app, KEY_UI_THEME, GsThemes.default.id)
-        // On unless the driver turned it off (0.6.9: the music starts with the drive by default).
-        autoplayFlow.value = AppSettings.getString(app, KEY_AUTOPLAY, "true") == "true"
-        radioFirstFlow.value = AppSettings.getString(app, KEY_RADIO_FIRST, "false") == "true"
-        playerTitleFlow.value = AppSettings.getString(app, KEY_PLAYER_TITLE, "false") == "true"
         CarRoutes.init(app)
         CarSource.init(app)
         io.github.sirionero.mycar.audio.HeldScreenCars.init(app)
@@ -279,24 +269,9 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         audioRouteFlow.value = carRoute ?: savedRoute()
         // Automatic's pick belongs to the drive, so a second init mid-drive leaves it be.
         if (audioRouteFlow.value != AudioRoute.AUTO) pipeAudioFlow.value = audioRouteFlow.value == AudioRoute.CAR_LINK
-        // Until the driver sets it, on unless the sound always goes over Bluetooth, where the map
-        // app's own voice already reaches the car. (Automatic on Bluetooth stays quiet too.)
-        speakDirectionsFlow.value = AppSettings.getString(
-            app, KEY_SPEAK_DIRECTIONS, (audioRouteFlow.value != AudioRoute.BLUETOOTH).toString(),
-        ) == "true"
-        speakDirectionsChosen = AppSettings.getString(app, KEY_SPEAK_DIRECTIONS, "") != ""
-        bluetoothWarningFlow.value = AppSettings.getString(app, KEY_BLUETOOTH_WARNING, "true") == "true"
+        // The settings a car can keep for itself: every car's, or the drive's car's own (CarProfiles).
+        readCarOwn()
         locationWarningFlow.value = AppSettings.getString(app, KEY_LOCATION_WARNING, "true") == "true"
-        nightFlow.value = runCatching {
-            NightMode.valueOf(AppSettings.getString(app, KEY_NIGHT, NightMode.AUTO.name))
-        }.getOrDefault(NightMode.AUTO)
-        pinnedFlow.value = AppSettings.getString(app, KEY_PINNED, "")
-            .split(",").filter { it.isNotEmpty() }.toSet()
-        appOrderFlow.value = AppSettings.getString(app, KEY_APP_ORDER, "")
-            .split(",").filter { it.isNotEmpty() }
-        appGridFlow.value = runCatching {
-            AppGridLayout.valueOf(AppSettings.getString(app, KEY_APP_GRID, AppGridLayout.PAGES.name))
-        }.getOrDefault(AppGridLayout.PAGES)
         experimentalFeaturesFlow.value = AppSettings.getString(app, KEY_EXPERIMENTAL_FEATURES, "false") == "true"
         systemSpeechFlow.value = AppSettings.getString(app, KEY_SYSTEM_SPEECH, "false") == "true"
         carSensorsFlow.value = AppSettings.getString(app, KEY_CAR_SENSORS, "false") == "true"
@@ -313,16 +288,8 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
             whatsNewSeenFlow.value = io.github.sirionero.mycar.BuildConfig.VERSION_CODE
             AppSettings.putString(app, KEY_WHATS_NEW_SEEN, whatsNewSeenFlow.value.toString())
         }
-        io.github.sirionero.mycar.car.design.WallpaperSetting.init(app)
         AssistantChoice.init(app)
         AssistantBrain.init(app)
-        SidePaneChoice.init(app)
-        MiniPlayerSetting.init(app)
-        CallPillSetting.init(app)
-        VideoCoverSetting.init(app)
-        HiddenApps.init(app)
-        JollySetting.init(app)
-        HomePages.init(app)
         io.github.sirionero.mycar.home.HomeAssistant.init(app)
         io.github.sirionero.mycar.cinema.Cinema.init(app)
         io.github.sirionero.mycar.games.Games.init(app)
@@ -330,6 +297,58 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         io.github.sirionero.mycar.xonos.Xonos.init(app)
         io.github.sirionero.mycar.webmusic.WebMusic.init(app)
         CarAudioRoute.init(app)
+    }
+
+    /** The settings in [CarProfileRules.PER_CAR], as they are now: every car's, or the active car's own. */
+    private fun readCarOwn() {
+        scaleFlow.value = AppSettings.getString(app, KEY_SCALE, "1.0").toFloatOrNull() ?: 1f
+        playerSizeFlow.value = AppSettings.getString(app, KEY_PLAYER_SIZE, "").toFloatOrNull()?.takeIf { it in PLAYER_SIZES } ?: PLAYER_SMALL
+        openFlow.value = AppSettings.getString(app, KEY_OPEN, HOME)
+        themeFlow.value = runCatching {
+            AppTheme.valueOf(AppSettings.getString(app, KEY_THEME, AppTheme.DARK.name))
+        }.getOrDefault(AppTheme.DARK)
+        uiThemeFlow.value = AppSettings.getString(app, KEY_UI_THEME, GsThemes.default.id)
+        // On unless the driver turned it off (0.6.9: the music starts with the drive by default).
+        autoplayFlow.value = AppSettings.getString(app, KEY_AUTOPLAY, "true") == "true"
+        radioFirstFlow.value = AppSettings.getString(app, KEY_RADIO_FIRST, "false") == "true"
+        playerTitleFlow.value = AppSettings.getString(app, KEY_PLAYER_TITLE, "false") == "true"
+        // Until the driver sets it, on unless the sound always goes over Bluetooth, where the map
+        // app's own voice already reaches the car. (Automatic on Bluetooth stays quiet too.)
+        speakDirectionsFlow.value = AppSettings.getString(
+            app, KEY_SPEAK_DIRECTIONS, (audioRouteFlow.value != AudioRoute.BLUETOOTH).toString(),
+        ) == "true"
+        speakDirectionsChosen = AppSettings.getString(app, KEY_SPEAK_DIRECTIONS, "") != ""
+        bluetoothWarningFlow.value = AppSettings.getString(app, KEY_BLUETOOTH_WARNING, "true") == "true"
+        nightFlow.value = runCatching {
+            NightMode.valueOf(AppSettings.getString(app, KEY_NIGHT, NightMode.AUTO.name))
+        }.getOrDefault(NightMode.AUTO)
+        pinnedFlow.value = AppSettings.getString(app, KEY_PINNED, "")
+            .split(",").filter { it.isNotEmpty() }.toSet()
+        appOrderFlow.value = AppSettings.getString(app, KEY_APP_ORDER, "")
+            .split(",").filter { it.isNotEmpty() }
+        appGridFlow.value = runCatching {
+            AppGridLayout.valueOf(AppSettings.getString(app, KEY_APP_GRID, AppGridLayout.PAGES.name))
+        }.getOrDefault(AppGridLayout.PAGES)
+        io.github.sirionero.mycar.car.design.WallpaperSetting.init(app)
+        SidePaneChoice.init(app)
+        MiniPlayerSetting.init(app)
+        CallPillSetting.init(app)
+        VideoCoverSetting.init(app)
+        HiddenApps.init(app)
+        JollySetting.init(app)
+        DockSetting.init(app)
+        BubbleSetting.init(app)
+        RogerIntro.init(app)
+        HomePages.init(app)
+    }
+
+    /**
+     * The car whose own settings are in use changed (CarProfiles): its settings, or every car's, are
+     * read again. Nothing else of init runs again, so the drive goes on as it was.
+     */
+    internal fun reloadForCar() {
+        if (!::app.isInitialized) return
+        readCarOwn()
     }
 
     fun setScale(value: Float) {
@@ -394,8 +413,12 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
             carRoute = route
         } else {
             AppSettings.putString(app, KEY_AUDIO_ROUTE, route.id)
-            CarRoutes.forgetAll()
+            CarRoutes.forgetAll(keep = CarProfiles.ownKeys())
         }
+        applyRoute(route)
+    }
+
+    private fun applyRoute(route: AudioRoute) {
         audioRouteFlow.value = route
         if (AppSettings.getString(app, KEY_SPEAK_DIRECTIONS, "") == "") {
             speakDirectionsFlow.value = route != AudioRoute.BLUETOOTH
@@ -406,6 +429,27 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
             AudioRoute.AUTO -> CarAudioRoute.chosen()
         }
     }
+
+    /**
+     * The route of the car [key] from its page in My cars: [route], or null to follow every car's.
+     * For the drive's car it takes effect at once, as [setAudioRoute] does.
+     */
+    fun setCarRoute(key: String, route: AudioRoute?) {
+        if (key != CarRoutes.car) {
+            CarRoutes.keepFor(key, route)
+            return
+        }
+        if (route != null) {
+            setAudioRoute(route)
+            return
+        }
+        CarRoutes.keepFor(key, null)
+        carRoute = null
+        applyRoute(savedRoute())
+    }
+
+    /** The route chosen for every car (the drive's car may have its own: [audioRoute]). */
+    fun everyCarRoute(): AudioRoute = savedRoute()
 
     /** Whether the sound goes through myCar now: the route chosen, or Automatic's pick for this drive. */
     internal fun useCarLink(on: Boolean) {
@@ -421,6 +465,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
      */
     internal fun forgetCarLink() {
         CarRoutes.disconnected()
+        CarProfiles.disconnected()
         carRoute = null
         val saved = savedRoute()
         audioRouteFlow.value = saved

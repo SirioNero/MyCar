@@ -244,12 +244,15 @@ internal fun MapMiniPlayer(now: NowPlaying, modifier: Modifier = Modifier) {
  * A hold let go without moving is left to the button: a slow tap on a bumpy road is still a tap -
  * unless [tapAfterHold] is false (a call's pill, whose red button would end the call): then it's taken.
  * A swipe begun before the hold is taken and dropped: on the map's page nothing turns the pages.
+ * Taken away midway (the gesture's owner leaves the screen, or stops listening), [onCancel] if given,
+ * instead of [onEnd]: nothing was let go, so nothing should happen as if it had.
  */
 internal suspend fun PointerInputScope.dragAfterHold(
     onHold: () -> Unit,
     onDrag: (Offset) -> Unit,
     onEnd: (dragged: Boolean) -> Unit,
     tapAfterHold: Boolean = true,
+    onCancel: (() -> Unit)? = null,
 ) = awaitEachGesture {
     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
     val slop = viewConfiguration.touchSlop
@@ -281,6 +284,7 @@ internal suspend fun PointerInputScope.dragAfterHold(
     }
     onHold()
     var dragged = false
+    var over = false
     try {
         while (true) {
             val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
@@ -303,8 +307,9 @@ internal suspend fun PointerInputScope.dragAfterHold(
             if (by != Offset.Zero) onDrag(by)
             if (!change.pressed) break
         }
+        over = true
     } finally {
-        onEnd(dragged)
+        if (over || onCancel == null) onEnd(dragged) else onCancel()
     }
 }
 

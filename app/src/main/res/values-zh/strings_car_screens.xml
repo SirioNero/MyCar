@@ -116,6 +116,7 @@
     <string name="car_media_library_closed">%1$s 不向其他应用开放它的音乐库。</string>
     <string name="car_media_needs_notification_access">只要在手机上为 myCar 授予通知使用权，myCar 仍然可以控制它。请在“设置 > 通知 > 通知使用权”中允许。</string>
     <string name="car_media_library_closed_detail">请在手机上的应用中开始播放音乐。在这里可以播放、暂停、切歌和调整进度。</string>
+    <string name="car_media_library_closed_search">搜索后，%1$s 会播放它找到的内容；也可以在手机上的应用中开始播放音乐。在这里可以播放、暂停、切歌和调整进度。</string>
     <string name="car_media_open_on_phone">在手机上打开</string>
     <string name="car_media_not_running">%1$s 未运行。</string>
     <string name="car_media_not_running_detail">%1$s 通过 myCar 自己的播放器播放，但只有在手机上打开时才行。打开一次，它就会在车上继续播放。</string>

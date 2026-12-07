@@ -168,6 +168,11 @@ fun CarHome() {
     val planciaShown = leavesWithoutFocus(planciaBeside && inView) { planciaWeb?.dropFocus() }
     val split = splitScreen || planciaShown
     val gap = if (split) MyCarSpace.Panel else 0.dp
+    // The bubbles along an edge (the dock as bubbles): the map goes on under them and its app's cards and
+    // buttons keep clear of them; split, the column's own content too, inside its panel.
+    val room = LocalBubbleRoom.current
+    val inPanel = { side: Float -> (side - gap.value).coerceAtLeast(0f) }
+    val mapRoom = if (split) BubblePlaces.Room(inPanel(room.start), inPanel(room.top), 0f, inPanel(room.bottom)) else room
     // As far as it fits: the map keeps room for an app's card over it, the column for its X over the glass.
     val sideScale = if (music) sideScaleFor(playerSize, (maxWidth - gap * 3).value, (maxHeight - gap * 2).value, MAP_PANE_MIN_EDGE.value + 24f) else 1f
     Row(
@@ -184,12 +189,17 @@ fun CarHome() {
                 .then(if (split) Modifier.raisedPanel().background(MaterialTheme.colorScheme.surface) else Modifier),
         ) {
             // Beside Games the music has no column: the mini player is its place, over the map.
+            CompositionLocalProvider(LocalBubbleRoom provides mapRoom) {
             MapPane(navStatus, frame, inView, mini = miniNow.takeIf { miniPlayerShows(miniOn, navigator.miniPlayerHidden, musicShown, split && !gamesBeside, inView, panning) })
+            }
         }
         // The column's panel at the screen's own density, outside the player's size: its corners, rim and
         // shadow match the map's at any size. Painted over at the corners for Plancia's web page.
-        if (split) Box(Modifier.weight(1f).fillMaxHeight().raisedPanel(coverCorners = planciaShown)) {
-            CompositionLocalProvider(LocalPlayerInView provides inView, LocalDensity provides LocalDensity.current.scaledBy(sideScale)) {
+        if (split) Box(
+            Modifier.weight(1f).fillMaxHeight().raisedPanel(coverCorners = planciaShown)
+                .padding(top = inPanel(room.top).dp, end = inPanel(room.end).dp, bottom = inPanel(room.bottom).dp),
+        ) {
+            CompositionLocalProvider(LocalPlayerInView provides inView, LocalDensity provides LocalDensity.current.scaledBy(sideScale), LocalBubbleRoom provides BubblePlaces.Room()) {
                 val side = Modifier.fillMaxSize()
                 val sideTemplate = sideApp?.template
                 val sideMedia = sideApp?.media

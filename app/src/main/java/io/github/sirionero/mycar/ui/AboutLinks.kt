@@ -34,6 +34,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.Words
 
@@ -88,7 +90,8 @@ internal fun DonateRows() {
         "Bitcoin",
         Modifier.clickable { bitcoinOpen = true },
         subtitle = stringResource(R.string.about_bitcoin_detail),
-        icon = Icons.Filled.Favorite,
+        // A cup, as the section is called: "Buy me a coffee".
+        icon = ImageVector.vectorResource(R.drawable.sym_local_cafe),
         trailing = arrow,
     )
     if (bitcoinOpen) BitcoinDialog { bitcoinOpen = false }
@@ -110,7 +113,7 @@ internal fun BitcoinDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Filled.Favorite, contentDescription = null) },
+        icon = { Icon(ImageVector.vectorResource(R.drawable.sym_local_cafe), contentDescription = null) },
         title = { Text(stringResource(R.string.about_bitcoin_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

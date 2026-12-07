@@ -43,10 +43,28 @@ object CarRoutes {
         return true
     }
 
-    /** A choice for every car: the ones kept for each car give way to it. */
-    fun forgetAll() {
-        prefs()?.edit()?.clear()?.apply()
+    /**
+     * A choice for every car: the ones kept for each car give way to it, except those of the cars in
+     * [keep] (cars with settings of their own, whose route the driver set for them).
+     */
+    fun forgetAll(keep: Set<String> = emptySet()) {
+        val prefs = prefs() ?: return
+        val edit = prefs.edit()
+        prefs.all.keys.filter { it !in keep }.forEach(edit::remove)
+        edit.apply()
     }
+
+    /** The route kept for the car [key], if one is. */
+    fun routeFor(key: String): AudioRoute? = prefs()?.getString(key, null)?.let(AudioRoute::of)
+
+    /** Keeps [route] for the car [key], connected or not; null: that car follows every car's route. */
+    fun keepFor(key: String, route: AudioRoute?) {
+        val edit = prefs()?.edit() ?: return
+        if (route == null) edit.remove(key) else edit.putString(key, route.id)
+        edit.apply()
+    }
+
+    fun forget(key: String) = keepFor(key, null)
 
     private fun prefs() = app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }

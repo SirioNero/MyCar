@@ -63,6 +63,7 @@
     <string name="car_media_nothing_playing">Шарманка молчит</string>
     <string name="car_media_library_closed">%1$s держит свою медиатеку под замком.</string>
     <string name="car_media_library_closed_detail">Запустите песни в приложении на телефоне. Воспроизведение, пауза, переключение и перемотка работают прямо со штурвала.</string>
+    <string name="car_media_library_closed_search">Прочешите — и %1$s сыграет находку, или запустите песни в приложении на телефоне. Воспроизведение, пауза, переключение и перемотка работают прямо со штурвала.</string>
     <string name="car_media_not_running">Приложение %1$s не спущено на воду.</string>
     <string name="car_media_not_running_detail">Приложение %1$s играет через собственную шарманку myCar, но только пока оно открыто на телефоне. Откройте его один раз, и песни будут звучать здесь, на борту.</string>
     <string name="car_media_refused">Приложение %1$s не пустило myCar на разведку.</string>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>My cars: myCar remembers every ship she boards, and any of them can keep articles of its own (on the phone in Rigging &gt; My cars, or aboard at the top of Rigging). Hoist them and the ship takes a copy of the settings as they stand, and from then on what ye change for the whole fleet leaves it be. Its sound sails its own way too: Bluetooth on one ship, Automatic on another.</item>
+        <item>The dock drops anchor where ye want it: down port or starboard, or across the top or the foot of the ship\'s screen (Rigging &gt; Dock position, aboard or on the phone in Helm). The chart and the screen hold steady while it moves, and every ship can keep its own.</item>
+        <item>Roger: no bar, no chains. Every button of the dock breaks free as a bubble over the screen, its icon filling it: hold one and haul it anywhere, over the chart too. Off the decks the crew musters in one great bubble across the foot, clear of the app grid, and sails back where ye put them on the way home. Pick Roger and a welcome flies the flag.</item>
+        <item>A new welcome aboard the phone for 0.8, with all the plunder since 0.7: yer ships, the dock, the Jolly Roger key, Games, the call\'s bubble, Cinema for other apps and the icon\'s colours.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Games on the decks beside the chart: choose Games for a part of a deck, or in \"Beside the chart\" (there the music keeps its post). The game ye played last plays right there without opening Games, and its arrow picks another.</item>

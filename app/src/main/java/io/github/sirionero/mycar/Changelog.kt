@@ -16,6 +16,7 @@ object Changelog {
     }
 
     val releases = listOf(
+        Release(56, "0.8.0-alpha", R.array.changelog_56),
         Release(55, "0.7.9-alpha", R.array.changelog_55),
         Release(54, "0.7.8-alpha", R.array.changelog_54),
         Release(53, "0.7.7-alpha", R.array.changelog_53),

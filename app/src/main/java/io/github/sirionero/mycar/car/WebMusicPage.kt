@@ -450,7 +450,9 @@ internal class WebMusicPage(
     }
 
     private fun outOfSightWidth(): Int {
-        val dock = MyCarSize.DockWidth.value * density * CarSettings.scale.value
+        // A dock across the top or the foot takes none of the width.
+        val dockWide = if (DockSetting.place.value.upright) MyCarSize.DockWidth.value else 0f
+        val dock = dockWide * density * CarSettings.scale.value
         return (CarEnvironment.frame.value.width - dock).roundToInt().coerceAtLeast(1)
     }
 

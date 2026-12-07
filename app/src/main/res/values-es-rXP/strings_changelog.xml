@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Mis coches: myCar recuerda cada barco que aborda, y cualquiera puede tener su propio código de a bordo (en el teléfono en Aparejos &gt; Mis coches, o a bordo arriba en Aparejos). Al izarlo, el barco toma una copia de los ajustes tal como están, y desde entonces lo que cambies para toda la flota no lo roza. Su audio también navega a su aire: Bluetooth en un barco, Automático en otro.</item>
+        <item>El dock echa el ancla donde quieras: a babor o a estribor, o arriba o abajo de la pantalla de a bordo (Aparejos &gt; Posición del dock, a bordo o en el teléfono en Timón). El mapa y la pantalla aguantan firmes mientras se mueve, y cada barco puede tener el suyo.</item>
+        <item>Roger: sin barra, sin cadenas. Cada botón del dock rompe amarras y se vuelve una burbuja sobre la pantalla, llena con su icono: mantén una pulsada y llévala adonde quieras, también sobre el mapa. Fuera de los paneles la tripulación se reúne en una gran burbuja abajo, lejos de la lista de apps, y al volver zarpa hacia donde la dejaste. Elige Roger y una bienvenida iza la bandera.</item>
+        <item>Una nueva presentación a bordo del teléfono para la 0.8, con todo el botín desde la 0.7: tus barcos, el dock, el botón Jolly Roger, Juegos, la burbuja de la llamada, Cinema para otras apps y los colores del icono.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Juegos en las cubiertas junto a la carta: elige Juegos para una parte de una cubierta, o en «Junto a la carta» (allí la música sigue en su puesto). El último juego al que jugaste zarpa ahí mismo, sin abrir Juegos, y su flecha aborda otro.</item>

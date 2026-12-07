@@ -116,6 +116,7 @@
     <string name="car_media_library_closed">%1$s tiene la sua libreria per sé.</string>
     <string name="car_media_needs_notification_access">myCar può comunque controllarla quando ha l\'accesso alle notifiche sul telefono. Consentilo in Impostazioni > Notifiche > Accesso alle notifiche.</string>
     <string name="car_media_library_closed_detail">Avvia la musica nell\'app sul telefono. Da qui puoi riprodurre, mettere in pausa, saltare e spostarti nel brano.</string>
+    <string name="car_media_library_closed_search">Cerca e %1$s suona quello che trova, oppure avvia la musica nell\'app sul telefono. Da qui puoi riprodurre, mettere in pausa, saltare e spostarti nel brano.</string>
     <string name="car_media_open_on_phone">Apri sul telefono</string>
     <string name="car_media_not_running">%1$s non è in esecuzione.</string>
     <string name="car_media_not_running_detail">%1$s suona con il lettore di myCar, ma solo mentre è aperta sul telefono. Aprila una volta e continua a suonare qui in auto.</string>

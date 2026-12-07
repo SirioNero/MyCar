@@ -87,20 +87,11 @@
     <string name="intro_start">Leinen los</string>
     <string name="intro_welcome_to">Ahoi, willkommen bei</string>
     <string name="intro_welcome_tag">alpha · unter vollen Segeln</string>
-    <string name="intro_course">Unseren Kurs bestimmen wir selbst – und zum Teufel mit jeder Bevormundung!</string>
+    <string name="intro_course">Du wählst alles: dein Auto ist dein Kurs – und zum Teufel mit jeder Bevormundung!</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d Fehler seit 0.6 aufgespürt und über Bord geworfen</item>
-        <item quantity="other">%d Fehler seit 0.6 aufgespürt und über Bord geworfen</item>
+        <item quantity="one">%d Fehler seit 0.7 aufgespürt und über Bord geworfen</item>
+        <item quantity="other">%d Fehler seit 0.7 aufgespürt und über Bord geworfen</item>
     </plurals>
-    <string name="intro_music_title">Shantys an Bord.</string>
-    <string name="intro_music_body">Spotify und andere Dienste spielen in myCar, über ihren eigenen Web-Player. Heuer einmal auf dem Telefon mit deinem eigenen Konto an, unter Takelage > Shantys. Verstau dort die App „Spotify“ des Telefons: ein Spotify an Bord, nicht zwei.</string>
-    <string name="intro_mini_body">Schließ die Drehorgel neben der Karte, und eine Mini-Drehorgel schwebt darüber, mit Cover und Tasten: Halte sie gedrückt und zieh sie, wohin du willst. Neben der Karte gibt es die Drehorgel jetzt bis Sehr groß.</string>
-    <string name="intro_lyrics_title">Sing den Shanty mit.</string>
-    <string name="intro_lyrics_body">Strophen werden viel öfter gefunden, und jeder Fund wird geprüft, sodass nie die Strophen eines anderen Shantys erscheinen. Instrumentale Shantys sagen es.</string>
-    <string name="intro_location_title">Im Seesack.</string>
-    <string name="intro_location_body">Die Karte bekommt deinen Standort auch bei gesperrtem Telefon in der Tasche: myCar holt ihn, sobald das Schiff in Sicht kommt. Verweigert Android ihn trotzdem, sagt es dir das Schiff, nur im Stand.</string>
-    <string name="intro_phone_title">Ruder am Telefon.</string>
-    <string name="intro_phone_body">Alle Einstellungen des Bordbildschirms gibt es auch auf dem Telefon, unter Takelage > Bordbildschirm: Änderst du eine, folgt das Schiff sofort, auch mitten im Törn. Ebenso die Decks neben der Karte und die in der Flotte verstauten Apps.</string>
     <string name="intro_graphene_title">Schutz wieder an Bord.</string>
     <string name="intro_apps_title">Gute Mitsegler.</string>
     <string name="intro_voice_title">Sag\'s dem Papagei.</string>

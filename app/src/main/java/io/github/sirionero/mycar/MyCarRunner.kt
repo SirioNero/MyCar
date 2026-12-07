@@ -598,7 +598,10 @@ class MyCarRunner(
         SessionReport.headUnit(info.toString())
         SessionReport.headUnitInfo = info
         // Before the music channel opens: a car with a route of its own gets it from the start.
-        CarSettings.carIdentified(CarRoutes.keyFor(info, ServiceDiscovery.findBluetoothService(body)?.carAddress))
+        val carAddress = ServiceDiscovery.findBluetoothService(body)?.carAddress
+        CarSettings.carIdentified(CarRoutes.keyFor(info, carAddress))
+        // And before its screen: a car with settings of its own (size, look, pages...) gets them too.
+        io.github.sirionero.mycar.car.CarProfiles.connected(info, carAddress)
         vehicleProfile = runCatching { vehicleProfileFor(info) }.getOrNull()
         val profile = vehicleProfile
         SessionReport.profile(profile?.name)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">支持 myCar</string>
+    <string name="settings_support_title">请我喝杯咖啡</string>
     <string name="settings_support_footer">myCar 免费，没有广告，也不跟踪你。你的支持能让它继续走下去。</string>
     <string name="settings_usage_notes_title">使用报告</string>
     <string name="settings_updates_title">更新</string>
@@ -181,7 +181,7 @@
     <string name="about_bitcoin_detail">打开钱包或复制地址</string>
     <string name="about_give_once">捐赠一次</string>
     <string name="about_give_once_detail">金额不限，用银行卡支付</string>
-    <string name="about_bitcoin_title">用比特币支持</string>
+    <string name="about_bitcoin_title">用比特币请杯咖啡</string>
     <string name="about_bitcoin_text">从你的比特币钱包向此地址发送任意金额。</string>
     <string name="about_bitcoin_open">在钱包中打开</string>
     <string name="about_bitcoin_copy">复制地址</string>

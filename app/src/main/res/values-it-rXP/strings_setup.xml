@@ -102,21 +102,11 @@
     <string name="intro_start">Salpiamo</string>
     <string name="intro_welcome_to">Ohi, ecco la</string>
     <string name="intro_welcome_tag">alpha · vento in poppa</string>
-    <string name="intro_course">Scegliamo noi le nostre rotte, e al diavolo le imposizioni!</string>
+    <string name="intro_course">Scegli tu tutto: la tua macchina è la tua rotta, e al diavolo le imposizioni!</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d bug scovato e affondato dalla 0.6</item>
-        <item quantity="other">%d bug scovati e affondati dalla 0.6</item>
+        <item quantity="one">%d bug scovato e affondato dalla 0.7</item>
+        <item quantity="other">%d bug scovati e affondati dalla 0.7</item>
     </plurals>
-    <string name="intro_music_title">Ballate a bordo.</string>
-    <string name="intro_music_body">Spotify e gli altri servizi suonano dentro myCar, dal loro lettore web. Arruolati una volta sul telefono con il tuo account, nel Timone > Ballate. Lì manda sottocoperta l\'app Spotify del telefono: a bordo un solo Spotify, non due.</string>
-    <string name="intro_mini_title">Tutta la mappa del tesoro.</string>
-    <string name="intro_mini_body">Chiudi l\'organetto accanto alla mappa e un mini organetto galleggia sopra, con la copertina e i suoi tasti: tienilo premuto e trascinalo dove vuoi. Accanto alla mappa l\'organetto ora arriva fino a Molto grande.</string>
-    <string name="intro_lyrics_title">Canta con la ciurma.</string>
-    <string name="intro_lyrics_body">Le strofe delle ballate si trovano molto più spesso, e ogni risultato è controllato, così non compaiono mai le strofe di un\'altra ballata. Le ballate strumentali lo dicono.</string>
-    <string name="intro_location_title">In saccoccia.</string>
-    <string name="intro_location_body">La mappa ha la tua posizione anche col telefono bloccato in tasca: myCar la prende quando l\'auto approda. Se Android la rifiuta lo stesso, l\'auto te lo dice, solo a macchina ferma.</string>
-    <string name="intro_phone_title">Timone dal telefono.</string>
-    <string name="intro_phone_body">Tutte le impostazioni dello schermo di bordo sono anche sul telefono, nel Timone > Schermo di bordo: cambiane una e la nave la segue subito, anche durante la traversata. Lo stesso vale per le pagine accanto alla mappa e per le app clandestine, quelle tolte dalla flotta.</string>
     <string name="intro_apps_title">Una flotta amica.</string>
     <string name="intro_voice_title">Dillo al pappagallo.</string>
     <string name="intro_voice_body">Tocca il microfono, o premi il tasto per parlare sul volante, e parla. Il telefono trasforma da solo la voce in testo, e quello che dici resta sul telefono, tranne quello che chiedi al tuo Home Assistant. A bordo di\' «%1$s» per l\'elenco completo.</string>

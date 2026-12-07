@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">支持这趟航行</string>
+    <string name="settings_support_title">请宾克斯喝杯美酒</string>
     <string name="settings_support_footer">myCar 免费，没有广告，也不跟踪你。你的支持能让这艘船继续乘风破浪。</string>
     <string name="settings_usage_notes_title">航行报告</string>
     <string name="settings_updates_title">换新帆</string>
@@ -108,7 +108,7 @@
     <string name="settings_mic_blocked_title">船上音频需要麦克风权限</string>
 
     <string name="about_give_once_detail">多少金币都行，用银行卡支付</string>
-    <string name="about_bitcoin_title">用比特币资助航行</string>
+    <string name="about_bitcoin_title">用比特币请宾克斯喝杯美酒</string>
     <string name="about_matrix">Matrix 上的 Gearslip 船员聊天室</string>
     <string name="about_matrix_detail">myCar 的母船 Gearslip 项目的社区</string>
     <string name="about_upstream">源自母船 Gearslip</string>

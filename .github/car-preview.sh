@@ -249,6 +249,77 @@ EXTRA="--es appGrid list" shoot grid-vertical-800x480 800 480 160 "48,436;400,40
 GRID_KNOB="wait:6000;tap:48,436;wait:2500;snap:0-grid;rep:8;knob:-1;wait:700;snap:;end"
 GRID_KNOB="$GRID_KNOB;rep:4;knob:-1;wait:400;end;wait:700;snap:up-a-row;rep:4;knob:-1;wait:400;end;wait:700;snap:up-two-rows"
 EXTRA="--es appGrid list --es script '$GRID_KNOB'" shoot grid-vertical-knob 800 480 160 "" "sleep 18"
+# The dock moved (car Settings > Dock position; --es dockPlace, debug only): down the right, across the top,
+# across the foot, with the song on Home; then the app grid from the dock's last button (its foot, or its
+# right end across the screen) and the dock's middle, its Jolly key and its running dots on the outer edge.
+EXTRA="--ez demoSong true --es dockPlace right" shoot dock-right 1920 720 240 "$WAIT;$WAIT;1848,654;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace top" shoot dock-top 1920 720 240 "$WAIT;$WAIT;1854,57;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace bottom" shoot dock-bottom 1920 720 240 "$WAIT;$WAIT;1854,663;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace right" shoot dock-right-800x480 800 480 160 "$WAIT;$WAIT;752,436;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace top" shoot dock-top-800x480 800 480 160 "$WAIT;$WAIT;756,38;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace bottom --es carScale 1.25" shoot dock-bottom-800x480 800 480 160 "$WAIT;$WAIT;750,436;$WAIT"
+# The dock as bubbles, "Roger" (--es dockPlace bubbles): where they start, down the left as the dock, over
+# the map with the song (no bar, no strip: the map's cards and the player keep clear of them); then the grid
+# from its bubble (bottom left), the bubbles gathered in the maxi bubble across the foot.
+EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles 1920 720 240 "$WAIT;$WAIT;84,654;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-800x480 800 480 160 "$WAIT;$WAIT;56,436;$WAIT"
+# Moved (a script, see PreviewScript): the map's bubble held and dragged up into the map, the song (now
+# where the map started) to the bottom right, the grid let go over the map's bubble (it moves aside); the
+# song held and let go without moving (the full player, as holding it in the dock), Back; the grid tapped,
+# the screen beside now as wide as the car's. Then the same places on an 800x480 screen.
+# Not before 12 s: at 7 s, with the map still starting, the emulator was busy and the first hold
+# came through as a swipe.
+BUBBLE_MOVES="wait:12000;snap:1-start;drag:84,174,960,120,700,16,900;wait:2500;snap:2-map-moved"
+BUBBLE_MOVES="$BUBBLE_MOVES;drag:84,174,1500,560,700,16,900;wait:2500;snap:3-song-moved"
+BUBBLE_MOVES="$BUBBLE_MOVES;drag:84,654,980,140,700,16,900;wait:2500;snap:4-grid-over-the-map"
+BUBBLE_MOVES="$BUBBLE_MOVES;tap:1500,560,1300;wait:3000;snap:5-song-held;key:4;wait:2500;snap:6-back"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_MOVES'" shoot bubbles-move 1920 720 240 "" "sleep 32"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es bubbles 'map=0.5,0;media=1,1;grid=0.5,0.1'" shoot bubbles-kept-800x480 800 480 160 "$WAIT;$WAIT"
+# The app grid's pages turned fast and an app tapped 2.5 s later (the emulator went away after such flings with
+# the bubbles, three runs in four, and the tap after one opened nothing twice): first with the dock down the
+# left at 800x480 (Settings on the second page, as in grid-choice), then the bubbles with a slow drag instead.
+SETTINGS_800=$(installed $PLANCIA && echo 712,110 || echo 536,110)
+EXTRA="--ez demoSong true --es script 'wait:7000;tap:48,436;wait:2500;snap:1-grid;fling:650,250,150,250,300;wait:2500;snap:2-page;tap:$SETTINGS_800;wait:3000;snap:3-settings'" \
+    shoot grid-fling-800x480 800 480 160 "" "sleep 22"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script 'wait:9000;tap:84,654;wait:2500;snap:1-grid;drag:1500,300,400,300,600;wait:2500;snap:2-page;tap:842,250;wait:3000;snap:3-settings'" \
+    shoot bubbles-grid-drag 1920 720 240 "" "sleep 25"
+# Off Home they gather in the maxi bubble across the foot (the screens end above it, the grid's wallpaper and
+# the player's cover go on under it): the grid from its bubble, Settings from the grid, Back twice to Home,
+# each back in its place. At 800x480 too.
+# Settings is on the grid's second page (its third at 800x480, five apps a page): a fling there, then its tile
+# where the grid has it with no bar beside it (tapText tapped its name and stayed on the grid, twice).
+BUBBLE_GRID="wait:9000;snap:1-home;tap:84,654;wait:2500;snap:2-grid;fling:1500,300,400,300,300;wait:2500;tap:842,250;wait:3000;snap:3-settings"
+BUBBLE_GRID="$BUBBLE_GRID;key:4;wait:2000;key:4;wait:2500;snap:4-home"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID'" shoot bubbles-grid 1920 720 240 "" "sleep 30"
+BUBBLE_GRID_800="${BUBBLE_GRID//84,654/56,436}"
+BUBBLE_GRID_800="${BUBBLE_GRID_800//fling:1500,300,400,300,300/fling:650,200,150,200,300;wait:2500;fling:650,200,150,200,300}"
+BUBBLE_GRID_800="${BUBBLE_GRID_800//842,250/246,167}"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID_800'" shoot bubbles-grid-800x480 800 480 160 "" "sleep 34"
+# The driver's page left of the map (its dot: the pager has the whole width, no bar), the bubbles down the left:
+# its parts beside them, over the wallpaper.
+EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-pages 1920 720 240 "$WAIT;$WAIT;84,174;894,675;$WAIT"
+# Roger's welcome: the dock starts as a bar (down the left; across the top at 800x480), and once the screen has
+# long been up (its first seconds here are slow: Vela and the web engine starting, hardly a frame) Roger is
+# picked (the script's dock:bubbles, as from the Settings): the bubbles lift out of the bar, fan out across the
+# screen and land in their places with their gold courses and a star each, the motto word by word. Animations
+# on for it, slowed down, a picture every moment (see PreviewScript), then off again.
+# Eight times slower and after 14 s, with the map drawn: the frames make the README's animation.
+ROGER_SNAPS="wait:14000;dock:bubbles;rep:45;snap:;wait:250;end;wait:2000;snap:after"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
+EXTRA="--ez demoSong true --es dockPlace left --es script '$ROGER_SNAPS'" \
+    shoot roger-intro 1920 720 240 "" "sleep 66"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
+EXTRA="--ez demoSong true --es dockPlace top --es script '$ROGER_SNAPS'" \
+    shoot roger-intro-800x480 800 480 160 "" "sleep 66"
+adb shell settings put global animator_duration_scale 0
+# The choice in the car's Settings, scrolled to its pictures: each place tapped in turn, a picture
+# after each, the settings staying where they were as the dock moves round them.
+DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:1500;drag:1500,620,1500,250,900;wait:2500;snap:1-left"
+DOCK_CHOICE="$DOCK_CHOICE;tapText:Top;wait:2500;snap:2-top;tapText:Right;wait:2500;snap:3-right"
+DOCK_CHOICE="$DOCK_CHOICE;tapText:Bottom;wait:2500;snap:4-bottom;tapText:Roger;wait:2500;snap:5-roger"
+DOCK_CHOICE="$DOCK_CHOICE;tapText:Left;wait:2500;snap:6-left-again"
+EXTRA="--es script '$DOCK_CHOICE'" shoot dock-choice 1920 720 240 "" "sleep 30"
+
 # The choice itself, at 800x480: Settings from the grid's second page (after screen sharing, Games and
 # Plancia: its fourth tile at 712,110, its third without Plancia; found by its name it was taken mid-turn,
 # where Exit is), scrolled down to "App grid", "List (up and down)" tapped, then the grid from the dock's
@@ -1385,6 +1456,48 @@ phone_settings() {
 }
 phone_settings
 
+# My cars on the phone (ui/CarProfilesSettings.kt), with two cars as if driven (--es fakeCars, debug only):
+# the list, a car's page, its own settings turned on, its audio route, its car screen settings with the
+# banner that says whose they are, and back; then "Car screen" for every car, which names the car left out.
+phone_cars() {
+    case " ${ONLY:-phone-cars} " in *" phone-cars "*) ;; *) return ;; esac
+    local d=previews/phone-cars i
+    mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings --es fakeCars "'Golf 2019,Tayron 2025'" >/dev/null
+    sleep 4; adb exec-out screencap -p > $d/01-settings.png
+    tap_text "My cars"; sleep 2.5; adb exec-out screencap -p > $d/02-list.png
+    tap_text "Golf 2019"; sleep 2; adb exec-out screencap -p > $d/03-car.png
+    tap_text "Settings of its own"; sleep 1.5; adb exec-out screencap -p > $d/04-own.png
+    # Its own copy: the route it had (the every-car one), without "Same as every car" among the choices.
+    tap_match 'text="Automatic' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
+    tap_text "Bluetooth"; sleep 1.5; adb exec-out screencap -p > $d/06-route.png
+    # The row's name has an apostrophe: found by its start (scroll_to wants the whole text).
+    for i in 1 2 3 4 5 6 7 8; do
+        tap_match "text=\"Change this car" && break
+        adb shell input swipe 160 380 160 260 400; sleep 1
+    done
+    sleep 2.5; adb exec-out screencap -p > $d/07-editing.png
+    scroll_to "Size of the player beside the map" && tap_text "Size of the player beside the map"; sleep 1.5
+    tap_text "Large"; sleep 1.5; adb exec-out screencap -p > $d/08-edited.png
+    scroll_back_to "Done" && tap_text "Done"; sleep 2; adb exec-out screencap -p > $d/09-back-to-car.png
+    adb shell input keyevent 4; sleep 2; adb exec-out screencap -p > $d/10-list-again.png
+    adb shell input keyevent 4; sleep 2
+    tap_text "Car screen"; sleep 2.5; adb exec-out screencap -p > $d/11-every-car.png
+    tap_text "Size of the player beside the map" || { scroll_to "Size of the player beside the map" && tap_text "Size of the player beside the map"; }
+    sleep 1.5; adb exec-out screencap -p > $d/12-every-car-size.png
+    adb shell input keyevent 4
+    adb shell run-as "$PKG" cat shared_prefs/mycar_car_profiles.xml > $d/profiles.xml 2>/dev/null
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- phone cars ---"
+    grep -h "car profile" $d/log.txt | head -5
+    grep -o 'name="v\.[0-9a-f]*\.[a-z_]*">[^<]*' $d/profiles.xml || echo "phone-cars: no value of a car's own"
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "phone-cars: no crash"
+}
+phone_cars
+
 # The Jolly key on the phone (ui/JollySettings.kt), in Settings > Car screen: its section, the kinds, a
 # ready-made command picked and saved, a place written with the phone's keyboard and saved, a contact's
 # number. Here, after the helpers above it and before setup-phone, which wipes myCar's data.
@@ -1662,8 +1775,8 @@ setup_phone() {
     sleep 1.2; adb exec-out screencap -p > $d/09-intro-3.png
     sleep 2; adb exec-out screencap -p > $d/09-intro-4.png
     # Then the intro's other pages, Next by Next (its button, or the same spot when the screen can't
-    # be read): 09-intro-page-2 is the second page, up to the voice page (7) before Start.
-    for i in 2 3 4 5 6 7; do
+    # be read): 09-intro-page-2 is the second page, up to the voice page (9) before Start.
+    for i in 2 3 4 5 6 7 8 9; do
         tap_text "Next" || adb shell input tap $((W * 72 / 100)) $((H - 80))
         sleep 2.5; adb exec-out screencap -p > $d/09-intro-page-$i.png
     done
@@ -1708,7 +1821,7 @@ phone_lang() {
     done
     # Each page of the intro in this language, where long words have the least room: Next is at the
     # same spot in every language (its text isn't English here).
-    for i in 2 3 4 5 6 7; do
+    for i in 2 3 4 5 6 7 8 9; do
         # On the button (570-621 at 640 high): at H-80 the tap fell between the dots and it.
         adb shell input tap $((W * 72 / 100)) $((H - 45))
         sleep 1.5; adb exec-out screencap -p > "$d/intro-page-$i.png"

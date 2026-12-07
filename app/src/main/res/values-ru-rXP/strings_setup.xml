@@ -91,19 +91,13 @@
 
     <string name="intro_start">Отплыть</string>
     <string name="intro_welcome_to">Добро пожаловать на борт</string>
-    <string name="intro_course">Свой курс мы прокладываем сами — и к дьяволу чужие указки!</string>
+    <string name="intro_course">Вы выбираете всё: ваша машина — ваш курс, и к дьяволу чужие указки!</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d пробоина найдена и залатана с версии 0.6</item>
-        <item quantity="few">%d пробоины найдены и залатаны с версии 0.6</item>
-        <item quantity="many">%d пробоин найдено и залатано с версии 0.6</item>
-        <item quantity="other">%d пробоины найдено и залатано с версии 0.6</item>
+        <item quantity="one">%d пробоина найдена и залатана с версии 0.7</item>
+        <item quantity="few">%d пробоины найдены и залатаны с версии 0.7</item>
+        <item quantity="many">%d пробоин найдено и залатано с версии 0.7</item>
+        <item quantity="other">%d пробоины найдено и залатано с версии 0.7</item>
     </plurals>
-    <string name="intro_music_title">Песни на борту.</string>
-    <string name="intro_music_body">Spotify и другие сервисы играют внутри myCar через собственный веб-плеер. Один раз поднимитесь на борт с телефона со своим аккаунтом, в разделе «Такелаж > Песни». Там же спрячьте приложение Spotify на телефоне: на корабле один Spotify, а не два.</string>
-    <string name="intro_mini_body">Закройте шарманку рядом с картой, и поверх неё появится мини-шарманка с обложкой и кнопками: удерживайте её и перетащите куда угодно. Шарманка рядом с картой теперь бывает до размера «Самый большой».</string>
-    <string name="intro_lyrics_title">Споём, экипаж!</string>
-    <string name="intro_lyrics_body">Куплеты находятся гораздо чаще, а каждая добыча проверяется, чтобы никогда не показывались куплеты другой песни. Мелодии без слов так и помечены.</string>
-    <string name="intro_phone_body">Весь такелаж бортового экрана есть и на телефоне, в разделе «Такелаж > Бортовой экран»: поменяйте что-нибудь одно, и корабль сразу это подхватит, даже в плавании. Так же и палубы рядом с картой, и приложения, убранные из флота.</string>
     <string name="intro_graphene_title">Люки снова задраены.</string>
     <string name="intro_apps_title">Славный экипаж.</string>
     <string name="intro_voice_title">Скажите попугаю.</string>

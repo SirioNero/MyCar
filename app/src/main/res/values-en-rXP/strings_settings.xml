@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Back the voyage</string>
+    <string name="settings_support_title">Pour Binks a sake</string>
     <string name="settings_support_footer">myCar is free, with no ads and no tracking. Your backing keeps the ship afloat.</string>
     <string name="settings_usage_notes_title">Voyage notes</string>
     <string name="settings_updates_title">Refits</string>
@@ -116,7 +116,7 @@
 
     <string name="about_no_wallet">No Bitcoin wallet app in sight. Copy the address instead.</string>
     <string name="about_give_once_detail">Any amount of doubloons, by card</string>
-    <string name="about_bitcoin_title">Back it with Bitcoin</string>
+    <string name="about_bitcoin_title">A sake for Binks, in Bitcoin</string>
     <string name="about_bitcoin_text">Send any amount to this address from your Bitcoin wallet, matey.</string>
     <string name="about_matrix">Gearslip crew chat on Matrix</string>
     <string name="about_matrix_detail">The Gearslip crew, the project myCar is built on</string>

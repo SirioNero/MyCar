@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Поддержать плавание</string>
+    <string name="settings_support_title">Угостите Бинкса саке</string>
     <string name="settings_support_footer">myCar бесплатный, без рекламы и слежки: вольный корабль под своим флагом. Ваша поддержка держит его на плаву.</string>
     <string name="settings_usage_notes_title">Отчёты о плаваниях</string>
     <string name="settings_updates_title">Новые паруса</string>
@@ -74,7 +74,7 @@
     <string name="settings_audio_choice_text">Android считает песни, которые передаёт myCar, трансляцией экрана, поэтому спрашивает в каждой поездке. По Bluetooth он не спрашивает никогда, если ваш корабль так воспроизводит песни с телефона. Это можно изменить позже в такелаже.</string>
 
     <string name="about_give_once">Разовый взнос в казну</string>
-    <string name="about_bitcoin_title">В казну через Bitcoin</string>
+    <string name="about_bitcoin_title">Саке для Бинкса, в Bitcoin</string>
     <string name="about_matrix_detail">Экипаж Gearslip — проекта, на котором основан myCar</string>
     <string name="about_upstream">С верфи Gearslip</string>
 

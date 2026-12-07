@@ -205,6 +205,22 @@ class CarPreviewActivity : ComponentActivity() {
             if (intent.getStringExtra("appGrid") == "list") io.github.sirionero.mycar.car.AppGridLayout.LIST
             else io.github.sirionero.mycar.car.AppGridLayout.PAGES,
         )
+        // --es dockPlace right|top|bottom|bubbles: the dock there (car Settings > Dock position); down the left
+        // every other run, so the shots tap the dock where it always is.
+        io.github.sirionero.mycar.car.DockSetting.set(io.github.sirionero.mycar.car.DockPlace.byId(intent.getStringExtra("dockPlace")))
+        // --ez rogerIntro true (with --es dockPlace bubbles, --es rogerFrom left|right|top|bottom): Roger's welcome,
+        // the bubbles leaving that bar, as after picking Roger; never every other run.
+        if (intent.getBooleanExtra("rogerIntro", false)) {
+            io.github.sirionero.mycar.car.RogerIntro.arm(io.github.sirionero.mycar.car.DockPlace.byId(intent.getStringExtra("rogerFrom")))
+        } else {
+            io.github.sirionero.mycar.car.RogerIntro.done()
+        }
+        // --es dockPlace bubbles with --es bubbles "map=0.5,0.1;grid=1,1": those bubbles moved there (as kept,
+        // fractions of the screen); every bubble where it starts every other run.
+        io.github.sirionero.mycar.car.BubbleSetting.reset()
+        intent.getStringExtra("bubbles")?.let(io.github.sirionero.mycar.car.BubblePlaces::parse)?.forEach { (id, spot) ->
+            io.github.sirionero.mycar.car.BubbleSetting.move(id, spot)
+        }
         // --es jolly say: the Jolly key set to a made-up command of that kind (see JollyPreview); nothing
         // every other run, so a tap on it opens its chooser. --ez jollyKey false: off the dock.
         // --es jollyColor pink --es jollyIcon skull: its look.

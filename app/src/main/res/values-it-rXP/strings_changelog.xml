@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Le mie auto: myCar si ricorda di ogni nave che abborda, e ognuna può tenere il suo codice di bordo (sul telefono in Timone &gt; Le mie auto, o a bordo in cima al Timone). Quando lo issi, la nave prende una copia delle impostazioni come sono, e da lì quello che cambi per tutta la flotta non la sfiora. Anche l\'audio fa rotta per conto suo: Bluetooth su una nave, Automatico su un\'altra.</item>
+        <item>Il dock getta l\'ancora dove vuoi tu: lungo il fianco sinistro o destro, o in alto o in basso sullo schermo di bordo (Timone &gt; Posizione del dock, a bordo o sul telefono in Schermo di bordo). Mappa e schermo restano saldi mentre si sposta, e ogni nave può tenere il suo.</item>
+        <item>Roger: niente barra, niente catene. Ogni tasto del dock rompe gli ormeggi e diventa una nuvoletta sopra lo schermo, piena della sua icona: tienila premuta e portala dove vuoi, anche sopra la mappa. Fuori dalle plance la ciurma si raduna in una grande nuvoletta in basso, lontano dall\'elenco delle app, e al ritorno riprende il largo verso i posti che hai scelto. Scegli Roger e un benvenuto issa la bandiera.</item>
+        <item>Una nuova presentazione a bordo del telefono per la 0.8, con tutto il bottino dalla 0.7: le tue navi, il dock, il tasto Jolly Roger, Giochi, la nuvoletta della chiamata, Cinema per le altre app e i colori dell\'icona.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Giochi nelle pagine accanto alla mappa: scegli Giochi per una parte di una pagina, o in «Accanto alla mappa» (lì di guardia resta la musica). L\'ultimo gioco che hai giocato salpa lì, senza aprire Giochi, e la sua freccia ne arraffa un altro.</item>

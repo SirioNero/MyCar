@@ -52,8 +52,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Kotlin's compile daemon stays on after --no-daemon and holds gigabytes the emulator needs next
+      # (as build-apps.sh says): the emulator went away in two runs in a row with it on.
       - name: Build the debug app
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: |
+          ./gradlew :app:assembleDebug --no-daemon
+          pkill -f KotlinCompileDaemon || true
+          free -m || true
 
       # Car apps to try myCar with, from their latest releases: Vela Maps (navigation), Plancia
       # (Home Assistant; its debug build, the one that accepts any car screen) and Xonos (Music

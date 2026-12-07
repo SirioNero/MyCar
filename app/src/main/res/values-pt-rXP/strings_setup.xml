@@ -78,19 +78,11 @@
     <string name="intro_start">Zarpar!</string>
     <string name="intro_welcome_to">Boas-vindas a bordo da</string>
     <string name="intro_welcome_tag">alpha · de vento em popa, arrr!</string>
-    <string name="intro_course">Nós escolhemos nossas rotas, e ao diabo com as imposições!</string>
+    <string name="intro_course">Você escolhe tudo: seu carro é a sua rota, e ao diabo com as imposições!</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d bug avistado e afundado desde a 0.6</item>
-        <item quantity="other">%d bugs avistados e afundados desde a 0.6</item>
+        <item quantity="one">%d bug avistado e afundado desde a 0.7</item>
+        <item quantity="other">%d bugs avistados e afundados desde a 0.7</item>
     </plurals>
-    <string name="intro_music_title">Cantigas a bordo.</string>
-    <string name="intro_music_body">O Spotify e outros serviços tocam dentro do myCar, pela própria vitrola web. Embarque uma vez no telefone com a sua própria conta, em Leme > Cantigas. Lá, mande o app Spotify do telefone para o porão: um só Spotify a bordo, não dois.</string>
-    <string name="intro_mini_title">Mapa todo à vista.</string>
-    <string name="intro_mini_body">Feche a vitrola ao lado do mapa e uma minivitrola flutua sobre ele, com a capa e os botões: mantenha-a pressionada e arraste para onde quiser. Ao lado do mapa, a vitrola agora vai até Muito grande.</string>
-    <string name="intro_lyrics_title">Cante os versos.</string>
-    <string name="intro_lyrics_body">Os versos são encontrados com muito mais frequência, e cada resultado é conferido, para nunca aparecerem os versos de outra cantiga. Cantigas instrumentais avisam.</string>
-    <string name="intro_phone_title">Leme no telefone.</string>
-    <string name="intro_phone_body">Todas as configurações da tela de bordo estão também no telefone, em Leme > Tela de bordo: mude uma e o navio acompanha na hora, inclusive durante a travessia. O mesmo vale para os conveses ao lado do mapa e os apps no porão.</string>
     <string name="intro_apps_title">Boa marujada.</string>
     <string name="intro_voice_title">Fale ao papagaio.</string>
     <string name="intro_voice_body">Toque no microfone, ou aperte o botão de voz no volante, e fale. Seu telefone transforma a fala em texto sozinho, e o que você diz fica nele, a não ser o que você pergunta ao seu próprio Home Assistant. Diga “%1$s” a bordo para ver a lista completa.</string>

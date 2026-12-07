@@ -71,6 +71,7 @@
     <string name="car_media_library_closed">%1$s tiene la sua libreria chiusa nella stiva.</string>
     <string name="car_media_needs_notification_access">myCar può comunque governarla quando ha l\'accesso alle notifiche sul telefono. Consentilo in Impostazioni > Notifiche > Accesso alle notifiche.</string>
     <string name="car_media_library_closed_detail">Fai partire le ballate nell\'app sul telefono. Da qui puoi suonare, mettere in pausa, saltare e spostarti nella ballata.</string>
+    <string name="car_media_library_closed_search">Scova e %1$s suona quello che trova, oppure fai partire le ballate nell\'app sul telefono. Da qui puoi suonare, mettere in pausa, saltare e spostarti nella ballata.</string>
     <string name="car_media_not_running">%1$s è all\'ancora: non è in esecuzione.</string>
     <string name="car_media_not_running_detail">%1$s suona con l\'organetto di myCar, ma solo mentre è aperta sul telefono. Aprila una volta e continua a suonare qui a bordo.</string>
     <string name="car_media_refused">%1$s non si lascia esplorare da myCar.</string>
