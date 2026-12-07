@@ -436,8 +436,11 @@ Tutti i token in un solo posto, `car/design/`:
   posizione) non la chiude. Per collegamento all'app (`MapStart.of`), valida anche aprendo l'app a tutto schermo.
   Nell'emulatore Vela non ha posti e si apre sulla mappa sola: scatti `map-suggestions`, `map-suggestions-off`
   (tocco sul tasto), `map-suggestions-off-800x480` su una mappa finta (`--ez mapStart true`, `MapStartPreview`,
-  `--ez mapSuggestions false`). Non provato con Vela in auto: se Vela apre i suggerimenti in un altro modo (un
-  modello diverso) il log dice "host: template = …".
+  `--ez mapSuggestions false`; la Car App Library vuole una `DistanceSpan` in ogni riga di un
+  PlaceListNavigationTemplate, se no l'anteprima cade). Verificato in CI (0.8.1): scheda com'è con la scelta accesa,
+  piegata nel tasto "Suggestions" a 1920x720 e 800x480 con la scelta spenta, riaperta dal tasto ("preview:
+  suggestions opened"). Non provato con Vela in auto: se Vela apre i suggerimenti in un altro modo (un modello
+  diverso) il log lo dice ("host: map start: <modello> counts as suggestions/other").
 - **App nascoste** (0.6.8, richiesta dell'utente: "nascondere app dal menu"; `car/HiddenApps.kt`, chiave
   `car_hidden_apps`): nel menu di un'app (tenerla premuta, griglia o dock) "Hide from the app grid" /
   "Show on the app grid"; tornano da Impostazioni dell'auto > "Hidden apps" (con Show) o dal telefono
