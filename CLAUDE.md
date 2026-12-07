@@ -741,6 +741,12 @@ Tutti i token in un solo posto, `car/design/`:
 - myCar è autonoma: continua a **definire** il permesso `android.car.permission.TEMPLATE_RENDERER`
   (quindi non si installa insieme a Gearslip).
 - Donazioni: solo Bitcoin, `bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx` (in `ui/AboutLinks.kt` e nel README).
+  Dalla 0.8 col nome **«Buy me a coffee»** (richiesta dell'utente): nell'app la sezione delle Impostazioni e la
+  finestra di Bitcoin (`settings_support_title`, `about_bitcoin_title`, 9 lingue; in piratesco un caffè al
+  capitano) con una tazza (`sym_local_cafe`); nel README la sezione `## Buy me a coffee` col biglietto
+  `docs/readme/buy-me-a-coffee.svg` (tazza col vapore, indirizzo e QR BIP 21 in maiuscole; generatore
+  `docs/readme/make_coffee.py`, pacchetto `qrcode`). Dopo ogni modifica il QR va decodificato (es. `zxing-cpp`)
+  e confrontato con l'indirizzo.
 - Bug chiamate: priorità alle chiamate **in arrivo** (branch `fix/calls`).
 - Audio delle chiamate: arriva in auto **solo via Bluetooth** (vivavoce HFP), come con Android Auto.
   Un'app non di sistema non può metterlo sul collegamento USB né spostarlo in vivavoce (da
@@ -1030,6 +1036,11 @@ Tutti i token in un solo posto, `car/design/`:
   loro testi. Distintivi animati in `ui/IntroBadges.kt` (`CarsIcon`, `DockPlacesIcon`: il dock che gira sui lati e
   si sparpaglia, `JollyBadgeIcon`, `GamesIcon`, `CallBubbleIcon`, `CinemaShareIcon`, `LookIcon`). Testi nelle 9
   lingue e in piratesco. Scatti `setup-phone/09-intro-page-2…9`, `lang-<lingua>/phone/intro-page-2…9`.
+  L'emulatore della CI cadeva sulla pagina della voce (l'ultima senza GrapheneOS) in ogni corsa dalla 0.7 (scatti del
+  9 novembre: anche allora l'ultima pagina era vuota, e con lei `10-update-*` e gli scatti `lang-*/phone` dopo):
+  la sfumatura dei comandi (`CommandDrift`) era un gradiente di quattro colori; ora due gradienti di due colori
+  sul primo e sull'ultimo quarto, stesso aspetto, e la pagina passa (verificato: 35 scatti su 35, 23 su 23 in
+  `lang-it-XP`). Il distintivo LOOK (`LookIcon`) non si schiaccia sotto 0,08 nel giro.
 - **Seconda caccia della 0.7.0** (richiesta dell'utente: "controlla se trovi altri bug, in merito a crash
   e assistente digitale"): sette cercatori (cuore dell'assistente, comandi, assistenti esterni, crash di
   Compose, crash del processo, WebView, i log dei viaggi), unione, un verificatore scettico per ognuno:
