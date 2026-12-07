@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: las burbujas ahora navegan sobre el mapa y sus páginas sin empujar a nadie: las tarjetas y botones de la app del mapa, el reproductor junto al mapa y las páginas siguen fondeados donde están, como sin burbujas. ¿Una burbuja sobre un botón? Mantenla pulsada y llévala a otra parte.</item>
+        <item>El reproductor junto al mapa: el cristal bajo sus mandos es más limpio, y con la portada en vídeo (Spotify Web) debajo se mece el propio vídeo, ya no la portada quieta.</item>
+        <item>«Sugerencias del mapa al arrancar» (Aparejos, a bordo o en el teléfono en Timón): arríalas y la app del mapa (Vela, por ejemplo) zarpa solo con el mapa; su lista de sugerencias aguarda tras el botón «Sugerencias» arriba a la izquierda.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Mis coches: myCar recuerda cada barco que aborda, y cualquiera puede tener su propio código de a bordo (en el teléfono en Aparejos &gt; Mis coches, o a bordo arriba en Aparejos). Al izarlo, el barco toma una copia de los ajustes tal como están, y desde entonces lo que cambies para toda la flota no lo roza. Su audio también navega a su aire: Bluetooth en un barco, Automático en otro.</item>

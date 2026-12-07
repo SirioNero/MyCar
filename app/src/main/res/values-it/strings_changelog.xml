@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: le nuvolette ora stanno sopra la mappa e le pagine e non spostano niente: schede e tasti dell\'app della mappa, il lettore accanto alla mappa e le pagine restano dove sono, come senza nuvolette. Una nuvoletta sopra un tasto? Tienila premuta e spostala.</item>
+        <item>Il lettore accanto alla mappa: il vetro sotto i comandi è più trasparente, e con la copertina video (Spotify Web) sotto i comandi si muove il video, non più la copertina ferma.</item>
+        <item>«Suggerimenti della mappa in partenza» (Impostazioni, in auto o sul telefono in Schermo dell\'auto): spenti, l\'app della mappa (Vela, per esempio) si apre solo sulla mappa, e l\'elenco dei suggerimenti aspetta dietro il tasto «Suggerimenti» in alto a sinistra.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Le mie auto: myCar ricorda ogni auto a cui si collega, e ognuna può tenere impostazioni sue (sul telefono in Impostazioni &gt; Le mie auto, o in auto in cima alle Impostazioni). Quando le accendi, l\'auto prende una copia delle impostazioni come sono, e da lì quello che cambi per tutte le auto non la tocca. Anche l\'audio resta suo: Bluetooth in un\'auto, Automatico in un\'altra.</item>

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger : les bulles voguent désormais sur la carte et ses pages sans bousculer personne : les fiches et boutons de l\'app de carte, le lecteur à côté de la carte et les pages restent à l\'ancre où ils sont, comme sans bulles. Une bulle sur un bouton ? Maintenez-la appuyée et menez-la ailleurs.</item>
+        <item>Le lecteur à côté de la carte : le verre sous ses commandes est plus limpide, et avec une pochette vidéo (Spotify Web), c\'est la vidéo elle-même qui tangue dessous, plus la pochette figée.</item>
+        <item>« Suggestions de la carte au départ » (Timonerie, à bord ou sur le téléphone dans Écran de bord) : affalez-les et l\'app de carte (Vela, par exemple) appareille sur la carte seule ; sa liste de suggestions attend derrière le bouton « Suggestions » en haut à gauche.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Mes voitures : myCar se souvient de chaque navire qu\'il aborde, et chacun peut garder son propre code de bord (sur le téléphone dans Timonerie &gt; Mes voitures, ou à bord en haut de la Timonerie). Une fois hissé, le navire prend une copie des réglages tels qu\'ils sont, et ensuite ce que vous changez pour toute la flotte ne l\'effleure plus. Son audio suit son propre cap : Bluetooth sur un navire, Automatique sur un autre.</item>

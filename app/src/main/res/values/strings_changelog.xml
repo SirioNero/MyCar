@@ -5,6 +5,12 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: the bubbles now float over the map and its pages and move nothing: the map app\'s cards and buttons, the player beside the map and the pages stay where they are, as without bubbles. A bubble over a button? Hold it and move it.</item>
+        <item>The player beside the map: the glass under its controls is clearer, and with a video cover (Spotify Web) the video itself moves under it, no longer the still cover.</item>
+        <item>\"Map suggestions at start\" (Settings, in the car or on the phone in Car screen): turn it off and the map app (Vela, for instance) opens on the map alone; its list of suggestions waits behind the \"Suggestions\" button at the top left.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>My cars: myCar remembers each car it connects to, and any of them can keep settings of its own (on the phone in Settings &gt; My cars, or in the car at the top of Settings). Once you turn them on, the car takes a copy of the settings as they are, and from then on what you change for every car leaves it alone. Its audio stays its own too: Bluetooth in one car, Automatic in another.</item>

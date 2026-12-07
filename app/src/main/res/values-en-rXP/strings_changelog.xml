@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: the bubbles now sail over the chart and its pages and shove nothing aside: the chart app\'s cards and buttons, the player beside the chart and the pages hold their moorings, as if no bubble were aboard. A bubble over a button? Hold it and haul it elsewhere.</item>
+        <item>The player beside the chart: the glass under its controls runs clearer, and with a video cover (Spotify Web) the video itself rolls beneath it, no longer the still cover.</item>
+        <item>\"Map suggestions at start\" (Rigging, aboard or on the phone in Helm): strike it and the chart app (Vela, say) casts off on the bare chart; its list of suggestions waits behind the \"Suggestions\" button at the top left.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>My cars: myCar remembers every ship she boards, and any of them can keep articles of its own (on the phone in Rigging &gt; My cars, or aboard at the top of Rigging). Hoist them and the ship takes a copy of the settings as they stand, and from then on what ye change for the whole fleet leaves it be. Its sound sails its own way too: Bluetooth on one ship, Automatic on another.</item>

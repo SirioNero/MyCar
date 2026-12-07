@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: as bolhas agora navegam sobre o mapa e as páginas sem empurrar ninguém: os cartões e botões do app de mapa, o player ao lado do mapa e as páginas ficam ancorados onde estão, como sem bolhas. Uma bolha sobre um botão? Mantenha-a pressionada e leve-a para outro canto.</item>
+        <item>O player ao lado do mapa: o vidro sob os controles está mais límpido, e com a capa em vídeo (Spotify Web) quem balança embaixo é o próprio vídeo, não mais a capa parada.</item>
+        <item>“Sugestões do mapa na partida” (Leme, a bordo ou no telefone em Tela de bordo): arrie-as e o app de mapa (o Vela, por exemplo) zarpa só com o mapa; a lista de sugestões espera atrás do botão “Sugestões” no canto superior esquerdo.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Meus carros: o myCar lembra cada navio que aborda, e qualquer um pode ter seu próprio código de bordo (no telefone em Leme &gt; Meus carros, ou a bordo no topo do Leme). Quando você o iça, o navio pega uma cópia das configurações como estão, e daí em diante o que você muda para a frota inteira nem encosta nele. O áudio também segue rumo próprio: Bluetooth em um navio, Automático em outro.</item>

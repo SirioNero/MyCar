@@ -56,8 +56,8 @@ while the dock moves, and each car can keep its own.
 The fifth choice turns every button of the dock into a bubble over the screen, the app's own icon
 filling it. **Hold a bubble and drag it anywhere**, over the map too: it stays there for the next
 drives. Away from the dashboards the bubbles fly together into one big bubble across the foot,
-clear of what's on screen, and fly back where you put them on the way home. Along an edge they
-keep the map's cards and the pages clear; the map itself goes on under them.
+clear of what's on screen, and fly back where you put them on the way home. On the map and its
+pages they float over everything and move nothing: no app grows a bar of its own around them.
 
 | | |
 |---|---|
@@ -114,6 +114,9 @@ the car's screen and in the voice assistant. It follows the phone, or takes the 
 Settings > Language.
 
 **In the car**
+- **The map without its suggestions.** Turn off "Map suggestions at start" and the map app (Vela,
+  for instance) opens on the map alone: its first list of places waits behind a "Suggestions"
+  button.
 - **A mini player over the whole map.** Close the player beside the map and a small one floats
   over the map: the cover, back, play or pause, and next. Hold it, then drag it anywhere; its X
   hides it for the drive.
@@ -334,7 +337,11 @@ moving.
   filling its side on frosted glass. Tap the song in the dock to put it away or bring it back;
   the dock's foot brings map and music back from the app grid. Or pick an app to stay beside
   the map instead, such as Plancia for your home or Xonos for your music. The player comes in
-  four sizes: Small, Medium, Large and Extra large.
+  four sizes: Small, Medium, Large and Extra large. With a video cover (Spotify Web) the video
+  moves under the glass too.
+- **The map without its suggestions.** Turn off "Map suggestions at start" and the map app (Vela,
+  for instance) opens on the map alone: its first list of places waits behind a "Suggestions"
+  button.
 - **A mini player over the whole map.** Close the player beside the map while music plays, and
   a small one floats over the map: the cover (a tap opens the full player), back, play or pause,
   and next. Hold it, then drag it anywhere; it stays there on the next drives. It lies under the
