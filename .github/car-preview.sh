@@ -1687,6 +1687,63 @@ phone_music() {
 }
 phone_music
 
+# Spotify's sign-in on the phone, its first step tried for real (issue #47: "Oops! Something went
+# wrong" after the address, in myCar only): .github/signin-continue.py types a made-up address and
+# presses Continue, first in the runner's Chrome (a control from the same address), then in myCar's
+# sign-in page as it is and with other identities, then in Chrome again. Only when named.
+spotify_signin() {
+    case " ${ONLY:-} " in *" spotify-signin "*) ;; *) return ;; esac
+    local d=previews/spotify-signin chrome chromepid="" pid i
+    local url='https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F'
+    mkdir -p $d
+    python3 -m pip install --quiet --user websocket-client >/dev/null 2>&1
+    chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+    if [ -n "$chrome" ]; then
+        "$chrome" --headless=new --no-first-run --no-default-browser-check --user-data-dir="$(mktemp -d)" \
+            --remote-debugging-port=9334 about:blank >/dev/null 2>&1 &
+        chromepid=$!
+        sleep 6
+        python3 .github/signin-continue.py http://127.0.0.1:9334 "$d/chrome" "$url" desktop > $d/chrome.txt 2>&1
+    else
+        echo "no Chrome on the runner" > $d/chrome.txt
+    fi
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "Music"; sleep 3
+    for i in 1 2 3 4 5 6 7 8; do
+        adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+        adb shell cat /sdcard/ui.xml | grep -qF "Off: not on the car" && break
+        adb shell cat /sdcard/ui.xml | grep -qF "Sign in on the phone" && break
+        adb shell input swipe 160 380 160 260 400; sleep 1
+    done
+    tap_match "Off: not on the car"; sleep 2
+    scroll_to "Sign in on the phone" && tap_text "Sign in on the phone"; sleep 20
+    adb exec-out screencap -p > $d/01-sign-in.png
+    pid=$(adb shell pidof "$PKG" | tr -d '\r' | awk '{print $1}')
+    if [ -n "$pid" ]; then
+        adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid" >/dev/null
+        python3 .github/signin-continue.py http://127.0.0.1:9333 "$d/mycar" "$url" app desktop phone webview > $d/mycar.txt 2>&1
+        adb forward --remove tcp:9333 >/dev/null 2>&1
+    else
+        echo "no myCar process" > $d/mycar.txt
+    fi
+    adb exec-out screencap -p > $d/02-after.png
+    if [ -n "$chromepid" ]; then
+        python3 .github/signin-continue.py http://127.0.0.1:9334 "$d/chrome-after" "$url" desktop > $d/chrome-after.txt 2>&1
+        kill $chromepid 2>/dev/null
+    fi
+    adb shell input keyevent 4; sleep 1
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -s chromium > $d/chromium.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- spotify sign-in ---"
+    for i in chrome mycar chrome-after; do echo "== $i"; cat $d/$i.txt 2>/dev/null | cut -c1-600; done
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "spotify-signin: no crash"
+}
+spotify_signin
+
 # Home's card when the phone charges from a USB port and no car comes (ui/ChargingNoCarCard.kt):
 # the emulator's battery set to charge from USB, no card at first, the card after the 20 s wait
 # (scrolled into sight), gone once "unplugged". --ez graphene true (debug only) adds GrapheneOS's
