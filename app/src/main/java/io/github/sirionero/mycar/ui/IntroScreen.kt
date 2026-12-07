@@ -499,8 +499,19 @@ private fun CommandDrift(c: IntroColors, cq: (Float) -> Dp, cqSp: (Float) -> Tex
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent {
                 drawContent()
+                // Two short fades of two colours each, not one gradient of four stops over it all:
+                // with that one the CI's emulator (SwiftShader) went away on this page in every run
+                // since 0.7, as four-colour gradients took it down elsewhere. The middle stays as it is.
+                val edge = size.height * 0.25f
                 drawRect(
-                    Brush.verticalGradient(0f to Color.Transparent, 0.25f to Color.Black, 0.75f to Color.Black, 1f to Color.Transparent),
+                    Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = 0f, endY = edge),
+                    size = Size(size.width, edge),
+                    blendMode = BlendMode.DstIn,
+                )
+                drawRect(
+                    Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height - edge, endY = size.height),
+                    topLeft = Offset(0f, size.height - edge),
+                    size = Size(size.width, edge),
                     blendMode = BlendMode.DstIn,
                 )
             }
