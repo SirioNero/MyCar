@@ -183,7 +183,11 @@ Rispondi sempre in **italiano**.
   "sign-in field: reachable"; quella di Deezer ha sopra il banner dei cookie, "NOT reachable" finché non si sceglie).
   `spotify-signin` (solo se nominato) prova il primo passo dell'accesso a Spotify (vedi "Musica: i servizi web",
   0.8.2). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
-  dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Servizi
+  dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Verificato (0.8.2):
+  la mappa di Vela per l'auto scarica lo stile da `https://tiles.openfreemap.org/styles/liberty` ("loading style
+  failed: Unable to resolve host" nel log di Vela, riprovato con attese crescenti): senza rete e senza averlo in cache
+  la superficie resta nera; dopo un'apertura in auto con la rete lo stile è nella cache di MapLibre e Vela disegna
+  anche offline. myCar presta la superficie subito: è di Vela, che dovrebbe mettere lo stile nel download offline. Servizi
   musicali web (`--es webMusic <id>`, `--ez webMusicPlay true`, `--es webMusicSearch <parole>`, solo debug):
   `music-<servizio>` (pagina, user agent, Widevine, Media Session nel log), `music-spotify-800x480`,
   `music-<servizio>-play`, `music-<servizio>-search`, `music-grid`.
