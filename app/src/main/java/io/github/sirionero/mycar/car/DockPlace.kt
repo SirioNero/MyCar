@@ -59,8 +59,12 @@ internal object DockSetting {
     }
 
     fun set(place: DockPlace) {
+        val was = placeFlow.value
         placeFlow.value = place
         app?.let { AppSettings.putString(it, KEY, place.id) }
+        // Roger over a bar: its welcome plays the next time the car shows its dashboards (see RogerIntro);
+        // a bar again, and it no longer waits.
+        if (place == DockPlace.BUBBLES && was.bar) RogerIntro.arm(was) else if (place.bar) RogerIntro.done()
     }
 }
 

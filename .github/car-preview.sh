@@ -258,8 +258,9 @@ EXTRA="--ez demoSong true --es dockPlace bottom" shoot dock-bottom 1920 720 240 
 EXTRA="--ez demoSong true --es dockPlace right" shoot dock-right-800x480 800 480 160 "$WAIT;$WAIT;752,436;$WAIT"
 EXTRA="--ez demoSong true --es dockPlace top" shoot dock-top-800x480 800 480 160 "$WAIT;$WAIT;756,38;$WAIT"
 EXTRA="--ez demoSong true --es dockPlace bottom --es carScale 1.25" shoot dock-bottom-800x480 800 480 160 "$WAIT;$WAIT;750,436;$WAIT"
-# The dock as bubbles (--es dockPlace bubbles): where they start, down the left as the dock, over the map
-# with the song; then the grid from its bubble (bottom left), the screen beside clear of the column.
+# The dock as bubbles, "Roger" (--es dockPlace bubbles): where they start, down the left as the dock, over
+# the map with the song (no bar, no strip: the map's cards and the player keep clear of them); then the grid
+# from its bubble (bottom left), the bubbles gathered in the maxi bubble across the foot.
 EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles 1920 720 240 "$WAIT;$WAIT;84,654;$WAIT"
 EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-800x480 800 480 160 "$WAIT;$WAIT;56,436;$WAIT"
 # Moved (a script, see PreviewScript): the map's bubble held and dragged up into the map, the song (now
@@ -274,11 +275,34 @@ BUBBLE_MOVES="$BUBBLE_MOVES;drag:84,654,980,140,700,16,900;wait:2500;snap:4-grid
 BUBBLE_MOVES="$BUBBLE_MOVES;tap:1500,560,1300;wait:3000;snap:5-song-held;key:4;wait:2500;snap:6-back"
 EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_MOVES'" shoot bubbles-move 1920 720 240 "" "sleep 32"
 EXTRA="--ez demoSong true --es dockPlace bubbles --es bubbles 'map=0.5,0;media=1,1;grid=0.5,0.1'" shoot bubbles-kept-800x480 800 480 160 "$WAIT;$WAIT"
+# Off Home they gather in the maxi bubble across the foot (the screens end above it, the grid's wallpaper and
+# the player's cover go on under it): the grid from its bubble, Settings from the grid, Back twice to Home,
+# each back in its place. At 800x480 too.
+BUBBLE_GRID="wait:9000;snap:1-home;tap:84,654;wait:2500;snap:2-grid;tapText:Settings;wait:3000;snap:3-settings"
+BUBBLE_GRID="$BUBBLE_GRID;key:4;wait:2000;key:4;wait:2500;snap:4-home"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID'" shoot bubbles-grid 1920 720 240 "" "sleep 26"
+BUBBLE_GRID_800="${BUBBLE_GRID//84,654/56,436}"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID_800'" shoot bubbles-grid-800x480 800 480 160 "" "sleep 26"
+# The driver's page left of the map (its dot: the pager has the whole width, no bar), the bubbles down the left:
+# its parts beside them, over the wallpaper.
+EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-pages 1920 720 240 "$WAIT;$WAIT;84,174;894,675;$WAIT"
+# Roger's welcome (--ez rogerIntro true, --es rogerFrom: the bar the bubbles leave): they lift out of the bar,
+# fly to their places with their gold courses and a star where each lands, the motto word by word. Animations
+# on for it, four times slower, a picture every moment (see PreviewScript), then off again. From the top bar
+# at 800x480.
+ROGER_SNAPS="wait:300;rep:22;snap:;wait:150;end;wait:2000;snap:after"
+BEFORE="adb shell settings put global animator_duration_scale 4" \
+EXTRA="--ez demoSong true --es dockPlace bubbles --ez rogerIntro true --es rogerFrom left --es script '$ROGER_SNAPS'" \
+    shoot roger-intro 1920 720 240 "" "sleep 30"
+BEFORE="adb shell settings put global animator_duration_scale 4" \
+EXTRA="--ez demoSong true --es dockPlace bubbles --ez rogerIntro true --es rogerFrom top --es script '$ROGER_SNAPS'" \
+    shoot roger-intro-800x480 800 480 160 "" "sleep 30"
+adb shell settings put global animator_duration_scale 0
 # The choice in the car's Settings, scrolled to its pictures: each place tapped in turn, a picture
 # after each, the settings staying where they were as the dock moves round them.
 DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:1500;drag:1500,620,1500,250,900;wait:2500;snap:1-left"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Top;wait:2500;snap:2-top;tapText:Right;wait:2500;snap:3-right"
-DOCK_CHOICE="$DOCK_CHOICE;tapText:Bottom;wait:2500;snap:4-bottom;tapText:Bubbles;wait:2500;snap:5-bubbles"
+DOCK_CHOICE="$DOCK_CHOICE;tapText:Bottom;wait:2500;snap:4-bottom;tapText:Roger;wait:2500;snap:5-roger"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Left;wait:2500;snap:6-left-again"
 EXTRA="--es script '$DOCK_CHOICE'" shoot dock-choice 1920 720 240 "" "sleep 30"
 

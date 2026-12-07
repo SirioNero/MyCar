@@ -63,7 +63,9 @@ fun CarDashboardScreen() {
             .fillMaxSize()
             .then(rememberWallpaper()?.let { Modifier.wallpaperBackground(it) } ?: Modifier)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 24.dp, vertical = 16.dp)
+            // As bubbles off Home: the last card scrolls up clear of the maxi bubble, the wallpaper goes on under it.
+            .padding(bottom = LocalScreenFoot.current),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         ScreenHeader(stringResource(R.string.car_dashboard_title))

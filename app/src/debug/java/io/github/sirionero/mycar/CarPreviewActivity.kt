@@ -208,6 +208,13 @@ class CarPreviewActivity : ComponentActivity() {
         // --es dockPlace right|top|bottom|bubbles: the dock there (car Settings > Dock position); down the left
         // every other run, so the shots tap the dock where it always is.
         io.github.sirionero.mycar.car.DockSetting.set(io.github.sirionero.mycar.car.DockPlace.byId(intent.getStringExtra("dockPlace")))
+        // --ez rogerIntro true (with --es dockPlace bubbles, --es rogerFrom left|right|top|bottom): Roger's welcome,
+        // the bubbles leaving that bar, as after picking Roger; never every other run.
+        if (intent.getBooleanExtra("rogerIntro", false)) {
+            io.github.sirionero.mycar.car.RogerIntro.arm(io.github.sirionero.mycar.car.DockPlace.byId(intent.getStringExtra("rogerFrom")))
+        } else {
+            io.github.sirionero.mycar.car.RogerIntro.done()
+        }
         // --es dockPlace bubbles with --es bubbles "map=0.5,0.1;grid=1,1": those bubbles moved there (as kept,
         // fractions of the screen); every bubble where it starts every other run.
         io.github.sirionero.mycar.car.BubbleSetting.reset()

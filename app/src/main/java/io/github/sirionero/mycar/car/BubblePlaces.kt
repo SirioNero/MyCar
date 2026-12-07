@@ -164,6 +164,98 @@ object BubblePlaces {
         return room
     }
 
+    /** The maxi bubble the bubbles gather in off the dashboards: its own box and each bubble's in it. */
+    data class Pack(val box: Box, val bubbles: Map<String, Box>)
+
+    /** Inside the maxi bubble, round the bubbles. */
+    const val PACK_PAD = 6f
+
+    /** From the maxi bubble to the screen's foot. */
+    const val PACK_MARGIN = 10f
+
+    /** From the maxi bubble up to the screen above it. */
+    const val PACK_GAP = 8f
+
+    /** How far up from its foot a screen keeps clear of the maxi bubble of [height]-high bubbles. */
+    fun packRoom(height: Float): Float = height + 2 * PACK_PAD + PACK_MARGIN + PACK_GAP
+
+    /**
+     * The bubbles gathered in one maxi bubble across the foot of the screen, in its middle, in the dock's
+     * order: [head] (the clock, the next turn, the map, the song, the apps) as many as fit, then [tail] (the
+     * Jolly key, the microphone, the grid), which always come. The clock stays out only where it wouldn't
+     * fit beside the tail; a slot that doesn't fit, and the ones after it, wait on the grid as in the dock.
+     */
+    fun pack(head: List<Bubble>, tail: List<Bubble>, areaW: Float, areaH: Float): Pack {
+        val room = areaW - 2 * EDGE - 2 * PACK_PAD
+        var used = tail.sumOf { it.w.toDouble() }.toFloat() + GAP * (tail.size - 1).coerceAtLeast(0)
+        val chosen = ArrayList<Bubble>()
+        for ((i, bubble) in head.withIndex()) {
+            val next = used + GAP + bubble.w
+            when {
+                next <= room -> {
+                    chosen += bubble
+                    used = next
+                }
+                // The clock stays out; the slots may still come.
+                i == 0 -> continue
+                // A slot that doesn't fit, and the ones after it, wait on the grid.
+                else -> break
+            }
+        }
+        val row = chosen + tail
+        val height = (row.maxOfOrNull { it.h } ?: 0f) + 2 * PACK_PAD
+        val width = row.sumOf { it.w.toDouble() }.toFloat() + GAP * (row.size - 1).coerceAtLeast(0) + 2 * PACK_PAD
+        val box = Box((areaW - width) / 2, areaH - PACK_MARGIN - height, width, height)
+        val bubbles = LinkedHashMap<String, Box>()
+        var x = box.x + PACK_PAD
+        row.forEach { b ->
+            bubbles[b.id] = Box(x, box.y + (height - b.h) / 2, b.w, b.h)
+            x += b.w + GAP
+        }
+        return Pack(box, bubbles)
+    }
+
+    /** The bar's own size across: a dock down a side is this wide, one across the top or the foot this high. */
+    const val BAR_WIDE = 96f
+    const val BAR_HIGH = 76f
+
+    /**
+     * Where each bubble was in the bar of [left]/[right]/[top] (else the foot) the driver left for bubbles, for
+     * the bubbles to fly out of it: the dock's own order, [head] from the clock's end and [tail] (the Jolly key,
+     * the microphone, the grid) from the other. Slots the bar had no room for come out of its last one.
+     */
+    fun inBar(upright: Boolean, end: Boolean, head: List<Bubble>, tail: List<Bubble>, areaW: Float, areaH: Float): Map<String, Box> {
+        val boxes = LinkedHashMap<String, Box>()
+        val pad = 12f
+        val dockGap = 6f
+        val length = if (upright) areaH else areaW
+        val across = if (upright) BAR_WIDE else BAR_HIGH
+        val middleAt = if (upright) (if (end) areaW - across / 2 else across / 2) else (if (end) areaH - across / 2 else across / 2)
+        fun place(b: Bubble, along: Float) {
+            boxes[b.id] = if (upright) Box(middleAt - b.w / 2, along, b.w, b.h) else Box(along, middleAt - b.h / 2, b.w, b.h)
+        }
+        fun lengthOf(b: Bubble) = if (upright) b.h else b.w
+        // The tail from the far end: the grid last, the microphone before it, the Jolly key before that.
+        var back = length - pad
+        tail.reversed().forEach { b ->
+            back -= lengthOf(b)
+            place(b, back)
+            back -= dockGap
+        }
+        var along = pad
+        var last: Float? = null
+        head.forEachIndexed { i, b ->
+            val fits = along + lengthOf(b) <= back - 2f
+            val at = if (fits) along else last ?: along
+            place(b, at)
+            if (fits) {
+                last = at
+                along += lengthOf(b) + if (i == 0) 8f else dockGap
+            }
+        }
+        return boxes
+    }
+
     /** How finely [clear] looks for a free place. */
     private const val STEP = 8f
 }

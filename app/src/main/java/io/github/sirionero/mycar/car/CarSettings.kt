@@ -338,6 +338,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         JollySetting.init(app)
         DockSetting.init(app)
         BubbleSetting.init(app)
+        RogerIntro.init(app)
         HomePages.init(app)
     }
 

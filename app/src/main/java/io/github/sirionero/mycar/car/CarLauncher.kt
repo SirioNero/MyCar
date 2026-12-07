@@ -375,7 +375,10 @@ fun CarLauncher() {
 
     Box(Modifier.fillMaxSize()) {
         rememberWallpaper()?.let { WallpaperBackground(it, Modifier.matchParentSize()) }
-        AppGrid(tiles, list = layout == AppGridLayout.LIST)
+        // As bubbles off Home, the wallpaper goes on under the maxi bubble and the grid ends above it.
+        Box(Modifier.fillMaxSize().padding(bottom = LocalScreenFoot.current)) {
+            AppGrid(tiles, list = layout == AppGridLayout.LIST)
+        }
     }
 }
 

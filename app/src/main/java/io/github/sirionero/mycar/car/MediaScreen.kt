@@ -115,7 +115,8 @@ fun MediaScreen(app: MediaApp, onExit: () -> Unit) {
     MyCarCarTheme(dark = true) {
     Box(Modifier.fillMaxSize()) {
     CoverBackdrop(art, Modifier.matchParentSize())
-    Surface(Modifier.fillMaxSize(), color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) {
+    // As bubbles off Home, the cover goes on under the maxi bubble and the player ends above it.
+    Surface(Modifier.fillMaxSize().padding(bottom = LocalScreenFoot.current), color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) {
         if (phase != CarMedia.Phase.READY) {
             Column(Modifier.fillMaxSize()) {
                 AppIdentity(app, onExit, Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
