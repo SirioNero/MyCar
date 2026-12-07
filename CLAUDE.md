@@ -1942,8 +1942,11 @@ Tutti i token in un solo posto, `car/design/`:
   musica accesa e la copertina video accesa; un brano saltato o il lettore fuori vista interrompono il download,
   `runInterruptible`; le ultime 12, massimo 20 MB; un errore di rete si riprova dopo 30 s, un errore HTTP o un
   file che non si riproduce dopo 10 minuti), sotto la copertina ferma che sfuma al primo fotogramma; in pausa
-  con la musica e fuori vista (`LocalPlayerInView`), via quando non si vede, una alla volta. Vetro dei tasti,
-  mini lettore e dock tengono la copertina ferma. Il lettore a tutto schermo di Spotify Web è la sua pagina
+  con la musica e fuori vista (`LocalPlayerInView`), via quando non si vede, una alla volta. Il vetro dei tasti
+  mostra il video sotto di sé (0.8.1, richiesta dell'utente: "sotto c'è la copertina e stona"): la copertina sfocata
+  del vetro sfuma insieme a quella ferma, e il vetro è più chiaro (`GLASS_TINT` 0,28 invece di 0,4, sfocatura 18 dp
+  invece di 28; niente sfocatura del video, che sarebbe una dipendenza nuova). Mini lettore e dock tengono la
+  copertina ferma. Il lettore a tutto schermo di Spotify Web è la sua pagina
   (`WebMusicScreen`): lì la Canvas è quella di Spotify, `MediaScreen` non c'entra. Da dove viene: lo script
   della pagina (`WebMusicScripts.videoCover`, che cerca solo con `window.__mycarVideoCovers` acceso:
   `WebMusicPage` lo mette all'inizio di ogni pagina e quando cambia l'impostazione) manda l'indirizzo con lo
