@@ -278,27 +278,30 @@ EXTRA="--ez demoSong true --es dockPlace bubbles --es bubbles 'map=0.5,0;media=1
 # Off Home they gather in the maxi bubble across the foot (the screens end above it, the grid's wallpaper and
 # the player's cover go on under it): the grid from its bubble, Settings from the grid, Back twice to Home,
 # each back in its place. At 800x480 too.
-# Settings is on the grid's second page: a fling there first (tapText finds only what's on screen).
-BUBBLE_GRID="wait:9000;snap:1-home;tap:84,654;wait:2500;snap:2-grid;fling:1500,300,400,300,300;wait:1500;tapText:Settings;wait:3000;snap:3-settings"
+# Settings is on the grid's second page (its third at 800x480, five apps a page): a fling there, then its tile
+# where the grid has it with no bar beside it (tapText tapped its name and stayed on the grid, twice).
+BUBBLE_GRID="wait:9000;snap:1-home;tap:84,654;wait:2500;snap:2-grid;fling:1500,300,400,300,300;wait:2500;tap:842,250;wait:3000;snap:3-settings"
 BUBBLE_GRID="$BUBBLE_GRID;key:4;wait:2000;key:4;wait:2500;snap:4-home"
-EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID'" shoot bubbles-grid 1920 720 240 "" "sleep 26"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID'" shoot bubbles-grid 1920 720 240 "" "sleep 30"
 BUBBLE_GRID_800="${BUBBLE_GRID//84,654/56,436}"
-BUBBLE_GRID_800="${BUBBLE_GRID_800//1500,300,400,300/650,200,150,200}"
-EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID_800'" shoot bubbles-grid-800x480 800 480 160 "" "sleep 26"
+BUBBLE_GRID_800="${BUBBLE_GRID_800//fling:1500,300,400,300,300/fling:650,200,150,200,300;wait:2500;fling:650,200,150,200,300}"
+BUBBLE_GRID_800="${BUBBLE_GRID_800//842,250/246,167}"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID_800'" shoot bubbles-grid-800x480 800 480 160 "" "sleep 34"
 # The driver's page left of the map (its dot: the pager has the whole width, no bar), the bubbles down the left:
 # its parts beside them, over the wallpaper.
 EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-pages 1920 720 240 "$WAIT;$WAIT;84,174;894,675;$WAIT"
-# Roger's welcome (--ez rogerIntro true, --es rogerFrom: the bar the bubbles leave): they lift out of the bar,
-# fly to their places with their gold courses and a star where each lands, the motto word by word. Animations
-# on for it, four times slower, a picture every moment (see PreviewScript), then off again. From the top bar
-# at 800x480.
-ROGER_SNAPS="wait:300;rep:22;snap:;wait:150;end;wait:2000;snap:after"
+# Roger's welcome: the dock starts as a bar (down the left; across the top at 800x480), and once the screen has
+# long been up (its first seconds here are slow: Vela and the web engine starting, hardly a frame) Roger is
+# picked (the script's dock:bubbles, as from the Settings): the bubbles lift out of the bar, fan out across the
+# screen and land in their places with their gold courses and a star each, the motto word by word. Animations
+# on for it, four times slower (18 s), a picture every moment (see PreviewScript), then off again.
+ROGER_SNAPS="wait:9000;dock:bubbles;rep:30;snap:;wait:250;end;wait:2000;snap:after"
 BEFORE="adb shell settings put global animator_duration_scale 4" \
-EXTRA="--ez demoSong true --es dockPlace bubbles --ez rogerIntro true --es rogerFrom left --es script '$ROGER_SNAPS'" \
-    shoot roger-intro 1920 720 240 "" "sleep 30"
+EXTRA="--ez demoSong true --es dockPlace left --es script '$ROGER_SNAPS'" \
+    shoot roger-intro 1920 720 240 "" "sleep 40"
 BEFORE="adb shell settings put global animator_duration_scale 4" \
-EXTRA="--ez demoSong true --es dockPlace bubbles --ez rogerIntro true --es rogerFrom top --es script '$ROGER_SNAPS'" \
-    shoot roger-intro-800x480 800 480 160 "" "sleep 30"
+EXTRA="--ez demoSong true --es dockPlace top --es script '$ROGER_SNAPS'" \
+    shoot roger-intro-800x480 800 480 160 "" "sleep 40"
 adb shell settings put global animator_duration_scale 0
 # The choice in the car's Settings, scrolled to its pictures: each place tapped in turn, a picture
 # after each, the settings staying where they were as the dock moves round them.
