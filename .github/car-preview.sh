@@ -148,16 +148,23 @@ shoot 1920x720 1920 720 240 "$GRID_BUTTON;72,66"
 # Each car app, opened from the grid and given a few seconds to draw.
 installed $VELA && shoot vela 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT"
 # Vela without a network (issue #36: on the car black with mobile data off, where on the phone the
-# offline map draws): the emulator in airplane mode, Milan's tiles cached by the shot above, Vela
-# from the grid, then Vela on the phone's own screen. Vela's own log beside myCar's. Only when named.
+# offline map draws): the emulator in airplane mode, Vela from the grid, then Vela on the phone's own
+# screen. Vela's own log beside myCar's. vela-offline after the shot above (which caches Milan and
+# whatever Vela fetches for the car); vela-offline-fresh with Vela's data wiped first, as if never
+# opened on a car with a network. Only when named.
 vela_offline() {
-    case " ${ONLY:-} " in *" vela-offline "*) ;; *) return ;; esac
-    installed $VELA || { echo "vela-offline: no Vela"; return; }
-    local d=previews/vela-offline pid
+    case " ${ONLY:-} " in *" $1 "*) ;; *) return ;; esac
+    installed $VELA || { echo "$1: no Vela"; return; }
+    local d=previews/$1 pid
+    if [ "${2:-}" = fresh ]; then
+        adb shell pm clear $VELA >/dev/null
+        adb shell pm grant $VELA android.permission.ACCESS_FINE_LOCATION 2>/dev/null
+        adb shell pm grant $VELA android.permission.ACCESS_COARSE_LOCATION 2>/dev/null
+    fi
     BEFORE="adb shell cmd connectivity airplane-mode enable; sleep 4" \
-        shoot vela-offline 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
+        shoot $1 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
     pid=$(adb shell pidof $VELA | tr -d '\r')
-    echo "vela-offline: Vela's process ${pid:-none}; network: $(adb shell dumpsys connectivity | grep -m1 -E 'Active default network')"
+    echo "$1: Vela's process ${pid:-none}; network: $(adb shell dumpsys connectivity | grep -m1 -E 'Active default network')"
     [ -n "$pid" ] && adb logcat -d -v time --pid="$pid" > $d/vela-car.txt
     adb shell am force-stop "$PKG"; adb shell am force-stop $VELA
     adb logcat -c
@@ -169,14 +176,15 @@ vela_offline() {
     adb shell am force-stop $VELA
     adb shell cmd connectivity airplane-mode disable
     sleep 5
-    echo "--- vela offline: myCar's host lines ---"
+    echo "--- $1: myCar's host lines ---"
     grep -h "host\|surface\|vela" $d/log.txt 2>/dev/null | head -40
-    echo "--- vela offline: Vela on the car, last lines ---"
-    tail -40 $d/vela-car.txt 2>/dev/null | cut -c1-300
-    echo "--- vela offline: Vela on the phone, last lines ---"
+    echo "--- $1: Vela on the car ---"
+    grep -v "nativeloader\|GraphicsEnvironment\|libprocessgroup" $d/vela-car.txt 2>/dev/null | tail -60 | cut -c1-300
+    echo "--- $1: Vela on the phone, last lines ---"
     tail -25 $d/vela-phone.txt 2>/dev/null | cut -c1-300
 }
-vela_offline
+vela_offline vela-offline
+vela_offline vela-offline-fresh fresh
 installed $PLANCIA && shoot plancia 1920 720 240 "$GRID_BUTTON;$(at plancia);$WAIT;$WAIT;$WAIT"
 installed $XONOS && shoot xonos 1920 720 240 "$GRID_BUTTON;$(at xonos);$WAIT;$WAIT;$WAIT"
 
