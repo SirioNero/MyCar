@@ -1977,6 +1977,14 @@ Tutti i token in un solo posto, `car/design/`:
   azione poteva far cadere un servizio che legge l'azione senza controllarla. Provato dall'autore della PR (senza
   azione) su una Skoda Superb iV; con l'azione non provato in auto. Vale solo per le app che rifiutano, non per quelle
   che myCar comanda già dalla sessione senza chiedere (Spotify, `KnownApps.playerWorks`).
+  Dopo la 0.7.9 (issue #33, Roon ARC: comandi sì, libreria no; branch `fix/closed-library`): la scheda Sfoglia di
+  un'app con la libreria chiusa (`BrowseState.unavailable`) non dice più solo di avviare la musica sul telefono: se
+  l'app accetta le ricerche (`now.canSearch`, PLAY_FROM_SEARCH) il testo lo dice (`car_media_library_closed_search`) e
+  sotto c'è «Cerca in <app>» (apre la ricerca, che senza libreria manda la frase all'app con playFromSearch); con una
+  coda nella sessione anche «Prossimi» (`Notice(…, second)`, i tasti in un `FlowRow`). La ricerca non per Spotify
+  (`KnownApps.playerWorks`), che accetta le ricerche solo da Google. Il controllo di chi sfoglia è nell'app (di
+  solito il `PackageValidator` di UAMP: Android Auto per firma, sistema, piattaforma, MEDIA_CONTENT_CONTROL): da myCar
+  non si scavalca, solo lo sviluppatore dell'app può accettarla.
 - **Richiesta dei servizi con le icone per le autoradio che non rispondono** (0.7.7, branch `fix/sdr-icons`; issue
   #37: Kia Telluride 2021, autoradio Hyundai Motor Group col cavo, certificato CarService accettato e poi nessuna
   risposta alla ServiceDiscoveryRequest, fermo in WAIT_SDR finché non si stacca il cavo). È il sintomo delle Hyundai
