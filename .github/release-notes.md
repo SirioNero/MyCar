@@ -30,6 +30,7 @@ myCar 0.8.0-alpha: you choose it all, your car is your course. Each of your cars
 
 ## Fixed before the release
 - A bubble held while the screen changed (to the app grid, or Roger's welcome starting) no longer opened its menu or the player as if let go: it goes back to its place.
+- Music apps that let only Google's apps browse their library (Roon ARC, Audiobookshelf) are still played from their session, and their Browse tab now offers what works from there: a search the app plays from, when it takes one, and its queue.
 
 ## Checked
 - Built and unit-tested in CI (the rules of the car profiles and of the bubbles: where they start, where one let go goes, the room the dashboards leave them, the big bubble). The car preview in CI shows the dock on each edge at 1920x720 and 800x480 with the settings staying where they were, the bubbles on Home, dragged, let go over another and held, the big bubble on the app grid, the player and the settings and the bubbles back on Home, Roger's welcome (slowed down), My cars on the phone, and the new welcome's pages in several languages.
