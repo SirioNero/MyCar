@@ -1761,8 +1761,8 @@ setup_phone() {
     sleep 1.2; adb exec-out screencap -p > $d/09-intro-3.png
     sleep 2; adb exec-out screencap -p > $d/09-intro-4.png
     # Then the intro's other pages, Next by Next (its button, or the same spot when the screen can't
-    # be read): 09-intro-page-2 is the second page, up to the voice page (7) before Start.
-    for i in 2 3 4 5 6 7; do
+    # be read): 09-intro-page-2 is the second page, up to the voice page (9) before Start.
+    for i in 2 3 4 5 6 7 8 9; do
         tap_text "Next" || adb shell input tap $((W * 72 / 100)) $((H - 80))
         sleep 2.5; adb exec-out screencap -p > $d/09-intro-page-$i.png
     done
@@ -1807,7 +1807,7 @@ phone_lang() {
     done
     # Each page of the intro in this language, where long words have the least room: Next is at the
     # same spot in every language (its text isn't English here).
-    for i in 2 3 4 5 6 7; do
+    for i in 2 3 4 5 6 7 8 9; do
         # On the button (570-621 at 640 high): at H-80 the tap fell between the dots and it.
         adb shell input tap $((W * 72 / 100)) $((H - 45))
         sleep 1.5; adb exec-out screencap -p > "$d/intro-page-$i.png"

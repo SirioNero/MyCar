@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Le mie auto: myCar ricorda ogni auto a cui si collega, e ognuna può tenere impostazioni sue (sul telefono in Impostazioni &gt; Le mie auto, o in auto in cima alle Impostazioni). Quando le accendi, l\'auto prende una copia delle impostazioni come sono, e da lì quello che cambi per tutte le auto non la tocca. Anche l\'audio resta suo: Bluetooth in un\'auto, Automatico in un\'altra.</item>
+        <item>Il dock va dove vuoi: lungo il lato sinistro o destro, o in alto o in basso sullo schermo dell\'auto (Impostazioni &gt; Posizione del dock, in auto o sul telefono in Schermo dell\'auto). Mappa e schermo restano come sono mentre si sposta, e ogni auto può tenere il suo.</item>
+        <item>Roger: niente barra. Ogni tasto del dock diventa una nuvoletta sopra lo schermo, riempita dalla sua icona: tienila premuta e trascinala dove vuoi, anche sopra la mappa. Fuori dalle plance si raccolgono in una grande nuvoletta in basso, lontano dall\'elenco delle app, e tornando volano dove le avevi messe. Scegliendo Roger parte un breve benvenuto.</item>
+        <item>Una nuova presentazione sul telefono per la 0.8, con le novità dalla 0.7: le tue auto, il dock, il tasto Jolly, Giochi, la nuvoletta della chiamata, Cinema per le altre app e l\'icona dell\'app.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Giochi nelle pagine accanto alla mappa: scegli Giochi per una parte di una pagina, o in «Accanto alla mappa» (lì la musica resta quella predefinita). L\'ultimo gioco che hai giocato si gioca lì, senza aprire Giochi, e la sua freccia ne sceglie un altro.</item>

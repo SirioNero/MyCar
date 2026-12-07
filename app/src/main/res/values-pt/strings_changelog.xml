@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Meus carros: o myCar lembra cada carro a que se conecta, e qualquer um pode ter configurações próprias (no telefone em Configurações &gt; Meus carros, ou no carro no topo das Configurações). Quando você as ativa, o carro pega uma cópia das configurações como estão, e daí em diante o que você muda para todos os carros não mexe nele. O áudio também fica dele: Bluetooth em um carro, Automático em outro.</item>
+        <item>O dock vai onde você quiser: à esquerda ou à direita, ou no alto ou embaixo da tela do carro (Configurações &gt; Posição do dock, no carro ou no telefone em Tela do carro). O mapa e a tela continuam como estão enquanto ele se move, e cada carro pode ter o seu.</item>
+        <item>Roger: nada de barra. Cada botão do dock vira uma bolha sobre a tela, preenchida pelo seu ícone: segure uma e arraste para onde quiser, por cima do mapa também. Fora dos painéis elas se juntam em uma grande bolha embaixo, longe da lista de apps, e na volta voam para onde você as colocou. Ao escolher Roger, você ganha uma breve recepção.</item>
+        <item>Uma nova apresentação no telefone para a 0.8, com as novidades desde a 0.7: seus carros, o dock, o botão Jolly, Jogos, a bolha da chamada, Cinema para outros apps e o ícone do app.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Jogos nas páginas ao lado do mapa: escolha Jogos para uma parte de uma página, ou em “Ao lado do mapa” (lá a música continua sendo o padrão). O último jogo que você jogou roda ali mesmo, sem abrir Jogos, e a seta dele escolhe outro.</item>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Meine Autos: myCar merkt sich jedes Auto, mit dem es sich verbindet, und jedes kann eigene Einstellungen haben (auf dem Telefon unter Einstellungen &gt; Meine Autos, oder im Auto oben in den Einstellungen). Schaltest du sie ein, nimmt das Auto eine Kopie der Einstellungen, wie sie sind, und was du danach für alle Autos änderst, lässt es in Ruhe. Auch sein Audio bleibt seins: Bluetooth im einen Auto, Automatisch im anderen.</item>
+        <item>Das Dock kommt, wohin du willst: links oder rechts, oder oben oder unten auf dem Bildschirm des Autos (Einstellungen &gt; Position des Docks, im Auto oder auf dem Telefon unter Bildschirm des Autos). Karte und Bildschirm bleiben, wie sie sind, während es wandert, und jedes Auto kann sein eigenes behalten.</item>
+        <item>Roger: gar keine Leiste. Jede Taste des Docks wird zu einer Blase über dem Bildschirm, ganz von ihrem Symbol gefüllt: Halte eine gedrückt und zieh sie, wohin du willst, auch über die Karte. Außerhalb der Übersichten sammeln sie sich unten in einer großen Blase, weg von der App-Liste, und fliegen auf dem Rückweg dorthin, wo du sie hingesetzt hast. Wählst du Roger, gibt es eine kurze Begrüßung.</item>
+        <item>Eine neue Vorstellung auf dem Telefon für 0.8, mit allem Neuen seit 0.7: deine Autos, das Dock, die Jolly-Taste, Spiele, die Anrufblase, Cinema für andere Apps und das App-Symbol.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Spiele auf den Seiten neben der Karte: Wähle Spiele für einen Teil einer Seite oder unter „Neben der Karte“ (dort bleibt die Musik die Voreinstellung). Das zuletzt gespielte Spiel läuft direkt dort, ohne Spiele zu öffnen, und sein Pfeil wählt ein anderes.</item>

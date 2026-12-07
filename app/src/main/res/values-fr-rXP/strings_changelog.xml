@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Mes voitures : myCar se souvient de chaque navire qu\'il aborde, et chacun peut garder son propre code de bord (sur le téléphone dans Timonerie &gt; Mes voitures, ou à bord en haut de la Timonerie). Une fois hissé, le navire prend une copie des réglages tels qu\'ils sont, et ensuite ce que vous changez pour toute la flotte ne l\'effleure plus. Son audio suit son propre cap : Bluetooth sur un navire, Automatique sur un autre.</item>
+        <item>Le dock jette l\'ancre où vous voulez : à bâbord ou à tribord, ou en haut ou en bas de l\'écran de bord (Timonerie &gt; Position du dock, à bord ou sur le téléphone dans Écran de bord). La carte et l\'écran tiennent le cap pendant qu\'il se déplace, et chaque navire peut garder le sien.</item>
+        <item>Roger : plus de barre, plus de chaînes. Chaque bouton du dock largue les amarres et devient une bulle au-dessus de l\'écran, remplie par son icône : maintenez-en une et halez-la où vous voulez, sur la carte aussi. Hors des tableaux de bord, l\'équipage se rassemble dans une grande bulle en bas, loin de la liste des applis, et reprend le large vers sa place au retour. Choisissez Roger et un accueil hisse le pavillon.</item>
+        <item>Une nouvelle présentation à bord du téléphone pour la 0.8, avec tout le butin depuis la 0.7 : vos navires, le dock, le bouton Jolly Roger, Jeux, la bulle d\'appel, Cinema pour les autres applis et les couleurs de l\'icône.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Jeux sur les ponts à côté de la carte : choisissez Jeux pour une partie d’un pont, ou dans « À côté de la carte » (là, la musique garde son poste). Le dernier jeu auquel vous avez joué met les voiles là même, sans ouvrir Jeux, et sa flèche en rafle un autre.</item>

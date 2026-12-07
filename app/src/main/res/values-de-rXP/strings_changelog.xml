@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.0-alpha -->
+    <string-array name="changelog_56">
+        <item>Meine Autos: myCar merkt sich jedes Schiff, das es entert, und jedes kann seinen eigenen Bordkodex haben (auf dem Telefon unter Takelage &gt; Meine Autos, oder an Bord oben in der Takelage). Hisst du ihn, nimmt das Schiff eine Kopie der Einstellungen, wie sie sind, und was du danach für die ganze Flotte änderst, lässt es unberührt. Auch sein Audio segelt seinen eigenen Kurs: Bluetooth auf dem einen Schiff, Automatisch auf dem anderen.</item>
+        <item>Das Dock wirft Anker, wo du willst: an Backbord oder Steuerbord, oder oben oder unten auf dem Bordbildschirm (Takelage &gt; Position des Docks, an Bord oder auf dem Telefon unter Bordbildschirm). Karte und Bildschirm halten Kurs, während es wandert, und jedes Schiff kann sein eigenes behalten.</item>
+        <item>Roger: keine Leiste, keine Ketten. Jede Taste des Docks kappt die Leinen und wird zur Blase über dem Bildschirm, ganz von ihrem Symbol gefüllt: Halte eine gedrückt und schlepp sie, wohin du willst, auch über die Karte. Außerhalb der Übersichten sammelt sich die Mannschaft unten in einer großen Blase, weg von der App-Liste, und segelt auf dem Rückweg dorthin, wo du sie hingesetzt hast. Wähl Roger, und eine Begrüßung hisst die Flagge.</item>
+        <item>Eine neue Vorstellung an Bord des Telefons für 0.8, mit der ganzen Beute seit 0.7: deine Schiffe, das Dock, die Jolly-Roger-Taste, Spiele, die Anrufblase, Cinema für andere Apps und die Farben des Symbols.</item>
+    </string-array>
     <!-- 0.7.9-alpha -->
     <string-array name="changelog_55">
         <item>Spiele auf den Decks neben der Karte: Wähle Spiele für einen Teil eines Decks oder unter „Neben der Karte“ (dort hält die Musik ihren Posten). Das zuletzt gespielte Spiel segelt direkt dort los, ohne Spiele zu öffnen, und sein Pfeil kapert ein anderes.</item>
