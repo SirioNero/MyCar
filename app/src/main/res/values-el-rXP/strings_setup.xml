@@ -99,20 +99,11 @@
     <string name="intro_start">Σαλπάρουμε</string>
     <string name="intro_welcome_to">Αχόι, καλώς ήρθατε στην έκδοση</string>
     <string name="intro_welcome_tag">alpha · πρίμα τα πανιά</string>
-    <string name="intro_course">Τη ρότα μας τη χαράζουμε εμείς, και στον διάολο οι διαταγές!</string>
+    <string name="intro_course">Εσείς επιλέγετε τα πάντα: το αυτοκίνητό σας είναι η πορεία σας, και στον διάολο οι διαταγές!</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d σφάλμα βρέθηκε και ρίχτηκε στη θάλασσα από την 0.6</item>
-        <item quantity="other">%d σφάλματα βρέθηκαν και ρίχτηκαν στη θάλασσα από την 0.6</item>
+        <item quantity="one">%d σφάλμα βρέθηκε και ρίχτηκε στη θάλασσα από την 0.7</item>
+        <item quantity="other">%d σφάλματα βρέθηκαν και ρίχτηκαν στη θάλασσα από την 0.7</item>
     </plurals>
-    <string name="intro_music_title">Σκοποί στο myCar.</string>
-    <string name="intro_music_body">Το Spotify και άλλες υπηρεσίες παίζουν μέσα στο myCar, από το δικό τους διαδικτυακό γραμμόφωνο. Κάντε μπαρκάρισμα μία φορά στο τηλέφωνο με τον δικό σας λογαριασμό, στα Ξάρτια &gt; Γραμμόφωνο. Εκεί στείλτε στο αμπάρι την εφαρμογή Spotify του τηλεφώνου: ένα Spotify στο καράβι, όχι δύο.</string>
-    <string name="intro_mini_title">Όλος ο χάρτης θησαυρού.</string>
-    <string name="intro_mini_body">Κλείστε το γραμμόφωνο δίπλα στον χάρτη και ένα μικρό γραμμόφωνο πλέει από πάνω, με το εξώφυλλο και τα κουμπιά του: κρατήστε το πατημένο και σύρετέ το όπου θέλετε. Δίπλα στον χάρτη το γραμμόφωνο φτάνει πλέον έως το μέγεθος Πολύ μεγάλο.</string>
-    <string name="intro_lyrics_title">Τραγουδάμε, πλήρωμα!</string>
-    <string name="intro_lyrics_body">Τα λόγια των σκοπών βρίσκονται πολύ πιο συχνά, και κάθε αποτέλεσμα ελέγχεται, ώστε να μην εμφανίζονται ποτέ τα λόγια άλλου σκοπού. Οι ορχηστρικοί σκοποί το λένε.</string>
-    <string name="intro_location_title">Στην τσέπη, καπετάνιε.</string>
-    <string name="intro_phone_title">Πηδάλιο στο τηλέφωνο.</string>
-    <string name="intro_phone_body">Όλες οι ρυθμίσεις της οθόνης του καραβιού υπάρχουν και στο τηλέφωνο, στα Ξάρτια &gt; Οθόνη καραβιού: αλλάξτε μία και το καράβι ακολουθεί αμέσως, ακόμη και στη μέση του ταξιδιού. Το ίδιο και οι καμπίνες δίπλα στον χάρτη και οι εφαρμογές που στείλατε στο αμπάρι, εκτός στόλου.</string>
     <string name="intro_graphene_title">Ξανά με πανοπλία.</string>
     <string name="intro_apps_title">Καλό πλήρωμα.</string>
     <string name="intro_voice_title">Πείτε το στον παπαγάλο.</string>

@@ -212,29 +212,29 @@
     <string name="intro_welcome_to">Welcome to</string>
     <!-- A small tag under the release number (0.7), on one line; "alpha" is the release's stage. "Smooth sailing": steady and complete, said with the ship sailing in above it - an idiom of your language about sailing is welcome -->
     <string name="intro_welcome_tag">alpha · smooth sailing</string>
-    <!-- Under the release number, once the ship is in and its flag is up: the motto, by a compass whose needle settles. Said by the whole crew; an idiom of your language about setting a course or a route is welcome -->
-    <string name="intro_course">We chart our own course.</string>
-    <!-- Under the motto: how many bugs were found and fixed from 0.6 to this release -->
+    <!-- Under the release number, once the ship is in and its flag is up: the motto, by a compass whose needle settles. The same as Roger's welcome on the car's screen (car_roger_motto_top and car_roger_motto_bottom, in one line) -->
+    <string name="intro_course">You choose it all: your car is your course.</string>
+    <!-- Under the motto: how many bugs were found and fixed from 0.7 to this release -->
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d bug found and fixed since 0.6</item>
-        <item quantity="other">%d bugs found and fixed since 0.6</item>
+        <item quantity="one">%d bug found and fixed since 0.7</item>
+        <item quantity="other">%d bugs found and fixed since 0.7</item>
     </plurals>
-    <!-- Intro of 0.7: one page for each big change since 0.6. Page titles are short, in very big type: about ten letters fit on a line, so no long words (a no-break space keeps "built in" together). The music page: the services' names drift past under it -->
-    <string name="intro_music_title">Music, built in.</string>
-    <!-- "Settings > Music": the section in the phone's settings -->
-    <string name="intro_music_body">Spotify and other services play inside myCar, from their own web player. Sign in once on the phone with your own account, in Settings > Music. Hide the phone\'s Spotify app there: one Spotify in the car, not two.</string>
-    <!-- The mini player floats over the map once the player beside the map is closed. "Extra large": the biggest size of the player beside the map, as the car's settings name it -->
-    <string name="intro_mini_title">The whole map.</string>
-    <string name="intro_mini_body">Close the player beside the map and a mini player floats over it, with the cover and its buttons: hold it, then drag it anywhere. Beside the map, the player now goes up to Extra large.</string>
-    <!-- Song lyrics, shown by the car's player -->
-    <string name="intro_lyrics_title">Sing along.</string>
-    <string name="intro_lyrics_body">Song lyrics are found far more often, and every result is checked, so another song\'s words never show up. Instrumental tracks say so.</string>
-    <!-- The map app gets the phone's position even with the phone locked in a pocket -->
-    <string name="intro_location_title">In your pocket.</string>
-    <string name="intro_location_body">The map gets your position even with the phone locked in your pocket: myCar takes it as the car arrives. If Android still refuses, the car tells you, only when you\'re stopped.</string>
-    <!-- The car's settings on the phone. "Settings > Car screen": the section in the phone's settings -->
-    <string name="intro_phone_title">From the phone.</string>
-    <string name="intro_phone_body">Every setting of the car\'s screen is on the phone too, in Settings > Car screen: change one and the car follows at once, even mid-drive. So are the pages beside the map and the apps hidden from the car\'s grid.</string>
+    <!-- Intro of 0.8: one page for each big change since 0.7. Page titles are short, in very big type: about ten letters fit on a line, so no long words. Names after "Settings >" and in the car's Settings are the app's own, as its screens say them -->
+    <string name="intro_cars_title">Your cars.</string>
+    <string name="intro_cars_body">myCar remembers every car it has been in. Give one settings of its own, such as the sound over Bluetooth in one and Automatic in the other, its own screen and its own dock: Settings > My cars.</string>
+    <string name="intro_dock_title">Your dock.</string>
+    <string name="intro_dock_body">Down the left or the right, across the top or the foot, or Roger: every button a bubble you put where you like. Away from the map they gather in one big bubble. In the car\'s Settings, Dock position.</string>
+    <!-- %1$s: the key's name (jolly_name) -->
+    <string name="intro_jolly_title">The %1$s key.</string>
+    <string name="intro_jolly_body">Above the microphone, one tap for what you choose: call someone, talk to an AI, open the gate with Home Assistant, set off for a place. In your colour, with your icon.</string>
+    <string name="intro_games_title">Game on.</string>
+    <string name="intro_games_body">Free Game Boy games, or your own, on the car\'s screen or on the phone. The phone becomes the controller and the music keeps playing. Only when parked.</string>
+    <string name="intro_call_title">Calls in a bubble.</string>
+    <string name="intro_call_body">A call under way floats over every screen with the photo, the time and the red button: hold it to move it. Alerts from car apps, such as Waze\'s, show on the car\'s screen too.</string>
+    <string name="intro_cinema_title">Cinema, shared.</string>
+    <string name="intro_cinema_body">Pick myCar · Cinema as the player in NewPipe and similar apps, or share a link with myCar: it plays on the car\'s screen, only when parked.</string>
+    <string name="intro_look_title">A new look.</string>
+    <string name="intro_look_body">Rounded panels raised over the wallpaper, myCar\'s icon in five styles (Settings > General > App icon) and, on Spotify Web, covers that move.</string>
     <string name="intro_graphene_title">Protections back on.</string>
     <!-- "exploit protection compatibility mode": the name of a GrapheneOS setting -->
     <string name="intro_graphene_body">On GrapheneOS, myCar no longer needs exploit protection compatibility mode. If you turned it on for myCar, turn it off to get full protection back.</string>

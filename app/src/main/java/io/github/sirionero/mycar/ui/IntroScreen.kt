@@ -109,7 +109,7 @@ object Intro {
     private const val KEY_STEP_RELEASE = "step_release"
 
     /**
-     * Bugs found and fixed from the release before to this one (0.6.0 to 0.7.0), said on the welcome
+     * Bugs found and fixed from the release before to this one (0.7.0 to 0.8.0), said on the welcome
      * page: counted commit by commit, a doubtful one as a feature (the list is in the release notes).
      */
     const val BUGS_FIXED = 220
@@ -186,11 +186,12 @@ internal fun introColors(): IntroColors {
 }
 
 /**
- * In the order shown: what's new since 0.6 (music inside myCar, the mini player, lyrics, the map's
- * position, the car's settings on the phone), the voice download, then housekeeping. A name saved
- * by an older intro that's gone from here just starts at the top (see [Intro.savedStep]).
+ * In the order shown: what's new since 0.7 (each car's own settings, the dock anywhere and Roger, the
+ * Jolly key, Games, calls in a bubble, Cinema for other apps, the new look), the voice download, then
+ * housekeeping. A name saved by an older intro that's gone from here just starts at the top (see
+ * [Intro.savedStep]).
  */
-private enum class IntroStep { WELCOME, MUSIC, MINI_PLAYER, LYRICS, LOCATION, CAR_ON_PHONE, VOICE, GRAPHENE }
+private enum class IntroStep { WELCOME, CARS, DOCK, JOLLY, GAMES, CALL, CINEMA, LOOK, VOICE, GRAPHENE }
 
 private val Pop = CubicBezierEasing(0.3f, 1.6f, 0.5f, 1f)
 private val Rise = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
@@ -228,17 +229,21 @@ fun IntroScreen(onDone: () -> Unit) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
         when (step) {
             IntroStep.WELCOME -> Welcome(c, ::cq, ::cqSp, h)
-            IntroStep.MUSIC -> BadgeStep(c, ::cq, ::cqSp, c.tertiaryC, stringResource(R.string.intro_music_title),
-                stringResource(R.string.intro_music_body), step,
-                extra = { ServiceTicker(c, ::cq, ::cqSp, step) }) { DancingNoteIcon(c.onTertiaryC) }
-            IntroStep.MINI_PLAYER -> BadgeStep(c, ::cq, ::cqSp, c.secondaryC, stringResource(R.string.intro_mini_title),
-                stringResource(R.string.intro_mini_body), step) { MiniPlayerIcon(c.onSecondaryC, c.secondaryC) }
-            IntroStep.LYRICS -> BadgeStep(c, ::cq, ::cqSp, c.primaryC, stringResource(R.string.intro_lyrics_title),
-                stringResource(R.string.intro_lyrics_body), step) { LyricsIcon(c.onPrimaryC) }
-            IntroStep.LOCATION -> BadgeStep(c, ::cq, ::cqSp, c.tertiaryC, stringResource(R.string.intro_location_title),
-                stringResource(R.string.intro_location_body), step) { LocationIcon(c.onTertiaryC) }
-            IntroStep.CAR_ON_PHONE -> BadgeStep(c, ::cq, ::cqSp, c.secondaryC, stringResource(R.string.intro_phone_title),
-                stringResource(R.string.intro_phone_body), step) { PhoneSwitchesIcon(c.onSecondaryC, c.secondaryC) }
+            IntroStep.CARS -> BadgeStep(c, ::cq, ::cqSp, c.tertiaryC, stringResource(R.string.intro_cars_title),
+                stringResource(R.string.intro_cars_body), step) { CarsIcon(c.onTertiaryC, c.tertiaryC) }
+            IntroStep.DOCK -> BadgeStep(c, ::cq, ::cqSp, c.secondaryC, stringResource(R.string.intro_dock_title),
+                stringResource(R.string.intro_dock_body), step) { DockPlacesIcon(c.onSecondaryC, c.secondaryC) }
+            IntroStep.JOLLY -> BadgeStep(c, ::cq, ::cqSp, c.primaryC,
+                stringResource(R.string.intro_jolly_title, stringResource(R.string.jolly_name)),
+                stringResource(R.string.intro_jolly_body), step) { JollyBadgeIcon(c.onPrimaryC) }
+            IntroStep.GAMES -> BadgeStep(c, ::cq, ::cqSp, c.tertiaryC, stringResource(R.string.intro_games_title),
+                stringResource(R.string.intro_games_body), step) { GamesIcon(c.onTertiaryC, c.tertiaryC) }
+            IntroStep.CALL -> BadgeStep(c, ::cq, ::cqSp, c.secondaryC, stringResource(R.string.intro_call_title),
+                stringResource(R.string.intro_call_body), step) { CallBubbleIcon(c.onSecondaryC, c.secondaryC) }
+            IntroStep.CINEMA -> BadgeStep(c, ::cq, ::cqSp, c.primaryC, stringResource(R.string.intro_cinema_title),
+                stringResource(R.string.intro_cinema_body), step) { CinemaShareIcon(c.onPrimaryC) }
+            IntroStep.LOOK -> BadgeStep(c, ::cq, ::cqSp, c.tertiaryC, stringResource(R.string.intro_look_title),
+                stringResource(R.string.intro_look_body), step) { LookIcon(c.onTertiaryC, c.tertiaryC) }
             IntroStep.VOICE -> VoiceStep(c, ::cq, ::cqSp, step)
             IntroStep.GRAPHENE -> BadgeStep(c, ::cq, ::cqSp, c.secondaryC, stringResource(R.string.intro_graphene_title),
                 stringResource(R.string.intro_graphene_body), step,

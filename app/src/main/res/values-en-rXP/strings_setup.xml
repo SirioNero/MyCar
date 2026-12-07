@@ -102,21 +102,11 @@
     <string name="intro_start">Set sail</string>
     <string name="intro_welcome_to">Ahoy, welcome to</string>
     <string name="intro_welcome_tag">alpha · under full sail</string>
-    <string name="intro_course">We chart our own course and bow to no crown.</string>
+    <string name="intro_course">You choose it all: your car is your course, and you bow to no crown.</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d bug found and made to walk the plank since 0.6</item>
-        <item quantity="other">%d bugs found and made to walk the plank since 0.6</item>
+        <item quantity="one">%d bug found and made to walk the plank since 0.7</item>
+        <item quantity="other">%d bugs found and made to walk the plank since 0.7</item>
     </plurals>
-    <string name="intro_music_title">Shanties, built in.</string>
-    <string name="intro_music_body">Spotify and other services play inside myCar, from their own web player. Sign on once on the phone with your own account, in Rigging > Shanties. Stow the phone\'s Spotify app there: one Spotify aboard, not two.</string>
-    <string name="intro_mini_title">The whole chart.</string>
-    <string name="intro_mini_body">Close the shanty box beside the chart and a wee shanty box floats over it, with the cover and its buttons: hold it, then drag it anywhere. Beside the chart, the shanty box now goes up to Extra hefty.</string>
-    <string name="intro_lyrics_title">Sing along, crew.</string>
-    <string name="intro_lyrics_body">Shanty verses are found far more often, and every haul is checked, so another shanty\'s words never show up. Instrumental tracks say so.</string>
-    <string name="intro_location_title">In yer pocket.</string>
-    <string name="intro_location_body">The chart gets your position even with the phone locked in your pocket: myCar takes it as the car arrives. If Android still refuses, the car tells you, only when you\'re stopped.</string>
-    <string name="intro_phone_title">Steer from the phone.</string>
-    <string name="intro_phone_body">All the helm\'s rigging is on the phone too, in Rigging > Helm: change any of it and the ship follows at once, even mid-voyage. So are the decks beside the chart and the apps stowed away from the fleet.</string>
     <string name="intro_graphene_title">Hatches battened again.</string>
     <string name="intro_apps_title">A fine crew.</string>
     <string name="intro_voice_title">Tell the parrot.</string>

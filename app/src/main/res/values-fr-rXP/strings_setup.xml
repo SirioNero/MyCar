@@ -82,21 +82,11 @@
 
     <string name="intro_start">Appareiller</string>
     <string name="intro_welcome_to">Bienvenue à bord de</string>
-    <string name="intro_course">Notre cap, c’est nous qui le choisissons : ni roi ni maître !</string>
+    <string name="intro_course">Vous choisissez tout : votre voiture est votre cap, ni roi ni maître !</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="one">%d bug harponné et corrigé depuis la 0.6</item>
-        <item quantity="other">%d bugs harponnés et corrigés depuis la 0.6</item>
+        <item quantity="one">%d bug harponné et corrigé depuis la 0.7</item>
+        <item quantity="other">%d bugs harponnés et corrigés depuis la 0.7</item>
     </plurals>
-    <string name="intro_music_title">Chants à bord.</string>
-    <string name="intro_music_body">Spotify et d’autres services chantent dans myCar, avec leur propre lecteur web. Enrôlez-vous une fois sur le téléphone avec votre propre compte, dans Timonerie > Chants. Planquez-y l’app Spotify du téléphone : un seul Spotify à bord, pas deux.</string>
-    <string name="intro_mini_title">Carte déployée.</string>
-    <string name="intro_mini_body">Fermez le phono à côté de la carte et un mini-phono flotte par-dessus, avec la pochette et ses boutons : maintenez-le appuyé puis faites-le glisser où bon vous semble. À côté de la carte, le phono va maintenant jusqu’au gabarit Très grand.</string>
-    <string name="intro_lyrics_title">Tous en chœur !</string>
-    <string name="intro_lyrics_body">Les couplets sont repêchés bien plus souvent, et chaque résultat est vérifié, pour que les couplets d’un autre chant n’apparaissent jamais. Les chants instrumentaux le disent.</string>
-    <string name="intro_location_title">Dans la cale.</string>
-    <string name="intro_location_body">La carte a votre position même avec le téléphone verrouillé dans la poche : myCar la prend dès que la voiture est en vue. Si Android la refuse quand même, la voiture vous le dit, seulement à l’arrêt.</string>
-    <string name="intro_phone_title">La barre au téléphone.</string>
-    <string name="intro_phone_body">Tous les réglages de l’écran de bord sont aussi sur le téléphone, dans Timonerie > Écran de bord : changez-en un et le navire suit aussitôt, même en pleine traversée. De même pour les ponts à côté de la carte et les apps planquées hors de la flotte.</string>
     <string name="intro_apps_title">Bel équipage.</string>
     <string name="intro_voice_title">Ordonnez.</string>
     <string name="intro_voice_body">Appuyez sur le micro, ou sur le bouton de commande vocale du volant, et parlez au perroquet. Votre téléphone transforme lui-même la parole en texte, et ce que vous dites y reste, sauf ce que vous demandez à votre propre Home Assistant. Dites « %1$s » à bord pour la liste complète.</string>

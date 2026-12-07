@@ -94,20 +94,10 @@
     <string name="intro_start">起航</string>
     <string name="intro_welcome_to">啊哈，欢迎登上</string>
     <string name="intro_welcome_tag">alpha · 满帆前进</string>
-    <string name="intro_course">航向我们自己定，绝不向任何王冠低头。</string>
+    <string name="intro_course">一切由你选择：你的车就是你的航向，绝不向任何王冠低头。</string>
     <plurals name="intro_bugs_fixed">
-        <item quantity="other">自 0.6 以来揪出 %d 个问题，全都让它们走了跳板</item>
+        <item quantity="other">自 0.7 以来揪出 %d 个问题，全都让它们走了跳板</item>
     </plurals>
-    <string name="intro_music_title">船歌，内置。</string>
-    <string name="intro_music_body">Spotify 和其他服务通过各自的网页播放器在 myCar 中开唱。用你自己的账号在手机上入伙一次：舵轮 > 船歌。在那里藏起手机上的 Spotify 应用：船上只有一个 Spotify，而不是两个。</string>
-    <string name="intro_mini_title">整张海图。</string>
-    <string name="intro_mini_body">关闭海图旁的船歌匣后，海图上会浮现一个小船歌匣，带封面和按钮：按住它，拖到任意位置。海图旁的船歌匣现在最大可到“特大”。</string>
-    <string name="intro_lyrics_title">齐声高唱。</string>
-    <string name="intro_lyrics_body">唱词找到的次数多得多，捞上来的每个结果都会核对，绝不会显示别的船歌的唱词。纯音乐会注明。</string>
-    <string name="intro_location_title">藏在口袋里。</string>
-    <string name="intro_location_body">手机锁屏放在口袋里时，海图也能获得你的位置：车辆一连接，myCar 就会获取位置。如果 Android 仍然拒绝，车辆会在停车时告诉你。</string>
-    <string name="intro_phone_title">在手机上掌舵。</string>
-    <string name="intro_phone_body">船上屏幕的所有选项也都在手机上：舵轮 > 船上屏幕。修改任何一项，船上立即同步，航行途中也一样。海图旁的甲板和从船队中藏起的应用也是如此。</string>
     <string name="intro_apps_title">好船友。</string>
     <string name="intro_voice_title">告诉鹦鹉就行。</string>
     <string name="intro_voice_body">点按麦克风，或按下方向盘上的语音键，然后说话。手机会自己把语音转成文字，你说的话会留在手机上，除非你是在问自己的 Home Assistant。在船上说“%1$s”可查看完整列表。</string>
