@@ -1,16 +1,101 @@
-<img src="docs/icon/mycar-icon.png" alt="myCar icon" width="96" height="96">
+<p align="center">
+  <img src="docs/readme/roger-banner.svg" alt="myCar 0.8: the dock's bubbles fan out over a night sea, a pirate ship sails and a gold course leads to a star. You choose it all: your car is your course." width="100%">
+</p>
 
-# myCar
+<h1 align="center"><img src="docs/icon/mycar-icon.png" alt="" width="44" height="44" align="top"> myCar</h1>
 
-An Android Auto alternative for your phone, with no Google software in the path.
+<p align="center">
+  <b>An Android Auto alternative for your phone, with no Google software in the path.</b><br>
+  Free and open source · no ads, no tracking · no Google Play Services · nine languages, and pirate speak
+</p>
+
+<p align="center">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sirionero/mycar"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="64"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/SirioNero/MyCar/releases/latest"><b>Download the latest release</b></a>
+  &nbsp;·&nbsp; <a href="#whats-new-in-08">What's new in 0.8</a>
+  &nbsp;·&nbsp; <a href="#which-cars-work">Which cars work</a>
+  &nbsp;·&nbsp; <a href="#buy-me-a-coffee">☕ Buy me a coffee</a>
+</p>
 
 myCar is an independent fork of [Gearslip](https://github.com/twinksoftware/gearslip) by
 Twink Software LLC. It keeps Gearslip's license (AGPL-3.0) and builds on its work. See
 [Based on Gearslip](#based-on-gearslip) for what changed.
 
-[<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sirionero/mycar)
+## What's new in 0.8
 
-## What's new in 0.7
+<p align="center">
+  <img src="docs/screenshots/roger.gif" alt="Roger's welcome on the car's screen: the dock's buttons rise out of their bar, fan out across the screen, land in their places with a gold trail, and the motto comes up word by word" width="100%">
+</p>
+
+<p align="center"><i>Roger's welcome: the dock's buttons leave their bar, fan out across the car's screen and land where you put them.</i></p>
+
+**You choose it all: your car is your course.** 0.8 makes every car yours in its own way, and
+fixes **127 bugs found since 0.7.0** (counted one by one, the hunt before this release included).
+
+### Each car, its own settings
+
+myCar now remembers every car it connects to: on the phone, **Settings > My cars**. Any of them
+can keep settings of its own. Turn them on and the car takes a copy of the settings as they are;
+from then on, a change for every car leaves it alone. What a car keeps: the size and look of its
+screen, the wallpaper, the pages and what sits beside the map, the apps pinned, ordered and
+hidden, the Jolly key, the dock and its bubbles, Autoplay, spoken directions, and the audio:
+Bluetooth in one car, Automatic in another. The voice assistant, the language and your accounts
+stay the same everywhere.
+
+### The dock on any edge
+
+Down the left as always, or the right, or across the top or the foot of the car's screen
+(**Settings > Dock position**, in the car or on the phone in Car screen). The map keeps drawing
+while the dock moves, and each car can keep its own.
+
+### Roger: no bar at all
+
+The fifth choice turns every button of the dock into a bubble over the screen, the app's own icon
+filling it. **Hold a bubble and drag it anywhere**, over the map too: it stays there for the next
+drives. Away from the dashboards the bubbles fly together into one big bubble across the foot,
+clear of what's on screen, and fly back where you put them on the way home. Along an edge they
+keep the map's cards and the pages clear; the map itself goes on under them.
+
+| | |
+|---|---|
+| ![Roger's bubbles on Home: the map with the clock, the map key, the song, the apps, the Jolly key, the microphone and the app grid as bubbles placed around it](docs/screenshots/bubbles.png) | ![The dock across the top of the car's screen, over the map and the player](docs/screenshots/dock-top.png) |
+| Roger: every button a bubble, wherever you put it. | The dock across the top, one row from left to right. |
+
+### And
+
+- **A new welcome on the phone,** a page for each thing that's new since 0.7.
+- Music apps that let only Google's apps browse their library (Roon ARC, Audiobookshelf) are
+  still played from their session, and their Browse tab now offers what works from there: a
+  search the app plays from, and its queue.
+
+### Since 0.7, in short
+
+- **Games** (0.7.8-0.7.9): Game Boy, Game Boy Color and Game Boy Advance games on the car's
+  screen, on a page beside the map or beside the map itself, with the phone as the controller.
+  They run in myCar with the mGBA emulator; a free catalogue is a tap away.
+- **The Jolly key** (0.7.4, 0.7.9): one key above the microphone for the command you like most:
+  call someone, talk to an AI, open the gate with Home Assistant, set off for a place. In the
+  colour and with the picture you choose.
+- **The call's bubble** (0.7.4): during a call, a small bubble with the contact, the time and a
+  red key to hang up, over every screen; hold it to move it.
+- **A new look** (0.7.4-0.7.9): panels raised over the wallpaper, covers that move on Spotify Web,
+  and myCar's icon on the phone in five styles.
+- **Cinema for other apps** (0.7.6): "Open with myCar · Cinema" from NewPipe and other apps, or a
+  shared link, plays on the car's screen.
+- **Connecting** (0.7.1-0.7.7): the map's position with the phone locked in a pocket, quicker
+  wireless starts, a VPN or an app that refuses myCar said at once and clearly, turns on the
+  instrument cluster, head units that go quiet answered another way.
+
+Every change, release by release, is in [Releases](https://github.com/SirioNero/MyCar/releases)
+and in the app, under Settings > About > What's new. Most of this has been checked in the Android
+emulator and in automated tests, and only part of it in a real car: if something doesn't work in
+yours, a report helps (see [Contributing](#contributing)).
+
+<details>
+<summary><b>What came in 0.7</b></summary>
 
 Everything the 0.6 releases brought, together in 0.7, and **220 bugs found and fixed since 0.6.0**
 (counted commit by commit; 158 of them had reached a published version), among them the crash that
@@ -82,11 +167,7 @@ Settings > Language.
 - After each update a pirate flag flies with the new version, and a new release line such as 0.7
   opens with the pirate ship.
 
-Most of this has been checked in the Android emulator and in automated tests, and only part of it
-in a real car: if something doesn't work in yours, a report helps (see
-[Contributing](#contributing)). Every change, release by release, is in
-[Releases](https://github.com/SirioNero/MyCar/releases) and in the app, under Settings > About >
-What's new.
+</details>
 
 ## Which cars work
 
@@ -108,9 +189,10 @@ a template, and myCar renders that template natively on the car screen. Nothing 
 mirrored from the phone. For apps without a car interface, myCar offers a separate
 screen-sharing mode.
 
-myCar has an infotainment-style look of its own: a dock down the left, a paged app grid, the
-Inter typeface, a dark theme by default, app icons in a rounded-square frame, and wallpapers
-behind it all — still or moving.
+myCar has an infotainment-style look of its own: a dock on any edge of the screen, or bubbles
+you place anywhere, a paged app grid, panels raised over the wallpaper, the Inter typeface, a dark
+theme by default, app icons in a rounded-square frame, and wallpapers behind it all, still or
+moving.
 
 ![Home on a wide car screen: Vela Maps with places nearby, and beside it the player, a song's cover filling it with the controls on frosted glass](docs/screenshots/home.png)
 
@@ -118,10 +200,21 @@ behind it all — still or moving.
 
 | | |
 |---|---|
-| ![The app grid over the moving Waves wallpaper, with the dock down the left](docs/screenshots/launcher.png) | ![An incoming call on the car screen, with Decline and Answer](docs/screenshots/call.png) |
-| Your car apps in one place, over a moving wallpaper. | Answer or decline a call from the car. |
-| ![The wallpaper picker: seven still wallpapers and four moving ones](docs/screenshots/wallpapers.png) | ![The car settings: open on connect, what sits beside the map, and the size of the player beside it](docs/screenshots/settings.png) |
-| Still or moving wallpapers, all drawn by myCar. | What sits beside the map, and the player's size, in the car's settings. |
+| ![The app grid over the moving wallpaper myCar · Rebel, a pirate ship riding the waves, with the dock down the left](docs/screenshots/launcher.png) | ![A call in progress: a small bubble over the map with the contact, the call's time and a red key to hang up](docs/screenshots/call-bubble.png) |
+| Your car apps in one place, over a moving wallpaper. | During a call, a bubble over every screen. |
+| ![A game beside the map: a Game Boy game with keys on the screen next to Vela Maps](docs/screenshots/games.png) | ![The Jolly key's choice: twelve colours and twenty-one pictures](docs/screenshots/jolly.png) |
+| Games on the car's screen, beside the map too. | The Jolly key, in your colour and with your picture. |
+| ![The wallpaper picker: still wallpapers and moving ones](docs/screenshots/wallpapers.png) | ![The car settings: this car's own settings, open on connect, what sits beside the map](docs/screenshots/settings.png) |
+| Still or moving wallpapers, all drawn by myCar. | The car's settings, in the car and on the phone. |
+
+<p align="center">
+  <img src="docs/screenshots/phone-welcome.png" alt="The phone's welcome for 0.8: the pirate ship, the compass and the motto" width="30%">
+  &nbsp;
+  <img src="docs/screenshots/phone-cars.png" alt="My cars on the phone: the cars myCar remembers, each with its own settings" width="30%">
+  &nbsp;
+  <img src="docs/screenshots/phone-dock.png" alt="The welcome's page about the dock: on any edge, or Roger's bubbles" width="30%">
+</p>
+<p align="center"><i>On the phone: the welcome for 0.8, and your cars.</i></p>
 
 ## Features
 
@@ -130,7 +223,8 @@ behind it all — still or moving.
   language, or another one picked in Settings > Language.
 - **Phone calls.** Your recent calls, missed ones in red; your contacts, favourites first; a
   keypad. Tap, then confirm before the call goes out. When a call comes in, answer or decline
-  it on the car screen; a missed call's card offers to call back.
+  it on the car screen; a missed call's card offers to call back. During a call, a small bubble
+  with the contact, the time and a red key to hang up stays over every screen.
 - **Navigation.** myCar hosts real Car App Library map apps on the car screen.
   Organic Maps, OsmAnd, Flitsmeister, and Vela Maps work today. myCar takes the phone's position
   for the map as the car arrives, so the map has it even with the phone locked in your pocket,
@@ -211,12 +305,27 @@ behind it all — still or moving.
 - **Your apps, your order.** The launcher groups apps by kind: phone, maps, music,
   messaging, and the rest. Press and hold an app to move it, or to hide it from the grid; it
   comes back from the car's Settings > Hidden apps, or from the phone.
+- **My cars.** myCar remembers every car it connects to, and any of them can keep settings of
+  its own, audio included (on the phone in Settings > My cars, or in the car at the top of
+  Settings). A change for every car never reaches a car with its own.
+- **The dock where you want it.** Down the left or the right, across the top or the foot, or
+  Roger: no bar at all, every button a bubble you drag anywhere, gathered in one big bubble away
+  from the dashboards.
+- **The Jolly key.** One key above the microphone does the command you choose: call someone,
+  talk to an AI, a Home Assistant action, set off for a place, an app, or a phrase for the
+  assistant. Hold it to change it, its colour and its picture.
+- **Games.** Game Boy, Game Boy Color and Game Boy Advance games with the mGBA emulator: free
+  ones from a catalogue, or your own files. On the car's screen with its keys and knob, on a page
+  or beside the map, with the phone as the controller; only while parked, unless you turn that
+  off on the phone.
 - **Car controls.** Steering wheel buttons, control knobs, and D-pads all work.
-- **A look of its own.** A dock down the left with the clock and your apps, a paged app grid,
-  app icons in a rounded-square frame with a soft glass shine, and the Inter typeface. Dark by
-  default; choose light or follow the phone.
+- **A look of its own.** A dock with the clock and your apps, a paged app grid or a list, panels
+  raised over the wallpaper, app icons in a rounded-square frame with a soft glass shine, and the
+  Inter typeface. Dark by default; choose light or follow the phone. On the phone, myCar's own
+  icon comes in five styles: Classic, Black and white, White, Monokai and Roger.
 - **Wallpapers.** Pick one of myCar's own behind the grid and the dashboard — still, or moving
-  (Lava, Polar, Waves, Fireflies). They're drawn by myCar, not shipped as pictures.
+  (Lava, Polar, Waves, Fireflies, and myCar · Rebel, a pirate ship that rides out every storm).
+  They're drawn by myCar, not shipped as pictures.
 - **Beside the map.** When music plays, the player shares the screen with the map, its cover
   filling its side on frosted glass. Tap the song in the dock to put it away or bring it back;
   the dock's foot brings map and music back from the app grid. Or pick an app to stay beside
@@ -311,15 +420,21 @@ io.github.sirionero.mycar
 E4:77:A4:79:4B:98:49:27:36:0E:9A:E4:A3:1E:87:CB:08:A2:6C:54:E0:E2:7E:43:34:11:6D:1C:7C:DC:CC:31
 ```
 
-## Support myCar
+## Buy me a coffee
 
-myCar is free, with no ads and no tracking. To support it, send any amount of Bitcoin to:
+<p align="center">
+  <img src="docs/readme/buy-me-a-coffee.svg" alt="Buy me a coffee, in Bitcoin: any amount to bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx, with its QR code" width="620">
+</p>
+
+myCar is free, with no ads and no tracking. If it makes your drives better, buy me a coffee: send
+any amount of Bitcoin to this address, or scan the code with your wallet.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
-The app shows the same address under Settings, with buttons to open your wallet or copy it.
+In the app it's under Settings > Buy me a coffee, with buttons to open your wallet or copy the
+address.
 
 ## Contributing
 
