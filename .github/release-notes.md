@@ -1,33 +1,36 @@
-myCar 0.7.9-alpha: games without opening Games. A game can sit on a page beside the map or right beside the map, music that's playing keeps playing, and "Control on phone" turns the phone into the game's controller with one tap. And the Jolly key and myCar's own icon get the colours you choose.
+myCar 0.8.0-alpha: you choose it all, your car is your course. Each of your cars can keep settings of its own, the dock goes on any edge of the screen, and Roger turns it into bubbles you put anywhere. On the phone, a new welcome shows what's new since 0.7.
 
-## Games on the pages beside the map
-- "Games" is a new choice for a part of a page beside the map (in the car: the pencil by the page's dots, then a tap on a part; on the phone: Settings > Car screen > Pages beside the map). The game you played last plays right there, without opening Games; the arrow by its name picks another, or gets a free one.
-- A bar over the game has its sound, "Control on phone", full screen and, where there's room, Pause. Where the part is big enough, the keys sit beside the picture, clear of the page's dots; in a small part the picture shows alone and the phone plays it.
-- A game plays only on the page in view: turning the page pauses it, and it picks up where it was.
+## My cars
+- myCar now remembers every car it connects to: on the phone, Settings > My cars lists them, with when you last drove each.
+- Any of them can keep settings of its own (on its page there, or in the car at the top of Settings). When you turn them on, the car takes a copy of the settings as they are now. From then on, a change for every car never reaches it: a car with settings of its own changes only from its own page, or in the car while it's connected.
+- What a car keeps: the size and look of the car's screen, the wallpaper, the pages beside the map and what's beside it, the apps pinned, ordered and hidden, the Jolly key, the small player, the dock and its bubbles, Autoplay, spoken directions, and the audio (Bluetooth in one car, Automatic in another, with "Keep the car's radio" for each). The voice assistant, the language and your accounts stay the same in every car.
+- A car's page also renames it, starts it again from every car's settings, or forgets it. "Change this car's screen" opens the Car screen settings for that car, with a band on top saying whose they are.
+- Android's question for screen sharing and for sound through myCar can't be remembered for a car: Android asks again at each connection. The one-off adb command in Help, Bluetooth, or music played by myCar itself (Xonos, the music services) still spare you the question.
 
-## Games beside the map (a choice, not the default)
-- "Beside the map" can now be Games, so the map, the game and the music share the screen: the music goes on in the small player over the map. The music player stays the default.
-- "Beside the map" can also be "Nothing, the map alone": the map by itself, with the music, when it plays, in the small player over the map.
+## The dock where you want it
+- Settings > Dock position, in the car or on the phone in Car screen: down the left (as always) or the right, or across the top or the foot of the car's screen. Across, the dock is one row with the same things from left to right.
+- The screen moves aside without starting again: the map keeps drawing while the dock moves.
 
-## Music keeps playing
-- A game no longer stops music that's playing (the car's music app, or any player on the phone): the game keeps quiet over it, says so for a moment, and its sound key turns its own sound on when you want it, over the music too.
-- A call still pauses the game. It never starts again by itself: a tap does.
+## Roger
+- The fifth choice, Roger, has no bar at all: every button of the dock (the clock, the next turn, the map, the song, your apps, the Jolly key, the microphone and the app grid) becomes a bubble over the screen, the app's own icon filling it.
+- Hold a bubble and drag it anywhere, over the map too: it stays there for the next drives, and one let go over another moves beside it. Held and let go without moving, it does what holding it does in the dock (an app's menu, the full player, the Jolly key's choice). "Put the bubbles back" brings them back down the left.
+- The map's cards and buttons, and the pages beside the map, keep clear of the bubbles along an edge; the map itself goes on under them.
+- Away from the dashboards (the app grid, the settings, an app) the bubbles fly together into one big bubble across the foot, clear of what's on screen, and fly back to where you put them on the way home.
+- Picking Roger plays a short welcome the next time the dashboards show: the bubbles leave their bar, fan out across the screen and land in their places, while the motto comes up.
 
-## Control on phone
-- Next to every game in the car, full screen, on a page or beside the map, a "Control on phone" key opens the phone as the game's controller: its keys alone, big, with a short buzz, over the lock screen too. The car then shows the picture alone, bigger, with "Keys here too" to bring the car's keys back.
-- On the phone, while a game is on the car's screen, Home has a card with "Control on phone", and the game full screen has it too. "Play here" turns the phone back into a whole screen of the game.
+## A new welcome on the phone
+- After updating, the phone shows what's new since 0.7, a page each: your cars, the dock and Roger, the Jolly key with its colours, Games, the call's bubble, Cinema for other apps (NewPipe, a shared link) and the app's new looks. 127 bugs were fixed between 0.7.0 and 0.8.0.
 
-## The Jolly key's colour and icon
-- The Jolly key in the car's dock takes one of 12 colours and one of 21 pictures (a bolt, a star, a house, a garage, a key, a call, a coffee, a skull...). Hold it in the car to choose, under what it does, or on the phone in Settings > Car screen > Colour and icon, with the key shown big as it will look.
-- A tap on it now plays a short flourish: the key squashes and springs back, its picture turns and a ring and sparks in its colour burst around it. It lasts well under a second and doesn't hold up what the key does.
+## Since 0.7, in short
+- 0.7.1-0.7.2: the map's location with the phone locked in a pocket, Autoplay that waits for the car's Bluetooth instead of playing from the phone's speaker.
+- 0.7.3: Xonos's engine from its 0.1.55, with every song showing its cover in the car.
+- 0.7.4: the call's bubble over every screen, the Jolly key, video covers for Spotify Web, raised panels, the car's radio kept until the phone plays, quicker wireless starts, upright car screens.
+- 0.7.5-0.7.7: a VPN that keeps myCar off the car's Wi-Fi said at once, apps that refuse myCar as a host said clearly, turns on the instrument cluster, Cinema for other apps, the app grid as a list, the phone's location for web pages, head units that go quiet.
+- 0.7.8-0.7.9: Games (Game Boy, Game Boy Color and Game Boy Advance, with mGBA), on the pages beside the map too, with the phone as the controller; the Jolly key's colour and icon; myCar's icon on the phone.
 
-## myCar's icon on the phone
-- Settings > General > App icon: Classic (the light blue padlock), Black and white, White, Monokai or Roger (the padlock with crossed bones). The themed icon of Android 13+ stays the same for all.
-- The launcher can take a moment to show the new icon; if the old one stays on the home screen, remove it and add myCar again from the list of apps. While myCar is connected to the car the icon doesn't change, so the launcher never redraws in the middle of a drive.
-
-## Connection
-- A car whose wireless adapter ends the drive but keeps its Bluetooth channel open (a Honda CR-V's did so when the reversing camera showed, #40) no longer stays disconnected until Connect: with "Connect wirelessly by itself" on, myCar closes that silent channel after 20 s and listens for the car again by itself, as Connect would.
+## Fixed before the release
+- A bubble held while the screen changed (to the app grid, or Roger's welcome starting) no longer opened its menu or the player as if let go: it goes back to its place.
 
 ## Checked
-- Built and unit-tested in CI (the layout of the keys in a part of a page, the rule for the Bluetooth channel after a drive, the Jolly key's saved look and the choice of the launcher icon). The car preview in CI shows a game in half a page at 1920x720 and 800x480, Games beside the map with music playing on (the game quiet, the music in the small player), and "Control on phone" from the car with the controller on the phone and the picture alone on the car; the Jolly key's chooser and its flourish (slowed down), the phone's window, and the app icon changed to Roger and back with myCar still open.
-- Not tried with a real car. The fix for #40 isn't tried with the Honda CR-V.
+- Built and unit-tested in CI (the rules of the car profiles and of the bubbles: where they start, where one let go goes, the room the dashboards leave them, the big bubble). The car preview in CI shows the dock on each edge at 1920x720 and 800x480 with the settings staying where they were, the bubbles on Home, dragged, let go over another and held, the big bubble on the app grid, the player and the settings and the bubbles back on Home, Roger's welcome (slowed down), My cars on the phone, and the new welcome's pages in several languages.
+- Not tried with a real car.

@@ -1011,6 +1011,17 @@ Tutti i token in un solo posto, `car/design/`:
   0.7.0, contati commit per commit, nel dubbio come funzione nuova; elenco in `bugcount.tsv` nella
   scratchpad di quella sessione). La pagina dà al testo lo spazio che serve e alla nave quello che resta
   (su un telefono basso la nave è più piccola). Da aggiornare a ogni intro nuova.
+- **Introduzione della 0.8** (richiesta dell'utente: "questa sarà la versione 0.8, quindi bella presentazione con tutte
+  le modifiche dalla 0.7"): parte da sola quando `versionName` diventa 0.8.x. Pagine (`IntroStep`): WELCOME (veliero, il
+  motto di Roger "Scegli tu tutto: la tua macchina è la tua rotta." in `intro_course`, e i bug corretti dalla 0.7.0,
+  `Intro.BUGS_FIXED` = 127: 126 commit da `v0.7.0-alpha`, contati uno per uno, correzioni delle revisioni prima di un
+  rilascio comprese, nel dubbio come funzione nuova, più la caccia prima della 0.8; elenco in `bugs.txt` nella
+  scratchpad di quella sessione), CARS (le mie auto), DOCK (il dock sui quattro lati e Roger), JOLLY (titolo col nome
+  del tasto, `%1$s` = `jolly_name`), GAMES, CALL (la pillola della chiamata), CINEMA (Cinema per le altre app), LOOK
+  (copertina video, riquadri rialzati, icona dell'app), VOICE e GRAPHENE come prima. Tolte le pagine della 0.7 e i
+  loro testi. Distintivi animati in `ui/IntroBadges.kt` (`CarsIcon`, `DockPlacesIcon`: il dock che gira sui lati e
+  si sparpaglia, `JollyBadgeIcon`, `GamesIcon`, `CallBubbleIcon`, `CinemaShareIcon`, `LookIcon`). Testi nelle 9
+  lingue e in piratesco. Scatti `setup-phone/09-intro-page-2…9`, `lang-<lingua>/phone/intro-page-2…9`.
 - **Seconda caccia della 0.7.0** (richiesta dell'utente: "controlla se trovi altri bug, in merito a crash
   e assistente digitale"): sette cercatori (cuore dell'assistente, comandi, assistenti esterni, crash di
   Compose, crash del processo, WebView, i log dei viaggi), unione, un verificatore scettico per ognuno:
@@ -2230,25 +2241,52 @@ Tutti i token in un solo posto, `car/design/`:
   schermo né la superficie della mappa. In alto o in basso il dock è una riga alta `MyCarSize.DockBarHeight` (76 dp)
   con le stesse cose da sinistra a destra (`DockRow`; la svolta conta 88 dp); il punto delle app aperte sul bordo
   esterno, la linea di luce su quello verso lo schermo. `WebMusicPage.outOfSightWidth` toglie il dock solo di lato.
-  **Nuvolette** (`car/DockBubbles.kt`, regole pure `car/BubblePlaces.kt` + `BubblePlacesTest`, chiave
-  `car_dock_bubbles` "id=x,y;…" in frazioni dello spazio come il mini lettore, in `PER_CAR`): niente barra, ogni tasto
-  del dock (orologio, svolta, mappa, brano, app, Jolly, microfono, griglia; al massimo 8 dal mezzo) è una bolla sopra
-  schermi e mappa, sotto pillola della chiamata, avvisi e schede. Tenuta si alza, trascinata segue il dito
-  (`dragAfterHold` con `tapAfterHold = false`) e resta dove la si lascia; lasciata sopra un'altra va al posto libero
-  più vicino (`clear`); tenuta e lasciata senza muoverla fa quello che fa tenerla premuta nel dock (menu dell'app,
-  lettore a tutto schermo, scelta del Jolly: `DockItem` passa tocco e pressione lunga alla bolla con `LocalBubbleHold`)
-  o, se non c'è, il suo tocco. Mai spostate partono come il dock (`arrange`: in alto orologio, svolta, mappa, brano,
-  app; in basso griglia, microfono, Jolly; colonna dopo quando una è piena). Ogni schermo, anche la mappa della Home,
-  lascia spazio alle bolle lungo un bordo (`BubbleRoom`, `room`: entro 32 dp, prima i lati; nella striscia lo
-  sfondo), quelle in mezzo galleggiano: sotto la colonna d'inizio scheda della svolta e stima d'arrivo dell'app di
-  navigazione sparirebbero. La superficie della mappa cambia misura solo quando cambia lo spazio (bolla lasciata). Le bolle non sono ritagliate (il lampo del Jolly esce come dal dock): forma della bolla
-  per il riquadro acceso (`LocalDockItemShape`). "Rimetti a posto le nuvolette" in auto e sul telefono. Anteprima
-  `--es dockPlace right|top|bottom|bubbles`, `--es bubbles "map=0.5,0;…"` (solo debug); scatti `dock-right`,
-  `dock-top`, `dock-bottom` (anche `-800x480`), `dock-choice`, `bubbles`, `bubbles-800x480`, `bubbles-move`,
-  `bubbles-kept-800x480`. Verificato in CI: dock nelle quattro posizioni (anche 800x480), la scelta nelle
-  impostazioni dell'auto che restano dove erano, nuvolette alla partenza, trascinate, lasciate sopra un'altra (va
-  accanto), tenute e lasciate (menu dell'app), posti tenuti a 800x480, la striscia con lo sfondo. In `bubbles-move` una
-  presa a 7 s dall'avvio, con la mappa che partiva, è arrivata come scorrimento (emulatore occupato): parte a 12 s.
+  **Roger, le nuvolette** (`car/DockBubbles.kt`, regole pure `car/BubblePlaces.kt` + `BubblePlacesTest`, chiave
+  `car_dock_bubbles` "id=x,y;…" in frazioni dello spazio come il mini lettore, in `PER_CAR`; la scelta si chiama
+  **Roger**, `car_dock_place_bubbles`, nome uguale in ogni lingua; richiesta dell'utente: "se ci sono le nuvolette non
+  deve esserci la barra", "le icone delle app devono riempire la nuvoletta", "una transizione premium", "nel menu
+  delle app le nuvolette vanno in una maxi nuvoletta"): niente barra né striscia, ogni tasto del dock (orologio,
+  svolta, mappa, brano, app, Jolly, microfono, griglia; al massimo 8 dal mezzo) è una bolla sopra schermi e mappa,
+  sotto pillola della chiamata, avvisi e schede. L'icona riempie la bolla (`LocalIconShape` = la forma della bolla,
+  `LocalDockIconSize` = la sua altezza: `AppIcon`/`GlassTile` disegnano a tutta bolla, rotonde; il riquadro acceso è un
+  anello, `bubbleRing`); orologio, microfono, griglia e svolta (senza un'icona loro) sono vetro scuro (`bubbleGlass`).
+  Tenuta si alza, trascinata segue il dito (`dragAfterHold` con `tapAfterHold = false`) e resta dove la si lascia;
+  lasciata sopra un'altra va al posto libero più vicino (`clear`); tenuta e lasciata senza muoverla fa quello che fa
+  tenerla premuta nel dock (menu dell'app, lettore a tutto schermo, scelta del Jolly: `DockItem` passa tocco e
+  pressione lunga alla bolla con `LocalBubbleHold`) o, se non c'è, il suo tocco; un gesto tolto a metà (schermo che
+  cambia, benvenuto) non fa niente (`onCancel` di `dragAfterHold`). Mai spostate partono come il dock (`arrange`: in
+  alto orologio, svolta, mappa, brano, app; in basso griglia, microfono, Jolly; colonna dopo quando una è piena).
+  **Sulla Home** (mappa e pagine) le bolle lungo un bordo (entro 32 dp, prima i lati: `room`) tolgono spazio solo a
+  ciò che starebbe sotto: `BubbleRoom.room`, dato a `CarHome` con `LocalBubbleRoom`, sposta la chrome del template
+  della mappa (schede, tasti: `TemplateChrome`) e l'area visibile mandata all'app di navigazione (`visibleAround` in
+  `CarAppStage`), le parti delle pagine del guidatore (`DriverPage`) e la colonna accanto alla mappa (meno lo spazio
+  fra i pannelli, `inPanel` in `CarHomeScreen`); la mappa stessa continua sotto. Quelle in mezzo galleggiano. Lo spazio
+  si calcola sempre dai posti sparsi, anche fuori dalla Home: la superficie della mappa non cambia misura uscendo.
+  **Fuori dalla Home** (griglia, impostazioni, un'app) le bolle volano (22 ms l'una dopo l'altra, molla) in una **maxi
+  nuvoletta** di vetro in basso al centro (`BubblePlaces.pack`: tutte quelle che stanno, la coda Jolly/microfono/griglia
+  sempre, l'orologio fuori solo se non sta; prende i tocchi fra le bolle), e tornando alla Home ognuna torna al suo
+  posto. Ogni schermo finisce sopra di lei (`BubblePackFoot` = `packRoom(64)` = 94 dp di padding in `CarUi`), tranne
+  griglia, Dashboard e lettore (`ownFoot`), che disegnano sfondo e copertina sotto e tengono solo i comandi sopra
+  (`LocalScreenFoot`); anche il lettore web e i toast. Nella maxi nuvoletta le bolle non si spostano.
+  **Benvenuto di Roger** (`RogerIntro`, chiave globale `car_roger_intro`): scelto Roger da una barra (in auto o sul
+  telefono, `DockSetting.set` → `arm`), alla prima Home: la barra di prima scivola via, le bolle si alzano, volano a
+  ventaglio per lo schermo (punti su un ovale al centro, `fanOut`, nell'ordine della barra; curva che passa di lì a
+  metà volo, `easeInOut`) e atterrano al loro posto lasciando una scia di puntini dorati e una stella; lo schermo
+  scurisce, compaiono il veliero (`sym_sailing`) e il motto parola per parola, in oro sotto
+  (`car_roger_motto_top`/`_bottom`: "Scegli tu tutto: / la tua macchina è la tua rotta.", parole dell'utente, in 9
+  lingue, è anche `intro_course`); 4,6 s su un orologio solo (`Animatable`), poi `done()`. Lasciato a metà (un altro
+  schermo) riparte la volta dopo; una barra scelta lo cancella. "Rimetti a posto le nuvolette" in auto e sul
+  telefono. Anteprima `--es dockPlace right|top|bottom|bubbles`, `--es bubbles "map=0.5,0;…"`, `--ez rogerIntro true`
+  + `--es rogerFrom <barra>` (solo debug); scatti `dock-right`, `dock-top`, `dock-bottom` (anche `-800x480`),
+  `dock-choice`, `bubbles`, `bubbles-800x480`, `bubbles-move`, `bubbles-kept-800x480`, `bubbles-grid` (Home, griglia
+  con la maxi nuvoletta, impostazioni, di nuovo Home; anche `-800x480`), `bubbles-pages`, `roger-intro` e
+  `roger-intro-800x480` (animazioni a 4x in `BEFORE`, i fotogrammi in `ring/`: gli `snap:` di quel momento uscivano
+  neri). Verificato in CI: dock nelle quattro posizioni (anche 800x480), la scelta nelle impostazioni dell'auto che
+  restano dove erano, nuvolette alla partenza, trascinate, lasciate sopra un'altra (va accanto), tenute e lasciate
+  (menu dell'app), posti tenuti a 800x480, la maxi nuvoletta su griglia, lettore e impostazioni e le bolle che tornano
+  sulla Home, il benvenuto (prima versione: dalla barra a sinistra le bolle si muovevano appena, da qui il ventaglio).
+  In `bubbles-move` una presa a 7 s dall'avvio, con la mappa che partiva, è arrivata come scorrimento (emulatore
+  occupato): parte a 12 s.
   Non provato in auto.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
   e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
