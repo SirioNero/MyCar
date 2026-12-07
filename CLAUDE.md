@@ -245,6 +245,22 @@ Rispondi sempre in **italiano**.
   su `main` che cambia l'app: il link per unire il ramo
   (`https://github.com/SirioNero/<repo>/compare/main...<ramo>`, poi Create pull request e Merge),
   oppure, se l'utente lo chiede, il push in `main` lo fa Claude e gli dà il link della release.
+- **Pagina privata delle statistiche** (richiesta dell'utente: "un html per telefono e computer" coi download
+  per versione, il loro andamento e le richieste che aspettano risposta su GitHub e sul forum di GrapheneOS):
+  `.github/stats/` (`index.html`, `logic.js` con le regole + `collect.py`) e il workflow **Stats**
+  (`.github/workflows/stats.yml`, ogni 30 minuti, a mano e a ogni push in `main` che li tocca), su GitHub Pages
+  (`https://sirionero.github.io/MyCar/`, Settings > Pages > Source: GitHub Actions). Una pagina di claude.ai non
+  può leggere altri siti e il forum rifiuta le richieste delle pagine di altri siti (403 con un `Origin`): il
+  workflow copia il thread di myCar e le altre discussioni che nominano myCar (`filter[q]=mycar`, ultimi 90
+  giorni) e aggiunge i download allo storico (ogni giro degli ultimi 7 giorni, poi uno al giorno). Pages su un
+  repository pubblico è pubblica: i dati sono cifrati (`openssl enc -aes-256-cbc -pbkdf2 -iter 200000`) con il
+  segreto `STATS_KEY`, la frase che l'utente scrive nella pagina (ricordata nel dispositivo); senza il segreto il
+  workflow non pubblica niente. Il file cifrato sta anche su `ci/stats`, da cui il giro dopo rilegge lo storico.
+  Aggiorna rilegge GitHub dal browser (download, issue, commenti: 60 letture l'ora senza token) e il file cifrato.
+  Regole (`logic.js`): sul forum un messaggio aspetta finché un messaggio dopo di SirioNero non menziona l'autore
+  (@nome o Rispondi a un suo messaggio); su GitHub finché l'ultimo messaggio non è di SirioNero o la issue non è
+  chiusa dopo; i messaggi brevi di solo grazie a parte; issue aperte dove SirioNero ha scritto per ultimo "in
+  attesa di loro", col segno quando la versione promessa ("X.Y.Z, coming shortly") è uscita.
 - Una versione verificata ma non ancora pubblicata quando `main` va avanti resta su
   `release/v<versione>` (es. `release/v0.4.00-alpha`), da usare come destinazione del rilascio.
 
