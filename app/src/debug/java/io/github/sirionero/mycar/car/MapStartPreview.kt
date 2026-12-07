@@ -1,8 +1,12 @@
 package io.github.sirionero.mycar.car
 
+import android.text.SpannableString
+import android.text.Spanned
 import androidx.car.app.model.Action
 import androidx.car.app.model.ActionStrip
 import androidx.car.app.model.CarIcon
+import androidx.car.app.model.Distance
+import androidx.car.app.model.DistanceSpan
 import androidx.car.app.model.ItemList
 import androidx.car.app.model.Row
 import androidx.car.app.navigation.model.PlaceListNavigationTemplate
@@ -60,16 +64,21 @@ internal fun MapStartPreview() {
 }
 
 private fun suggestions(): PlaceListNavigationTemplate {
-    fun place(name: String, detail: String) = Row.Builder()
-        .setTitle(name)
-        .addText(detail)
-        .setOnClickListener { MyCarLog.i("preview: place \"$name\"") }
-        .build()
+    // A list of places wants a distance on every row (the library checks): a span over the first character.
+    fun place(name: String, km: Double, detail: String): Row {
+        val text = SpannableString("  · $detail")
+        text.setSpan(DistanceSpan.create(Distance.create(km, Distance.UNIT_KILOMETERS)), 0, 1, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
+        return Row.Builder()
+            .setTitle(name)
+            .addText(text)
+            .setOnClickListener { MyCarLog.i("preview: place \"$name\"") }
+            .build()
+    }
     val list = ItemList.Builder()
-        .addItem(place("Home", "Via Torino 12 · 14 min"))
-        .addItem(place("Work", "Viale Monza 140 · 22 min"))
-        .addItem(place("Castello Sforzesco", "Piazza Castello · 9 min"))
-        .addItem(place("Fuel nearby", "3 stations"))
+        .addItem(place("Home", 6.2, "Via Torino 12"))
+        .addItem(place("Work", 9.8, "Viale Monza 140"))
+        .addItem(place("Castello Sforzesco", 2.4, "Piazza Castello"))
+        .addItem(place("Fuel", 0.8, "Corso Sempione 3"))
         .build()
     return PlaceListNavigationTemplate.Builder()
         .setTitle("Suggestions")
