@@ -78,6 +78,7 @@ import io.github.sirionero.mycar.car.rememberReplacedByWeb
 internal fun CarScreenSettings() {
     CarHomeSection()
     CarPagesSection()
+    DockPlaceSection()
     CarGridSection()
     JollySection()
     CarLookSection()

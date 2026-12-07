@@ -143,6 +143,8 @@ fun CarSettingsScreen() {
 
         HomePagesSettings()
 
+        DockPlacePicker()
+
         ChoiceRow(
             stringResource(R.string.car_settings_app_grid),
             listOf(

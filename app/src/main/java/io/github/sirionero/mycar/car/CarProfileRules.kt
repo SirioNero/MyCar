@@ -24,7 +24,7 @@ object CarProfileRules {
         "car_player_title", "car_pinned_apps", "car_app_order", "car_app_grid", "car_wallpaper",
         "car_side_pane", "car_mini_player", "car_mini_player_at", "car_call_pill_at", "car_video_cover",
         "car_hidden_apps", "car_jolly", "car_jolly_shown", "car_jolly_color", "car_jolly_icon",
-        "car_home_pages",
+        "car_home_pages", "car_dock_place",
     )
 
     /** The setting a car's page in My cars shows beside its audio route. */

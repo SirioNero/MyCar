@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where the dock goes on the car's screen (car/DockPlace.kt): in the car's Settings and on the phone, Car screen -->
+    <string name="car_dock_place">Положение дока</string>
+    <string name="car_dock_place_left">Слева</string>
+    <string name="car_dock_place_right">Справа</string>
+    <string name="car_dock_place_top">Сверху</string>
+    <string name="car_dock_place_bottom">Снизу</string>
+    <!-- Under the four pictures on the phone -->
+    <string name="car_dock_place_detail">Док с часами, приложениями, голосовым помощником и сеткой приложений: сбоку экрана автомобиля, сверху или снизу. Автомобиль с собственными настройками сохраняет своё.</string>
+</resources>

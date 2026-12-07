@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where the dock goes on the car's screen (car/DockPlace.kt): in the car's Settings and on the phone, Car screen -->
+    <string name="car_dock_place">Θέση του Dock</string>
+    <string name="car_dock_place_left">Αριστερά</string>
+    <string name="car_dock_place_right">Δεξιά</string>
+    <string name="car_dock_place_top">Πάνω</string>
+    <string name="car_dock_place_bottom">Κάτω</string>
+    <!-- Under the four pictures on the phone -->
+    <string name="car_dock_place_detail">Το Dock με το ρολόι, τις εφαρμογές, τον φωνητικό βοηθό και το πλέγμα εφαρμογών: στη μία πλευρά της οθόνης του αυτοκινήτου, ή πάνω ή κάτω. Ένα αυτοκίνητο με δικές του ρυθμίσεις κρατά τη δική του.</string>
+</resources>

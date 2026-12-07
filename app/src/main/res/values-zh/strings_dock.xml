@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where the dock goes on the car's screen (car/DockPlace.kt): in the car's Settings and on the phone, Car screen -->
+    <string name="car_dock_place">停靠栏位置</string>
+    <string name="car_dock_place_left">左侧</string>
+    <string name="car_dock_place_right">右侧</string>
+    <string name="car_dock_place_top">顶部</string>
+    <string name="car_dock_place_bottom">底部</string>
+    <!-- Under the four pictures on the phone -->
+    <string name="car_dock_place_detail">停靠栏包含时钟、应用、语音助手和应用网格：放在车机屏幕的一侧，或顶部、底部。有自己设置的车辆会保留自己的位置。</string>
+</resources>

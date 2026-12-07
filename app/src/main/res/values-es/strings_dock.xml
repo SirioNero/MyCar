@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where the dock goes on the car's screen (car/DockPlace.kt): in the car's Settings and on the phone, Car screen -->
+    <string name="car_dock_place">Posición del dock</string>
+    <string name="car_dock_place_left">Izquierda</string>
+    <string name="car_dock_place_right">Derecha</string>
+    <string name="car_dock_place_top">Arriba</string>
+    <string name="car_dock_place_bottom">Abajo</string>
+    <!-- Under the four pictures on the phone -->
+    <string name="car_dock_place_detail">El dock con el reloj, las apps, el asistente de voz y la cuadrícula de apps: a un lado de la pantalla del coche, o arriba o abajo. Un coche con ajustes propios guarda la suya.</string>
+</resources>

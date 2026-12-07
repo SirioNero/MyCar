@@ -336,6 +336,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         VideoCoverSetting.init(app)
         HiddenApps.init(app)
         JollySetting.init(app)
+        DockSetting.init(app)
         HomePages.init(app)
     }
 

@@ -109,6 +109,8 @@ object MyCarSize {
     /** The smallest thing a driver should have to hit. */
     val TouchTarget = 64.dp
     val DockWidth = 96.dp
+    /** The dock across the top or the foot of the screen (DockPlace): a slot and a little room round it. */
+    val DockBarHeight = 76.dp
     val DockIcon = 52.dp
     /** The largest an app icon gets on the launcher grid; smaller screens shrink it to fit. */
     val GridIconMax = 80.dp

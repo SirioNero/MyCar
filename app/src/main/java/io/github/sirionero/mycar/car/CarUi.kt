@@ -340,17 +340,18 @@ fun CarUi() {
                 LaunchedEffect(screen) { WebSelect.cancel() }
                 val safetyWarningSeen by CarSettings.hasSeenSafetyWarning.collectAsState()
                 Box(Modifier.fillMaxSize().padding(pad)) {
-                Row(Modifier.fillMaxSize()) {
-                    if (!safetyWarningSeen) {
-                        CarSafetyWizard(onDone = CarSettings::markSafetyWarningSeen)
-                        return@Row
-                    }
+                val dockPlace by DockSetting.place.collectAsState()
+                if (!safetyWarningSeen) {
+                    CarSafetyWizard(onDone = CarSettings::markSafetyWarningSeen)
+                } else DockBeside(dockPlace, dock = {
                     // Header navigation (breadcrumb trail) - off for now, kept to tweak later.
                     // BreadcrumbBar(navigator)
-                    // The dock stays put down the left, the keyboard included: it takes no height
-                    // from the screen beside it, so there is nothing to give back while typing.
+                    // The dock stays put on its side (the left, unless the driver moved it), the
+                    // keyboard included: down a side it takes no height from the screen beside it, so
+                    // there is nothing to give back while typing.
                     CarDock(navigator)
-                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                }) {
+                    Box(Modifier.fillMaxSize()) {
                         // Home never leaves the composition; other screens cover it. Dropping it
                         // would tear down the map's surface, and coming back would then show black
                         // while the nav app redrew on a new one.
