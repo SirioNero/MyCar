@@ -26,6 +26,9 @@ object CarProfileRules {
         "car_home_pages",
     )
 
+    /** The setting a car's page in My cars shows beside its audio route. */
+    const val RADIO_FIRST = "car_radio_first"
+
     /** Cars remembered at most; past that the longest unseen without settings of their own go. */
     const val MAX_CARS = 20
 

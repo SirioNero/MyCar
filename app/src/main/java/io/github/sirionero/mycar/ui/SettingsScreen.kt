@@ -49,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -82,6 +83,7 @@ import io.github.sirionero.mycar.Words
 import io.github.sirionero.mycar.audio.AudioRoute
 import io.github.sirionero.mycar.notify.TestMessage
 import io.github.sirionero.mycar.stats.UsageStats
+import io.github.sirionero.mycar.car.CarProfiles
 import io.github.sirionero.mycar.car.CarSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -108,7 +110,23 @@ fun SettingsScreen(
 ) {
     // The groups, each a page of its own; Home's cards open straight at theirs.
     var page by rememberSaveable { mutableStateOf(startPage(at)) }
-    BackHandler(enabled = page != null) { page = null }
+    // My cars: the car whose page is open, and the car whose car screen settings are being changed.
+    var openCar by rememberSaveable { mutableStateOf<String?>(null) }
+    val editingCar by CarProfiles.editing.collectAsState()
+    fun back() {
+        when {
+            page == SettingsPage.CAR && editingCar != null -> {
+                CarProfiles.edit(null)
+                page = SettingsPage.CARS
+            }
+            page == SettingsPage.CARS && openCar != null -> openCar = null
+            else -> page = null
+        }
+    }
+    BackHandler(enabled = page != null) { back() }
+    // A car's own settings are in use on the phone only while its car screen settings are open.
+    LaunchedEffect(page) { if (page != SettingsPage.CAR) CarProfiles.edit(null) }
+    DisposableEffect(Unit) { onDispose { CarProfiles.edit(null) } }
     val typingForCar by PhoneTyping.field.collectAsState()
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -116,7 +134,7 @@ fun SettingsScreen(
             TopAppBar(
                 title = { Text(page?.let { pageTitle(it) } ?: stringResource(R.string.common_settings)) },
                 navigationIcon = {
-                    IconButton(onClick = { if (page != null) page = null else onBack() }) {
+                    IconButton(onClick = { if (page != null) back() else onBack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
@@ -172,7 +190,17 @@ fun SettingsScreen(
                         AppIconSection()
                         SettingsSection(stringResource(R.string.settings_updates_title)) { UpdateRow() }
                     }
-                    SettingsPage.CAR -> CarScreenSettings()
+                    SettingsPage.CAR -> {
+                        CarProfileBanner(onDone = { back() })
+                        CarScreenSettings()
+                    }
+                    SettingsPage.CARS -> MyCarsSettings(
+                        openCar,
+                        onOpen = { openCar = it },
+                        onEditScreen = { id ->
+                            if (CarProfiles.edit(id)) page = SettingsPage.CAR
+                        },
+                    )
                     SettingsPage.CONNECTION -> {
                         ConnectionSection()
                         CarAudioSection()
@@ -217,7 +245,7 @@ fun SettingsScreen(
 }
 
 /** The groups of Settings, in the order listed. */
-enum class SettingsPage { GENERAL, CAR, MUSIC, CONNECTION, VOICE, PLANCIA, CINEMA, GAMES, HELP, ABOUT }
+enum class SettingsPage { GENERAL, CAR, CARS, MUSIC, CONNECTION, VOICE, PLANCIA, CINEMA, GAMES, HELP, ABOUT }
 
 private fun startPage(at: SettingsAt): SettingsPage? = when (at) {
     SettingsAt.TOP -> null
@@ -230,6 +258,7 @@ private fun startPage(at: SettingsAt): SettingsPage? = when (at) {
 private fun pageTitle(page: SettingsPage): String = when (page) {
     SettingsPage.GENERAL -> stringResource(R.string.settings_group_general)
     SettingsPage.CAR -> stringResource(R.string.settings_group_car)
+    SettingsPage.CARS -> stringResource(R.string.cars_group)
     SettingsPage.CONNECTION -> stringResource(R.string.settings_connection_title)
     SettingsPage.VOICE -> stringResource(R.string.settings_group_voice)
     SettingsPage.MUSIC -> stringResource(R.string.settings_group_music)
@@ -245,6 +274,7 @@ private fun pageDetail(page: SettingsPage): String = stringResource(
     when (page) {
         SettingsPage.GENERAL -> R.string.settings_group_general_detail
         SettingsPage.CAR -> R.string.settings_group_car_detail
+        SettingsPage.CARS -> R.string.cars_group_detail
         SettingsPage.CONNECTION -> R.string.settings_group_connection_detail
         SettingsPage.VOICE -> R.string.settings_group_voice_detail
         SettingsPage.MUSIC -> R.string.settings_group_music_detail
@@ -260,6 +290,7 @@ private fun pageDetail(page: SettingsPage): String = stringResource(
 private fun pageIcon(page: SettingsPage): ImageVector = when (page) {
     SettingsPage.GENERAL -> ImageVector.vectorResource(R.drawable.sym_settings)
     SettingsPage.CAR -> ImageVector.vectorResource(R.drawable.sym_view_cozy)
+    SettingsPage.CARS -> ImageVector.vectorResource(R.drawable.sym_garage)
     SettingsPage.CONNECTION -> ImageVector.vectorResource(R.drawable.sym_directions_car)
     SettingsPage.VOICE -> ImageVector.vectorResource(R.drawable.sym_mic)
     SettingsPage.MUSIC -> ImageVector.vectorResource(R.drawable.sym_music_note)
@@ -391,13 +422,16 @@ private fun HelpSection(onOpenHelp: () -> Unit, onOpenLogs: () -> Unit) {
 private fun CarAudioSection() {
     val route by CarSettings.audioRoute.collectAsState()
     val radioFirst by CarSettings.radioFirst.collectAsState()
+    val ownCars = CarProfiles.cars.collectAsState().value.any { it.own }
     SettingsSection(
         stringResource(R.string.settings_audio_title),
         footer = if (route != AudioRoute.BLUETOOTH) {
             stringResource(R.string.settings_audio_footer_ask)
         } else {
             stringResource(R.string.settings_audio_footer)
-        } + " " + stringResource(R.string.settings_audio_per_car),
+        } + " " + stringResource(R.string.settings_audio_per_car) +
+            // Cars with settings of their own keep their route when it's chosen for every car.
+            (if (ownCars) " " + stringResource(R.string.settings_audio_my_cars) else ""),
     ) {
         AudioRouteRow(
             AudioRoute.AUTO, route, stringResource(R.string.settings_audio_auto),

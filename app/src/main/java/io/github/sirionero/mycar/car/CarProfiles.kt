@@ -91,6 +91,18 @@ object CarProfiles {
         settle()
     }
 
+    /**
+     * Debug builds only, for the CI's phone shots (`--es fakeCars "Golf 2019,Tayron 2025"`): cars as if
+     * driven once, the last named first in the list. Nothing if myCar already remembers a car.
+     */
+    fun seedForPreview(names: List<String>) {
+        if (!io.github.sirionero.mycar.BuildConfig.DEBUG || carsFlow.value.isNotEmpty()) return
+        names.map { it.trim() }.filter { it.isNotEmpty() }.forEach { name ->
+            connected(ServiceDiscovery.HeadUnitInfo("", name, "", "", ""), null)
+            disconnected()
+        }
+    }
+
     /** The drive's car went away: every car's settings again. */
     fun disconnected() {
         if (driveFlow.value == null) return

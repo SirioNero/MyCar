@@ -98,6 +98,9 @@ fun CarSettingsScreen() {
     ) {
         ScreenHeader(stringResource(R.string.common_settings))
 
+        // Whether what's changed below is this car's own or every car's.
+        ThisCarSettings()
+
         ChoiceRow(
             stringResource(R.string.car_settings_open_on_connect),
             listOf(CarSettings.HOME to stringResource(R.string.car_settings_open_home)) + CarApps.all.filter { it.id != "settings" }.map { it.id to it.shownLabel },

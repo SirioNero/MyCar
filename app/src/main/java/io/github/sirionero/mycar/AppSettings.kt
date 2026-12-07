@@ -27,6 +27,10 @@ object AppSettings {
         prefs(context).edit().putString(key, value).apply()
     }
 
+    /** The setting [key] for every car, whichever car's own settings are in use now. */
+    fun everyCar(context: Context, key: String, default: String): String =
+        prefs(context).getString(key, default) ?: default
+
     /** Blank means "use the built-in test page". */
     fun startupUrl(context: Context): String =
         prefs(context).getString(KEY_STARTUP_URL, "").orEmpty()

@@ -412,6 +412,10 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
             AppSettings.putString(app, KEY_AUDIO_ROUTE, route.id)
             CarRoutes.forgetAll(keep = CarProfiles.ownKeys())
         }
+        applyRoute(route)
+    }
+
+    private fun applyRoute(route: AudioRoute) {
         audioRouteFlow.value = route
         if (AppSettings.getString(app, KEY_SPEAK_DIRECTIONS, "") == "") {
             speakDirectionsFlow.value = route != AudioRoute.BLUETOOTH
@@ -422,6 +426,27 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
             AudioRoute.AUTO -> CarAudioRoute.chosen()
         }
     }
+
+    /**
+     * The route of the car [key] from its page in My cars: [route], or null to follow every car's.
+     * For the drive's car it takes effect at once, as [setAudioRoute] does.
+     */
+    fun setCarRoute(key: String, route: AudioRoute?) {
+        if (key != CarRoutes.car) {
+            CarRoutes.keepFor(key, route)
+            return
+        }
+        if (route != null) {
+            setAudioRoute(route)
+            return
+        }
+        CarRoutes.keepFor(key, null)
+        carRoute = null
+        applyRoute(savedRoute())
+    }
+
+    /** The route chosen for every car (the drive's car may have its own: [audioRoute]). */
+    fun everyCarRoute(): AudioRoute = savedRoute()
 
     /** Whether the sound goes through myCar now: the route chosen, or Automatic's pick for this drive. */
     internal fun useCarLink(on: Boolean) {

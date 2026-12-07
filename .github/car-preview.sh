@@ -1385,6 +1385,42 @@ phone_settings() {
 }
 phone_settings
 
+# My cars on the phone (ui/CarProfilesSettings.kt), with two cars as if driven (--es fakeCars, debug only):
+# the list, a car's page, its own settings turned on, its audio route, its car screen settings with the
+# banner that says whose they are, and back; then "Car screen" for every car, which names the car left out.
+phone_cars() {
+    case " ${ONLY:-phone-cars} " in *" phone-cars "*) ;; *) return ;; esac
+    local d=previews/phone-cars
+    mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings --es fakeCars "'Golf 2019,Tayron 2025'" >/dev/null
+    sleep 4; adb exec-out screencap -p > $d/01-settings.png
+    tap_text "My cars"; sleep 2.5; adb exec-out screencap -p > $d/02-list.png
+    tap_text "Golf 2019"; sleep 2; adb exec-out screencap -p > $d/03-car.png
+    tap_text "Settings of its own"; sleep 1.5; adb exec-out screencap -p > $d/04-own.png
+    tap_match 'text="Same as every car (' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
+    tap_text "Bluetooth"; sleep 1.5; adb exec-out screencap -p > $d/06-route.png
+    scroll_to "Change this car" && tap_match "text=\"Change this car"; sleep 2.5; adb exec-out screencap -p > $d/07-editing.png
+    scroll_to "Size of the player beside the map" && tap_text "Size of the player beside the map"; sleep 1.5
+    tap_text "Large"; sleep 1.5; adb exec-out screencap -p > $d/08-edited.png
+    scroll_back_to "Done" && tap_text "Done"; sleep 2; adb exec-out screencap -p > $d/09-back-to-car.png
+    adb shell input keyevent 4; sleep 2; adb exec-out screencap -p > $d/10-list-again.png
+    adb shell input keyevent 4; sleep 2
+    tap_text "Car screen"; sleep 2.5; adb exec-out screencap -p > $d/11-every-car.png
+    tap_text "Size of the player beside the map" || { scroll_to "Size of the player beside the map" && tap_text "Size of the player beside the map"; }
+    sleep 1.5; adb exec-out screencap -p > $d/12-every-car-size.png
+    adb shell input keyevent 4
+    adb shell run-as "$PKG" cat shared_prefs/mycar_car_profiles.xml > $d/profiles.xml 2>/dev/null
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- phone cars ---"
+    grep -h "car profile" $d/log.txt | head -5
+    grep -o 'name="v\.[0-9a-f]*\.[a-z_]*">[^<]*' $d/profiles.xml || echo "phone-cars: no value of a car's own"
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "phone-cars: no crash"
+}
+phone_cars
+
 # The Jolly key on the phone (ui/JollySettings.kt), in Settings > Car screen: its section, the kinds, a
 # ready-made command picked and saved, a place written with the phone's keyboard and saved, a contact's
 # number. Here, after the helpers above it and before setup-phone, which wipes myCar's data.
