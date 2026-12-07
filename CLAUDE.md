@@ -154,7 +154,8 @@ Rispondi sempre in **italiano**.
   Tailscale nell'emulatore), le app configurate da root sugli stessi server; nel log le app scrivono
   "Ponte per <myCar> verso <server>" per ogni connessione. Dopo la compilazione delle app lo script
   ferma i demoni di Gradle e Kotlin: con quella memoria occupata l'emulatore cadeva con Xonos che
-  suonava. Un emulatore caduto non blocca più la corsa: adb si arrende dopo 3 minuti, il log di ogni
+  suonava. Dalla 0.8 il workflow spegne il demone di Kotlin anche dopo la build di myCar (due corse di fila
+  con l'emulatore caduto). Un emulatore caduto non blocca più la corsa: adb si arrende dopo 3 minuti, il log di ogni
   scatto resta in `stream.txt`, gli scatti si pubblicano comunque. Dopo una caduta gli scatti che seguono
   sono PNG vuoti (0 byte) e i loro log sono vuoti: vanno rifatti (contare i PNG sopra 1 KB). Xonos dentro
   myCar fa cadere l'emulatore ogni tanto: meglio in una corsa a parte (`shots: xonos-inside xonos-side`).
@@ -2280,8 +2281,9 @@ Tutti i token in un solo posto, `car/design/`:
   + `--es rogerFrom <barra>` (solo debug); scatti `dock-right`, `dock-top`, `dock-bottom` (anche `-800x480`),
   `dock-choice`, `bubbles`, `bubbles-800x480`, `bubbles-move`, `bubbles-kept-800x480`, `bubbles-grid` (Home, griglia
   con la maxi nuvoletta, impostazioni, di nuovo Home; anche `-800x480`), `bubbles-pages`, `roger-intro` e
-  `roger-intro-800x480` (animazioni a 4x in `BEFORE`, i fotogrammi in `ring/`: gli `snap:` di quel momento uscivano
-  neri). Verificato in CI: dock nelle quattro posizioni (anche 800x480), la scelta nelle impostazioni dell'auto che
+  `roger-intro-800x480` (animazioni a 4x in `BEFORE`; partono con la barra, a sinistra o in alto, e dopo 9 s il passo
+  `dock:bubbles` di `PreviewScript` sceglie Roger come dalle impostazioni: i primi secondi dello schermo dell'auto in
+  CI non danno quasi fotogrammi, e il benvenuto armato all'avvio finiva prima delle foto). Verificato in CI: dock nelle quattro posizioni (anche 800x480), la scelta nelle impostazioni dell'auto che
   restano dove erano, nuvolette alla partenza, trascinate, lasciate sopra un'altra (va accanto), tenute e lasciate
   (menu dell'app), posti tenuti a 800x480, la maxi nuvoletta su griglia, lettore e impostazioni e le bolle che tornano
   sulla Home, il benvenuto (prima versione: dalla barra a sinistra le bolle si muovevano appena, da qui il ventaglio).
