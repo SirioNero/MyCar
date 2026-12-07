@@ -80,7 +80,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.roundToInt
 import kotlin.math.sin
-import kotlin.math.sqrt
 
 /**
  * Where the driver left each bubble, on its key (one of the car's own settings, [CarProfileRules.PER_CAR]).
@@ -416,6 +415,8 @@ private fun PackBubble(box: BubblePlaces.Box, gathered: Boolean) {
 internal class RogerIntroPlay(
     private val bar: Map<String, BubblePlaces.Box>,
     private val targets: Map<String, BubblePlaces.Box>,
+    /** Where each one is halfway (top left, dp): out across the screen in a fan, whatever its place. */
+    private val scatter: Map<String, Offset>,
     private val order: Map<String, Int>,
     val from: DockPlace,
     val time: Animatable<Float, AnimationVector1D>,
@@ -434,18 +435,20 @@ internal class RogerIntroPlay(
 
     fun target(id: String): BubblePlaces.Box? = targets[id]
 
-    /** Its place (top left, in dp) [p] of the way along its flight: out of the bar on a curve, overshooting a hair. */
+    /**
+     * Its place (top left, in dp) [p] of the way along its flight: out of the bar into the screen, through its
+     * point of the fan halfway, and round to where it lands - even when that's right beside the bar it left.
+     */
     fun pointAt(id: String, p: Float): Offset? {
         val a = bar[id] ?: return null
         val b = targets[id] ?: return null
-        val ease = backOut(p)
-        val dx = b.x - a.x
-        val dy = b.y - a.y
-        val length = sqrt(dx * dx + dy * dy).coerceAtLeast(1f)
-        // Every other bubble bends the other way: they scatter rather than file out.
-        val side = if ((order[id] ?: 0) % 2 == 0) 1f else -1f
-        val arc = minOf(ARC_MAX, length * 0.28f) * sin(PI.toFloat() * p) * side
-        return Offset(a.x + dx * ease - dy / length * arc, a.y + dy * ease + dx / length * arc)
+        val s = scatter[id] ?: return Offset(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p)
+        // A curve that passes through the fan's point at its middle: the control point that many times further.
+        val kx = 2 * s.x - (a.x + b.x) / 2
+        val ky = 2 * s.y - (a.y + b.y) / 2
+        val e = easeInOut(p)
+        val u = 1 - e
+        return Offset(u * u * a.x + 2 * u * e * kx + e * e * b.x, u * u * a.y + 2 * u * e * ky + e * e * b.y)
     }
 
     fun at(id: String): Offset? = pointAt(id, flown(id))
@@ -486,7 +489,35 @@ private fun rememberRogerIntro(
     val bar = remember(from, head, tail, areaW, areaH) {
         BubblePlaces.inBar(from.upright, from == DockPlace.RIGHT || from == DockPlace.BOTTOM, head, tail, areaW, areaH)
     }
-    return remember(from, bar, targets, order) { RogerIntroPlay(bar, targets, order.withIndex().associate { it.value to it.index }, from, time) }
+    val scatter = remember(from, bar, areaW, areaH) { fanOut(from, bar, areaW, areaH) }
+    return remember(from, bar, scatter, targets, order) {
+        RogerIntroPlay(bar, targets, scatter, order.withIndex().associate { it.value to it.index }, from, time)
+    }
+}
+
+/**
+ * Where each bubble flies through on its way out of the bar [from]: points round an oval in the middle of the
+ * screen, spread in a fan that opens away from the bar, in the bar's own order (the top of a bar down the left
+ * goes up, its foot down), so their courses open out instead of crossing.
+ */
+private fun fanOut(from: DockPlace, bar: Map<String, BubblePlaces.Box>, areaW: Float, areaH: Float): Map<String, Offset> {
+    val ids = bar.entries.sortedBy { (_, b) -> if (from.upright) b.y else b.x }.map { it.key }
+    val n = ids.size
+    val cx = areaW / 2
+    val cy = areaH / 2
+    val pi = PI.toFloat()
+    return ids.withIndex().associate { (i, id) ->
+        val t = if (n > 1) i.toFloat() / (n - 1) else 0.5f
+        val sweep = (t - 0.5f) * FAN * pi
+        val angle = when (from) {
+            DockPlace.RIGHT -> pi - sweep
+            DockPlace.TOP -> pi / 2 - sweep
+            DockPlace.BOTTOM -> -pi / 2 + sweep
+            else -> sweep
+        }
+        val b = bar.getValue(id)
+        id to Offset(cx + kotlin.math.cos(angle) * areaW * FAN_RX - b.w / 2, cy + sin(angle) * areaH * FAN_RY - b.h / 2)
+    }
 }
 
 /**
@@ -654,13 +685,8 @@ private fun RogerMotto(intro: RogerIntroPlay) {
 /** The welcome's gold: the courses, the stars, the motto. */
 private val Gold = Color(0xFFF2C14E)
 
-/** Overshoots its end a little and settles back, as something thrown and caught. */
-private fun backOut(x: Float): Float {
-    val c1 = 1.25f
-    val c3 = c1 + 1f
-    val y = x - 1f
-    return 1f + c3 * y * y * y + c1 * y * y
-}
+/** Slow out of the bar, fast across, gently down: its middle at the middle of the time. */
+private fun easeInOut(x: Float): Float = if (x < 0.5f) 4 * x * x * x else 1 - (-2 * x + 2).let { it * it * it } / 2
 
 private const val CLOCK = "clock"
 private const val JOLLY = "jolly"
@@ -679,13 +705,15 @@ private const val STAGGER_MS = 22L
 private const val INTRO_MS = 4600f
 private const val LIFT_MS = 300f
 private const val FLY_AT = 450f
-private const val FLY_STAGGER = 60f
-private const val FLY_MS = 850f
+private const val FLY_STAGGER = 70f
+private const val FLY_MS = 1300f
 private const val SCRIM_IN = 650f
-private const val MOTTO_AT = 1300f
+private const val MOTTO_AT = 1500f
 private const val WORD_GAP = 120f
 private const val WORD_IN = 340f
 private const val OUT_AT = 3800f
 
-/** The most a course bends away from the straight line, in dp. */
-private const val ARC_MAX = 70f
+/** How much of a turn the fan the bubbles fly out in opens, and its oval's half width and height (of the screen's). */
+private const val FAN = 1.6f
+private const val FAN_RX = 0.36f
+private const val FAN_RY = 0.34f

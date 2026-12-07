@@ -278,10 +278,12 @@ EXTRA="--ez demoSong true --es dockPlace bubbles --es bubbles 'map=0.5,0;media=1
 # Off Home they gather in the maxi bubble across the foot (the screens end above it, the grid's wallpaper and
 # the player's cover go on under it): the grid from its bubble, Settings from the grid, Back twice to Home,
 # each back in its place. At 800x480 too.
-BUBBLE_GRID="wait:9000;snap:1-home;tap:84,654;wait:2500;snap:2-grid;tapText:Settings;wait:3000;snap:3-settings"
+# Settings is on the grid's second page: a fling there first (tapText finds only what's on screen).
+BUBBLE_GRID="wait:9000;snap:1-home;tap:84,654;wait:2500;snap:2-grid;fling:1500,300,400,300,300;wait:1500;tapText:Settings;wait:3000;snap:3-settings"
 BUBBLE_GRID="$BUBBLE_GRID;key:4;wait:2000;key:4;wait:2500;snap:4-home"
 EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID'" shoot bubbles-grid 1920 720 240 "" "sleep 26"
 BUBBLE_GRID_800="${BUBBLE_GRID//84,654/56,436}"
+BUBBLE_GRID_800="${BUBBLE_GRID_800//1500,300,400,300/650,200,150,200}"
 EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_GRID_800'" shoot bubbles-grid-800x480 800 480 160 "" "sleep 26"
 # The driver's page left of the map (its dot: the pager has the whole width, no bar), the bubbles down the left:
 # its parts beside them, over the wallpaper.
