@@ -2293,12 +2293,12 @@ Tutti i token in un solo posto, `car/design/`:
   pressione lunga alla bolla con `LocalBubbleHold`) o, se non c'è, il suo tocco; un gesto tolto a metà (schermo che
   cambia, benvenuto) non fa niente (`onCancel` di `dragAfterHold`). Mai spostate partono come il dock (`arrange`: in
   alto orologio, svolta, mappa, brano, app; in basso griglia, microfono, Jolly; colonna dopo quando una è piena).
-  **Sulla Home** (mappa e pagine) le bolle lungo un bordo (entro 32 dp, prima i lati: `room`) tolgono spazio solo a
-  ciò che starebbe sotto: `BubbleRoom.room`, dato a `CarHome` con `LocalBubbleRoom`, sposta la chrome del template
-  della mappa (schede, tasti: `TemplateChrome`) e l'area visibile mandata all'app di navigazione (`visibleAround` in
-  `CarAppStage`), le parti delle pagine del guidatore (`DriverPage`) e la colonna accanto alla mappa (meno lo spazio
-  fra i pannelli, `inPanel` in `CarHomeScreen`); la mappa stessa continua sotto. Quelle in mezzo galleggiano. Lo spazio
-  si calcola sempre dai posti sparsi, anche fuori dalla Home: la superficie della mappa non cambia misura uscendo.
+  **Sulla Home** (mappa e pagine) le bolle stanno sopra tutto e non spostano niente (0.8.1, richiesta dell'utente:
+  "non vanno a spostare lettori, app o qualsiasi cosa", altrimenti ogni app si rifà la sua barra e Roger voleva
+  toglierle): la chrome del template della mappa, l'area visibile mandata all'app di navigazione, le parti delle
+  pagine e la colonna accanto alla mappa sono come senza bolle. Nella 0.8 quelle lungo un bordo toglievano spazio
+  (`BubbleRoom`/`LocalBubbleRoom`, `BubblePlaces.room`, `visibleAround`): tolto. Il guidatore sposta una bolla che
+  copre un tasto.
   **Fuori dalla Home** (griglia, impostazioni, un'app) le bolle volano (22 ms l'una dopo l'altra, molla) in una **maxi
   nuvoletta** di vetro in basso al centro (`BubblePlaces.pack`: tutte quelle che stanno, la coda Jolly/microfono/griglia
   sempre, l'orologio fuori solo se non sta; prende i tocchi fra le bolle), e tornando alla Home ognuna torna al suo

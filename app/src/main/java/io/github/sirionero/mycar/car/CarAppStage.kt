@@ -1,6 +1,5 @@
 package io.github.sirionero.mycar.car
 
-import android.graphics.Rect
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -79,16 +78,9 @@ fun CarAppStage(
             // Not under a template that covers the map (a list, a search): composed there, its buttons
             // took the knob's turns unseen, and pressing it paused or skipped behind the list.
             if (!isContentTemplate(template)) overMap()
-            // The bubbles along an edge (the dock as bubbles, on Home): the map goes on under them, its cards
-            // and buttons keep clear of them.
-            val room = LocalBubbleRoom.current
-            TemplateChrome(
-                template,
-                Modifier
-                    .fillMaxSize()
-                    .padding(top = if (embedded) 0.dp else CHROME_BAR)
-                    .padding(start = room.start.dp, top = room.top.dp, end = room.end.dp, bottom = room.bottom.dp),
-            )
+            // The bubbles (the dock as Roger) float over all of it: the app's cards and buttons stay where
+            // the app puts them, as without bubbles, or every app would grow a bar of its own again.
+            TemplateChrome(template, Modifier.fillMaxSize().padding(top = if (embedded) 0.dp else CHROME_BAR))
             if (!embedded) ChromeBar(status, endLabel, onDisconnect, Modifier.align(Alignment.TopCenter))
         }
     }
@@ -107,14 +99,7 @@ private fun AppSurface(
     template: Template?,
     modifier: Modifier = Modifier,
 ) {
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val minPanePx = with(density) { MAP_PANE_MIN_EDGE.roundToPx() }
-    // The room the template's chrome leaves the bubbles along an edge, in pixels: the map's visible area
-    // is the one the chrome sees inside it.
-    val room = LocalBubbleRoom.current
-    val roomPx = with(density) {
-        Rect(room.start.dp.roundToPx(), room.top.dp.roundToPx(), room.end.dp.roundToPx(), room.bottom.dp.roundToPx())
-    }
+    val minPanePx = with(androidx.compose.ui.platform.LocalDensity.current) { MAP_PANE_MIN_EDGE.roundToPx() }
 
     // A fresh SurfaceView - and so a fresh Surface - for every size, the way Android Auto hands an
     // app a new surface rather than resizing the old one. A resized SurfaceView keeps the same
@@ -130,10 +115,10 @@ private fun AppSurface(
             var size by remember { mutableStateOf(0 to 0) }
             // The app lays its map out around whatever the host covers, so a template change moves the
             // visible area even though the surface itself hasn't changed.
-            LaunchedEffect(template, size, minPanePx, roomPx) {
+            LaunchedEffect(template, size, minPanePx) {
                 val (width, height) = size
                 if (width > 0 && height > 0) {
-                    val visible = visibleAround(template, width, height, minPanePx, roomPx)
+                    val visible = visibleAreaFor(template, width, height, minPanePx)
                     connection.reportAreas(visible = visible, stable = visible)
                 }
             }
@@ -276,15 +261,3 @@ internal val CHROME_BAR = 44.dp
 /** Slower than this when the finger lifts and it was a drag that stopped, not a fling. */
 private const val FLING_MIN_PX_S = 400f
 
-/**
- * The visible area of a [width] by [height] surface whose template's chrome keeps clear of [room] on each
- * side (left, top, right, bottom, in pixels: the bubbles along an edge): the chrome's own visible area,
- * moved to where the chrome is.
- */
-private fun visibleAround(template: Template?, width: Int, height: Int, minPanePx: Int, room: Rect): Rect {
-    if (room.left == 0 && room.top == 0 && room.right == 0 && room.bottom == 0) return visibleAreaFor(template, width, height, minPanePx)
-    val innerW = (width - room.left - room.right).coerceAtLeast(1)
-    val innerH = (height - room.top - room.bottom).coerceAtLeast(1)
-    val inner = visibleAreaFor(template, innerW, innerH, minPanePx)
-    return if (inner.isEmpty) inner else Rect(inner).apply { offset(room.left, room.top) }
-}

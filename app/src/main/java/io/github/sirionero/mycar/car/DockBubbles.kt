@@ -110,17 +110,6 @@ internal object BubbleSetting {
 }
 
 /**
- * The room the dashboards (Home: the map's cards and buttons, the parts of the driver's pages) leave the
- * bubbles along the edges (see [BubblePlaces.room]), in dp. The map itself goes on under them.
- */
-internal object BubbleRoom {
-    var room by mutableStateOf(BubblePlaces.Room())
-}
-
-/** The room [BubbleRoom] gives what's under it on Home: none anywhere else (the screens off Home keep clear of the maxi bubble). */
-internal val LocalBubbleRoom = compositionLocalOf { BubblePlaces.Room() }
-
-/**
  * The foot a screen off Home keeps clear of the maxi bubble itself, for a screen that paints its own
  * picture under it (the app grid's wallpaper, the player's cover) and keeps only its controls clear.
  */
@@ -195,7 +184,6 @@ internal fun DockBubbles(navigator: CarNavigator) {
             val songShown = dock.mediaShown && "media" in shown
             SideEffect {
                 navigator.dockShowsSong = songShown
-                BubbleRoom.room = BubblePlaces.room(scattered.values, areaW, areaH)
             }
             val order = head.map { it.id } + tail.map { it.id }
             // Roger's welcome plays on the dashboards only; left for another screen, it plays again next time.

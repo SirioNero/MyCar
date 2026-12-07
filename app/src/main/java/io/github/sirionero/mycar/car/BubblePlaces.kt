@@ -2,8 +2,8 @@ package io.github.sirionero.mycar.car
 
 /**
  * The dock as bubbles (DockPlace.BUBBLES), without Android: where each bubble rests, where it starts
- * until the driver moves it, where it goes when let go over another, and the room the screens leave
- * the ones along an edge. Sizes in dp, a bubble's place as its top-left corner in the car's screen.
+ * until the driver moves it, where it goes when let go over another, and the maxi bubble they gather in
+ * off the dashboards. Sizes in dp, a bubble's place as its top-left corner in the car's screen.
  */
 object BubblePlaces {
 
@@ -29,9 +29,6 @@ object BubblePlaces {
 
     /** Between two bubbles. */
     const val GAP = 8f
-
-    /** A bubble this close to an edge is along it: the screens beside it leave it room. */
-    const val ALONG = 32f
 
     /** The width of the column the bubbles start in, as wide as the clock (the dock less its sides). */
     const val COLUMN = 88f
@@ -134,34 +131,6 @@ object BubblePlaces {
             x += STEP
         }
         return best ?: want
-    }
-
-    /** The room the screens leave on each side for the bubbles along it, in dp. */
-    data class Room(val start: Float = 0f, val top: Float = 0f, val end: Float = 0f, val bottom: Float = 0f)
-
-    /**
-     * The room the screens (Home's map too) leave the bubbles along an edge ([ALONG] from it): as far in
-     * as they reach. A side comes before the top or the foot (the grid in the bottom left corner is in
-     * the column down the left); a bubble out in the screen floats over it and takes none.
-     */
-    fun room(boxes: Collection<Box>, areaW: Float, areaH: Float): Room {
-        var room = Room()
-        boxes.forEach { b ->
-            val start = b.x
-            val end = areaW - b.right
-            val top = b.y
-            val bottom = areaH - b.bottom
-            room = when {
-                minOf(start, end) <= ALONG ->
-                    if (start <= end) room.copy(start = maxOf(room.start, b.right))
-                    else room.copy(end = maxOf(room.end, areaW - b.x))
-                minOf(top, bottom) <= ALONG ->
-                    if (top <= bottom) room.copy(top = maxOf(room.top, b.bottom))
-                    else room.copy(bottom = maxOf(room.bottom, areaH - b.y))
-                else -> room
-            }
-        }
-        return room
     }
 
     /** The maxi bubble the bubbles gather in off the dashboards: its own box and each bubble's in it. */

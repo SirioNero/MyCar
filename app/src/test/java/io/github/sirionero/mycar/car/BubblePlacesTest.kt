@@ -81,23 +81,6 @@ class BubblePlacesTest {
     @Test fun neverOffTheScreen() =
         assertEquals(Box(1204f, 404f, 64f, 64f), BubblePlaces.inside(Box(1300f, 900f, 64f, 64f), 1280f, 480f))
 
-    /** Down the left as the dock: the screens beside the map keep clear of them, as of the dock. */
-    @Test fun theColumnTakesTheLeft() {
-        val boxes = BubblePlaces.arrange(top, foot, emptyMap(), 1280f, 480f)
-        assertEquals(BubblePlaces.Room(start = 100f), BubblePlaces.room(boxes.values, 1280f, 480f))
-    }
-
-    @Test fun oneOutInTheScreenTakesNothing() =
-        assertEquals(BubblePlaces.Room(), BubblePlaces.room(listOf(Box(600f, 200f, 64f, 64f)), 1280f, 480f))
-
-    @Test fun eachAlongItsNearestEdge() {
-        val room = BubblePlaces.room(
-            listOf(Box(600f, 12f, 64f, 64f), Box(1204f, 300f, 64f, 64f), Box(400f, 404f, 64f, 64f)),
-            1280f, 480f,
-        )
-        assertEquals(BubblePlaces.Room(top = 76f, end = 76f, bottom = 76f), room)
-    }
-
     private fun assertNoOverlap(boxes: Collection<Box>) {
         val list = boxes.toList()
         for (i in list.indices) for (j in i + 1 until list.size) {
