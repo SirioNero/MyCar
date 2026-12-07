@@ -1399,7 +1399,8 @@ phone_cars() {
     tap_text "My cars"; sleep 2.5; adb exec-out screencap -p > $d/02-list.png
     tap_text "Golf 2019"; sleep 2; adb exec-out screencap -p > $d/03-car.png
     tap_text "Settings of its own"; sleep 1.5; adb exec-out screencap -p > $d/04-own.png
-    tap_match 'text="Same as every car (' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
+    # Its own copy: the route it had (the every-car one), without "Same as every car" among the choices.
+    tap_match 'text="Automatic' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
     tap_text "Bluetooth"; sleep 1.5; adb exec-out screencap -p > $d/06-route.png
     # The row's name has an apostrophe: found by its start (scroll_to wants the whole text).
     for i in 1 2 3 4 5 6 7 8; do
