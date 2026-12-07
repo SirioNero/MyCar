@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Giochi nelle pagine accanto alla mappa: scegli Giochi per una parte di una pagina, o in «Accanto alla mappa» (lì di guardia resta la musica). L\'ultimo gioco che hai giocato salpa lì, senza aprire Giochi, e la sua freccia ne arraffa un altro.</item>
+        <item>La musica che sta suonando tiene la rotta quando parte un gioco: il gioco tiene la bocca cucita sopra di lei finché non accendi il suo audio col tasto nella sua barra.</item>
+        <item>«Controlli sul telefono», accanto a ogni gioco a bordo, issa il telefono come controller del gioco (anche sopra il blocco schermo), e lo schermo di bordo mostra solo l\'immagine. Sul telefono, «Gioca qui» riporta lì tutto il gioco.</item>
+        <item>«Accanto alla mappa» ora può essere anche «Niente, solo la mappa». E una nave il cui adattatore senza fili chiude il viaggio ma tiene aperto il Bluetooth (per esempio mentre si vede la telecamera della retromarcia) non resta più alla deriva: con «Abbordaggio senza fili automatico» acceso, dopo 20 s myCar torna in ascolto.</item>
+        <item>Il Jolly Roger sventola coi colori e l\'emblema che scegli tu (tienilo premuto a bordo, o sul telefono in Timone &gt; Schermo di bordo &gt; Colori ed emblema) e fa un piccolo guizzo quando lo tocchi. E anche la bandiera di myCar sul telefono cambia colori: Classica, Bianco e nero, Bianca, Monokai o Roger, in Timone &gt; In coperta &gt; Icona dell\'app.</item>
+    </string-array>
     <string-array name="changelog_54">
         <item>Nuova stiva a bordo: Giochi. Giochi per Game Boy, Game Boy Color e Game Boy Advance sullo schermo di bordo o sul telefono, coi tasti sullo schermo, i tasti e la manopola di bordo o un gamepad. Navigano dentro myCar con l\'emulatore mGBA, e ogni gioco riparte da dove hai gettato l\'ancora.</item>
         <item>Giochi gratuiti da arraffare con un tocco (Giochi gratuiti, a bordo o sul telefono in Timone &gt; Giochi), oppure i tuoi file .gb, .gbc e .gba con «Aggiungi giochi dal telefono». Non sale a bordo niente finché non lo chiedi.</item>

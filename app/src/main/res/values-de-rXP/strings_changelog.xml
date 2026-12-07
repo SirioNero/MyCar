@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Spiele auf den Decks neben der Karte: Wähle Spiele für einen Teil eines Decks oder unter „Neben der Karte“ (dort hält die Musik ihren Posten). Das zuletzt gespielte Spiel segelt direkt dort los, ohne Spiele zu öffnen, und sein Pfeil kapert ein anderes.</item>
+        <item>Musik, die gerade läuft, hält Kurs, wenn ein Spiel startet: Das Spiel bleibt über ihr mucksmäuschenstill, bis du seinen Ton mit der Taste in seiner Leiste einschaltest.</item>
+        <item>„Steuerung am Handy“ neben jedem Spiel an Bord hisst das Handy als Controller des Spiels (auch über dem Sperrbildschirm), und der Bordbildschirm zeigt nur das Bild. Auf dem Handy holt „Hier spielen“ das ganze Spiel zurück.</item>
+        <item>„Neben der Karte“ kann jetzt auch „Nichts, nur die Karte“ sein. Und ein Schiff, dessen kabelloser Adapter die Fahrt beendet, aber sein Bluetooth offen hält (etwa während die Rückfahrkamera zu sehen ist), treibt nicht mehr ab: Mit „Von selbst kabellos entern“ horcht myCar nach 20 s wieder danach.</item>
+        <item>Der Jolly Roger weht in den Farben und mit dem Wappen, die du wählst (halte ihn an Bord gedrückt, oder auf dem Telefon unter Takelage &gt; Bordbildschirm &gt; Farben und Wappen), und tanzt kurz, wenn du ihn antippst. Auch die Flagge von myCar auf dem Telefon wechselt die Farben: Klassisch, Schwarz-Weiß, Weiß, Monokai oder Roger, unter Takelage &gt; Hauptdeck &gt; App-Symbol.</item>
+    </string-array>
     <string-array name="changelog_54">
         <item>Neuer Laderaum an Bord: Spiele. Spiele für Game Boy, Game Boy Color und Game Boy Advance auf dem Bordbildschirm oder auf dem Telefon, mit Tasten auf dem Bildschirm, den Tasten und dem Drehknopf an Bord oder einem Gamepad. Sie segeln in myCar mit dem Emulator mGBA, und jedes Spiel geht dort weiter, wo du den Anker geworfen hast.</item>
         <item>Kostenlose Spiele als Beute mit einem Tippen (Kostenlose Spiele, an Bord oder auf dem Telefon in Spiele) oder deine eigenen .gb-, .gbc- und .gba-Dateien mit „Spiele vom Handy hinzufügen“. An Bord kommt nur, was du verlangst.</item>

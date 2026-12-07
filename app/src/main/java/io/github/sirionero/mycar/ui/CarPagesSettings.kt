@@ -243,6 +243,8 @@ private fun PageChanges(
 private fun PartDialog(page: HomePage, slot: Int, entries: List<Entry>, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
     val current = page.slots.getOrNull(slot)
     val otherApp = page.slots.withIndex().firstOrNull { (i, id) -> i != slot && carAppIn(id, entries) != null }?.value
+    // One game plays at a time: Games once on a page.
+    val otherGames = page.slots.withIndex().any { (i, id) -> i != slot && id == PageContent.GAMES }
     val apps = entries.filter { it.fitsBesideMap && it.template != null && it.componentId != null }
         .sortedBy { it.label.lowercase() }
     val appNames = apps.map { it.shownLabel }
@@ -254,6 +256,7 @@ private fun PartDialog(page: HomePage, slot: Int, entries: List<Entry>, onPick: 
         add(Pick(PageContent.AGENDA, stringResource(R.string.car_pages_agenda)))
         add(Pick(PageContent.BROWSER, stringResource(R.string.car_apps_browser)))
         if (plancia) add(Pick(PageContent.PLANCIA, "Plancia"))
+        add(Pick(PageContent.GAMES, stringResource(R.string.car_apps_games), enabled = !otherGames))
         apps.forEachIndexed { i, app ->
             val id = app.componentId!!
             add(Pick(id, appNames[i], enabled = otherApp == null || otherApp == id))

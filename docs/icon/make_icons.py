@@ -4,8 +4,10 @@ Builds myCar's launcher icon from the logo art (docs/icon/mycar-logo.jpg):
     python3 docs/icon/make_icons.py docs/icon/mycar-logo.jpg .
 
 Writes the adaptive icon's foreground at every density, for the release build (cyan padlock)
-and the debug build (amber padlock), and docs/icon/mycar-icon.png for the README. The
-monochrome themed icon is a hand-drawn vector: app/src/main/res/drawable/ic_launcher_monochrome.xml.
+and the debug build (amber padlock), the "Black and white" icon the driver can pick
+(ic_launcher_foreground_bw.png: the art in silver on black, see ui/AppIconSettings.kt), and
+docs/icon/mycar-icon.png for the README. The monochrome themed icon is a hand-drawn vector:
+app/src/main/res/drawable/ic_launcher_monochrome.xml; the other icons to pick are vectors too.
 """
 import sys, os
 import numpy as np
@@ -30,8 +32,8 @@ ramp_y = np.minimum(np.arange(h), np.arange(h)[::-1]) / FEATHER
 alpha = np.clip(np.minimum.outer(ramp_y, ramp_x), 0, 1)
 mask = Image.fromarray((alpha * 255).astype(np.uint8), 'L')
 
-def compose(img):
-    canvas = Image.new('RGB', (side, side), BG)
+def compose(img, bg=BG):
+    canvas = Image.new('RGB', (side, side), bg)
     canvas.paste(img, (ox, oy), mask)
     return canvas
 
@@ -49,6 +51,15 @@ def amber(img):
     out = rgb * (1 - weight[..., None]) + shifted_rgb * weight[..., None]
     return Image.fromarray(out.round().astype(np.uint8), 'RGB')
 
+def silver(img):
+    """The "Black and white" icon's art: brightness and lightness mixed (the padlock's shading kept),
+    the art's own background taken down to black."""
+    a = np.asarray(img).astype(float)
+    light = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    g = 0.65 * a.max(axis=2) + 0.35 * light
+    g = np.clip((g - 52) / (255 - 52), 0, 1) ** 0.9 * 255
+    return Image.fromarray(g.round().astype(np.uint8), 'L').convert('RGB')
+
 densities = {'mdpi': 108, 'hdpi': 162, 'xhdpi': 216, 'xxhdpi': 324, 'xxxhdpi': 432}
 for variant, img, base in [('main', art, 'app/src/main/res'), ('debug', amber(art), 'app/src/debug/res')]:
     full = compose(img)
@@ -57,6 +68,9 @@ for variant, img, base in [('main', art, 'app/src/main/res'), ('debug', amber(ar
         os.makedirs(os.path.dirname(out), exist_ok=True)
         full.resize((px, px), Image.LANCZOS).save(out, optimize=True)
     if variant == 'main':
+        bw = compose(silver(art), (0, 0, 0))
+        for d, px in densities.items():
+            bw.resize((px, px), Image.LANCZOS).save(os.path.join(repo, base, f'mipmap-{d}', 'ic_launcher_foreground_bw.png'), optimize=True)
         # README / store preview: the visible part of the adaptive icon (72 of 108dp), rounded.
         crop = (side * 18 // 108, side * 18 // 108, side * 90 // 108, side * 90 // 108)
         preview = full.crop(crop).resize((512, 512), Image.LANCZOS)

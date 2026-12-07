@@ -109,13 +109,14 @@ class CarPreviewActivity : ComponentActivity() {
                 io.github.sirionero.mycar.car.HomePage(2, io.github.sirionero.mycar.car.PageLayout.HALVES)
             var laid = pages.withLayout(1, layout)
             // --es pageParts plancia,agenda,weather: what that page shows, part by part (weather, agenda,
-            // browser, plancia; anything else leaves the part empty): the plancia-swipe shots.
+            // browser, plancia, games; anything else leaves the part empty): the plancia-swipe shots.
             intent.getStringExtra("pageParts")?.split(',')?.forEachIndexed { slot, name ->
                 val content = when (name.trim()) {
                     "weather" -> io.github.sirionero.mycar.car.PageContent.WEATHER
                     "agenda" -> io.github.sirionero.mycar.car.PageContent.AGENDA
                     "browser" -> io.github.sirionero.mycar.car.PageContent.BROWSER
                     "plancia" -> io.github.sirionero.mycar.car.PageContent.PLANCIA
+                    "games" -> io.github.sirionero.mycar.car.PageContent.GAMES
                     // "app:it.plancia.ha": that car app's service (the crash-grid-app shot).
                     else -> name.trim().takeIf { it.startsWith("app:") }?.let { app ->
                         packageManager.queryIntentServices(
@@ -206,12 +207,15 @@ class CarPreviewActivity : ComponentActivity() {
         )
         // --es jolly say: the Jolly key set to a made-up command of that kind (see JollyPreview); nothing
         // every other run, so a tap on it opens its chooser. --ez jollyKey false: off the dock.
+        // --es jollyColor pink --es jollyIcon skull: its look.
         io.github.sirionero.mycar.car.JollyPreview.set(
             intent.getStringExtra("jolly"),
             intent.getStringExtra("jollySay"),
             intent.getStringExtra("jollyLang"),
             intent.getBooleanExtra("jollyKey", true),
             intent.getStringExtra("jollyHome"),
+            intent.getStringExtra("jollyColor"),
+            intent.getStringExtra("jollyIcon"),
         )
         // --es gameFile games-preview/test.gb: that file (in filesDir) in the games' library; --ez
         // gameOpen true opens it on the car's screen, --ez gamePhone true on the phone's (GamesPreview).

@@ -22,19 +22,23 @@ and some don't say.
 | Ford | 2018 | SYNC 3.0 (Panasonic) |
 | Ford Fiesta | 2019 | SYNC 3.2 (Panasonic) |
 | Ford Fusion | 2018 | SYNC 3.1 (Panasonic) |
+| Honda CR-V | 2025 | Wireless adapter (reported by a myCar driver) |
 | Hyundai Inster | 2026 | Wired, with the CarService certificate (reported by a myCar driver) |
 | Hyundai Ioniq 5 | 2023 | Wireless through an Ottocast Mini adapter, with the CarService certificate (reported by a myCar driver) |
 | Hyundai Santa Fe | 2017 | Wired (reported by a myCar driver) |
 | Jeep Cherokee | 2019 | Uconnect 8.4 (Delphi) |
 | Jeep Cherokee | 2027 | (reported by a myCar driver) |
+| Mazda 2 Hybrid | 2022 | Wired (reported by a myCar driver) |
 | Mazda 6 | 2015 | MZD Connect with firmware 74.00 and the newer USB hub (sold as a retrofit kit); needs the phone's Bluetooth address in Settings > Connection (reported by a myCar driver) |
 | MG | 2019 | Desay SV |
 | MG ZS hybrid | 2024 | Wireless adapter, since myCar 0.7.6 (reported by a myCar driver) |
+| Nissan Frontier | 2025 | (reported by a myCar driver) |
 | Ram 1500 | 2018 | Uconnect 8.4 (Panasonic) |
 | Renault Arkana | 2024 | Wireless adapter (reported by a myCar driver) |
 | Renault Clio V | 2019-2024 | Easy Link |
 | Škoda | 2018 | MIB Standard2 (TechniSat) |
 | Subaru Outback | 2020 | Denso |
+| Toyota GR86 | | (reported by a myCar driver) |
 | Toyota RAV4 | 2020 | Pioneer T1 |
 | Volkswagen | 2018 | MIB Standard2 (Delphi) |
 | Volkswagen | 2024 | ICAS3 |

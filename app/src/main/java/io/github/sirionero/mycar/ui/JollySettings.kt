@@ -94,6 +94,8 @@ internal fun JollySection() {
             Modifier.clickable { kinds = true },
             subtitle = action?.let { Jolly.title(context, it) } ?: stringResource(R.string.settings_jolly_none),
         )
+        SettingsDivider()
+        JollyLookRow()
     }
     if (kinds) {
         val labels = JollyKind.entries.map { kindLabel(it) }

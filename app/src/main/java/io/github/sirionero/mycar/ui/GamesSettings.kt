@@ -217,8 +217,8 @@ private fun GameActionsDialog(game: InstalledGame, onDismiss: () -> Unit) {
                 if (GamesAsks.carUp) {
                     TextButton(onClick = {
                         if (GamesAsks.ask(game.id)) {
-                            // The phone in the hand becomes the controller.
-                            GameActivity.open(context, game.id)
+                            // The phone in the hand becomes the controller: its keys alone, big.
+                            GameActivity.openControllerHere(context, game.id)
                         }
                         onDismiss()
                     }) { Text(stringResource(R.string.settings_games_play_on_car)) }

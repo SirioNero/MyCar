@@ -422,6 +422,28 @@ BEFORE="put_rom test.gba" EXTRA="--es gameFile games-preview/test.gba --ez gameO
 BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true --ez moving true" shoot games-moving 1920 720 240 "$WAIT;$WAIT;$WAIT"
 BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gamePhone true" shoot games-phone 800 480 160 "$WAIT;$WAIT;$WAIT" \
     "sleep 6; adb exec-out screencap -p > previews/games-phone/phone-1.png; sleep 4; adb exec-out screencap -p > previews/games-phone/phone-2.png"
+# Games on Home (car/GamesWidget.kt, car/GameOnCar.kt, ui/GameControllerScreen.kt).
+# games-widget: Games in the half of the page left of the map (--es pageParts games,...): the test game's
+# picture and Play, played with a tap in the half's middle, then "Control on phone" in its bar - the car
+# shows the picture alone, and the phone its keys (phone-controller.png).
+# games-widget-800x480: the same half on a small screen, the keys under the picture.
+# games-side: Games beside the map (--es sidePane mycar:games, a choice, never the default) with the
+# made-up song: the music goes on in the mini player over the map and the game keeps quiet (the log).
+# games-controller: the test game full screen, then "Control on phone": the picture alone on the car,
+# the keys on the phone (phone-controller.png).
+GW_PAGE="--es pageLayout half-quarters --es pageParts games,agenda,weather"
+GW_TOUR="wait:6000;tap:$DOCK_MAP;wait:2500;tap:966,675;wait:3500;snap:1-widget;tap:591,420;wait:3500;snap:2-playing"
+GW_TOUR="$GW_TOUR;tapText:Control on phone;wait:5000;snap:3-keys-on-phone;wait:2000;snap:4-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE --es script '$GW_TOUR'" shoot games-widget 1920 720 240 "" \
+    "sleep 26; adb exec-out screencap -p > previews/games-widget/phone-controller.png"
+# With the script's waits: the plain taps came before the page's dots were awake, and the shot stayed on the map.
+GW_SMALL="wait:6000;tap:48,116;wait:2500;tap:404,450;wait:3500;snap:1-widget;tap:274,250;wait:3500;snap:2-playing;wait:3000;snap:3-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB $GW_PAGE --es script '$GW_SMALL'" shoot games-widget-800x480 800 480 160 "" "sleep 22"
+GS_TOUR="wait:10000;snap:1-side;tap:1640,420;wait:3500;snap:2-playing;wait:3000;snap:3-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --es sidePane mycar:games --ez demoSong true --es script '$GS_TOUR'" shoot games-side 1920 720 240 "" "sleep 24"
+GC_TOUR="wait:9000;snap:1-open;tapText:Control on phone;wait:5000;snap:2-picture-alone;wait:4000;snap:3-later"
+BEFORE="put_rom test.gb" EXTRA="$GAME_GB --ez gameOpen true --es script '$GC_TOUR'" shoot games-controller 1920 720 240 "" \
+    "sleep 16; adb exec-out screencap -p > previews/games-controller/phone-controller.png"
 case " ${ONLY:-games} " in *" games"*)
     echo "--- games: what myCar said ---"
     grep -h "games:\|preview: .*games\|GameNative\|mGBA" previews/games*/log.txt 2>/dev/null | cut -c1-200 | head -40 || echo "games: nothing"
@@ -810,6 +832,11 @@ esac
 # - jolly-phone: on the phone, Settings > Car screen: the section, the kinds, a ready-made command picked
 #   and saved, a place written with the phone's keyboard and saved, the contacts (after jolly-contacts)
 #   and a number chosen.
+# - jolly-look / jolly-look-800x480: the key in the driver's colour and picture (pink, the skull), its
+#   flourish when tapped (in slow motion, eight times slower: squash, picture turning, ring and sparks), the
+#   chooser it opens (nothing chosen yet), scrolled down to its colours and pictures, pink and the skull ringed.
+# - jolly-look-phone: on the phone, Settings > Car screen > Colour and icon: the window with the key at the
+#   top, then the pink swatch and the rocket tapped (the key plays its flourish), and the row after Done.
 JOLLY_KEY="72,444"         # at 1920x720
 JOLLY_KEY_800="48,296"
 JOLLY_TILE_CALL="314,222"  # the kinds, one row at 1920x720
@@ -823,7 +850,8 @@ case " ${ONLY:-} " in *" jolly "*)
     ONLY="$ONLY jolly-800x480 jolly-1920x720 jolly-choose jolly-say-it jolly-light jolly-large-800x480 jolly-xl-800x480"
     ONLY="$ONLY jolly-ai jolly-navigate jolly-apps jolly-contacts jolly-home jolly-unlock jolly-lock jolly-lock-stuck"
     ONLY="$ONLY jolly-it-800x480 jolly-de jolly-en-XP"
-    ONLY="$ONLY jolly-settings jolly-phone jolly-ru-800x480 jolly-el-800x480 jolly-pt-XP-800x480" ;;
+    ONLY="$ONLY jolly-settings jolly-phone jolly-ru-800x480 jolly-el-800x480 jolly-pt-XP-800x480"
+    ONLY="$ONLY jolly-look jolly-look-800x480 jolly-look-phone" ;;
 esac
 EXTRA="--es jolly say" shoot jolly-800x480 800 480 160 "$WAIT;$JOLLY_KEY_800;$WAIT;$WAIT;$JOLLY_KEY_800,long;$WAIT"
 shoot jolly-1920x720 1920 720 240 "$WAIT;$JOLLY_KEY;$WAIT;$JOLLY_KEY;$WAIT"
@@ -848,6 +876,16 @@ jolly_lang jolly-ru-800x480 ru 800 480 160 "$JOLLY_KEY_800"
 jolly_lang jolly-el-800x480 el 800 480 160 "$JOLLY_KEY_800"
 jolly_lang jolly-pt-XP-800x480 pt-XP 800 480 160 "$JOLLY_KEY_800"
 shoot jolly-apps 1920 720 240 "$WAIT;$JOLLY_KEY;$JOLLY_TILE_APP;$WAIT"
+# The emulator runs with animations off (the runner's default): on for these shots, eight times slower,
+# so the flourish's 650 ms spread over the snaps (each takes a while to write), then off again.
+JOLLY_FLOURISH="wait:200;snap:2-flourish-a;wait:300;snap:3-flourish-b;wait:300;snap:4-flourish-c;wait:300;snap:5-flourish-d;wait:4000;snap:6-chooser"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
+EXTRA="--es jollyColor pink --es jollyIcon skull --es script 'wait:6000;snap:1-key;tap:72,444;$JOLLY_FLOURISH;fling:1000,620,1000,120,300;wait:3000;snap:7-look'" \
+    shoot jolly-look 1920 720 240 "" "sleep 30"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
+EXTRA="--es jollyColor pink --es jollyIcon skull --es script 'wait:6000;snap:1-key;tap:48,296;$JOLLY_FLOURISH;fling:450,420,450,60,300;wait:3000;snap:7-look'" \
+    shoot jolly-look-800x480 800 480 160 "" "sleep 30"
+adb shell settings put global animator_duration_scale 0
 case " ${ONLY:-jolly-contacts} " in *" jolly-contacts "*)
     if adb root >/dev/null 2>&1; then
         sleep 3; adb wait-for-device
@@ -1380,6 +1418,82 @@ phone_jolly() {
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "jolly-phone: no crash"
 }
 phone_jolly
+
+# The Jolly key's look on the phone (ui/JollyLookDialog.kt): the swatches and pictures are radio buttons
+# without text, tapped by their place in the list (pink the 10th, the rocket the 5th picture: the 17th).
+tap_nth_radio() {
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    local b
+    b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -F 'class="android.widget.RadioButton"' | sed -n "${1}p" |
+        sed -nE 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/p')
+    if [ -z "$b" ]; then echo "jolly-look-phone: no radio button $1 on screen"; return 1; fi
+    set -- $b
+    adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+phone_jolly_look() {
+    case " ${ONLY:-jolly-look-phone} " in *" jolly-look-phone "*) ;; *) return ;; esac
+    local d=previews/jolly-look-phone
+    mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "Car screen"; sleep 3
+    scroll_to "Colour and icon"; sleep 1; adb exec-out screencap -p > $d/01-row.png
+    # Animations on (the runner has them off), so the window's key plays its flourish.
+    adb shell settings put global animator_duration_scale 1
+    tap_text "Colour and icon"; sleep 0.25; adb exec-out screencap -p > $d/02-opening.png
+    sleep 1.5; adb exec-out screencap -p > $d/03-window.png
+    tap_nth_radio 10; sleep 0.2; adb exec-out screencap -p > $d/04-pink-flourish.png
+    sleep 1; adb exec-out screencap -p > $d/05-pink.png
+    tap_nth_radio 17; sleep 1.2; adb exec-out screencap -p > $d/06-rocket.png
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/07-row-after.png
+    adb shell settings put global animator_duration_scale 0
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- the Jolly key's look on the phone ---"
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "jolly-look-phone: no crash"
+}
+phone_jolly_look
+
+# myCar's icon in the launcher (ui/AppIconSettings.kt), Settings > General > App icon: the window, Roger
+# picked (the launcher entry that answers and myCar's process before and after go in the log: the
+# screen stays, nothing is killed), the row after Done, the phone's app list, then Classic again.
+phone_app_icon() {
+    case " ${ONLY:-app-icon} " in *" app-icon "*) ;; *) return ;; esac
+    local d=previews/app-icon
+    mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "General"; sleep 3
+    # The row is under the section's title, and says the icon it has now.
+    scroll_to "Classic"; sleep 1; adb exec-out screencap -p > $d/01-row.png
+    echo "app-icon: launcher entry before: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
+    tap_text "Classic"; sleep 1.5; adb exec-out screencap -p > $d/02-window.png
+    local before after
+    before=$(adb shell pidof "$PKG" | tr -d '\r')
+    tap_text "Roger"; sleep 2; adb exec-out screencap -p > $d/03-roger.png
+    after=$(adb shell pidof "$PKG" | tr -d '\r')
+    echo "app-icon: launcher entry with Roger: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
+    echo "app-icon: myCar's process before $before, after $after"
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/04-row-roger.png
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    adb shell input swipe 160 600 160 150 300; sleep 3; adb exec-out screencap -p > $d/05-launcher.png
+    adb shell input keyevent KEYCODE_HOME; sleep 1
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+    sleep 4
+    tap_text "General"; sleep 3
+    scroll_to "Roger"; sleep 1
+    tap_text "Roger"; sleep 1.5; tap_text "Classic"; sleep 2; adb exec-out screencap -p > $d/06-classic-again.png
+    tap_text "Done"; sleep 1
+    echo "app-icon: launcher entry back to Classic: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tail -1)"
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "app-icon: no crash"
+}
+phone_app_icon
 
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.

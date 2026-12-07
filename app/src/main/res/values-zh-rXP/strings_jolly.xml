@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">命令</string>
     <string name="settings_jolly_phrase_note">按你对 myCar 的鹦鹉说话的方式来写，用 myCar 的语言：“用Spotify播放Radio Deejay”、“打开大门”。在船上，旗帜会显示这条命令，并由鹦鹉回答。</string>
+    <string name="jolly_look">颜色与纹章</string>
+    <string name="settings_jolly_look_detail">%1$s 在桅杆上的样子</string>
 </resources>

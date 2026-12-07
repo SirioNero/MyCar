@@ -11,6 +11,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -41,8 +42,9 @@ import kotlin.math.roundToInt
 
 /**
  * A game's screen: its picture, sharp (every console pixel a square of the screen's), and its
- * keys around it or over it ([PadLayouts]). Any number of fingers at once, sliding from key to
- * key; the keys go to [running] as [source]. A finger down where there's no key calls [onTapAway].
+ * keys around it or over it ([PadLayouts]); without [showKeys], the picture alone (the phone holds
+ * the keys). Any number of fingers at once, sliding from key to key; the keys go to [running] as
+ * [source]. A finger down where there's no key calls [onTapAway].
  */
 @Composable
 fun GameSurface(
@@ -52,12 +54,18 @@ fun GameSurface(
     modifier: Modifier = Modifier,
     /** A buzz under the finger for each key: only on the phone (in the car it would buzz the phone in a pocket). */
     haptics: Boolean = false,
+    showKeys: Boolean = true,
+    /** In a part of a page: see [PadLayouts.layout]. */
+    part: Boolean = false,
     onTapAway: () -> Unit = {},
 ) {
     val density = LocalDensity.current.density
     val haptic = LocalHapticFeedback.current
     val measurer = rememberTextMeasurer()
     var pressed by remember { mutableIntStateOf(0) }
+    // The touches are read by a handler made once: it calls the newest of these.
+    val tapAway by rememberUpdatedState(onTapAway)
+    val buzz by rememberUpdatedState(haptics)
     val advance = running.game.advance
     // Before the emulator says, the console's own size.
     val pw = running.width.takeIf { it > 0 } ?: if (advance) 240 else 160
@@ -68,36 +76,17 @@ fun GameSurface(
     BoxWithConstraints(modifier) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
-        val layout = remember(w, h, pw, ph, advance, density) { PadLayouts.layout(w, h, density, pw, ph, advance) }
+        val layout = remember(w, h, pw, ph, advance, density, showKeys, part) {
+            PadLayouts.layout(w, h, density, pw, ph, advance, showKeys, part)
+        }
         val cross = remember(layout) { Cross(layout.dpad) }
         Canvas(
             Modifier
                 .fillMaxSize()
-                .pointerInput(layout, running, source) {
-                    try {
-                        awaitPointerEventScope {
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                var keys = 0
-                                var away = false
-                                for (change in event.changes) {
-                                    if (change.pressed) {
-                                        val at = layout.keysAt(change.position.x, change.position.y)
-                                        keys = keys or at
-                                        if (at == 0 && change.changedToDown()) away = true
-                                    }
-                                    change.consume()
-                                }
-                                if (haptics && keys and pressed.inv() != 0) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                pressed = keys
-                                running.setKeys(source, keys)
-                                if (away) onTapAway()
-                            }
-                        }
-                    } finally {
-                        pressed = 0
-                        running.setKeys(source, 0)
-                    }
+                .keyTouches(layout, running, source) { keys, away ->
+                    if (buzz && keys and pressed.inv() != 0) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    pressed = keys
+                    if (away) tapAway()
                 },
         ) {
             // Read here, in the drawing only: each new frame draws again, nothing composes again.
@@ -113,10 +102,72 @@ fun GameSurface(
                     filterQuality = FilterQuality.None,
                 )
             }
+            if (layout.hasKeys) drawKeys(layout, cross, pressed, measurer, density)
+        }
+    }
+}
+
+/**
+ * The phone as the controller of the game on the car's screen: no picture, only its keys, big,
+ * with a buzz under the finger for each one ([PadLayouts.controller]).
+ */
+@Composable
+fun GameController(running: RunningGame, modifier: Modifier = Modifier) {
+    val density = LocalDensity.current.density
+    val haptic = LocalHapticFeedback.current
+    val measurer = rememberTextMeasurer()
+    var pressed by remember { mutableIntStateOf(0) }
+    val advance = running.game.advance
+    DisposableEffect(running) {
+        onDispose { running.setKeys(KeySource.PHONE_TOUCH, 0) }
+    }
+    BoxWithConstraints(modifier) {
+        val w = constraints.maxWidth.toFloat()
+        val h = constraints.maxHeight.toFloat()
+        val layout = remember(w, h, advance, density) { PadLayouts.controller(w, h, density, advance) }
+        val cross = remember(layout) { Cross(layout.dpad) }
+        Canvas(
+            Modifier
+                .fillMaxSize()
+                .keyTouches(layout, running, KeySource.PHONE_TOUCH) { keys, _ ->
+                    if (keys and pressed.inv() != 0) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    pressed = keys
+                },
+        ) {
             drawKeys(layout, cross, pressed, measurer, density)
         }
     }
 }
+
+/**
+ * Fingers on [layout]'s keys, any number at once and sliding from key to key: what they press goes
+ * to [running] as [source], and to [onKeys] with whether a finger came down where there's no key.
+ */
+private fun Modifier.keyTouches(layout: PadLayout, running: RunningGame, source: KeySource, onKeys: (Int, Boolean) -> Unit): Modifier =
+    pointerInput(layout, running, source) {
+        try {
+            awaitPointerEventScope {
+                while (true) {
+                    val event = awaitPointerEvent()
+                    var keys = 0
+                    var away = false
+                    for (change in event.changes) {
+                        if (change.pressed) {
+                            val at = layout.keysAt(change.position.x, change.position.y)
+                            keys = keys or at
+                            if (at == 0 && change.changedToDown()) away = true
+                        }
+                        change.consume()
+                    }
+                    running.setKeys(source, keys)
+                    onKeys(keys, away)
+                }
+            }
+        } finally {
+            running.setKeys(source, 0)
+            onKeys(0, false)
+        }
+    }
 
 private val KeyFill = Color.White.copy(alpha = 0.14f)
 private val KeyFillOver = Color.White.copy(alpha = 0.16f)

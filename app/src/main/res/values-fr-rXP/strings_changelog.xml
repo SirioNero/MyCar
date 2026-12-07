@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Jeux sur les ponts à côté de la carte : choisissez Jeux pour une partie d’un pont, ou dans « À côté de la carte » (là, la musique garde son poste). Le dernier jeu auquel vous avez joué met les voiles là même, sans ouvrir Jeux, et sa flèche en rafle un autre.</item>
+        <item>La musique en cours garde le cap quand un jeu démarre : le jeu tient sa langue par-dessus jusqu’à ce que vous activiez son son avec la touche de sa barre.</item>
+        <item>« Commandes sur le téléphone », à côté de chaque jeu à bord, hisse le téléphone comme manette du jeu (même par-dessus l’écran de verrouillage), et l’écran de bord n’affiche que l’image. Sur le téléphone, « Jouer ici » y ramène tout le jeu.</item>
+        <item>« À côté de la carte » peut maintenant être aussi « Rien, la carte seule ». Et un navire dont l’adaptateur sans fil termine le voyage mais garde son Bluetooth ouvert (par exemple pendant que la caméra de recul s’affiche) ne part plus à la dérive : avec « Abordage sans fil automatique » activé, myCar l’écoute à nouveau après 20 s.</item>
+        <item>Le Jolly Roger arbore les couleurs et l\'emblème de votre choix (maintenez-le appuyé à bord, ou sur le téléphone dans Timonerie &gt; Écran de bord &gt; Couleurs et emblème), avec une petite pirouette quand vous le touchez. Le pavillon de myCar sur le téléphone change aussi de couleurs : Classique, Noir et blanc, Blanc, Monokai ou Roger, dans Timonerie &gt; Cabine &gt; Icône de l\'app.</item>
+    </string-array>
     <string-array name="changelog_54">
         <item>Nouvelle cale à bord : Jeux. Des jeux Game Boy, Game Boy Color et Game Boy Advance sur l’écran de bord ou sur le téléphone, avec des touches à l’écran, les boutons et la molette de bord, ou une manette. Ils naviguent dans myCar avec l’émulateur mGBA, et chaque jeu reprend là où vous avez jeté l’ancre.</item>
         <item>Des jeux gratuits à rafler d’un toucher (Jeux gratuits, à bord ou sur le téléphone, dans Jeux), ou vos propres fichiers .gb, .gbc et .gba avec « Ajouter des jeux du téléphone ». Rien ne monte à bord tant que vous ne le demandez pas.</item>

@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Giochi nelle pagine accanto alla mappa: scegli Giochi per una parte di una pagina, o in «Accanto alla mappa» (lì la musica resta quella predefinita). L\'ultimo gioco che hai giocato si gioca lì, senza aprire Giochi, e la sua freccia ne sceglie un altro.</item>
+        <item>La musica che sta suonando continua quando parte un gioco: il gioco tace sopra di lei finché non accendi il suo audio col tasto nella sua barra.</item>
+        <item>«Controlli sul telefono», accanto a ogni gioco in auto, apre il telefono come controller del gioco (anche sopra il blocco schermo), e l\'auto mostra solo l\'immagine. Sul telefono, «Gioca qui» riporta lì tutto il gioco.</item>
+        <item>«Accanto alla mappa» ora può essere anche «Niente, solo la mappa». E un\'auto il cui adattatore senza fili chiude il viaggio ma tiene aperto il Bluetooth (per esempio mentre si vede la telecamera della retromarcia) non resta più scollegata: con «Collegamento senza fili automatico» acceso, dopo 20 s myCar si rimette in ascolto.</item>
+        <item>Il tasto Jolly ha il colore e l\'icona che scegli tu (tienilo premuto in auto, o sul telefono in Impostazioni &gt; Schermo dell\'auto &gt; Colore e icona) e una piccola animazione quando lo tocchi. E anche l\'icona di myCar sul telefono si può cambiare: Classica, Bianco e nero, Bianca, Monokai o Roger, in Impostazioni &gt; Generali &gt; Icona dell\'app.</item>
+    </string-array>
     <!-- 0.7.8-alpha -->
     <string-array name="changelog_54">
         <item>Nuova app: Giochi. Giochi per Game Boy, Game Boy Color e Game Boy Advance sullo schermo dell\'auto o sul telefono, coi tasti sullo schermo, i tasti e la manopola dell\'auto o un gamepad. Girano dentro myCar con l\'emulatore mGBA, e ogni gioco riparte da dove l\'hai lasciato.</item>

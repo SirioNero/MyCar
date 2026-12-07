@@ -57,4 +57,6 @@
     <!-- A command: the field, and a note under the ready-made ones -->
     <string name="settings_jolly_phrase">Приказ</string>
     <string name="settings_jolly_phrase_note">Напишите его так, как сказали бы попугаю myCar, на языке myCar: «включить Radio Deejay в Spotify», «открыть ворота». На борту флаг покажет его, а попугай ответит.</string>
+    <string name="jolly_look">Цвета и герб</string>
+    <string name="settings_jolly_look_detail">Как выглядит %1$s на мачте</string>
 </resources>

@@ -250,6 +250,8 @@ object WirelessLink {
     @Volatile private var channelClosedAt = 0L
     /** The car ended the session on Wi-Fi with the channel still open: the car's network goes with the channel. */
     private var releaseWithChannel = false
+    /** TCP tries to the car running now (connectTcp), for [checkChannelAfterDrive]. */
+    private val triesUnderWay = java.util.concurrent.atomic.AtomicInteger()
 
     /** Paired Bluetooth devices, cars or not: the driver picks theirs, by the name shown. Needs BLUETOOTH_CONNECT. */
     @SuppressLint("MissingPermission")
@@ -364,12 +366,50 @@ object WirelessLink {
                 // Ended before the car showed myCar (its Android Auto not ready, a certificate
                 // turned down): the channel goes too, and the start-up begins again (channelEnded).
                 if (!pictured && autoStart) runCatching { rfcomm?.close() }
+                // Shown: the car may start over on the channel, and gets its moments for it.
+                if (pictured) checkChannelAfterDrive(context, startRun)
                 return
             }
             releaseNetwork(context)
             listenAgain(context)
             if (!pictured) startOver(context, startRun, "the session ended before the car showed myCar")
         }
+    }
+
+    /**
+     * [ChannelAfterDrive.WAIT_MS] after a drive the car ended on Wi-Fi with its channel still open:
+     * a car that didn't start over on it has its channel closed, and the listening after a drive
+     * follows from the channel's end (GitHub #40: an adapter kept it open and silent for good).
+     */
+    private fun checkChannelAfterDrive(context: Context, mine: Int) {
+        val app = context.applicationContext
+        // A phone in a pocket sleeps, and the check with it.
+        stayAwake(app, ChannelAfterDrive.WAIT_MS + 5_000L)
+        main.postDelayed({
+            val device = againFor
+            val verdict = synchronized(ends) {
+                ChannelAfterDrive.check(
+                    sameStart = mine == startRun,
+                    driving = tcp != null,
+                    channelOver = channelOver || rfcomm == null,
+                    startedOver = !releaseWithChannel,
+                    triesUnderWay = triesUnderWay.get() > 0,
+                    mayListen = device != null && WirelessAuto.mayConnect(app, device.address) &&
+                        io.github.sirionero.mycar.AppSettings.myCarEnabled(app),
+                )
+            }
+            when (verdict) {
+                ChannelAfterDrive.Verdict.CLOSE -> {
+                    log.i(
+                        "Bluetooth: the car didn't start over on its channel ${ChannelAfterDrive.WAIT_MS / 1000}s after the drive ended " +
+                            "- closing it, to listen for the car again",
+                    )
+                    runCatching { rfcomm?.close() }
+                }
+                ChannelAfterDrive.Verdict.LATER -> checkChannelAfterDrive(app, mine)
+                ChannelAfterDrive.Verdict.LEAVE -> Unit
+            }
+        }, ChannelAfterDrive.WAIT_MS)
     }
 
     /**
@@ -1016,7 +1056,14 @@ object WirelessLink {
                 }.onFailure { log.w("Bluetooth: couldn't report the Wi-Fi join (${it.message})") }
                 val run = ++tcpRun
                 val cb = this
-                Thread({ connectTcp(context, output, name, net, ip, port, run, mine, cb, ssid, bssid) }, "mycar-wireless-tcp").start()
+                triesUnderWay.incrementAndGet()
+                Thread({
+                    try {
+                        connectTcp(context, output, name, net, ip, port, run, mine, cb, ssid, bssid)
+                    } finally {
+                        triesUnderWay.decrementAndGet()
+                    }
+                }, "mycar-wireless-tcp").start()
             }
 
             override fun onUnavailable() {

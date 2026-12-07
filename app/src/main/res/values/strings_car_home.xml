@@ -102,6 +102,7 @@
     <string name="car_side_title">Beside the map</string>
     <!-- One of the choices: the music player -->
     <string name="car_side_music">Music</string>
+    <string name="car_side_nothing">Nothing, the map alone</string>
     <string name="car_side_explained">Music puts the player beside the map while something plays. An app stays beside the map; close it for the drive, and the button at the foot of the dock brings it back from the app grid.</string>
 
     <!-- The driver's pages on Home, beside the map's (car/HomePager.kt, car/PageLayouts.kt) -->

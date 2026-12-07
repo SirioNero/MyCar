@@ -169,6 +169,7 @@ fun SettingsScreen(
                     SettingsPage.GENERAL -> {
                         LanguageSection()
                         ThemeSection()
+                        AppIconSection()
                         SettingsSection(stringResource(R.string.settings_updates_title)) { UpdateRow() }
                     }
                     SettingsPage.CAR -> CarScreenSettings()

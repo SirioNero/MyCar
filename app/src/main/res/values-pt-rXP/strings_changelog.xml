@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Jogos nos conveses ao lado do mapa: escolha Jogos para uma parte de um convés, ou em «Ao lado do mapa» (lá a música continua de vigia). O último jogo que você jogou zarpa ali mesmo, sem abrir Jogos, e a seta dele pilha outro.</item>
+        <item>A música que está tocando mantém o rumo quando um jogo começa: o jogo segura a língua por cima dela até você ligar o som dele com o botão na barra.</item>
+        <item>«Controles no celular», ao lado de cada jogo a bordo, iça o celular como controle do jogo (também sobre a tela de bloqueio), e a tela de bordo mostra só a imagem. No celular, «Jogar aqui» traz o jogo inteiro de volta.</item>
+        <item>«Ao lado do mapa» agora também pode ser «Nada, só o mapa». E um navio cujo adaptador sem fio encerra a viagem mas mantém o Bluetooth aberto (por exemplo enquanto aparece a câmera de ré) não fica mais à deriva: com «Abordar sem fio sozinho» ligado, o myCar volta a escutá-lo depois de 20 s.</item>
+        <item>O Jolly Roger tremula com as cores e o emblema que você escolher (mantenha-o pressionado a bordo, ou no telefone em Leme &gt; Tela de bordo &gt; Cores e emblema) e dá uma pequena pirueta quando você toca nele. E a bandeira do myCar no telefone também troca de cores: Clássico, Preto e branco, Branco, Monokai ou Roger, em Leme &gt; Camarote &gt; Ícone do app.</item>
+    </string-array>
     <string-array name="changelog_54">
         <item>Novo porão a bordo: Jogos. Jogos de Game Boy, Game Boy Color e Game Boy Advance na tela de bordo ou no telefone, com botões na tela, os botões e o botão giratório de bordo, ou um controle. Eles navegam dentro do myCar com o emulador mGBA, e cada jogo continua de onde você lançou âncora.</item>
         <item>Jogos grátis para pilhar com um toque (Jogos grátis, a bordo ou no telefone, em Jogos), ou seus próprios arquivos .gb, .gbc e .gba com «Adicionar jogos do celular». Nada sobe a bordo até você pedir.</item>

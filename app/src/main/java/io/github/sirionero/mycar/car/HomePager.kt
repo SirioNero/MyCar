@@ -399,6 +399,8 @@ private fun PagePart(
             PageContent.PLANCIA ->
                 if (entries.any { it.builtIn == BuiltInApps.Plancia }) PlanciaPart(inView, onEdit, fill)
                 else MissingPart(onChoose, onEdit, fill)
+            // Plays only on the page in view and settled: out of view it waits, paused, as its picture.
+            PageContent.GAMES -> GamesPart(runs = inView && !editing, onHold = onEdit, modifier = fill)
             else -> {
                 val entry = entries.find { it.componentId == shown }
                 val app = carAppIn(shown, entries)
@@ -426,6 +428,7 @@ internal fun partName(content: String?, entries: List<Entry>): String = when (co
     PageContent.AGENDA -> stringResource(R.string.car_pages_agenda)
     PageContent.BROWSER -> stringResource(R.string.car_apps_browser)
     PageContent.PLANCIA -> "Plancia"
+    PageContent.GAMES -> stringResource(R.string.car_apps_games)
     else -> entries.find { it.componentId == withPlanciaInside(content, entries) }?.shownLabel ?: stringResource(R.string.car_pages_app_missing)
 }
 
@@ -785,6 +788,8 @@ private fun ContentChooser(page: HomePage, slot: Int, onChoose: (String?) -> Uni
     val entries = rememberAllEntries()
     val current = page.slots.getOrNull(slot)
     val otherApp = page.slots.withIndex().firstOrNull { (i, id) -> i != slot && carAppIn(id, entries) != null }?.value
+    // One game plays at a time: Games once on a page.
+    val otherGames = page.slots.withIndex().any { (i, id) -> i != slot && id == PageContent.GAMES }
     val apps = entries.filter { it.fitsBesideMap && it.template != null && it.componentId != null }
         .sortedBy { it.label.lowercase() }
     val scheme = MaterialTheme.colorScheme
@@ -842,6 +847,16 @@ private fun ContentChooser(page: HomePage, slot: Int, onChoose: (String?) -> Uni
                         Choice("Plancia", withPlanciaInside(current, entries) == PageContent.PLANCIA, onClick = { onChoose(PageContent.PLANCIA) }) {
                             AppIcon(null, BuiltInApps.Plancia.id, ChoiceIcon)
                         }
+                    }
+                }
+                item {
+                    Choice(
+                        stringResource(R.string.car_apps_games),
+                        current == PageContent.GAMES,
+                        enabled = !otherGames,
+                        onClick = { onChoose(PageContent.GAMES) },
+                    ) {
+                        AppIcon(null, BuiltInApps.Games.id, ChoiceIcon)
                     }
                 }
                 items(apps, key = { it.componentId!! }) { app ->

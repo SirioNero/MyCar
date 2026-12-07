@@ -41,21 +41,30 @@ import org.json.JSONObject
 
 /**
  * The Jolly key's settings, the same in the car and on the phone: what it does ([action], null until
- * the driver picks something) and whether the dock shows it at all ([shown], on to begin with).
+ * the driver picks something), whether the dock shows it at all ([shown], on to begin with) and how it
+ * looks ([look]: violet with the sparkles to begin with).
  */
 internal object JollySetting {
     private const val KEY = "car_jolly"
     private const val KEY_SHOWN = "car_jolly_shown"
+    private const val KEY_COLOR = "car_jolly_color"
+    private const val KEY_ICON = "car_jolly_icon"
     private var app: Context? = null
     private val actionFlow = MutableStateFlow<JollyAction?>(null)
     private val shownFlow = MutableStateFlow(true)
+    private val lookFlow = MutableStateFlow(JollyLook())
     val action: StateFlow<JollyAction?> = actionFlow.asStateFlow()
     val shown: StateFlow<Boolean> = shownFlow.asStateFlow()
+    val look: StateFlow<JollyLook> = lookFlow.asStateFlow()
 
     fun init(context: Context) {
         val app = context.applicationContext.also { this.app = it }
         actionFlow.value = JollyActions.parse(AppSettings.getString(app, KEY, ""))
         shownFlow.value = AppSettings.getString(app, KEY_SHOWN, "true") != "false"
+        lookFlow.value = JollyLook(
+            JollyLooks.color(AppSettings.getString(app, KEY_COLOR, "")),
+            JollyLooks.glyph(AppSettings.getString(app, KEY_ICON, "")),
+        )
     }
 
     fun set(action: JollyAction?) {
@@ -67,6 +76,16 @@ internal object JollySetting {
     fun setShown(on: Boolean) {
         shownFlow.value = on
         app?.let { AppSettings.putString(it, KEY_SHOWN, on.toString()) }
+    }
+
+    fun setColor(color: JollyColor) {
+        lookFlow.value = lookFlow.value.copy(color = color)
+        app?.let { AppSettings.putString(it, KEY_COLOR, color.id) }
+    }
+
+    fun setGlyph(glyph: JollyGlyph) {
+        lookFlow.value = lookFlow.value.copy(glyph = glyph)
+        app?.let { AppSettings.putString(it, KEY_ICON, glyph.id) }
     }
 }
 

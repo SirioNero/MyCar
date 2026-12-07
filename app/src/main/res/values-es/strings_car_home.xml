@@ -66,6 +66,7 @@
     <string name="car_side_close_player">Cerrar el reproductor</string>
     <string name="car_side_title">Junto al mapa</string>
     <string name="car_side_music">Música</string>
+    <string name="car_side_nothing">Nada, solo el mapa</string>
     <string name="car_side_explained">«Música» pone el reproductor junto al mapa mientras suena algo. Una app se queda junto al mapa; ciérrala para este viaje y el botón al pie del dock la recupera desde la cuadrícula de apps.</string>
 
     <string name="car_pages_agenda">Agenda</string>

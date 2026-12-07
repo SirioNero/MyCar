@@ -40,6 +40,21 @@
     <string name="settings_games_forget">从头开始</string>
     <string name="settings_games_forget_text">存档和你上次玩到的位置会被删除。游戏仍保留在手机上。</string>
     <string name="settings_games_remove_text">游戏、它的存档和你上次玩到的位置都会从手机上删除。</string>
+    <string name="games_phone_keys">用手机操控</string>
+    <string name="games_keys_on_phone">你正在用手机上的按键玩</string>
+    <string name="games_keys_show_here">这里也显示按键</string>
+    <string name="games_phone_keys_look">请看手机：用它的按键玩</string>
+    <string name="games_music_goes_on">音乐继续播放，游戏保持静音</string>
+    <string name="games_sound_on">游戏声音已开启</string>
+    <string name="games_sound_off">游戏声音已关闭</string>
+    <string name="games_pick">选择游戏</string>
+    <string name="games_full_screen">全屏</string>
+    <string name="games_part_empty">手机上还没有游戏。</string>
+    <string name="games_controller_title">%1$s · 手柄</string>
+    <string name="games_play_here">在这里玩</string>
+    <string name="games_controller_no_car">游戏不在车机屏幕上</string>
+    <string name="games_controller_no_car_text">在车机屏幕上打开它，或在这台手机上玩。</string>
+    <string name="games_on_car_title">车机屏幕上正在显示游戏</string>
     <plurals name="settings_games_catalog_detail">
         <item quantity="other">来自 Homebrew Hub 的 %d 个免费游戏</item>
     </plurals>

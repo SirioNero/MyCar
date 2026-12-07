@@ -35,10 +35,11 @@ enum class KeySource { CAR_TOUCH, CAR_KEYS, PHONE_TOUCH, GAMEPAD }
  * The game playing now, one at a time, on its own thread: the emulator runs a frame, draws it into
  * one of the [FrameSlots] pictures and hands its sound to an AudioTrack, whose blocking writes keep
  * the console's pace. It runs only while a screen that may show it does ([attach]) and nobody paused
- * it; it pauses for a call, for another app's sound, for the car's own source and when no screen
- * shows it, and starts again only with a tap. Where it was left is kept at every pause and when it
- * stops, so it goes on from there next time; the cartridge's battery memory is written by the
- * emulator as the game saves.
+ * it; it pauses for a call, for the car's own source and when no screen shows it, and starts again
+ * only with a tap. Music that plays goes on: the game doesn't take the phone's sound from it and
+ * keeps quiet over it ([Sound.AUTO]), unless the player turns its sound on. Where it was left is kept
+ * at every pause and when it stops, so it goes on from there next time; the cartridge's battery
+ * memory is written by the emulator as the game saves.
  */
 class RunningGame internal constructor(
     private val context: Context,
@@ -52,12 +53,16 @@ class RunningGame internal constructor(
     /** Why it isn't playing, besides a tap. */
     enum class Hold { NONE, TAP, CALL, BUSY }
 
+    /** The game's own sound: quiet by itself while other music plays, or on or off as the player chose. */
+    enum class Sound { AUTO, ON, OFF }
+
     private val main = Handler(Looper.getMainLooper())
     private val slots = FrameSlots()
     private val keys = AtomicIntegerArray(KeySource.entries.size)
     private val lock = Object()
     @Volatile private var images: Array<ImageBitmap> = emptyArray()
-    private val screens = BooleanArray(GameScreen.entries.size)
+    /** How many places of each screen show it: in the car a part of a page and Games full screen may overlap. */
+    private val screens = IntArray(GameScreen.entries.size)
     private val mayPlay = BooleanArray(GameScreen.entries.size)
     @Volatile private var stopping = false
     @Volatile private var wantState = false
@@ -81,6 +86,30 @@ class RunningGame internal constructor(
     var problem by mutableStateOf<String?>(null)
         private set
 
+    /** Its sound, by itself quiet while other music plays: the key in its bar turns it on or off. */
+    var sound by mutableStateOf(Sound.AUTO)
+        private set
+
+    /** Other music plays now ([OtherMusic]): it goes on, and the game keeps quiet over it in [Sound.AUTO]. */
+    var musicPlays by mutableStateOf(false)
+        private set
+
+    /** Whether the game's sound is heard now. */
+    val soundHeard: Boolean
+        get() = when (sound) {
+            Sound.ON -> true
+            Sound.OFF -> false
+            Sound.AUTO -> !musicPlays
+        }
+
+    /** The phone is the game's controller (its keys only): the car's screen shows the picture alone. */
+    var phoneKeys by mutableStateOf(false)
+        private set
+
+    /** A screen of the car shows it: for the phone, which then offers to be its controller. */
+    var onCar by mutableStateOf(false)
+        private set
+
     /** True while it plays: for the car's audio, which has no media session to ask ([CinemaNow]). */
     @Volatile var playing = false
         private set
@@ -96,14 +125,64 @@ class RunningGame internal constructor(
         .build()
     private var hasFocus = false
     @Volatile private var volume = 1f
+    /** [soundHeard], for the emulator's thread. */
+    @Volatile private var heard = true
+    private val watch = object : Runnable {
+        override fun run() {
+            if (stopping) return
+            watchSound()
+            main.postDelayed(this, WATCH_MS)
+        }
+    }
     private val pauseHook = { pause() }
-    private val playingHook = { playing }
+    // A game heard is a player for the car's speakers (CarAudio); a quiet one leaves the radio be.
+    private val playingHook = { playing && heard }
     internal val thread = Thread({ run() }, "myCar game").apply { priority = Thread.MAX_PRIORITY - 1 }
 
     internal fun start() {
         CinemaNow.pause = pauseHook
         CinemaNow.playing = playingHook
+        watchSound()
+        main.postDelayed(watch, WATCH_MS)
         thread.start()
+    }
+
+    /** Turns the game's sound on or off (from its bar): off where it's heard now, else on, over the music too. */
+    fun toggleSound() {
+        sound = if (soundHeard) Sound.OFF else Sound.ON
+        heard = soundHeard
+        MyCarLog.i("games: sound ${if (heard) "on" else "off"}")
+    }
+
+    /**
+     * Main thread, every half second: other music that plays keeps the game quiet; a call pauses it.
+     * The call is read from the phone's audio mode, not from the sound's focus, which the game doesn't
+     * hold while music plays.
+     */
+    private fun watchSound() {
+        val others = OtherMusic.plays(context)
+        if (others != musicPlays) {
+            musicPlays = others
+            MyCarLog.i(if (others) "games: other music plays - it goes on, the game keeps quiet" else "games: no other music - the game's sound back")
+        }
+        heard = soundHeard
+        if (hold == Hold.NONE && inCall()) {
+            MyCarLog.i("games: a call - the game pauses")
+            pauseFor(Hold.CALL)
+        }
+    }
+
+    private fun inCall(): Boolean = when (audio.mode) {
+        AudioManager.MODE_IN_CALL, AudioManager.MODE_IN_COMMUNICATION, AudioManager.MODE_RINGTONE, AudioManager.MODE_CALL_SCREENING -> true
+        else -> false
+    }
+
+    /** The phone is ([on]) or isn't any more the controller of the game on the car's screen. Main thread. */
+    fun controller(on: Boolean) {
+        if (phoneKeys == on) return
+        phoneKeys = on
+        if (!on) keys.set(KeySource.PHONE_TOUCH.ordinal, 0)
+        MyCarLog.i(if (on) "games: the phone is the controller" else "games: the phone isn't the controller any more")
     }
 
     /** The newest picture for [screen], or null before the first frame. */
@@ -125,35 +204,40 @@ class RunningGame internal constructor(
         return all
     }
 
-    /** [screen] shows the game; [allowed] false while it covers it (the car moving). */
+    /** [screen] shows the game; [allowed] false while it covers it (the car moving). Main thread. */
     fun attach(screen: GameScreen, allowed: Boolean) {
         synchronized(lock) {
-            screens[screen.ordinal] = true
+            screens[screen.ordinal]++
             mayPlay[screen.ordinal] = allowed
             if (!canShow()) holdLocked(Hold.TAP)
             lock.notifyAll()
         }
+        if (screen == GameScreen.CAR) onCar = true
     }
 
     fun allow(screen: GameScreen, allowed: Boolean) {
         synchronized(lock) {
-            if (!screens[screen.ordinal] || mayPlay[screen.ordinal] == allowed) return
+            if (screens[screen.ordinal] == 0 || mayPlay[screen.ordinal] == allowed) return
             mayPlay[screen.ordinal] = allowed
             if (!canShow()) holdLocked(Hold.TAP)
             lock.notifyAll()
         }
     }
 
+    /** One place of [screen] doesn't show the game any more. Main thread. */
     fun detach(screen: GameScreen) {
         synchronized(lock) {
-            screens[screen.ordinal] = false
+            if (screens[screen.ordinal] == 0) return
+            // Another place of the same screen still shows it (a part of a page and Games full screen, one after the other).
+            if (--screens[screen.ordinal] > 0) return
             mayPlay[screen.ordinal] = false
             slots.leave(screen.ordinal)
             if (!canShow()) holdLocked(Hold.TAP)
-            if (screens.none { it }) noScreenSince = SystemClock.elapsedRealtime()
+            if (screens.all { it == 0 }) noScreenSince = SystemClock.elapsedRealtime()
             releaseKeysFor(screen)
             lock.notifyAll()
         }
+        if (screen == GameScreen.CAR) onCar = false
     }
 
     private fun releaseKeysFor(screen: GameScreen) {
@@ -169,20 +253,23 @@ class RunningGame internal constructor(
         }
     }
 
-    private fun canShow() = (0 until screens.size).any { screens[it] && mayPlay[it] }
+    private fun canShow() = (0 until screens.size).any { screens[it] > 0 && mayPlay[it] }
 
-    /** From a tap: plays, if the phone's sound is free. Main thread. */
+    /**
+     * From a tap: plays, unless a call is on. It takes the phone's sound only when no other music
+     * plays: music that plays goes on, and the game keeps quiet over it. Main thread.
+     */
     fun resume() {
         if (problem != null || stopping) return
-        if (!hasFocus) {
-            when (audio.requestAudioFocus(focus)) {
-                AudioManager.AUDIOFOCUS_REQUEST_GRANTED -> hasFocus = true
-                else -> {
-                    MyCarLog.i("games: the phone's sound is busy - the game waits")
-                    hold = Hold.BUSY
-                    return
-                }
-            }
+        if (inCall()) {
+            MyCarLog.i("games: a call is on - the game waits")
+            synchronized(lock) { hold = Hold.CALL }
+            return
+        }
+        watchSound()
+        if (!hasFocus && !musicPlays) {
+            // Refused (a call starting): it plays all the same, and the call pauses it.
+            if (audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) hasFocus = true
         }
         synchronized(lock) {
             hold = Hold.NONE
@@ -217,6 +304,7 @@ class RunningGame internal constructor(
         synchronized(lock) { lock.notifyAll() }
         if (CinemaNow.pause === pauseHook) CinemaNow.pause = null
         if (CinemaNow.playing === playingHook) CinemaNow.playing = null
+        main.removeCallbacks(watch)
         main.post {
             if (hasFocus) audio.abandonAudioFocusRequest(focus)
             hasFocus = false
@@ -227,9 +315,11 @@ class RunningGame internal constructor(
     private fun onFocus(change: Int) {
         when (change) {
             AudioManager.AUDIOFOCUS_LOSS -> {
+                // Music started over the game: it plays, and the game goes on, quiet while it plays.
                 hasFocus = false
                 audio.abandonAudioFocusRequest(focus)
-                pauseFor(Hold.TAP)
+                watchSound()
+                MyCarLog.i("games: another app took the sound - the game goes on")
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> pauseFor(Hold.CALL)
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> volume = DUCKED
@@ -290,7 +380,7 @@ class RunningGame internal constructor(
                     val ok = hold == Hold.NONE && canShow()
                     if (!ok) {
                         // No screen at all for a while: it stops, kept where it was.
-                        if (screens.none { it } && SystemClock.elapsedRealtime() - noScreenSince > NO_SCREEN_STOP_MS) {
+                        if (screens.all { it == 0 } && SystemClock.elapsedRealtime() - noScreenSince > NO_SCREEN_STOP_MS) {
                             main.post { GameSession.stopIf(this) }
                         }
                     }
@@ -327,7 +417,7 @@ class RunningGame internal constructor(
                 val got = GameNative.readAudio(handle, samples)
                 var paced = false
                 if (track != null && got > 0) {
-                    runCatching { track.setVolume(volume) }
+                    runCatching { track.setVolume(if (heard) volume else 0f) }
                     // A blocking write: it returns when the sound before it has played, which is the game's pace.
                     val written = runCatching { track.write(samples, 0, got * 2, AudioTrack.WRITE_BLOCKING) }.getOrDefault(-1)
                     paced = written > 0
@@ -403,6 +493,7 @@ class RunningGame internal constructor(
         const val BUFFER_MS = 80
         const val DUCKED = 0.3f
         const val WAIT_MS = 500L
+        const val WATCH_MS = 500L
         const val KEEP_EVERY_MS = 60_000L
         const val NO_SCREEN_STOP_MS = 60_000L
         const val JOIN_MS = 5_000L

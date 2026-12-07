@@ -140,4 +140,8 @@
     <string name="settings_jolly_phrase_note">Γράψτε την όπως θα τη λέγατε στον βοηθό του myCar, στη γλώσσα του myCar: «βάλε Radio Deejay στο Spotify», «άνοιξε την καγκελόπορτα». Στο αυτοκίνητο το κουμπί τη δείχνει και ο βοηθός απαντά.</string>
     <!-- Home Assistant didn't give its list. %1$s: why, in its own words -->
     <string name="settings_jolly_home_failed">Το Home Assistant δεν απάντησε: %1$s</string>
+    <string name="jolly_look">Χρώμα και εικονίδιο</string>
+    <string name="jolly_look_color">Χρώμα</string>
+    <string name="jolly_look_icon">Εικονίδιο</string>
+    <string name="settings_jolly_look_detail">Πώς φαίνεται το κουμπί %1$s στο Dock του αυτοκινήτου</string>
 </resources>

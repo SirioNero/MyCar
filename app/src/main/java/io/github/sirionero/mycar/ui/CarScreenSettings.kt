@@ -101,7 +101,8 @@ private fun CarHomeSection() {
     val apps = entries.filter { it.fitsBesideMap && it.componentId != null && !replaced(it) }.sortedBy { it.label.lowercase() }
     // As in the car: a choice saved with the Plancia or Xonos app is the one inside myCar now.
     // An app since gone (uninstalled, a service turned off) shows as the music, as in the car.
-    val shownSide = pinShown(side, entries).takeIf { id -> apps.any { it.componentId == id } } ?: SidePaneChoice.MUSIC
+    val shownSide = if (side == SidePaneChoice.NOTHING) SidePaneChoice.NOTHING
+    else pinShown(side, entries).takeIf { id -> apps.any { it.componentId == id } } ?: SidePaneChoice.MUSIC
     val appNames = apps.map { it.shownLabel }
     val carApps = CarApps.all.filter { it.id != "settings" }
     val carAppNames = carApps.map { it.shownLabel }
@@ -115,7 +116,10 @@ private fun CarHomeSection() {
         SettingsDivider()
         PickRow(
             stringResource(R.string.car_side_title),
-            listOf(Pick(SidePaneChoice.MUSIC, stringResource(R.string.car_side_music))) +
+            listOf(
+                Pick(SidePaneChoice.MUSIC, stringResource(R.string.car_side_music)),
+                Pick(SidePaneChoice.NOTHING, stringResource(R.string.car_side_nothing)),
+            ) +
                 apps.mapIndexedNotNull { i, app -> app.componentId?.let { Pick(it, appNames[i]) } },
             shownSide,
         ) { SidePaneChoice.set(it) }

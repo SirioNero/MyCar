@@ -55,7 +55,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
@@ -76,7 +75,6 @@ import io.github.sirionero.mycar.games.GameLibrary
 import io.github.sirionero.mycar.games.GameScreen
 import io.github.sirionero.mycar.games.GameSession
 import io.github.sirionero.mycar.games.GameShots
-import io.github.sirionero.mycar.games.GameSurface
 import io.github.sirionero.mycar.games.Games
 import io.github.sirionero.mycar.games.HardKeys
 import io.github.sirionero.mycar.games.InstalledGame
@@ -110,6 +108,15 @@ internal fun GamesScreen() {
         if (GameLibrary.find(id) != null) {
             catalog = false
             playing = id
+        }
+    }
+    // The free games, asked for from the Home screen's games.
+    val askedCatalog by GamesAsks.catalog.collectAsState()
+    LaunchedEffect(askedCatalog) {
+        if (askedCatalog) {
+            GamesAsks.catalogTaken()
+            playing = null
+            catalog = true
         }
     }
     val game = playing?.let { id -> games.firstOrNull { it.id == id } }
@@ -359,11 +366,6 @@ private fun GamePlay(game: InstalledGame, onClose: () -> Unit) {
     val allowed = !parkedOnly || rememberVideoAllowed()
     // Its sound has to reach the car, as a film's does: a "no" earlier in the drive is asked once more.
     LaunchedEffect(Unit) { CarAudio.askAgainOnce(); CarAudio.captureNow() }
-    // Leaving the game, the music that was playing when it opened goes on (the game took the sound).
-    DisposableEffect(Unit) {
-        val music = CinemaMusic.opened()
-        onDispose { CinemaMusic.closed(music) }
-    }
     DisposableEffect(running) {
         running.attach(GameScreen.CAR, allowed)
         onDispose { running.detach(GameScreen.CAR) }
@@ -395,6 +397,10 @@ private fun GamePlay(game: InstalledGame, onClose: () -> Unit) {
     val hold = running.hold
     Column(Modifier.fillMaxSize().background(Color.Black)) {
         GamesBar(game.title, onBack = onClose, onClose = onClose) {
+            if (running.problem == null) {
+                GameSoundKey(running, size = CHROME_BAR)
+                PhoneKeysPill(running)
+            }
             if (allowed && running.problem == null) {
                 val paused = hold != RunningGame.Hold.NONE
                 BarKey(
@@ -423,10 +429,7 @@ private fun GamePlay(game: InstalledGame, onClose: () -> Unit) {
                 .onKeyEvent { keys.onKey(it.nativeKeyEvent) }
                 .focusable(),
         ) {
-            GameSurface(
-                running, GameScreen.CAR, KeySource.CAR_TOUCH, Modifier.fillMaxSize(),
-                onTapAway = { if (running.hold != RunningGame.Hold.NONE) running.resume() },
-            )
+            GameStage(running, allowed, Modifier.fillMaxSize())
             if (restartAt != 0L) {
                 Text(
                     stringResource(R.string.games_restart_confirm),
@@ -439,64 +442,7 @@ private fun GamePlay(game: InstalledGame, onClose: () -> Unit) {
                         .padding(horizontal = MyCarSpace.L, vertical = MyCarSpace.S),
                 )
             }
-            val problem = running.problem
-            when {
-                problem != null -> GameCover(stringResource(R.string.games_open_failed, problem), null) {}
-                !allowed -> GamesParkedCover()
-                hold != RunningGame.Hold.NONE -> GameCover(
-                    stringResource(R.string.games_paused),
-                    stringResource(if (hold == RunningGame.Hold.BUSY || hold == RunningGame.Hold.CALL) R.string.games_sound_busy else R.string.games_tap_to_continue),
-                ) { running.resume() }
-            }
         }
-    }
-}
-
-/** Over the game while it waits: why, and a tap goes on. */
-@Composable
-private fun GameCover(title: String, text: String?, onTap: () -> Unit) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.6f))
-            .clickable(onClick = onTap),
-        verticalArrangement = Arrangement.spacedBy(MyCarSpace.M, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(painterResource(R.drawable.sym_play_arrow), null, Modifier.size(64.dp), tint = Color.White)
-        Text(title, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        if (text != null) {
-            Text(
-                text,
-                color = Color.White.copy(alpha = 0.75f),
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = MyCarSpace.XL),
-            )
-        }
-    }
-}
-
-/** Over the game while the car moves, with "Games only when parked" on: the game waits. */
-@Composable
-private fun GamesParkedCover() {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .clickable(enabled = true, onClick = {}),
-        verticalArrangement = Arrangement.spacedBy(MyCarSpace.M, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(painterResource(R.drawable.sym_sports_esports), null, Modifier.size(56.dp), tint = Color.White.copy(alpha = 0.7f))
-        Text(stringResource(R.string.games_parked_title), color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text(
-            stringResource(R.string.games_parked_text),
-            color = Color.White.copy(alpha = 0.7f),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = MyCarSpace.XL),
-        )
     }
 }
 

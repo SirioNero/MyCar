@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -81,6 +82,7 @@ import io.github.sirionero.mycar.media.MediaArt
 import io.github.sirionero.mycar.notify.CarNotifications
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.launch
 
 /**
  * The dock: a fixed column down the left edge, beside every screen. The clock sits on top - tap it
@@ -363,11 +365,26 @@ private fun DockNowPlaying(navigator: CarNavigator) {
     // the song used to hide it and leave the map alone.
     val sideApp = rememberSidePaneApp()
     val appBesideMap = sideApp?.template != null || sideApp?.builtIn == BuiltInApps.Plancia
+    // Games or nothing beside the map: the music is in the mini player over it. The song brings a mini
+    // player put away back, or else opens the full player.
+    val choice by SidePaneChoice.current.collectAsState()
+    val musicOverMap = sideApp?.builtIn == BuiltInApps.Games || choice == SidePaneChoice.NOTHING
     val nowPlaying = stringResource(R.string.car_dock_now_playing)
     DockItem(
         selected = navigator.current == CarScreen.Media ||
-            (!appBesideMap && navigator.current == CarScreen.Home && navigator.onMapPage && navigator.sidePanel == SidePanel.CONTROLS),
-        onClick = { if (appBesideMap) navigator.media() else navigator.togglePlayerDock() },
+            (!appBesideMap && !musicOverMap && navigator.current == CarScreen.Home && navigator.onMapPage && navigator.sidePanel == SidePanel.CONTROLS),
+        onClick = {
+            when {
+                appBesideMap -> navigator.media()
+                musicOverMap -> if (navigator.miniPlayerHidden) {
+                    navigator.showMiniPlayer()
+                    navigator.home()
+                } else {
+                    navigator.media()
+                }
+                else -> navigator.togglePlayerDock()
+            }
+        },
         description = listOf(now.title, now.artist).filter { it.isNotBlank() }.joinToString(" - ").ifEmpty { nowPlaying },
         onLongClick = { navigator.media() },
     ) {
@@ -442,20 +459,29 @@ private fun DockAssistant() {
 @Composable
 private fun DockJolly(navigator: CarNavigator, entries: List<Entry>, running: Map<String, RunningSlot>, frame: CarEnvironment.Frame) {
     val action by JollySetting.action.collectAsState()
+    val look by JollySetting.look.collectAsState()
     val lit by Jolly.lit.collectAsState()
     val context = LocalContext.current
     val name = stringResource(R.string.jolly_name)
-    DockItem(
-        selected = lit || navigator.current == CarScreen.Jolly,
-        // With the chooser up, the lit key closes it: run, it would do what it did before the choice.
-        onClick = { if (navigator.current == CarScreen.Jolly) navigator.close() else Jolly.tap(context, navigator, entries, running, frame) },
-        description = action?.let { stringResource(R.string.jolly_does, name, Jolly.title(context, it)) } ?: name,
-        onLongClick = {
-            Jolly.disarm()
-            navigator.jolly()
-        },
-    ) {
-        GlassTile(MyCarPalette.Violet, R.drawable.sym_auto_awesome, MyCarSize.DockIcon, glyphSize = DockGlyph)
+    // Its flourish on each tap (JollyKey.kt), the light drawn around the slot, past its clip.
+    val flourish = remember { JollyFlourish() }
+    val scope = rememberCoroutineScope()
+    Box(Modifier.jollyBurst(flourish, Color(look.color.argb), MyCarSize.DockIcon)) {
+        DockItem(
+            selected = lit || navigator.current == CarScreen.Jolly,
+            // With the chooser up, the lit key closes it: run, it would do what it did before the choice.
+            onClick = {
+                scope.launch { flourish.play() }
+                if (navigator.current == CarScreen.Jolly) navigator.close() else Jolly.tap(context, navigator, entries, running, frame)
+            },
+            description = action?.let { stringResource(R.string.jolly_does, name, Jolly.title(context, it)) } ?: name,
+            onLongClick = {
+                Jolly.disarm()
+                navigator.jolly()
+            },
+        ) {
+            JollyTile(look, MyCarSize.DockIcon, DockGlyph, flourish)
+        }
     }
 }
 

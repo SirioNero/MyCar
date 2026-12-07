@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.7.9-alpha -->
+    <string-array name="changelog_55">
+        <item>Spiele auf den Seiten neben der Karte: Wähle Spiele für einen Teil einer Seite oder unter „Neben der Karte“ (dort bleibt die Musik die Voreinstellung). Das zuletzt gespielte Spiel läuft direkt dort, ohne Spiele zu öffnen, und sein Pfeil wählt ein anderes.</item>
+        <item>Musik, die gerade läuft, spielt weiter, wenn ein Spiel startet: Das Spiel bleibt über ihr stumm, bis du seinen Ton mit der Taste in seiner Leiste einschaltest.</item>
+        <item>„Steuerung am Handy“ neben jedem Spiel im Auto öffnet das Handy als Controller des Spiels (auch über dem Sperrbildschirm), und das Auto zeigt nur das Bild. Auf dem Handy holt „Hier spielen“ das ganze Spiel zurück.</item>
+        <item>„Neben der Karte“ kann jetzt auch „Nichts, nur die Karte“ sein. Und ein Auto, dessen kabelloser Adapter die Fahrt beendet, aber sein Bluetooth offen hält (etwa während die Rückfahrkamera zu sehen ist), bleibt nicht mehr getrennt: Mit „Automatisch kabellos verbinden“ horcht myCar nach 20 s wieder danach.</item>
+        <item>Die Jolly-Taste hat jetzt die Farbe und das Symbol, die du wählst (halte sie im Auto gedrückt, oder auf dem Telefon unter Einstellungen &gt; Bildschirm des Autos &gt; Farbe und Symbol), und eine kleine Animation, wenn du sie antippst. Auch das Symbol von myCar auf dem Telefon lässt sich ändern: Klassisch, Schwarz-Weiß, Weiß, Monokai oder Roger, unter Einstellungen &gt; Allgemein &gt; App-Symbol.</item>
+    </string-array>
     <!-- 0.7.8-alpha -->
     <string-array name="changelog_54">
         <item>Neue App: Spiele. Spiele für Game Boy, Game Boy Color und Game Boy Advance auf dem Bildschirm des Autos oder auf dem Telefon, mit Tasten auf dem Bildschirm, den Tasten und dem Drehknopf des Autos oder einem Gamepad. Sie laufen in myCar mit dem Emulator mGBA, und jedes Spiel geht dort weiter, wo du aufgehört hast.</item>

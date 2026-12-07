@@ -53,6 +53,8 @@ import kotlinx.coroutines.flow.StateFlow
 object SidePaneChoice {
     /** The music player beside the map while something plays: the default. */
     const val MUSIC = "music"
+    /** Nothing beside the map: the map always has the whole of Home, the music in the mini player over it. */
+    const val NOTHING = "nothing"
     private const val KEY = "car_side_pane"
     private var app: Context? = null
     private val flow = MutableStateFlow(MUSIC)
@@ -69,9 +71,10 @@ object SidePaneChoice {
     }
 }
 
-/** Templated apps other than maps, whose side the map already is, music apps, and Plancia inside myCar. */
+/** Templated apps other than maps, whose side the map already is, music apps, Plancia inside myCar and Games. */
 internal val Entry.fitsBesideMap: Boolean
-    get() = (template != null && !template.isNavigation) || media != null || builtIn == BuiltInApps.Plancia
+    get() = (template != null && !template.isNavigation) || media != null || builtIn == BuiltInApps.Plancia ||
+        builtIn == BuiltInApps.Games
 
 /** The app chosen to sit beside the map, or null for the music player - or once that app is gone. */
 @Composable
@@ -79,7 +82,7 @@ internal fun rememberSidePaneApp(): Entry? {
     val choice by SidePaneChoice.current.collectAsState()
     val entries = rememberAllEntries()
     val hideApp by io.github.sirionero.mycar.webmusic.WebMusic.hideApp.collectAsState()
-    if (choice == SidePaneChoice.MUSIC) return null
+    if (choice == SidePaneChoice.MUSIC || choice == SidePaneChoice.NOTHING) return null
     return remember(choice, entries, hideApp) {
         // A choice saved with the Plancia or Xonos app, or a music service's app, as it shows now.
         val id = pinShown(choice, entries)
@@ -197,8 +200,12 @@ internal fun SidePanePicker() {
     // Lit as beside the map: a choice saved with the Plancia or Xonos app is the one inside myCar now
     // (and back, while the app stands in); compared as saved, nothing was lit.
     // An app since gone (uninstalled, a service turned off) shows as the music, which the car shows.
-    val shown = pinShown(current, entries).takeIf { id -> apps.any { it.componentId == id } } ?: SidePaneChoice.MUSIC
-    val options = listOf(SidePaneChoice.MUSIC to stringResource(R.string.car_side_music)) + apps.mapNotNull { e -> e.componentId?.let { it to e.shownLabel } }
+    val shown = if (current == SidePaneChoice.NOTHING) SidePaneChoice.NOTHING
+    else pinShown(current, entries).takeIf { id -> apps.any { it.componentId == id } } ?: SidePaneChoice.MUSIC
+    val options = listOf(
+        SidePaneChoice.MUSIC to stringResource(R.string.car_side_music),
+        SidePaneChoice.NOTHING to stringResource(R.string.car_side_nothing),
+    ) + apps.mapNotNull { e -> e.componentId?.let { it to e.shownLabel } }
     val scheme = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.car_side_title), style = MaterialTheme.typography.titleMedium, color = scheme.primary)
