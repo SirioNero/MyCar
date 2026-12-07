@@ -41,7 +41,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import io.github.sirionero.mycar.AppLanguage
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
-import io.github.sirionero.mycar.car.useIdentity
+import io.github.sirionero.mycar.car.userAgentFor
 import io.github.sirionero.mycar.ui.MyCarTheme
 
 /**
@@ -151,9 +151,8 @@ private fun signInWebView(context: Context, service: WebMusicService, onGone: ()
     settings.setSupportZoom(true)
     settings.builtInZoomControls = true
     settings.displayZoomControls = false
-    // As the car's page asks, so the service hands out the same sign-in: a computer's, its client
-    // hints agreeing (issue #47: with the phone's hints Spotify stopped at "Oops" after the address).
-    useIdentity(desktop = true)
+    // As the car's page asks, so the service hands out the same sign-in.
+    settings.userAgentString = userAgentFor(this, desktop = true)
     CookieManager.getInstance().setAcceptCookie(true)
     webViewClient = object : WebViewClient() {
         // Pages only: a link into an app (the service's own) stays here.

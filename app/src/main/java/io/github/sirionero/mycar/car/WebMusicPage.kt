@@ -509,7 +509,7 @@ internal class WebMusicPage(
         s.setSupportZoom(false)
         s.builtInZoomControls = false
         s.displayZoomControls = false
-        webView.useIdentity(desktop = true)
+        s.userAgentString = userAgentFor(webView, desktop = true)
         CookieManager.getInstance().setAcceptCookie(true)
         webView.webViewClient = Client()
         // Full screen when its player asks (camera and microphone never; protected audio, which most

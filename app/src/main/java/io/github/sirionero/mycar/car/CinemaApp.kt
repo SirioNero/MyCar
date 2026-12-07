@@ -343,7 +343,7 @@ private fun CinemaSiteView(site: CinemaSite, startAt: String?, shared: Boolean, 
         val view = web ?: return@LaunchedEffect
         if (site.desktop == desktopShown) return@LaunchedEffect
         desktopShown = site.desktop
-        view.useIdentity(site.desktop)
+        view.settings.userAgentString = userAgentFor(view, site.desktop)
         view.reload()
     }
 
@@ -366,7 +366,7 @@ private fun CinemaSiteView(site: CinemaSite, startAt: String?, shared: Boolean, 
                         settings.mediaPlaybackRequiresUserGesture = false
                         settings.loadWithOverviewMode = true
                         settings.useWideViewPort = true
-                        useIdentity(site.desktop)
+                        settings.userAgentString = userAgentFor(this, site.desktop)
                         webViewClient = CinemaClient(
                             ring,
                             quiet = shared && !BuildConfig.DEBUG,
