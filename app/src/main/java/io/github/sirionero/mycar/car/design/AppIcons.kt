@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -71,18 +73,25 @@ fun builtInIconLook(id: String): BuiltInIconLook = when (id) {
 }
 
 /**
- * An app's icon in the squircle frame, in glass (see [glassFinish]), [size] square: an installed
+ * The frame an icon is drawn in: the squircle, or the round of a bubble (the dock as bubbles, where
+ * the icon is the bubble, filling it edge to edge).
+ */
+val LocalIconShape = staticCompositionLocalOf<Shape> { AppIconShape }
+
+/**
+ * An app's icon in the squircle frame (or [LocalIconShape]'s), in glass (see [glassFinish]), [size] square: an installed
  * app's own art when there is one, otherwise the built-in app [builtInId]'s glyph tile, otherwise
  * a blank tile.
  */
 @Composable
 fun AppIcon(icon: ImageBitmap?, builtInId: String?, size: Dp, modifier: Modifier = Modifier) {
+    val shape = LocalIconShape.current
     when {
         // The app's own art keeps its look, under a lighter coat of glass than myCar's tiles.
         icon != null -> Image(
             icon,
             contentDescription = null,
-            modifier = modifier.size(size).clip(AppIconShape).glassFinish(strength = 0.75f),
+            modifier = modifier.size(size).clip(shape).glassFinish(shape, strength = 0.75f),
             contentScale = ContentScale.Crop,
         )
         builtInId != null -> {
@@ -92,13 +101,13 @@ fun AppIcon(icon: ImageBitmap?, builtInId: String?, size: Dp, modifier: Modifier
                 Image(
                     painterResource(art),
                     contentDescription = null,
-                    modifier = modifier.size(size).clip(AppIconShape).glassFinish(strength = 0.75f),
+                    modifier = modifier.size(size).clip(shape).glassFinish(shape, strength = 0.75f),
                     contentScale = ContentScale.Crop,
                 )
             } else {
                 GlassTile(look.color, look.glyph, size, modifier)
             }
         }
-        else -> Box(modifier.size(size).clip(AppIconShape).background(MaterialTheme.colorScheme.surfaceContainerHighest).glassFinish())
+        else -> Box(modifier.size(size).clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest).glassFinish(shape))
     }
 }

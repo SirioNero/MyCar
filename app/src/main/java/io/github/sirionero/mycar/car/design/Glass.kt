@@ -71,7 +71,7 @@ fun Modifier.glassFinish(shape: Shape = AppIconShape, strength: Float = 1f): Mod
 
 /**
  * One of myCar's own icons in glass: [glyph] in white on [color], the colour a shade lighter at
- * the top than the foot, in the squircle frame.
+ * the top than the foot, in the squircle frame (or [LocalIconShape]'s).
  */
 @Composable
 fun GlassTile(
@@ -82,12 +82,13 @@ fun GlassTile(
     glyphSize: Dp = size * 0.56f,
     glyphModifier: Modifier = Modifier,
 ) {
+    val shape = LocalIconShape.current
     Box(
         modifier
             .size(size)
-            .clip(AppIconShape)
+            .clip(shape)
             .background(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.2f), lerp(color, Color.Black, 0.12f))))
-            .glassFinish(),
+            .glassFinish(shape),
         contentAlignment = Alignment.Center,
     ) {
         val painter = painterResource(glyph)

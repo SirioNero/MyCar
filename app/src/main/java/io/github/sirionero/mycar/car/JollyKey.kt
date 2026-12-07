@@ -95,9 +95,9 @@ internal fun JollyTile(look: JollyLook, size: Dp, glyphSize: Dp, flourish: Jolly
 
 /**
  * The flourish's light around a [tile]-sized key in the middle of this element: the flash over the key,
- * the ring spreading from its outline and the sparks flying off, in [color]'s light.
+ * the ring spreading from its outline and the sparks flying off, in [color]'s light. [round] for a bubble's key.
  */
-internal fun Modifier.jollyBurst(flourish: JollyFlourish, color: Color, tile: Dp): Modifier = drawWithContent {
+internal fun Modifier.jollyBurst(flourish: JollyFlourish, color: Color, tile: Dp, round: Boolean = false): Modifier = drawWithContent {
     drawContent()
     val t = flourish.time.value
     if (t <= 0f || t >= 1f) return@drawWithContent
@@ -108,7 +108,7 @@ internal fun Modifier.jollyBurst(flourish: JollyFlourish, color: Color, tile: Dp
     // The flash: the key lit up for a moment, as if it caught the light.
     if (t < 0.35f) {
         val a = 0.45f * (1f - t / 0.35f)
-        drawRoundRect(Color.White.copy(alpha = a), Offset(c.x - side / 2, c.y - side / 2), Size(side, side), CornerRadius(side * 0.22f))
+        drawRoundRect(Color.White.copy(alpha = a), Offset(c.x - side / 2, c.y - side / 2), Size(side, side), CornerRadius(side * (if (round) 0.5f else 0.22f)))
     }
     // The ring: the key's outline growing and thinning as it fades.
     val grow = side / 2 + SPREAD * side * out
@@ -116,7 +116,7 @@ internal fun Modifier.jollyBurst(flourish: JollyFlourish, color: Color, tile: Dp
         light.copy(alpha = 0.8f * (1f - t).pow(1.5f)),
         Offset(c.x - grow, c.y - grow),
         Size(grow * 2, grow * 2),
-        CornerRadius(grow * 0.44f),
+        CornerRadius(grow * (if (round) 1f else 0.44f)),
         style = Stroke(width = side * (0.06f * (1f - t) + 0.015f)),
     )
     // The sparks: eight, every other one white, flying off between the ring's corners.
