@@ -17,7 +17,7 @@
   <a href="https://github.com/SirioNero/MyCar/releases/latest"><b>Download the latest release</b></a>
   &nbsp;·&nbsp; <a href="#whats-new-in-08">What's new in 0.8</a>
   &nbsp;·&nbsp; <a href="#which-cars-work">Which cars work</a>
-  &nbsp;·&nbsp; <a href="#buy-me-a-coffee">☕ Buy me a coffee</a>
+  &nbsp;·&nbsp; <a href="#pour-binks-a-sake">🍶 Pour Binks a sake</a>
 </p>
 
 myCar is an independent fork of [Gearslip](https://github.com/twinksoftware/gearslip) by
@@ -420,21 +420,21 @@ io.github.sirionero.mycar
 E4:77:A4:79:4B:98:49:27:36:0E:9A:E4:A3:1E:87:CB:08:A2:6C:54:E0:E2:7E:43:34:11:6D:1C:7C:DC:CC:31
 ```
 
-## Buy me a coffee
+## Pour Binks a sake
 
 <p align="center">
-  <img src="docs/readme/buy-me-a-coffee.svg" alt="Buy me a coffee, in Bitcoin: any amount to bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx, with its QR code" width="620">
+  <img src="docs/readme/pour-binks-a-sake.svg" alt="Pour Binks a sake, in Bitcoin: any amount to bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx, with its QR code" width="620">
 </p>
 
-myCar is free, with no ads and no tracking. If it makes your drives better, buy me a coffee: send
+myCar is free, with no ads and no tracking. If it makes your drives better, pour Binks a sake: send
 any amount of Bitcoin to this address, or scan the code with your wallet.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
-In the app it's under Settings > Buy me a coffee, with buttons to open your wallet or copy the
-address.
+In the app it's under Settings > Buy me a coffee (Pour Binks a sake when myCar speaks like a pirate),
+with buttons to open your wallet or copy the address.
 
 ## Contributing
 

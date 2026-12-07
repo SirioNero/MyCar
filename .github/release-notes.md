@@ -24,7 +24,7 @@ myCar 0.8.0-alpha: you choose it all, your car is your course. Each of your cars
 
 ## A new welcome on the phone
 - After updating, the phone shows what's new since 0.7, a page each: your cars, the dock and Roger, the Jolly key with its colours, Games, the call's bubble, Cinema for other apps (NewPipe, a shared link) and the app's new looks. 127 bugs were fixed between 0.7.0 and 0.8.0.
-- Settings > Support myCar is now Buy me a coffee: any amount of Bitcoin, with buttons to open your wallet or copy the address.
+- Settings > Support myCar is now Buy me a coffee (Pour Binks a sake in pirate speak): any amount of Bitcoin, with buttons to open your wallet or copy the address.
 
 ## Since 0.7, in short
 - 0.7.1-0.7.2: the map's location with the phone locked in a pocket, Autoplay that waits for the car's Bluetooth instead of playing from the phone's speaker.

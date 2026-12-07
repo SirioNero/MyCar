@@ -744,9 +744,10 @@ Tutti i token in un solo posto, `car/design/`:
   Dalla 0.8 col nome **«Buy me a coffee»** (richiesta dell'utente): nell'app la sezione delle Impostazioni e la
   finestra di Bitcoin (`settings_support_title`, `about_bitcoin_title`, 9 lingue; in piratesco, scelta
   dell'utente, «Offri un liquore a Binks», e nelle altre lingue il nome che lì ha la canzone di Binks: «Pour Binks a
-  sake», «Offrez un saké à Binks», 宾克斯的美酒…) con una tazza (`sym_local_cafe`); nel README la sezione `## Buy me a coffee` col biglietto
-  `docs/readme/buy-me-a-coffee.svg` (tazza col vapore, indirizzo e QR BIP 21 in maiuscole; generatore
-  `docs/readme/make_coffee.py`, pacchetto `qrcode`). Dopo ogni modifica il QR va decodificato (es. `zxing-cpp`)
+  sake», «Offrez un saké à Binks», 宾克斯的美酒…) con una tazza (`sym_local_cafe`); nel README (richiesta
+  dell'utente: "anche in GitHub deve esserci scritto così") la sezione `## Pour Binks a sake` col biglietto
+  `docs/readme/pour-binks-a-sake.svg` (bottiglia di sake col teschio che versa in una coppa, gocce animate, indirizzo
+  e QR BIP 21 in maiuscole; generatore `docs/readme/make_binks.py`, pacchetto `qrcode`). Dopo ogni modifica il QR va decodificato (es. `zxing-cpp`)
   e confrontato con l'indirizzo.
 - Bug chiamate: priorità alle chiamate **in arrivo** (branch `fix/calls`).
 - Audio delle chiamate: arriva in auto **solo via Bluetooth** (vivavoce HFP), come con Android Auto.
