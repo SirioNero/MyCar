@@ -77,6 +77,7 @@
     <string name="car_media_library_closed">%1$s keeps its library under lock and key.</string>
     <string name="car_media_needs_notification_access">myCar can still steer it once it has Notification access on the phone. Allow it under Settings > Notifications > Notification access.</string>
     <string name="car_media_library_closed_detail">Strike up the shanties in the app on your phone. Play, pause, skip and seek work from the helm.</string>
+    <string name="car_media_library_closed_search">Scour, and %1$s plays what it finds. Or strike up the shanties in the app on your phone. Play, pause, skip and seek work from the helm.</string>
     <string name="car_media_not_running">%1$s isn\'t afloat.</string>
     <string name="car_media_not_running_detail">%1$s plays through myCar\'s own shanty box, but only while it\'s open on the phone. Open it once and it keeps playing here aboard.</string>
     <string name="car_media_refused">%1$s wouldn\'t let myCar rummage through its hold.</string>

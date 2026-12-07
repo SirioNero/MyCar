@@ -116,6 +116,7 @@
     <string name="car_media_library_closed">%1$s не даёт доступа к своей медиатеке.</string>
     <string name="car_media_needs_notification_access">myCar всё равно сможет управлять им, если на телефоне у него будет доступ к уведомлениям. Разрешите его: Настройки > Уведомления > Доступ к уведомлениям.</string>
     <string name="car_media_library_closed_detail">Включите музыку в приложении на телефоне. Воспроизведение, пауза, переключение и перемотка работают отсюда.</string>
+    <string name="car_media_library_closed_search">Найдите что-нибудь, и %1$s включит найденное, или включите музыку в приложении на телефоне. Воспроизведение, пауза, переключение и перемотка работают отсюда.</string>
     <string name="car_media_open_on_phone">Открыть на телефоне</string>
     <string name="car_media_not_running">Приложение %1$s не запущено.</string>
     <string name="car_media_not_running_detail">Приложение %1$s играет через собственный плеер myCar, но только пока оно открыто на телефоне. Откройте его один раз, и музыка будет играть здесь, в автомобиле.</string>

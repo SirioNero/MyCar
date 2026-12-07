@@ -116,6 +116,7 @@
     <string name="car_media_library_closed">%1$s gibt die Bibliothek nicht frei.</string>
     <string name="car_media_needs_notification_access">myCar kann die App trotzdem steuern, sobald es auf dem Telefon Zugriff auf Benachrichtigungen hat. Erlaube das unter Einstellungen &gt; Benachrichtigungen &gt; Zugriff auf Benachrichtigungen.</string>
     <string name="car_media_library_closed_detail">Starte die Musik in der App auf deinem Telefon. Abspielen, Pause, Überspringen und Spulen gehen von hier aus.</string>
+    <string name="car_media_library_closed_search">Such etwas, dann spielt %1$s, was es findet, oder starte die Musik in der App auf deinem Telefon. Abspielen, Pause, Überspringen und Spulen gehen von hier aus.</string>
     <string name="car_media_open_on_phone">Auf dem Telefon öffnen</string>
     <string name="car_media_not_running">%1$s läuft nicht.</string>
     <string name="car_media_not_running_detail">%1$s spielt über den Player von myCar, aber nur, solange die App auf dem Telefon geöffnet ist. Öffne sie einmal, dann spielt sie hier im Auto weiter.</string>
