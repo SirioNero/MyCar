@@ -333,7 +333,9 @@ internal fun LookIcon(color: Color, back: Color) {
             // Turning over in the last part of each step: the next style shows from the middle of the turn.
             val turn = ((f - 0.75f) / 0.25f).coerceIn(0f, 1f)
             val shown = if (turn < 0.5f) style else (style + 1) % 4
-            val width = abs(cos(PI.toFloat() * turn))
+            // Never flat: at the middle of the turn a thin edge, as a card's, not a scale of nearly nothing
+            // (the strokes under it squeezed to a hair; the CI's emulator went away twice on this page).
+            val width = abs(cos(PI.toFloat() * turn)).coerceAtLeast(0.08f)
             // The panel under it, raised: a soft shadow below.
             drawRoundRect(color.copy(alpha = 0.18f), Offset(9f, 11f), Size(30f, 30f), CornerRadius(9f))
             scale(width, 1f, Offset(24f, 24f)) {
