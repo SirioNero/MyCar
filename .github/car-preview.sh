@@ -274,7 +274,7 @@ EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_MOVES'" sh
 EXTRA="--ez demoSong true --es dockPlace bubbles --es bubbles 'map=0.5,0;media=1,1;grid=0.5,0.1'" shoot bubbles-kept-800x480 800 480 160 "$WAIT;$WAIT"
 # The choice in the car's Settings, scrolled to its pictures: each place tapped in turn, a picture
 # after each, the settings staying where they were as the dock moves round them.
-DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:2500;snap:1-left"
+DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:1500;drag:1500,620,1500,250,900;wait:2500;snap:1-left"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Top;wait:2500;snap:2-top;tapText:Right;wait:2500;snap:3-right"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Bottom;wait:2500;snap:4-bottom;tapText:Bubbles;wait:2500;snap:5-bubbles"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Left;wait:2500;snap:6-left-again"
@@ -1430,7 +1430,8 @@ phone_cars() {
     tap_text "My cars"; sleep 2.5; adb exec-out screencap -p > $d/02-list.png
     tap_text "Golf 2019"; sleep 2; adb exec-out screencap -p > $d/03-car.png
     tap_text "Settings of its own"; sleep 1.5; adb exec-out screencap -p > $d/04-own.png
-    tap_match 'text="Same as every car (' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
+    # Its own copy: the route it had (the every-car one), without "Same as every car" among the choices.
+    tap_match 'text="Automatic' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
     tap_text "Bluetooth"; sleep 1.5; adb exec-out screencap -p > $d/06-route.png
     # The row's name has an apostrophe: found by its start (scroll_to wants the whole text).
     for i in 1 2 3 4 5 6 7 8; do
