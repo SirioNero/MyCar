@@ -100,45 +100,13 @@ import kotlinx.coroutines.launch
  */
 @Composable
 internal fun CarDock(navigator: CarNavigator, modifier: Modifier = Modifier) {
-    val entries = rememberAllEntries()
-    val running = rememberRunningApps()
-    val pinnedIds by CarSettings.pinnedApps.collectAsState()
-    // pinShown reads the music services' "hide the phone's app" ticks: read here, so a tick on the
-    // phone moves a pin at once.
-    io.github.sirionero.mycar.webmusic.WebMusic.hideApp.collectAsState().value
-    val frame by CarEnvironment.frame.collectAsState()
-    // A call's card covers the map while it rings, and its pill (CallPill) can sit over the next turn's
-    // arrow and distance for the whole call once answered: the next turn is here meanwhile.
-    val onCall = CarCalls.state.collectAsState().value !is CallUiState.None
-    // Read only when it shows: during a route the map app sends its screen about once a second, and
-    // reading it anyway made the whole dock compose again each time, with the map in view.
-    val turn = if (onCall || navigator.current != CarScreen.Home || !navigator.onMapPage) rememberNextTurn() else null
-    val media = CarServices.media
-    val mediaPhase by media.phase.collectAsState()
-    val now by media.now.collectAsState()
-    val mediaShown = mediaPhase == CarMedia.Phase.READY && now.isActive
-    val jollyOn by JollySetting.shown.collectAsState()
-
-    // A pinned app that's also open keeps its pinned place, marked with a dot. The map has its own
-    // slot, and the media app's is the song playing, so neither shows twice. A pin saved as the
-    // Plancia or Xonos app shows as the one inside myCar, and back (see pinShown).
-    val pinned = pinnedIds.mapNotNull { id -> entries.find { it.componentId == pinShown(id, entries) } }
-        .distinctBy { it.componentId }
-        .filter { running[it.componentId] != RunningSlot.NAV }
-    val pinnedShown = pinned.mapNotNullTo(HashSet()) { it.componentId }
-    val open = running.keys
-        .filter { it !in pinnedIds && it !in pinnedShown && running[it] != RunningSlot.NAV && running[it] != RunningSlot.MEDIA }
-        .mapNotNull { id -> entries.find { it.componentId == id } }
-
-    // The slots of the dock's middle, most useful first: as many as fit show, the rest wait on the grid.
-    val slots = buildList {
-        turn?.let { t -> add(DockSlot("turn", wide = true) { DockTurn(t) { navigator.home() } }) }
-        add(DockSlot("map") { DockMap(navigator, entries, running) })
-        if (mediaShown) add(DockSlot("media") { DockNowPlaying(navigator) })
-        (pinned + open).forEach { entry ->
-            entry.componentId?.let { id -> add(DockSlot(id) { DockApp(entry, running, navigator, frame) }) }
-        }
-    }
+    val dock = rememberDockState(navigator)
+    val entries = dock.entries
+    val running = dock.running
+    val frame = dock.frame
+    val slots = dock.slots
+    val mediaShown = dock.mediaShown
+    val jollyOn = dock.jollyOn
 
     // Over a wallpaper the dock is glass: the wallpaper behind it, darkened, and a hairline of
     // light down its edge, the one facing the screen. Without one, it's a plain dark column (or row).
@@ -154,6 +122,7 @@ internal fun CarDock(navigator: CarNavigator, modifier: Modifier = Modifier) {
                 DockPlace.RIGHT -> drawLine(light, Offset(0.5f, 0f), Offset(0.5f, size.height))
                 DockPlace.TOP -> drawLine(light, Offset(0f, size.height - 0.5f), Offset(size.width, size.height - 0.5f))
                 DockPlace.BOTTOM -> drawLine(light, Offset(0f, 0.5f), Offset(size.width, 0.5f))
+                DockPlace.BUBBLES -> Unit
             }
         }
     }
@@ -269,7 +238,7 @@ private fun DockRow(
 
 /** The dock's foot: the app grid, and from the grid back to the map beside the music. */
 @Composable
-private fun DockGridButton(navigator: CarNavigator) {
+internal fun DockGridButton(navigator: CarNavigator) {
     val onGrid = navigator.current == CarScreen.Apps
     DockItem(
         selected = false,
@@ -282,6 +251,61 @@ private fun DockGridButton(navigator: CarNavigator) {
             modifier = Modifier.size(DockGlyph),
         )
     }
+}
+
+/** What the dock holds now, the same for the dock as a bar and as bubbles (see [DockBubbles]). */
+internal class DockState(
+    val entries: List<Entry>,
+    val running: Map<String, RunningSlot>,
+    val frame: CarEnvironment.Frame,
+    /** The slots of the dock's middle, most useful first: as many as fit show, the rest wait on the grid. */
+    val slots: List<DockSlot>,
+    val mediaShown: Boolean,
+    val jollyOn: Boolean,
+)
+
+@Composable
+internal fun rememberDockState(navigator: CarNavigator): DockState {
+    val entries = rememberAllEntries()
+    val running = rememberRunningApps()
+    val pinnedIds by CarSettings.pinnedApps.collectAsState()
+    // pinShown reads the music services' "hide the phone's app" ticks: read here, so a tick on the
+    // phone moves a pin at once.
+    io.github.sirionero.mycar.webmusic.WebMusic.hideApp.collectAsState().value
+    val frame by CarEnvironment.frame.collectAsState()
+    // A call's card covers the map while it rings, and its pill (CallPill) can sit over the next turn's
+    // arrow and distance for the whole call once answered: the next turn is here meanwhile.
+    val onCall = CarCalls.state.collectAsState().value !is CallUiState.None
+    // Read only when it shows: during a route the map app sends its screen about once a second, and
+    // reading it anyway made the whole dock compose again each time, with the map in view.
+    val turn = if (onCall || navigator.current != CarScreen.Home || !navigator.onMapPage) rememberNextTurn() else null
+    val media = CarServices.media
+    val mediaPhase by media.phase.collectAsState()
+    val now by media.now.collectAsState()
+    val mediaShown = mediaPhase == CarMedia.Phase.READY && now.isActive
+    val jollyOn by JollySetting.shown.collectAsState()
+
+    // A pinned app that's also open keeps its pinned place, marked with a dot. The map has its own
+    // slot, and the media app's is the song playing, so neither shows twice. A pin saved as the
+    // Plancia or Xonos app shows as the one inside myCar, and back (see pinShown).
+    val pinned = pinnedIds.mapNotNull { id -> entries.find { it.componentId == pinShown(id, entries) } }
+        .distinctBy { it.componentId }
+        .filter { running[it.componentId] != RunningSlot.NAV }
+    val pinnedShown = pinned.mapNotNullTo(HashSet()) { it.componentId }
+    val open = running.keys
+        .filter { it !in pinnedIds && it !in pinnedShown && running[it] != RunningSlot.NAV && running[it] != RunningSlot.MEDIA }
+        .mapNotNull { id -> entries.find { it.componentId == id } }
+
+    val slots = buildList {
+        turn?.let { t -> add(DockSlot("turn", wide = true) { DockTurn(t) { navigator.home() } }) }
+        add(DockSlot("map") { DockMap(navigator, entries, running) })
+        if (mediaShown) add(DockSlot("media") { DockNowPlaying(navigator) })
+        (pinned + open).forEach { entry ->
+            entry.componentId?.let { id -> add(DockSlot(id) { DockApp(entry, running, navigator, frame) }) }
+        }
+    }
+
+    return DockState(entries, running, frame, slots, mediaShown, jollyOn)
 }
 
 /**
@@ -297,16 +321,30 @@ internal fun pinShown(id: String, entries: List<Entry>): String =
  * One slot in the dock's middle, keyed so a slot keeps its state as others come and go above it.
  * [wide]: wider than a square (the next turn), which counts in a dock across the screen.
  */
-private class DockSlot(val key: String, val wide: Boolean = false, val content: @Composable () -> Unit) {
+internal class DockSlot(val key: String, val wide: Boolean = false, val content: @Composable () -> Unit) {
     /** How much of a dock across the screen it takes. */
     val extent: Dp get() = if (wide) MyCarSize.DockWidth - MyCarSpace.S else MyCarSize.TouchTarget
 }
 
+/**
+ * A dock item in a bubble (see [DockBubbles]): its tap and long press, which the bubble runs when it's held
+ * and let go without moving (held and moved, it moves the bubble).
+ */
+internal class BubbleHold {
+    var tap: (() -> Unit)? = null
+    var longPress: (() -> Unit)? = null
+}
+
+internal val LocalBubbleHold = staticCompositionLocalOf<BubbleHold?> { null }
+
+/** The shape a dock item is lit and clipped in: a rounded square in the bar, the bubble's own in a bubble. */
+internal val LocalDockItemShape = staticCompositionLocalOf<androidx.compose.ui.graphics.Shape> { RoundedCornerShape(MyCarRadius.Card) }
+
 /** Where the dock is, for its slots' marks (the running dot on its outer edge). */
-private val LocalDockPlace = staticCompositionLocalOf { DockPlace.LEFT }
+internal val LocalDockPlace = staticCompositionLocalOf { DockPlace.LEFT }
 
 private val DockGap = 6.dp
-private val DockGlyph = 30.dp
+internal val DockGlyph = 30.dp
 
 /** The Jolly key and the gap above it, at the foot of the dock's middle. */
 private val JollyRoom = MyCarSize.TouchTarget + MyCarSpace.S
@@ -327,6 +365,14 @@ private fun DockItem(
     onLongClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    // In a bubble its hold moves the bubble: the bubble runs the long press (and a slow tap) itself.
+    val hold = LocalBubbleHold.current
+    if (hold != null) {
+        SideEffect {
+            hold.tap = onClick
+            hold.longPress = onLongClick
+        }
+    }
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -347,12 +393,12 @@ private fun DockItem(
                 scaleX = scale
                 scaleY = scale
             }
-            .clip(RoundedCornerShape(MyCarRadius.Card))
+            .clip(LocalDockItemShape.current)
             .background(background)
             .combinedClickable(
                 interactionSource = source,
                 indication = LocalIndication.current,
-                onLongClick = onLongClick,
+                onLongClick = if (hold != null) null else onLongClick,
                 onClick = onClick,
             )
             .semantics { description?.let { contentDescription = it } },
@@ -366,6 +412,7 @@ private fun DockItem(
                 DockPlace.RIGHT -> Alignment.CenterEnd to Modifier.offset(x = (-2).dp)
                 DockPlace.TOP -> Alignment.TopCenter to Modifier.offset(y = 2.dp)
                 DockPlace.BOTTOM -> Alignment.BottomCenter to Modifier.offset(y = (-2).dp)
+                DockPlace.BUBBLES -> Alignment.BottomCenter to Modifier.offset(y = (-3).dp)
             }
             Box(
                 Modifier
@@ -384,7 +431,7 @@ private fun DockItem(
  * so a dot marks unread notifications.
  */
 @Composable
-private fun DockClock(navigator: CarNavigator) {
+internal fun DockClock(navigator: CarNavigator) {
     val now by rememberNow()
     val battery by CarEnvironment.battery.collectAsState()
     val weather by Weather.state.collectAsState()
@@ -551,7 +598,7 @@ private fun DockApp(entry: Entry, running: Map<String, RunningSlot>, navigator: 
 
 /** The voice assistant, lit while it listens or speaks. */
 @Composable
-private fun DockAssistant() {
+internal fun DockAssistant() {
     val state by CarAssistant.state.collectAsState()
     val active = state.phase != CarAssistant.Phase.IDLE
     DockItem(selected = active, onClick = { CarAssistant.start() }, description = stringResource(R.string.car_dock_assistant)) {
@@ -565,7 +612,7 @@ private fun DockAssistant() {
  * while a lock waits for its second tap, and while a Home Assistant command runs.
  */
 @Composable
-private fun DockJolly(navigator: CarNavigator, entries: List<Entry>, running: Map<String, RunningSlot>, frame: CarEnvironment.Frame) {
+internal fun DockJolly(navigator: CarNavigator, entries: List<Entry>, running: Map<String, RunningSlot>, frame: CarEnvironment.Frame) {
     val action by JollySetting.action.collectAsState()
     val look by JollySetting.look.collectAsState()
     val lit by Jolly.lit.collectAsState()

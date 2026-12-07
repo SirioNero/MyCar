@@ -29,10 +29,16 @@ enum class DockPlace(val id: String, val label: Int) {
     RIGHT("right", R.string.car_dock_place_right),
     TOP("top", R.string.car_dock_place_top),
     BOTTOM("bottom", R.string.car_dock_place_bottom),
+
+    /** No bar: each of its buttons a bubble over the screen, where the driver puts it (see [DockBubbles]). */
+    BUBBLES("bubbles", R.string.car_dock_place_bubbles),
     ;
 
     /** Down a side, a column; across the top or the foot, a row. */
     val upright: Boolean get() = this == LEFT || this == RIGHT
+
+    /** A bar along an edge, which the screen goes beside (bubbles float over it). */
+    val bar: Boolean get() = this != BUBBLES
 
     companion object {
         /** A place this version doesn't know is the left, as before. */
@@ -107,7 +113,15 @@ internal fun DockDiagram(place: DockPlace, color: Color, modifier: Modifier) {
             DockPlace.LEFT -> Offset.Zero to Size(bar, size.height)
             DockPlace.RIGHT -> Offset(size.width - bar, 0f) to Size(bar, size.height)
             DockPlace.TOP -> Offset.Zero to Size(size.width, bar)
-            DockPlace.BOTTOM -> Offset(0f, size.height - bar) to Size(size.width, bar)
+            DockPlace.BOTTOM, DockPlace.BUBBLES -> Offset(0f, size.height - bar) to Size(size.width, bar)
+        }
+        if (place == DockPlace.BUBBLES) {
+            // Bubbles scattered over the screen: two down the left as the dock was, the others moved.
+            val r = size.minDimension * 0.11f
+            listOf(0.14f to 0.25f, 0.14f to 0.55f, 0.52f to 0.30f, 0.80f to 0.72f, 0.14f to 0.80f).forEach { (fx, fy) ->
+                drawCircle(color, r, Offset(size.width * fx, size.height * fy))
+            }
+            return@Canvas
         }
         drawRoundRect(color, topLeft, barSize, corner)
         // Three apps in the bar, cut out so they show whatever the picture is drawn on.

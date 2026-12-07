@@ -27,12 +27,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.sirionero.mycar.R
+import io.github.sirionero.mycar.car.theme.GsButton
 import io.github.sirionero.mycar.car.theme.GsColors
 import io.github.sirionero.mycar.car.theme.GsIconBox
+import io.github.sirionero.mycar.car.theme.GsTone
 
 /**
  * In the car's Settings: where the dock goes, each place as a little picture of the screen with its
- * name under it. A tap moves the dock at once, and the screen goes on as it was.
+ * name under it, bubbles last. A tap moves the dock at once, and the screen goes on as it was.
  */
 @Composable
 internal fun DockPlacePicker() {
@@ -67,6 +69,19 @@ internal fun DockPlacePicker() {
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                }
+            }
+        }
+        // As bubbles: how they move, and the way back to where they start.
+        if (current == DockPlace.BUBBLES) {
+            Text(
+                stringResource(R.string.car_dock_bubbles_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (BubbleSetting.spots.isNotEmpty()) {
+                GsButton(onClick = BubbleSetting::reset, tone = GsTone.Tonal, modifier = Modifier.height(56.dp)) {
+                    Text(stringResource(R.string.car_dock_bubbles_reset), style = MaterialTheme.typography.titleMedium)
                 }
             }
         }

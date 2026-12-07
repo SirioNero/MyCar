@@ -6,6 +6,11 @@
     <string name="car_dock_place_right">Rechts</string>
     <string name="car_dock_place_top">Oben</string>
     <string name="car_dock_place_bottom">Unten</string>
-    <!-- Under the four pictures on the phone -->
-    <string name="car_dock_place_detail">Das Dock mit der Uhr, den Apps, dem Sprachassistenten und der App-Übersicht: an einer Seite des Bildschirms des Autos, oder oben oder unten. Ein Auto mit eigenen Einstellungen behält seine.</string>
+    <!-- No bar: each of the dock's buttons a bubble over the screen, moved by holding it (car/DockBubbles.kt) -->
+    <string name="car_dock_place_bubbles">Blasen</string>
+    <string name="car_dock_bubbles_note">Jede Taste des Docks ist eine Blase über dem Bildschirm. Halte eine gedrückt und zieh sie, wohin du willst; gehalten und losgelassen, tut sie, was langes Drücken im Dock tut.</string>
+    <!-- Every bubble back where it starts, down the left as the dock -->
+    <string name="car_dock_bubbles_reset">Blasen zurücksetzen</string>
+    <!-- Under the pictures on the phone -->
+    <string name="car_dock_place_detail">Das Dock mit der Uhr, den Apps, dem Sprachassistenten und der App-Übersicht: an einer Seite des Bildschirms des Autos, oben, unten, oder als Blasen, wo du willst, über dem Bildschirm. Ein Auto mit eigenen Einstellungen behält seine.</string>
 </resources>

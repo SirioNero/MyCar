@@ -6,6 +6,11 @@
     <string name="car_dock_place_right">Справа</string>
     <string name="car_dock_place_top">Сверху</string>
     <string name="car_dock_place_bottom">Снизу</string>
-    <!-- Under the four pictures on the phone -->
-    <string name="car_dock_place_detail">Док с часами, приложениями, голосовым помощником и сеткой приложений: сбоку экрана автомобиля, сверху или снизу. Автомобиль с собственными настройками сохраняет своё.</string>
+    <!-- No bar: each of the dock's buttons a bubble over the screen, moved by holding it (car/DockBubbles.kt) -->
+    <string name="car_dock_place_bubbles">Пузыри</string>
+    <string name="car_dock_bubbles_note">Каждая кнопка дока — пузырь поверх экрана. Удерживайте пузырь и перетащите его куда угодно; если удержать и отпустить, он делает то же, что долгое нажатие в доке.</string>
+    <!-- Every bubble back where it starts, down the left as the dock -->
+    <string name="car_dock_bubbles_reset">Вернуть пузыри на место</string>
+    <!-- Under the pictures on the phone -->
+    <string name="car_dock_place_detail">Док с часами, приложениями, голосовым помощником и сеткой приложений: сбоку экрана автомобиля, сверху, снизу или пузырями в любом месте поверх экрана. Автомобиль с собственными настройками сохраняет своё.</string>
 </resources>

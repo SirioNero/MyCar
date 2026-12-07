@@ -349,7 +349,8 @@ fun CarUi() {
                     // The dock stays put on its side (the left, unless the driver moved it), the
                     // keyboard included: down a side it takes no height from the screen beside it, so
                     // there is nothing to give back while typing.
-                    CarDock(navigator)
+                    // As bubbles there's no bar: the screen has all of it, and the bubbles float over it.
+                    if (dockPlace.bar) CarDock(navigator)
                 }) {
                     Box(Modifier.fillMaxSize()) {
                         // Home never leaves the composition; other screens cover it. Dropping it
@@ -375,7 +376,10 @@ fun CarUi() {
                                         val grow = SCREEN_ENTER_SCALE + (1f - SCREEN_ENTER_SCALE) * enter.value
                                         scaleX = grow
                                         scaleY = grow
-                                    },
+                                    }
+                                    // As bubbles: clear of the ones along an edge, as of the dock (the map
+                                    // under Home has the whole screen).
+                                    .then(if (dockPlace.bar) Modifier else BubbleRoom.room.let { r -> Modifier.padding(start = r.start.dp, top = r.top.dp, end = r.end.dp, bottom = r.bottom.dp) }),
                             ) {
                                 when (screen) {
                                     CarScreen.Home -> Unit
@@ -404,6 +408,8 @@ fun CarUi() {
                                 }
                             }
                         }
+                        // The dock as bubbles, over every screen and the map: under the call's pill and the cards.
+                        if (!dockPlace.bar) DockBubbles(navigator)
                         // A call under way: its pill over every screen, the map's included, until it ends; under
                         // the toasts, the cards and the questions that come up over the screens.
                         CallPill()
