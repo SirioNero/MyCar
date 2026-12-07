@@ -1,0 +1,169 @@
+package io.github.sirionero.mycar.car
+
+/**
+ * The dock as bubbles (DockPlace.BUBBLES), without Android: where each bubble rests, where it starts
+ * until the driver moves it, where it goes when let go over another, and the room the screens leave
+ * the ones along an edge. Sizes in dp, a bubble's place as its top-left corner in the car's screen.
+ */
+object BubblePlaces {
+
+    data class Box(val x: Float, val y: Float, val w: Float, val h: Float) {
+        val right: Float get() = x + w
+        val bottom: Float get() = y + h
+
+        /** Whether it and [other] touch, or come closer than [gap]. */
+        fun overlaps(other: Box, gap: Float = GAP): Boolean =
+            x < other.right + gap && other.x < right + gap && y < other.bottom + gap && other.y < bottom + gap
+    }
+
+    data class Bubble(val id: String, val w: Float, val h: Float)
+
+    /**
+     * A place as kept: fractions of the room the bubble has to move in (the screen less its own size and
+     * the edge), as the mini player keeps its own, so a place holds at another size of the car screen.
+     */
+    data class Spot(val x: Float, val y: Float)
+
+    /** From the screen's edges. */
+    const val EDGE = 12f
+
+    /** Between two bubbles. */
+    const val GAP = 8f
+
+    /** A bubble this close to an edge is along it: the screens beside it leave it room. */
+    const val ALONG = 32f
+
+    /** The width of the column the bubbles start in, as wide as the clock (the dock less its sides). */
+    const val COLUMN = 88f
+
+    /** "id=x,y;id=x,y": ids never hold "=", "," or ";" (apps are "package/class", myCar's "mycar:…"). */
+    fun parse(saved: String): Map<String, Spot> =
+        saved.split(';').mapNotNull { entry ->
+            val id = entry.substringBefore('=', "").trim()
+            val (x, y) = entry.substringAfter('=', "").split(',').takeIf { it.size == 2 } ?: return@mapNotNull null
+            val fx = x.toFloatOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null
+            val fy = y.toFloatOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null
+            if (id.isEmpty()) null else id to Spot(fx.coerceIn(0f, 1f), fy.coerceIn(0f, 1f))
+        }.toMap()
+
+    fun saved(spots: Map<String, Spot>): String =
+        spots.entries.joinToString(";") { (id, s) -> "$id=${"%.4f".format(java.util.Locale.ROOT, s.x)},${"%.4f".format(java.util.Locale.ROOT, s.y)}" }
+
+    /** The bubble's box at [spot] on a screen [areaW] by [areaH]. */
+    fun boxOf(spot: Spot, bubble: Bubble, areaW: Float, areaH: Float): Box {
+        val roomW = (areaW - bubble.w - 2 * EDGE).coerceAtLeast(0f)
+        val roomH = (areaH - bubble.h - 2 * EDGE).coerceAtLeast(0f)
+        return Box(EDGE + spot.x * roomW, EDGE + spot.y * roomH, bubble.w, bubble.h)
+    }
+
+    /** The place of [box] as kept. */
+    fun spotOf(box: Box, areaW: Float, areaH: Float): Spot {
+        val roomW = areaW - box.w - 2 * EDGE
+        val roomH = areaH - box.h - 2 * EDGE
+        return Spot(
+            if (roomW > 0) ((box.x - EDGE) / roomW).coerceIn(0f, 1f) else 0f,
+            if (roomH > 0) ((box.y - EDGE) / roomH).coerceIn(0f, 1f) else 0f,
+        )
+    }
+
+    /** [box] moved inside the screen, [EDGE] from its sides where it fits. */
+    fun inside(box: Box, areaW: Float, areaH: Float): Box = box.copy(
+        x = box.x.coerceIn(EDGE, (areaW - box.w - EDGE).coerceAtLeast(EDGE)),
+        y = box.y.coerceIn(EDGE, (areaH - box.h - EDGE).coerceAtLeast(EDGE)),
+    )
+
+    /**
+     * Where each bubble goes. One the driver moved: where it was let go. The others where the dock had
+     * them, down the left: [top] from the top (the clock, the next turn, the map, the song, the apps),
+     * [foot] from the bottom up (the grid, the microphone, the Jolly key), on to a next column where one
+     * is full, and each clear of those placed before it.
+     */
+    fun arrange(top: List<Bubble>, foot: List<Bubble>, saved: Map<String, Spot>, areaW: Float, areaH: Float): Map<String, Box> {
+        val placed = LinkedHashMap<String, Box>()
+        fun put(id: String, want: Box) {
+            placed[id] = clear(inside(want, areaW, areaH), placed.values.toList(), areaW, areaH)
+        }
+        (top + foot).forEach { bubble -> saved[bubble.id]?.let { put(bubble.id, boxOf(it, bubble, areaW, areaH)) } }
+        // The foot first, from the bottom up, so the top knows where its column ends.
+        var y = areaH - EDGE
+        var footTop = areaH - EDGE
+        foot.filter { it.id !in saved }.forEach { bubble ->
+            y -= bubble.h
+            put(bubble.id, Box(EDGE + (COLUMN - bubble.w) / 2, y, bubble.w, bubble.h))
+            footTop = minOf(footTop, placed.getValue(bubble.id).y)
+            y = placed.getValue(bubble.id).y - GAP
+        }
+        var column = 0
+        y = EDGE
+        top.filter { it.id !in saved }.forEach { bubble ->
+            val end = if (column == 0) footTop - GAP else areaH - EDGE
+            if (y + bubble.h > end && y > EDGE) {
+                column++
+                y = EDGE
+            }
+            put(bubble.id, Box(EDGE + column * (COLUMN + GAP) + (COLUMN - bubble.w) / 2, y, bubble.w, bubble.h))
+            y = placed.getValue(bubble.id).bottom + GAP
+        }
+        return placed
+    }
+
+    /**
+     * [want] if it keeps [GAP] from every box in [taken], or else the nearest place that does, inside the
+     * screen; where there is none (a screen full of bubbles), [want] all the same.
+     */
+    fun clear(want: Box, taken: List<Box>, areaW: Float, areaH: Float): Box {
+        if (taken.none { it.overlaps(want) }) return want
+        var best: Box? = null
+        var bestDistance = Float.MAX_VALUE
+        val maxX = (areaW - want.w - EDGE).coerceAtLeast(EDGE)
+        val maxY = (areaH - want.h - EDGE).coerceAtLeast(EDGE)
+        var x = EDGE
+        while (x <= maxX) {
+            var y = EDGE
+            while (y <= maxY) {
+                val box = want.copy(x = x, y = y)
+                if (taken.none { it.overlaps(box) }) {
+                    val d = (x - want.x) * (x - want.x) + (y - want.y) * (y - want.y)
+                    if (d < bestDistance) {
+                        bestDistance = d
+                        best = box
+                    }
+                }
+                y += STEP
+            }
+            x += STEP
+        }
+        return best ?: want
+    }
+
+    /** The room the screens leave on each side for the bubbles along it, in dp. */
+    data class Room(val start: Float = 0f, val top: Float = 0f, val end: Float = 0f, val bottom: Float = 0f)
+
+    /**
+     * The room the screens beside the map leave the bubbles along an edge ([ALONG] from it): as far in
+     * as they reach. A side comes before the top or the foot (the grid in the bottom left corner is in
+     * the column down the left); a bubble out in the screen floats over it and takes none.
+     */
+    fun room(boxes: Collection<Box>, areaW: Float, areaH: Float): Room {
+        var room = Room()
+        boxes.forEach { b ->
+            val start = b.x
+            val end = areaW - b.right
+            val top = b.y
+            val bottom = areaH - b.bottom
+            room = when {
+                minOf(start, end) <= ALONG ->
+                    if (start <= end) room.copy(start = maxOf(room.start, b.right))
+                    else room.copy(end = maxOf(room.end, areaW - b.x))
+                minOf(top, bottom) <= ALONG ->
+                    if (top <= bottom) room.copy(top = maxOf(room.top, b.bottom))
+                    else room.copy(bottom = maxOf(room.bottom, areaH - b.y))
+                else -> room
+            }
+        }
+        return room
+    }
+
+    /** How finely [clear] looks for a free place. */
+    private const val STEP = 8f
+}
