@@ -249,6 +249,22 @@ EXTRA="--es appGrid list" shoot grid-vertical-800x480 800 480 160 "48,436;400,40
 GRID_KNOB="wait:6000;tap:48,436;wait:2500;snap:0-grid;rep:8;knob:-1;wait:700;snap:;end"
 GRID_KNOB="$GRID_KNOB;rep:4;knob:-1;wait:400;end;wait:700;snap:up-a-row;rep:4;knob:-1;wait:400;end;wait:700;snap:up-two-rows"
 EXTRA="--es appGrid list --es script '$GRID_KNOB'" shoot grid-vertical-knob 800 480 160 "" "sleep 18"
+# The dock moved (car Settings > Dock position; --es dockPlace, debug only): down the right, across the top,
+# across the foot, with the song on Home; then the app grid from the dock's last button (its foot, or its
+# right end across the screen) and the dock's middle, its Jolly key and its running dots on the outer edge.
+EXTRA="--ez demoSong true --es dockPlace right" shoot dock-right 1920 720 240 "$WAIT;$WAIT;1848,654;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace top" shoot dock-top 1920 720 240 "$WAIT;$WAIT;1854,57;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace bottom" shoot dock-bottom 1920 720 240 "$WAIT;$WAIT;1854,663;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace right" shoot dock-right-800x480 800 480 160 "$WAIT;$WAIT;752,436;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace top" shoot dock-top-800x480 800 480 160 "$WAIT;$WAIT;756,38;$WAIT"
+EXTRA="--ez demoSong true --es dockPlace bottom --es carScale 1.25" shoot dock-bottom-800x480 800 480 160 "$WAIT;$WAIT;750,436;$WAIT"
+# The choice in the car's Settings, scrolled to its four pictures: each place tapped in turn, a picture
+# after each, the settings staying where they were as the dock moves round them.
+DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:2500;snap:1-left"
+DOCK_CHOICE="$DOCK_CHOICE;tapText:Top;wait:2500;snap:2-top;tapText:Right;wait:2500;snap:3-right"
+DOCK_CHOICE="$DOCK_CHOICE;tapText:Bottom;wait:2500;snap:4-bottom;tapText:Left;wait:2500;snap:5-left-again"
+EXTRA="--es script '$DOCK_CHOICE'" shoot dock-choice 1920 720 240 "" "sleep 30"
+
 # The choice itself, at 800x480: Settings from the grid's second page (after screen sharing, Games and
 # Plancia: its fourth tile at 712,110, its third without Plancia; found by its name it was taken mid-turn,
 # where Exit is), scrolled down to "App grid", "List (up and down)" tapped, then the grid from the dock's

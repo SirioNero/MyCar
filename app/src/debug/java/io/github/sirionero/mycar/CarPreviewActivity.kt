@@ -205,6 +205,9 @@ class CarPreviewActivity : ComponentActivity() {
             if (intent.getStringExtra("appGrid") == "list") io.github.sirionero.mycar.car.AppGridLayout.LIST
             else io.github.sirionero.mycar.car.AppGridLayout.PAGES,
         )
+        // --es dockPlace right|top|bottom: the dock there (car Settings > Dock position); down the left
+        // every other run, so the shots tap the dock where it always is.
+        io.github.sirionero.mycar.car.DockSetting.set(io.github.sirionero.mycar.car.DockPlace.byId(intent.getStringExtra("dockPlace")))
         // --es jolly say: the Jolly key set to a made-up command of that kind (see JollyPreview); nothing
         // every other run, so a tap on it opens its chooser. --ez jollyKey false: off the dock.
         // --es jollyColor pink --es jollyIcon skull: its look.
