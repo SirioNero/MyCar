@@ -260,7 +260,7 @@ EXTRA="--ez demoSong true --es dockPlace top" shoot dock-top-800x480 800 480 160
 EXTRA="--ez demoSong true --es dockPlace bottom --es carScale 1.25" shoot dock-bottom-800x480 800 480 160 "$WAIT;$WAIT;750,436;$WAIT"
 # The choice in the car's Settings, scrolled to its four pictures: each place tapped in turn, a picture
 # after each, the settings staying where they were as the dock moves round them.
-DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:2500;snap:1-left"
+DOCK_CHOICE="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;drag:1500,620,1500,170,900;wait:1500;drag:1500,620,1500,250,900;wait:2500;snap:1-left"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Top;wait:2500;snap:2-top;tapText:Right;wait:2500;snap:3-right"
 DOCK_CHOICE="$DOCK_CHOICE;tapText:Bottom;wait:2500;snap:4-bottom;tapText:Left;wait:2500;snap:5-left-again"
 EXTRA="--es script '$DOCK_CHOICE'" shoot dock-choice 1920 720 240 "" "sleep 30"
