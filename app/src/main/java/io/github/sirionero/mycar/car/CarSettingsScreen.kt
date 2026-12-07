@@ -74,6 +74,7 @@ fun CarSettingsScreen() {
     val playerSize by CarSettings.playerSize.collectAsState()
     val appGrid by CarSettings.appGrid.collectAsState()
     val miniPlayer by MiniPlayerSetting.on.collectAsState()
+    val mapSuggestions by MapSuggestionsSetting.on.collectAsState()
     val videoCover by VideoCoverSetting.on.collectAsState()
     val webMusicOn by WebMusic.on.collectAsState()
     val theme by CarSettings.appTheme.collectAsState()
@@ -140,6 +141,12 @@ fun CarSettingsScreen() {
             listOf(false to stringResource(R.string.common_off), true to stringResource(R.string.common_on)),
             miniPlayer,
         ) { MiniPlayerSetting.setOn(it) }
+
+        ChoiceRow(
+            stringResource(R.string.car_settings_map_suggestions),
+            listOf(false to stringResource(R.string.common_off), true to stringResource(R.string.common_on)),
+            mapSuggestions,
+        ) { MapSuggestionsSetting.setOn(it) }
 
         HomePagesSettings()
 

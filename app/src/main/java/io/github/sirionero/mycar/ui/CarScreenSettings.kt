@@ -54,6 +54,7 @@ import io.github.sirionero.mycar.car.AppTheme
 import io.github.sirionero.mycar.car.CarApps
 import io.github.sirionero.mycar.car.CarEnvironment
 import io.github.sirionero.mycar.car.CarSettings
+import io.github.sirionero.mycar.car.MapSuggestionsSetting
 import io.github.sirionero.mycar.car.MiniPlayerSetting
 import io.github.sirionero.mycar.car.NightMode
 import io.github.sirionero.mycar.car.SidePaneChoice
@@ -96,6 +97,7 @@ private fun CarHomeSection() {
     val side by SidePaneChoice.current.collectAsState()
     val playerSize by CarSettings.playerSize.collectAsState()
     val miniPlayer by MiniPlayerSetting.on.collectAsState()
+    val mapSuggestions by MapSuggestionsSetting.on.collectAsState()
     val entries = rememberAllEntries()
     // As in the car: not the phone's app of a music service that takes its place.
     val replaced = rememberReplacedByWeb()
@@ -141,6 +143,12 @@ private fun CarHomeSection() {
             miniPlayer,
             subtitle = stringResource(R.string.car_settings_mini_player_detail),
         ) { MiniPlayerSetting.setOn(it) }
+        SettingsDivider()
+        SwitchRow(
+            stringResource(R.string.car_settings_map_suggestions),
+            mapSuggestions,
+            subtitle = stringResource(R.string.car_settings_map_suggestions_detail),
+        ) { MapSuggestionsSetting.setOn(it) }
     }
 }
 

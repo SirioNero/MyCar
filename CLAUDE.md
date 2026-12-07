@@ -423,6 +423,21 @@ Tutti i token in un solo posto, `car/design/`:
   l'impostazione riaccesa. Copertina = lettore a tutto schermo. Niente barra d'avanzamento (nessun fotogramma).
   Anteprima: tocchi `x,y,drag,x2,y2`, `--es miniAt x,y`, `--ez miniPlayer false`, `--es carTheme LIGHT`, scatti
   `mini*`. Verificato (0.6.9): trascinamento al posto previsto, tocco lento, X e avviso, tema chiaro, 800x480.
+- **Suggerimenti della mappa in partenza** (0.8.1, richiesta dell'utente: "Vela si apre sempre con i suggerimenti,
+  fa che è possibile scegliere suggerimenti sempre attivi in partenza on/off"; `car/MapSuggestions.kt`, regola pura
+  `car/StartFold.kt` + `StartFoldTest`, chiave `car_map_suggestions`, in `PER_CAR`): "Map suggestions at start", in
+  auto dopo il mini lettore e sul telefono in Schermo dell'auto, accesa di predefinito (com'era). L'app della mappa
+  non si cambia da myCar: spenta, myCar piega la prima scheda con un elenco sopra la mappa che l'app manda
+  (`startKind`: PlaceListNavigation, PlaceListMap, MapTemplate con un elenco, MapWithContent con List/Grid/Sectioned)
+  e al suo posto mette un tasto "Suggestions" in alto a sinistra (`FoldedCardButton`, in `MapPaneLayout` con
+  `LocalCardFold`); l'area visibile mandata all'app è tutta la mappa. Il tasto apre la scheda. La partenza finisce
+  (le schede tornano come le manda l'app) quando il guidatore apre la scheda o l'app passa dopo di lei a un'altra
+  schermata (ricerca, percorso, guida); una schermata prima dei suggerimenti (la mappa sola mentre l'app cerca la
+  posizione) non la chiude. Per collegamento all'app (`MapStart.of`), valida anche aprendo l'app a tutto schermo.
+  Nell'emulatore Vela non ha posti e si apre sulla mappa sola: scatti `map-suggestions`, `map-suggestions-off`
+  (tocco sul tasto), `map-suggestions-off-800x480` su una mappa finta (`--ez mapStart true`, `MapStartPreview`,
+  `--ez mapSuggestions false`). Non provato con Vela in auto: se Vela apre i suggerimenti in un altro modo (un
+  modello diverso) il log dice "host: template = …".
 - **App nascoste** (0.6.8, richiesta dell'utente: "nascondere app dal menu"; `car/HiddenApps.kt`, chiave
   `car_hidden_apps`): nel menu di un'app (tenerla premuta, griglia o dock) "Hide from the app grid" /
   "Show on the app grid"; tornano da Impostazioni dell'auto > "Hidden apps" (con Show) o dal telefono

@@ -367,8 +367,12 @@ private fun MapPaneLayout(
     // Pan mode hands the whole screen to the map, leaving only its own controls.
     val pan by templateConnection().panMode.collectAsState()
     val edgeActions = (actionStrip?.actions.orEmpty() + mapActionStrip?.actions.orEmpty()).map { it.identity() }.toSet()
+    // The app's first list over the map, folded at the start ("Map suggestions at start" off): a button in its place.
+    val fold = LocalCardFold.current
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (!pan) {
+        if (!pan && fold.folded) {
+            FoldedCardButton(fold.open, Modifier.align(Alignment.TopStart).padding(12.dp))
+        } else if (!pan) {
             ChromeSurface(
                 Modifier
                     .align(Alignment.TopStart)

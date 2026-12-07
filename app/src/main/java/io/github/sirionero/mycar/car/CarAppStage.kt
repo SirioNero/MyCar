@@ -1,5 +1,6 @@
 package io.github.sirionero.mycar.car
 
+import android.graphics.Rect
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -67,20 +68,28 @@ fun CarAppStage(
     onDisconnect: () -> Unit,
 ) {
     val template by connection.template.collectAsStateWithLifecycle()
+    // "Map suggestions at start" off: the app's first list over the map (Vela's places) folds away behind
+    // a button, and the map has the whole of its area until the driver opens it (see StartFold).
+    val start = remember(connection) { MapStart.of(connection) }
+    val suggestions by MapSuggestionsSetting.on.collectAsState()
+    val foldedNow = remember(start, template) { start.see(template) }
+    val fold = CardFold(folded = foldedNow && !start.opened && !suggestions, open = start::open)
 
     androidx.compose.runtime.CompositionLocalProvider(LocalCarAppConnection provides connection) {
         Box(Modifier.fillMaxSize()) {
             // The app's own drawing goes underneath; everything else is the host's rendering of
             // the template it described, laid over the top.
             if (status.surfaceRequested) {
-                AppSurface(connection, frame, template, Modifier.fillMaxSize())
+                AppSurface(connection, frame, template, fold.folded, Modifier.fillMaxSize())
             }
             // Not under a template that covers the map (a list, a search): composed there, its buttons
             // took the knob's turns unseen, and pressing it paused or skipped behind the list.
             if (!isContentTemplate(template)) overMap()
             // The bubbles (the dock as Roger) float over all of it: the app's cards and buttons stay where
             // the app puts them, as without bubbles, or every app would grow a bar of its own again.
-            TemplateChrome(template, Modifier.fillMaxSize().padding(top = if (embedded) 0.dp else CHROME_BAR))
+            androidx.compose.runtime.CompositionLocalProvider(LocalCardFold provides fold) {
+                TemplateChrome(template, Modifier.fillMaxSize().padding(top = if (embedded) 0.dp else CHROME_BAR))
+            }
             if (!embedded) ChromeBar(status, endLabel, onDisconnect, Modifier.align(Alignment.TopCenter))
         }
     }
@@ -97,6 +106,8 @@ private fun AppSurface(
     connection: CarAppConnection,
     frame: CarEnvironment.Frame,
     template: Template?,
+    /** The template's card folded away: the app has the whole surface to show its map in. */
+    folded: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val minPanePx = with(androidx.compose.ui.platform.LocalDensity.current) { MAP_PANE_MIN_EDGE.roundToPx() }
@@ -115,10 +126,10 @@ private fun AppSurface(
             var size by remember { mutableStateOf(0 to 0) }
             // The app lays its map out around whatever the host covers, so a template change moves the
             // visible area even though the surface itself hasn't changed.
-            LaunchedEffect(template, size, minPanePx) {
+            LaunchedEffect(template, size, minPanePx, folded) {
                 val (width, height) = size
                 if (width > 0 && height > 0) {
-                    val visible = visibleAreaFor(template, width, height, minPanePx)
+                    val visible = if (folded) Rect(0, 0, width, height) else visibleAreaFor(template, width, height, minPanePx)
                     connection.reportAreas(visible = visible, stable = visible)
                 }
             }

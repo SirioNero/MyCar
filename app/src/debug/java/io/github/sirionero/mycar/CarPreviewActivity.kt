@@ -180,6 +180,8 @@ class CarPreviewActivity : ComponentActivity() {
         io.github.sirionero.mycar.car.MiniPlayerSetting.moveTo(
             io.github.sirionero.mycar.car.MiniPlace.parse(intent.getStringExtra("miniAt").orEmpty()),
         )
+        // --ez mapSuggestions false: "Map suggestions at start" off (the map app's first list folded). Set every run.
+        io.github.sirionero.mycar.car.MapSuggestionsSetting.setOn(intent.getBooleanExtra("mapSuggestions", true))
         // --es pillAt 0.5,0: a call's pill starts there (0,0 top left, 1,1 bottom right); where it starts
         // unmoved every other run, as a shot that dragged it leaves it where it was let go.
         io.github.sirionero.mycar.car.CallPillSetting.moveTo(
@@ -313,12 +315,15 @@ class CarPreviewActivity : ComponentActivity() {
         val hiddenAppsOnly = intent.getBooleanExtra("hiddenApps", false)
         // --ez jollySettings true: the car settings' Jolly key alone, below the fold in the car's settings.
         val jollySettingsOnly = intent.getBooleanExtra("jollySettings", false)
+        // --ez mapStart true: a map app's first list of places over a stand-in map (see MapStartPreview).
+        val mapStartOnly = intent.getBooleanExtra("mapStart", false)
         p.start(imageReader.surface, w, h, dpi) {
             when {
                 playerOnly -> io.github.sirionero.mycar.car.PlayerPreview()
                 wallpapersOnly -> io.github.sirionero.mycar.car.WallpaperPickerPreview()
                 hiddenAppsOnly -> io.github.sirionero.mycar.car.HiddenAppsPreview()
                 jollySettingsOnly -> io.github.sirionero.mycar.car.JollySettingsPreview()
+                mapStartOnly -> io.github.sirionero.mycar.car.MapStartPreview()
                 else -> CarUi()
             }
         }
