@@ -302,14 +302,15 @@ EXTRA="--ez demoSong true --es dockPlace bubbles" shoot bubbles-pages 1920 720 2
 # long been up (its first seconds here are slow: Vela and the web engine starting, hardly a frame) Roger is
 # picked (the script's dock:bubbles, as from the Settings): the bubbles lift out of the bar, fan out across the
 # screen and land in their places with their gold courses and a star each, the motto word by word. Animations
-# on for it, four times slower (18 s), a picture every moment (see PreviewScript), then off again.
-ROGER_SNAPS="wait:9000;dock:bubbles;rep:30;snap:;wait:250;end;wait:2000;snap:after"
-BEFORE="adb shell settings put global animator_duration_scale 4" \
+# on for it, slowed down, a picture every moment (see PreviewScript), then off again.
+# Eight times slower and after 14 s, with the map drawn: the frames make the README's animation.
+ROGER_SNAPS="wait:14000;dock:bubbles;rep:45;snap:;wait:250;end;wait:2000;snap:after"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
 EXTRA="--ez demoSong true --es dockPlace left --es script '$ROGER_SNAPS'" \
-    shoot roger-intro 1920 720 240 "" "sleep 40"
-BEFORE="adb shell settings put global animator_duration_scale 4" \
+    shoot roger-intro 1920 720 240 "" "sleep 66"
+BEFORE="adb shell settings put global animator_duration_scale 8" \
 EXTRA="--ez demoSong true --es dockPlace top --es script '$ROGER_SNAPS'" \
-    shoot roger-intro-800x480 800 480 160 "" "sleep 40"
+    shoot roger-intro-800x480 800 480 160 "" "sleep 66"
 adb shell settings put global animator_duration_scale 0
 # The choice in the car's Settings, scrolled to its pictures: each place tapped in turn, a picture
 # after each, the settings staying where they were as the dock moves round them.
