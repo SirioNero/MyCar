@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: las burbujas ahora flotan sobre el mapa y sus páginas y no mueven nada: las tarjetas y botones de la app del mapa, el reproductor junto al mapa y las páginas se quedan donde están, como sin burbujas. ¿Una burbuja sobre un botón? Mantenla pulsada y muévela.</item>
+        <item>El reproductor junto al mapa: el cristal bajo sus controles es más transparente, y con la portada en vídeo (Spotify Web) debajo se mueve el propio vídeo, ya no la portada fija.</item>
+        <item>«Sugerencias del mapa al arrancar» (Ajustes, en el coche o en el teléfono en Pantalla del coche): desactívalas y la app del mapa (Vela, por ejemplo) se abre solo con el mapa; su lista de sugerencias espera tras el botón «Sugerencias» arriba a la izquierda.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Mis coches: myCar recuerda cada coche al que se conecta, y cualquiera puede tener sus propios ajustes (en el teléfono en Ajustes &gt; Mis coches, o en el coche arriba en Ajustes). Al activarlos, el coche toma una copia de los ajustes tal como están, y desde entonces lo que cambies para todos los coches no lo toca. Su audio también es suyo: Bluetooth en un coche, Automático en otro.</item>

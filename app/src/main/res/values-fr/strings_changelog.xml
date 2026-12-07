@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger : les bulles flottent désormais sur la carte et ses pages sans rien déplacer : les fiches et boutons de l\'app de carte, le lecteur à côté de la carte et les pages restent où ils sont, comme sans bulles. Une bulle sur un bouton ? Maintenez-la appuyée et déplacez-la.</item>
+        <item>Le lecteur à côté de la carte : le verre sous ses commandes est plus transparent, et avec une pochette vidéo (Spotify Web), c\'est la vidéo elle-même qui bouge dessous, plus la pochette fixe.</item>
+        <item>« Suggestions de la carte au départ » (Paramètres, dans la voiture ou sur le téléphone dans Écran de la voiture) : désactivez-les et l\'app de carte (Vela, par exemple) s\'ouvre sur la carte seule ; sa liste de suggestions attend derrière le bouton « Suggestions » en haut à gauche.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Mes voitures : myCar se souvient de chaque voiture à laquelle il se connecte, et chacune peut garder ses propres réglages (sur le téléphone dans Paramètres &gt; Mes voitures, ou dans la voiture en haut des Paramètres). Une fois que vous les activez, la voiture prend une copie des réglages tels qu\'ils sont, et ensuite ce que vous changez pour toutes les voitures ne la touche plus. Son audio reste le sien aussi : Bluetooth dans une voiture, Automatique dans une autre.</item>

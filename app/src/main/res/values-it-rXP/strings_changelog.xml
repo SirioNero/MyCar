@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: le nuvolette ora veleggiano sopra la mappa e le pagine e non spingono via nessuno: schede e tasti dell\'app della mappa, il lettore accanto alla mappa e le pagine restano all\'ancora dove sono, come senza nuvolette. Una nuvoletta sopra un tasto? Tienila premuta e portala altrove.</item>
+        <item>Il lettore accanto alla mappa: il vetro sotto i comandi è più limpido, e con la copertina video (Spotify Web) sotto i comandi ondeggia il video, non più la copertina ferma.</item>
+        <item>«Suggerimenti della mappa in partenza» (Timone, a bordo o sul telefono in Schermo di bordo): ammainali e l\'app della mappa (Vela, per dire) salpa sulla mappa sola, con l\'elenco dei suggerimenti al riparo dietro il tasto «Suggerimenti» in alto a sinistra.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Le mie auto: myCar si ricorda di ogni nave che abborda, e ognuna può tenere il suo codice di bordo (sul telefono in Timone &gt; Le mie auto, o a bordo in cima al Timone). Quando lo issi, la nave prende una copia delle impostazioni come sono, e da lì quello che cambi per tutta la flotta non la sfiora. Anche l\'audio fa rotta per conto suo: Bluetooth su una nave, Automatico su un\'altra.</item>

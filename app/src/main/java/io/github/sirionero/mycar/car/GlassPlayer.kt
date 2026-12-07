@@ -72,7 +72,8 @@ import io.github.sirionero.mycar.media.NowPlaying
 
 /**
  * The player docked beside the map. The cover fills the whole column; the controls sit over its
- * lower part on a pane of frosted glass - the same cover, blurred, under a dark tint - and a tap
+ * lower part on a pane of frosted glass - the same cover, blurred, under a light dark tint; over a
+ * video cover the video itself, moving under the tint - and a tap
  * anywhere else on the cover opens the full media screen. Drawn in the dark scheme whatever the
  * app theme, since it all sits on a picture. With no cover, the column takes the app's colour and
  * shows its icon instead. Where the car's music can have video covers (Spotify Web), a button on the
@@ -124,11 +125,14 @@ internal fun GlassDockedPlayer(now: NowPlaying, modifier: Modifier, startingApp:
                         Modifier.fillMaxSize().clickable { navigator.media() }.graphicsLayer { alpha = still() },
                         contentScale = ContentScale.Crop,
                     )
+                    // The glass's blurred cover goes with the still cover: over a video cover the glass shows the
+                    // video moving under the controls, not the still picture it replaced.
                     Image(
                         cover,
                         null,
                         Modifier
                             .fillMaxSize()
+                            .graphicsLayer { alpha = still() }
                             .drawWithContent {
                                 if (pane.isEmpty) return@drawWithContent
                                 clipPath(Path().apply { addRoundRect(RoundRect(pane, CornerRadius(paneCorner))) }) {
@@ -165,7 +169,7 @@ internal fun GlassDockedPlayer(now: NowPlaying, modifier: Modifier, startingApp:
                         .fillMaxWidth()
                         .padding(10.dp)
                         .onGloballyPositioned { pane = it.boundsInParent() }
-                        .glassPanel(paneShape)
+                        .glassPanel(paneShape, tint = Color.Black.copy(alpha = GLASS_TINT))
                         // A tap on the glass between the buttons stays here: under it is the
                         // cover, which opens the full player over the map.
                         .pointerInput(Unit) { detectTapGestures { } }
@@ -215,7 +219,9 @@ internal fun GlassDockedPlayer(now: NowPlaying, modifier: Modifier, startingApp:
     }
 }
 
-private val GLASS_BLUR = 28.dp
+/** Light enough to see the cover (or its video) through the glass, the white text and glyphs still clear on it. */
+private val GLASS_BLUR = 18.dp
+private const val GLASS_TINT = 0.28f
 private val NO_COVER_ICON = 96.dp
 /** Keeps the app's icon centred in the part of the column the glass pane leaves. */
 private val NO_COVER_LIFT = 180.dp

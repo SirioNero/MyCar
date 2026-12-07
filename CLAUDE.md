@@ -423,6 +423,24 @@ Tutti i token in un solo posto, `car/design/`:
   l'impostazione riaccesa. Copertina = lettore a tutto schermo. Niente barra d'avanzamento (nessun fotogramma).
   Anteprima: tocchi `x,y,drag,x2,y2`, `--es miniAt x,y`, `--ez miniPlayer false`, `--es carTheme LIGHT`, scatti
   `mini*`. Verificato (0.6.9): trascinamento al posto previsto, tocco lento, X e avviso, tema chiaro, 800x480.
+- **Suggerimenti della mappa in partenza** (0.8.1, richiesta dell'utente: "Vela si apre sempre con i suggerimenti,
+  fa che è possibile scegliere suggerimenti sempre attivi in partenza on/off"; `car/MapSuggestions.kt`, regola pura
+  `car/StartFold.kt` + `StartFoldTest`, chiave `car_map_suggestions`, in `PER_CAR`): "Map suggestions at start", in
+  auto dopo il mini lettore e sul telefono in Schermo dell'auto, accesa di predefinito (com'era). L'app della mappa
+  non si cambia da myCar: spenta, myCar piega la prima scheda con un elenco sopra la mappa che l'app manda
+  (`startKind`: PlaceListNavigation, PlaceListMap, MapTemplate con un elenco, MapWithContent con List/Grid/Sectioned)
+  e al suo posto mette un tasto "Suggestions" in alto a sinistra (`FoldedCardButton`, in `MapPaneLayout` con
+  `LocalCardFold`); l'area visibile mandata all'app è tutta la mappa. Il tasto apre la scheda. La partenza finisce
+  (le schede tornano come le manda l'app) quando il guidatore apre la scheda o l'app passa dopo di lei a un'altra
+  schermata (ricerca, percorso, guida); una schermata prima dei suggerimenti (la mappa sola mentre l'app cerca la
+  posizione) non la chiude. Per collegamento all'app (`MapStart.of`), valida anche aprendo l'app a tutto schermo.
+  Nell'emulatore Vela non ha posti e si apre sulla mappa sola: scatti `map-suggestions`, `map-suggestions-off`
+  (tocco sul tasto), `map-suggestions-off-800x480` su una mappa finta (`--ez mapStart true`, `MapStartPreview`,
+  `--ez mapSuggestions false`; la Car App Library vuole una `DistanceSpan` in ogni riga di un
+  PlaceListNavigationTemplate, se no l'anteprima cade). Verificato in CI (0.8.1): scheda com'è con la scelta accesa,
+  piegata nel tasto "Suggestions" a 1920x720 e 800x480 con la scelta spenta, riaperta dal tasto ("preview:
+  suggestions opened"). Non provato con Vela in auto: se Vela apre i suggerimenti in un altro modo (un modello
+  diverso) il log lo dice ("host: map start: <modello> counts as suggestions/other").
 - **App nascoste** (0.6.8, richiesta dell'utente: "nascondere app dal menu"; `car/HiddenApps.kt`, chiave
   `car_hidden_apps`): nel menu di un'app (tenerla premuta, griglia o dock) "Hide from the app grid" /
   "Show on the app grid"; tornano da Impostazioni dell'auto > "Hidden apps" (con Show) o dal telefono
@@ -1927,8 +1945,11 @@ Tutti i token in un solo posto, `car/design/`:
   musica accesa e la copertina video accesa; un brano saltato o il lettore fuori vista interrompono il download,
   `runInterruptible`; le ultime 12, massimo 20 MB; un errore di rete si riprova dopo 30 s, un errore HTTP o un
   file che non si riproduce dopo 10 minuti), sotto la copertina ferma che sfuma al primo fotogramma; in pausa
-  con la musica e fuori vista (`LocalPlayerInView`), via quando non si vede, una alla volta. Vetro dei tasti,
-  mini lettore e dock tengono la copertina ferma. Il lettore a tutto schermo di Spotify Web è la sua pagina
+  con la musica e fuori vista (`LocalPlayerInView`), via quando non si vede, una alla volta. Il vetro dei tasti
+  mostra il video sotto di sé (0.8.1, richiesta dell'utente: "sotto c'è la copertina e stona"): la copertina sfocata
+  del vetro sfuma insieme a quella ferma, e il vetro è più chiaro (`GLASS_TINT` 0,28 invece di 0,4, sfocatura 18 dp
+  invece di 28; niente sfocatura del video, che sarebbe una dipendenza nuova). Mini lettore e dock tengono la
+  copertina ferma. Il lettore a tutto schermo di Spotify Web è la sua pagina
   (`WebMusicScreen`): lì la Canvas è quella di Spotify, `MediaScreen` non c'entra. Da dove viene: lo script
   della pagina (`WebMusicScripts.videoCover`, che cerca solo con `window.__mycarVideoCovers` acceso:
   `WebMusicPage` lo mette all'inizio di ogni pagina e quando cambia l'impostazione) manda l'indirizzo con lo
@@ -2293,12 +2314,12 @@ Tutti i token in un solo posto, `car/design/`:
   pressione lunga alla bolla con `LocalBubbleHold`) o, se non c'è, il suo tocco; un gesto tolto a metà (schermo che
   cambia, benvenuto) non fa niente (`onCancel` di `dragAfterHold`). Mai spostate partono come il dock (`arrange`: in
   alto orologio, svolta, mappa, brano, app; in basso griglia, microfono, Jolly; colonna dopo quando una è piena).
-  **Sulla Home** (mappa e pagine) le bolle lungo un bordo (entro 32 dp, prima i lati: `room`) tolgono spazio solo a
-  ciò che starebbe sotto: `BubbleRoom.room`, dato a `CarHome` con `LocalBubbleRoom`, sposta la chrome del template
-  della mappa (schede, tasti: `TemplateChrome`) e l'area visibile mandata all'app di navigazione (`visibleAround` in
-  `CarAppStage`), le parti delle pagine del guidatore (`DriverPage`) e la colonna accanto alla mappa (meno lo spazio
-  fra i pannelli, `inPanel` in `CarHomeScreen`); la mappa stessa continua sotto. Quelle in mezzo galleggiano. Lo spazio
-  si calcola sempre dai posti sparsi, anche fuori dalla Home: la superficie della mappa non cambia misura uscendo.
+  **Sulla Home** (mappa e pagine) le bolle stanno sopra tutto e non spostano niente (0.8.1, richiesta dell'utente:
+  "non vanno a spostare lettori, app o qualsiasi cosa", altrimenti ogni app si rifà la sua barra e Roger voleva
+  toglierle): la chrome del template della mappa, l'area visibile mandata all'app di navigazione, le parti delle
+  pagine e la colonna accanto alla mappa sono come senza bolle. Nella 0.8 quelle lungo un bordo toglievano spazio
+  (`BubbleRoom`/`LocalBubbleRoom`, `BubblePlaces.room`, `visibleAround`): tolto. Il guidatore sposta una bolla che
+  copre un tasto.
   **Fuori dalla Home** (griglia, impostazioni, un'app) le bolle volano (22 ms l'una dopo l'altra, molla) in una **maxi
   nuvoletta** di vetro in basso al centro (`BubblePlaces.pack`: tutte quelle che stanno, la coda Jolly/microfono/griglia
   sempre, l'orologio fuori solo se non sta; prende i tocchi fra le bolle), e tornando alla Home ognuna torna al suo
@@ -2369,6 +2390,10 @@ Tutti i token in un solo posto, `car/design/`:
   Assistant si ricollega; il token di Home Assistant confrontato per host e non per origine
   (`PlanciaWeb`); cavo staccato a viaggio in corso che non passa da solo al senza fili (fattibile con
   guardie, ma è un comportamento nuovo: da proporre all'utente).
+- **Scatto `phone-settings` che fa cadere l'emulatore** (visto con la 0.8.1): dopo la finestra "Apps on the car's app
+  grid", al primo scorrimento verso Jolly, aspetto e sfondi, l'emulatore della CI (SwiftShader) se ne va; uguale su
+  `main` con la 0.8.0, quindi non viene dalla 0.8.1. Da cercare (i campioni degli sfondi in movimento disegnati insieme,
+  il tasto Jolly, i disegni del dock); non segnalato su un telefono vero.
 - Scatti `lang-*` per controllare le lingue.
 - Fatto nella 0.6.0: impostazioni del telefono in gruppi (`SettingsPage` in `ui/SettingsScreen.kt`;
   dalla 0.6.6, sotto la scheda dell'anteprima: Generali, Schermo dell'auto, Musica, Connessione, Voce,

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: Die Blasen segeln jetzt über der Karte und ihren Seiten und drängen niemanden beiseite: Kästen und Tasten der Karten-App, der Player neben der Karte und die Seiten bleiben vor Anker, wo sie sind, wie ohne Blasen. Eine Blase über einer Taste? Halte sie gedrückt und hol sie woandershin.</item>
+        <item>Der Player neben der Karte: Das Glas unter den Bedienelementen ist klarer, und mit einem Video-Cover (Spotify Web) wiegt sich darunter das Video selbst, nicht mehr das stehende Cover.</item>
+        <item>„Kartenvorschläge beim Start“ (Takelage, an Bord oder auf dem Telefon unter Bordbildschirm): Streich sie, und die Karten-App (zum Beispiel Vela) sticht nur mit der Karte in See; ihre Vorschlagsliste wartet hinter der Taste „Vorschläge“ oben links.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Meine Autos: myCar merkt sich jedes Schiff, das es entert, und jedes kann seinen eigenen Bordkodex haben (auf dem Telefon unter Takelage &gt; Meine Autos, oder an Bord oben in der Takelage). Hisst du ihn, nimmt das Schiff eine Kopie der Einstellungen, wie sie sind, und was du danach für die ganze Flotte änderst, lässt es unberührt. Auch sein Audio segelt seinen eigenen Kurs: Bluetooth auf dem einen Schiff, Automatisch auf dem anderen.</item>

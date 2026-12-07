@@ -840,6 +840,13 @@ EXTRA="--ez wallpapers true" shoot wallpapers 1920 720 240 "$WAIT;$WAIT"
 # The player docked beside the map, playing a made-up song (the emulator has none of its own).
 EXTRA="--ez player true" shoot player 1920 720 240 "$WAIT"
 EXTRA="--ez player true" shoot player-800x480 800 480 160 "$WAIT"
+# Map suggestions at start (car/MapSuggestions.kt, StartFold): a map app's first list of places over a stand-in
+# map, drawn by the real chrome (MapStartPreview: the emulator's Vela has no places and opens on the map alone).
+# On, the card as the app sends it; off, folded behind "Suggestions" at the top left, which a tap opens (the log
+# says "suggestions opened" and "shown").
+EXTRA="--ez mapStart true" shoot map-suggestions 1920 720 240 "$WAIT"
+EXTRA="--ez mapStart true --ez mapSuggestions false" shoot map-suggestions-off 1920 720 240 "$WAIT;250,54;$WAIT"
+EXTRA="--ez mapStart true --ez mapSuggestions false" shoot map-suggestions-off-800x480 800 480 160 "$WAIT"
 
 # An app's alert across the top of the car's screen (CarAlerts; --ez alert true puts up one like
 # Waze's question about a hazard, 12 s long, with a blue button and a neutral one). At 1920x720

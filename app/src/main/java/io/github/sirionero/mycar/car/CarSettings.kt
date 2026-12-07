@@ -332,6 +332,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         io.github.sirionero.mycar.car.design.WallpaperSetting.init(app)
         SidePaneChoice.init(app)
         MiniPlayerSetting.init(app)
+        MapSuggestionsSetting.init(app)
         CallPillSetting.init(app)
         VideoCoverSetting.init(app)
         HiddenApps.init(app)

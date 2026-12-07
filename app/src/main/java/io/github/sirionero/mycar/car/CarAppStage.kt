@@ -68,27 +68,28 @@ fun CarAppStage(
     onDisconnect: () -> Unit,
 ) {
     val template by connection.template.collectAsStateWithLifecycle()
+    // "Map suggestions at start" off: the app's first list over the map (Vela's places) folds away behind
+    // a button, and the map has the whole of its area until the driver opens it (see StartFold).
+    val start = remember(connection) { MapStart.of(connection) }
+    val suggestions by MapSuggestionsSetting.on.collectAsState()
+    val foldedNow = remember(start, template) { start.see(template) }
+    val fold = CardFold(folded = foldedNow && !start.opened && !suggestions, open = start::open)
 
     androidx.compose.runtime.CompositionLocalProvider(LocalCarAppConnection provides connection) {
         Box(Modifier.fillMaxSize()) {
             // The app's own drawing goes underneath; everything else is the host's rendering of
             // the template it described, laid over the top.
             if (status.surfaceRequested) {
-                AppSurface(connection, frame, template, Modifier.fillMaxSize())
+                AppSurface(connection, frame, template, fold.folded, Modifier.fillMaxSize())
             }
             // Not under a template that covers the map (a list, a search): composed there, its buttons
             // took the knob's turns unseen, and pressing it paused or skipped behind the list.
             if (!isContentTemplate(template)) overMap()
-            // The bubbles along an edge (the dock as bubbles, on Home): the map goes on under them, its cards
-            // and buttons keep clear of them.
-            val room = LocalBubbleRoom.current
-            TemplateChrome(
-                template,
-                Modifier
-                    .fillMaxSize()
-                    .padding(top = if (embedded) 0.dp else CHROME_BAR)
-                    .padding(start = room.start.dp, top = room.top.dp, end = room.end.dp, bottom = room.bottom.dp),
-            )
+            // The bubbles (the dock as Roger) float over all of it: the app's cards and buttons stay where
+            // the app puts them, as without bubbles, or every app would grow a bar of its own again.
+            androidx.compose.runtime.CompositionLocalProvider(LocalCardFold provides fold) {
+                TemplateChrome(template, Modifier.fillMaxSize().padding(top = if (embedded) 0.dp else CHROME_BAR))
+            }
             if (!embedded) ChromeBar(status, endLabel, onDisconnect, Modifier.align(Alignment.TopCenter))
         }
     }
@@ -105,16 +106,11 @@ private fun AppSurface(
     connection: CarAppConnection,
     frame: CarEnvironment.Frame,
     template: Template?,
+    /** The template's card folded away: the app has the whole surface to show its map in. */
+    folded: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val minPanePx = with(density) { MAP_PANE_MIN_EDGE.roundToPx() }
-    // The room the template's chrome leaves the bubbles along an edge, in pixels: the map's visible area
-    // is the one the chrome sees inside it.
-    val room = LocalBubbleRoom.current
-    val roomPx = with(density) {
-        Rect(room.start.dp.roundToPx(), room.top.dp.roundToPx(), room.end.dp.roundToPx(), room.bottom.dp.roundToPx())
-    }
+    val minPanePx = with(androidx.compose.ui.platform.LocalDensity.current) { MAP_PANE_MIN_EDGE.roundToPx() }
 
     // A fresh SurfaceView - and so a fresh Surface - for every size, the way Android Auto hands an
     // app a new surface rather than resizing the old one. A resized SurfaceView keeps the same
@@ -130,10 +126,10 @@ private fun AppSurface(
             var size by remember { mutableStateOf(0 to 0) }
             // The app lays its map out around whatever the host covers, so a template change moves the
             // visible area even though the surface itself hasn't changed.
-            LaunchedEffect(template, size, minPanePx, roomPx) {
+            LaunchedEffect(template, size, minPanePx, folded) {
                 val (width, height) = size
                 if (width > 0 && height > 0) {
-                    val visible = visibleAround(template, width, height, minPanePx, roomPx)
+                    val visible = if (folded) Rect(0, 0, width, height) else visibleAreaFor(template, width, height, minPanePx)
                     connection.reportAreas(visible = visible, stable = visible)
                 }
             }
@@ -276,15 +272,3 @@ internal val CHROME_BAR = 44.dp
 /** Slower than this when the finger lifts and it was a drag that stopped, not a fling. */
 private const val FLING_MIN_PX_S = 400f
 
-/**
- * The visible area of a [width] by [height] surface whose template's chrome keeps clear of [room] on each
- * side (left, top, right, bottom, in pixels: the bubbles along an edge): the chrome's own visible area,
- * moved to where the chrome is.
- */
-private fun visibleAround(template: Template?, width: Int, height: Int, minPanePx: Int, room: Rect): Rect {
-    if (room.left == 0 && room.top == 0 && room.right == 0 && room.bottom == 0) return visibleAreaFor(template, width, height, minPanePx)
-    val innerW = (width - room.left - room.right).coerceAtLeast(1)
-    val innerH = (height - room.top - room.bottom).coerceAtLeast(1)
-    val inner = visibleAreaFor(template, innerW, innerH, minPanePx)
-    return if (inner.isEmpty) inner else Rect(inner).apply { offset(room.left, room.top) }
-}

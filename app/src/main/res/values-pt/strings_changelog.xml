@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: as bolhas agora flutuam sobre o mapa e as páginas sem mover nada: os cartões e botões do app de mapa, o player ao lado do mapa e as páginas ficam onde estão, como sem bolhas. Uma bolha sobre um botão? Mantenha-a pressionada e mova-a.</item>
+        <item>O player ao lado do mapa: o vidro sob os controles está mais transparente, e com a capa em vídeo (Spotify Web) quem se move embaixo é o próprio vídeo, não mais a capa parada.</item>
+        <item>“Sugestões do mapa na partida” (Configurações, no carro ou no telefone em Tela do carro): desligue e o app de mapa (o Vela, por exemplo) abre só com o mapa; a lista de sugestões espera atrás do botão “Sugestões” no canto superior esquerdo.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Meus carros: o myCar lembra cada carro a que se conecta, e qualquer um pode ter configurações próprias (no telefone em Configurações &gt; Meus carros, ou no carro no topo das Configurações). Quando você as ativa, o carro pega uma cópia das configurações como estão, e daí em diante o que você muda para todos os carros não mexe nele. O áudio também fica dele: Bluetooth em um carro, Automático em outro.</item>

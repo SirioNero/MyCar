@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.1-alpha -->
+    <string-array name="changelog_57">
+        <item>Roger: Die Blasen schweben jetzt über der Karte und ihren Seiten und verschieben nichts: Kästen und Tasten der Karten-App, der Player neben der Karte und die Seiten bleiben, wo sie sind, wie ohne Blasen. Eine Blase über einer Taste? Halte sie gedrückt und verschieb sie.</item>
+        <item>Der Player neben der Karte: Das Glas unter den Bedienelementen ist klarer, und mit einem Video-Cover (Spotify Web) bewegt sich darunter das Video selbst, nicht mehr das stehende Cover.</item>
+        <item>„Kartenvorschläge beim Start“ (Einstellungen, im Auto oder auf dem Telefon unter Bildschirm des Autos): Schalte sie aus, und die Karten-App (zum Beispiel Vela) öffnet sich nur mit der Karte; ihre Vorschlagsliste wartet hinter der Taste „Vorschläge“ oben links.</item>
+    </string-array>
     <!-- 0.8.0-alpha -->
     <string-array name="changelog_56">
         <item>Meine Autos: myCar merkt sich jedes Auto, mit dem es sich verbindet, und jedes kann eigene Einstellungen haben (auf dem Telefon unter Einstellungen &gt; Meine Autos, oder im Auto oben in den Einstellungen). Schaltest du sie ein, nimmt das Auto eine Kopie der Einstellungen, wie sie sind, und was du danach für alle Autos änderst, lässt es in Ruhe. Auch sein Audio bleibt seins: Bluetooth im einen Auto, Automatisch im anderen.</item>

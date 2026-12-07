@@ -352,18 +352,17 @@ fun CarUi() {
                     // As bubbles there's no bar: the screen has all of it, and the bubbles float over it.
                     if (dockPlace.bar) CarDock(navigator)
                 }) {
-                    // As bubbles (Roger) there's no bar and no strip: Home goes on under them, its map's cards,
-                    // buttons and pages keeping clear of the ones along an edge (LocalBubbleRoom); off Home they
-                    // gather in one maxi bubble across the foot, which the screen keeps clear of.
+                    // As bubbles (Roger) there's no bar and no strip: on Home they float over the map, its apps'
+                    // cards and buttons, the player and the pages, and move none of them (each app keeping clear of
+                    // them would make a bar of its own again); off Home they gather in one maxi bubble across the
+                    // foot, which the screen keeps clear of.
                     val bubbles = !dockPlace.bar
                     val packFoot = if (bubbles) BubblePackFoot else 0.dp
                     Box(Modifier.fillMaxSize()) {
                         // Home never leaves the composition; other screens cover it. Dropping it
                         // would tear down the map's surface, and coming back would then show black
                         // while the nav app redrew on a new one.
-                        CompositionLocalProvider(LocalBubbleRoom provides if (bubbles) BubbleRoom.room else BubblePlaces.Room()) {
-                            CarHome()
-                        }
+                        CarHome()
                         if (screen != CarScreen.Home) {
                             // Each new screen settles in: a short fade and a slight grow, over an
                             // opaque background that's there at once, so the map never flashes

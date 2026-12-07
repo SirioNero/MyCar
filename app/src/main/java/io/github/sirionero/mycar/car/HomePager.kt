@@ -40,7 +40,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -316,11 +315,7 @@ private fun DriverPage(page: HomePage, inView: Boolean, editing: Boolean, onEdit
     val part: @Composable (Int, Modifier) -> Unit = { slot, modifier ->
         PagePart(page.slots[slot], entries, inView, inView && slot == runner, editing, onEdit, { onChoose(slot) }, keyboard, modifier)
     }
-    // The bubbles along an edge (the dock as bubbles) over the wallpaper beside the parts, not over them;
-    // the parts themselves have nothing more to keep clear of.
-    val room = LocalBubbleRoom.current
-    CompositionLocalProvider(LocalBubbleRoom provides BubblePlaces.Room()) {
-    Column(Modifier.fillMaxSize().padding(start = room.start.dp, top = room.top.dp, end = room.end.dp, bottom = room.bottom.dp)) {
+    Column(Modifier.fillMaxSize()) {
         // The parts are panels raised off the wallpaper (see Panels.kt), the same gap round them as between them.
         Box(Modifier.weight(1f).fillMaxWidth().padding(PageGap)) {
             when (page.layout) {
@@ -372,7 +367,6 @@ private fun DriverPage(page: HomePage, inView: Boolean, editing: Boolean, onEdit
             }
         }
         keyboard.value?.invoke()
-    }
     }
 }
 
