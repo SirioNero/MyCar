@@ -184,7 +184,10 @@ Rispondi sempre in **italiano**.
   Classica, nel log l'alias del launcher e il pid di myCar prima e dopo). L'emulatore della CI ha le
   animazioni spente (`animator_duration_scale 0`): le animazioni di Compose finiscono subito. Uno scatto che
   le deve vedere le accende in `BEFORE` (`settings put global animator_duration_scale 8`, al rallentatore,
-  così gli `snap` di `PreviewScript`, ~0,7 s l'uno, prendono i passi) e le rimette a 0 dopo.
+  così gli `snap` di `PreviewScript`, ~0,7 s l'uno, prendono i passi) e le rimette a 0 dopo. A 1920x720 gli
+  `snap` sono più lenti e possono arrivare ad animazione finita: il lampo del Jolly si vede nei primi
+  fotogrammi di `ring/`. Verificato (0.7.9): lampo in auto e sul telefono, Roger nel launcher e ritorno a
+  Classica con lo stesso pid.
   Ogni esecuzione sovrascrive `ci/car-preview` (il workflow non ha un gruppo di concorrenza): con più branch
   in CI, una corsa alla volta, e scaricarlo appena finisce.
 - Prova della release in CI: il workflow **Release check** (`.github/workflows/release-check.yml` +
