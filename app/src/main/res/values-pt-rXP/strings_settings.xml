@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Pague um café ao capitão</string>
+    <string name="settings_support_title">Pague um saquê para o Binks</string>
     <string name="settings_support_footer">O myCar é livre como o mar: gratuito, sem anúncios e sem rastreamento. Seu apoio mantém as velas no alto.</string>
-    <string name="about_bitcoin_title">Um café para o capitão, em Bitcoin</string>
+    <string name="about_bitcoin_title">Um saquê para o Binks, em Bitcoin</string>
     <string name="settings_usage_notes_title">Notas de bordo</string>
     <string name="settings_updates_title">Velas novas</string>
 

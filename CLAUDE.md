@@ -742,8 +742,9 @@ Tutti i token in un solo posto, `car/design/`:
   (quindi non si installa insieme a Gearslip).
 - Donazioni: solo Bitcoin, `bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx` (in `ui/AboutLinks.kt` e nel README).
   Dalla 0.8 col nome **«Buy me a coffee»** (richiesta dell'utente): nell'app la sezione delle Impostazioni e la
-  finestra di Bitcoin (`settings_support_title`, `about_bitcoin_title`, 9 lingue; in piratesco un caffè al
-  capitano) con una tazza (`sym_local_cafe`); nel README la sezione `## Buy me a coffee` col biglietto
+  finestra di Bitcoin (`settings_support_title`, `about_bitcoin_title`, 9 lingue; in piratesco, scelta
+  dell'utente, «Offri un liquore a Binks», e nelle altre lingue il nome che lì ha la canzone di Binks: «Pour Binks a
+  sake», «Offrez un saké à Binks», 宾克斯的美酒…) con una tazza (`sym_local_cafe`); nel README la sezione `## Buy me a coffee` col biglietto
   `docs/readme/buy-me-a-coffee.svg` (tazza col vapore, indirizzo e QR BIP 21 in maiuscole; generatore
   `docs/readme/make_coffee.py`, pacchetto `qrcode`). Dopo ogni modifica il QR va decodificato (es. `zxing-cpp`)
   e confrontato con l'indirizzo.

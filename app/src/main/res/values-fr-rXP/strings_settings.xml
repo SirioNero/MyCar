@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Offrez un café au capitaine</string>
+    <string name="settings_support_title">Offrez un saké à Binks</string>
     <string name="settings_support_footer">myCar est gratuit, sans publicité ni pistage, libre comme la mer. Votre soutien le garde à flot.</string>
     <string name="settings_usage_notes_title">Notes de traversée</string>
     <string name="settings_updates_title">Voiles neuves</string>
@@ -85,7 +85,7 @@
     <string name="settings_mic_blocked_title">Le son à bord a besoin de l’autorisation Micro</string>
 
     <string name="about_no_wallet">Aucune app de portefeuille Bitcoin en vue. Copiez plutôt l’adresse.</string>
-    <string name="about_bitcoin_title">Un café pour le capitaine, en Bitcoin</string>
+    <string name="about_bitcoin_title">Un saké pour Binks, en Bitcoin</string>
     <string name="about_matrix_detail">La communauté de Gearslip, le projet d’où myCar a pris la mer</string>
     <string name="about_voice_credits">Crédits du perroquet</string>
 
