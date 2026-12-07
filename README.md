@@ -64,6 +64,10 @@ keep the map's cards and the pages clear; the map itself goes on under them.
 | ![Roger's bubbles on Home: the map with the clock, the map key, the song, the apps, the Jolly key, the microphone and the app grid as bubbles placed around it](docs/screenshots/bubbles.png) | ![The dock across the top of the car's screen, over the map and the player](docs/screenshots/dock-top.png) |
 | Roger: every button a bubble, wherever you put it. | The dock across the top, one row from left to right. |
 
+![The app grid with Roger: the bubbles gathered into one big bubble of glass across the foot of the screen](docs/screenshots/bubbles-grid.png)
+
+*Away from the map, Roger's bubbles gather into one big bubble across the foot.*
+
 ### And
 
 - **A new welcome on the phone,** a page for each thing that's new since 0.7.
@@ -194,21 +198,21 @@ you place anywhere, a paged app grid, panels raised over the wallpaper, the Inte
 theme by default, app icons in a rounded-square frame, and wallpapers behind it all, still or
 moving.
 
-![Home on a wide car screen: Vela Maps with places nearby, and beside it the player, a song's cover filling it with the controls on frosted glass](docs/screenshots/home.png)
+![Home on a wide car screen: Vela Maps, and beside it the player, a song's cover filling it with the controls on frosted glass](docs/screenshots/home.png)
 
 *Home: your map, with the music beside it, or an app you choose.*
 
 | | |
 |---|---|
-| ![The app grid over the moving wallpaper myCar · Rebel, a pirate ship riding the waves, with the dock down the left](docs/screenshots/launcher.png) | ![A call in progress: a small bubble over the map with the contact, the call's time and a red key to hang up](docs/screenshots/call-bubble.png) |
+| ![The app grid over the moving wallpaper myCar · Rebel, a pirate ship riding the waves between the icons, with the dock down the left](docs/screenshots/launcher.png) | ![A call in progress: a small bubble over the map with the contact, the call's time and a red key to hang up](docs/screenshots/call-bubble.png) |
 | Your car apps in one place, over a moving wallpaper. | During a call, a bubble over every screen. |
 | ![A game beside the map: a Game Boy game with keys on the screen next to Vela Maps](docs/screenshots/games.png) | ![The Jolly key's choice: twelve colours and twenty-one pictures](docs/screenshots/jolly.png) |
 | Games on the car's screen, beside the map too. | The Jolly key, in your colour and with your picture. |
-| ![The wallpaper picker: still wallpapers and moving ones](docs/screenshots/wallpapers.png) | ![The car settings: this car's own settings, open on connect, what sits beside the map](docs/screenshots/settings.png) |
+| ![The wallpaper picker: still wallpapers and moving ones](docs/screenshots/wallpapers.png) | ![The car settings: what opens on connect, what sits beside the map, the size of the player](docs/screenshots/settings.png) |
 | Still or moving wallpapers, all drawn by myCar. | The car's settings, in the car and on the phone. |
 
 <p align="center">
-  <img src="docs/screenshots/phone-welcome.png" alt="The phone's welcome for 0.8: the pirate ship, the compass and the motto" width="30%">
+  <img src="docs/screenshots/phone-welcome.png" alt="The phone's welcome for 0.8: the pirate ship flying the Jolly Roger, and 0.8 in large figures" width="30%">
   &nbsp;
   <img src="docs/screenshots/phone-cars.png" alt="My cars on the phone: the cars myCar remembers, each with its own settings" width="30%">
   &nbsp;

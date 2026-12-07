@@ -215,21 +215,25 @@ Rispondi sempre in **italiano**.
   Android 17, `tailscale-out`, Xonos dal tag `v0.1.55`): "Ponte per io.github.sirionero.mycar verso umbrel:8123" e
   "verso Music Assistant (porta 8095)", "At home: Home Assistant 2026.10.4, 17 entities" e "At home: Music
   Assistant 2.10.8, playing as myCar".
-- Screenshot del README (`docs/screenshots/`): dagli scatti dell'anteprima di `main` (non di un
-  branch: devono mostrare la versione che si rilascia), coprendo il badge DEBUG BUILD in basso a
-  destra. Mai scatti con la mappa ancora nera o col segnaposto "Map" del player di debug: del
-  player si mostra solo il suo pannello. In cima c'è `home.png`, da `split/` (mappa vera e
-  lettore): lì il badge si copre specchiando il pannello del lettore, che è simmetrico; sugli
-  sfondi con linee (Waves) si riflette la parte appena a sinistra del badge, perché copiarla
-  lascerebbe un gradino nell'onda. Gli altri: `launcher.png` da `motion-waves/`, `call.png` da
-  `call/`, `settings.png` da `settings/` (il terzo scatto), `wallpapers.png` da `wallpapers/` (lì il
-  badge non c'è); tutti 1600×600, ridotti da 1920×720. Rifatti per la 0.6.8 con la Car preview
-  lanciata a mano su `main`, `shots` = `vela split motion-waves wallpapers call settings`: `vela`
-  prima di `split`, perché con Vela appena installata la mappa era ancora nera dopo 15 s. Il
-  pannello del lettore piccolo a 1920×720 è simmetrico attorno a x = 1635 (il seek va da 1384 a 1886).
-
-## Rilasci
-
+- Screenshot del README (`docs/screenshots/`): dagli scatti dell'anteprima del codice che si rilascia (`main`,
+  o il ramo della release prima dell'unione, come per la 0.8: `docs/readme-0.8`, lo stesso codice), coprendo il
+  badge DEBUG BUILD in basso a destra. Mai scatti con la mappa ancora nera o col segnaposto "Map" del player di
+  debug: del player si mostra solo il suo pannello. Il badge si copre specchiando il pannello del lettore, che è
+  simmetrico attorno al suo centro (il bordo sinistro si cerca nell'immagine: x 1347 col dock a sinistra, 1300
+  con le nuvolette o il dock in alto; il destro 1908); sugli sfondi con linee (Waves, Ribelle) si riflette la
+  parte appena a sinistra del badge, perché copiarla lascerebbe un gradino nell'onda; su uno sfondo che sfuma
+  (griglia con la maxi nuvoletta) quella appena sopra. Script nella scratchpad della sessione della 0.8
+  (`readme_imgs.py`: `cover`, `still`, `gif`). Per la 0.8 (Car preview a mano, `shots` = `vela split dock-top
+  bubbles roger-intro games-side settings motion-mycar wallpapers call-bubble jolly-look phone-cars`; `vela`
+  prima di `split`, perché con Vela appena installata la mappa era ancora nera dopo 15 s): `roger.gif` (960 px,
+  da `roger-intro/`: `step-3` con la barra, poi da `step-21` a `step-67` ogni 120 ms, gli scatti in mezzo hanno
+  la mappa nera mentre la superficie si rifà più larga), `home.png` da `split/`, `bubbles.png` e
+  `bubbles-grid.png` da `bubbles/`, `dock-top.png`, `call-bubble.png`, `games.png` da `games-side/`,
+  `jolly.png` da `jolly-look/` (la scelta), `launcher.png` da `motion-mycar/` (lo sfondo Ribelle),
+  `wallpapers.png`, `settings.png` (il terzo scatto); tutti 1600×600, ridotti da 1920×720. Sul telefono (320×640):
+  `phone-cars.png` da `phone-cars/` (la striscia gialla DEBUG BUILD dipinta col colore di sotto),
+  `phone-welcome.png` e `phone-dock.png` da `setup-phone/09-intro-*`. In cima al README l'intestazione animata
+  `docs/readme/roger-banner.svg` (generatore `make_banner.py`: CSS animato, che GitHub mostra nelle immagini SVG).
 - Versione in `app/build.gradle.kts` (`versionCode`, `versionName` di default), novità in
   `res/values/strings_changelog.xml` (un `string-array` `changelog_<versionCode>` per versione, scritto
   anche nelle 8 cartelle `values-xx`, più la riga `Release(code, nome, R.array.changelog_<code>)` in
