@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.sirionero.mycar.AppSettings
+import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.car.theme.GsButton
 import io.github.sirionero.mycar.car.theme.GsColors
@@ -81,8 +82,20 @@ internal class MapStart {
     var opened by mutableStateOf(false)
         private set
 
+    private var said: StartFold.Kind? = null
+
     /** The app's screen now: true while its card stays folded (the setting aside). */
-    fun see(template: Template?): Boolean = fold.see(startKind(template))
+    fun see(template: Template?): Boolean {
+        val kind = startKind(template)
+        // What the app opens with, in the log while the start lasts: a map app that opens its suggestions some
+        // other way (a place with Start, a message) shows here, with its template's name.
+        if (!fold.over && kind != said && kind != StartFold.Kind.NONE) {
+            said = kind
+            val content = (template as? MapWithContentTemplate)?.contentTemplate?.javaClass?.simpleName?.let { "/$it" }.orEmpty()
+            MyCarLog.i("host: map start: ${template?.javaClass?.simpleName}$content counts as ${kind.name.lowercase()}")
+        }
+        return fold.see(kind)
+    }
 
     fun open() {
         fold.open()
