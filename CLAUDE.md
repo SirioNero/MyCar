@@ -180,7 +180,10 @@ Rispondi sempre in **italiano**.
   una parte, e "Voice"); `phone-music` (la sezione Musica, l'accesso a Spotify, "Add a service"; dentro le pagine d'accesso di
   Spotify e Deezer `.github/signin-probe.py` guarda, attraverso il socket devtools della build debug
   inoltrato con adb, altezze di html/body/main e se un tocco al centro del primo campo lo raggiunge:
-  "sign-in field: reachable"). Servizi
+  "sign-in field: reachable"; quella di Deezer ha sopra il banner dei cookie, "NOT reachable" finché non si sceglie).
+  `spotify-signin` (solo se nominato) prova il primo passo dell'accesso a Spotify (vedi "Musica: i servizi web",
+  0.8.2). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
+  dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Servizi
   musicali web (`--es webMusic <id>`, `--ez webMusicPlay true`, `--es webMusicSearch <parole>`, solo debug):
   `music-<servizio>` (pagina, user agent, Widevine, Media Session nel log), `music-spotify-800x480`,
   `music-<servizio>-play`, `music-<servizio>-search`, `music-grid`.
@@ -715,6 +718,19 @@ Tutti i token in un solo posto, `car/design/`:
   mandava `focusout`: ora il campo lasciato si dice dopo 250 ms e solo se nessun campo è attivo
   (`FOCUS_TRACKING_JS`). Accesso fatto sul telefono a viaggio in corso: la pagina in auto si ricarica
   (`WebMusicPlayer.signedIn`); pagina creata senza rete: il primo tasto la ricarica.
+  0.8.2 (issue #47, branch `fix/spotify-sign-in`): l'accesso a Spotify sul telefono si fermava su "Oops! Something went
+  wrong" dopo l'indirizzo (`accounts.spotify.com/login/code/send` → 400; reCAPTCHA Enterprise). Scatto `spotify-signin`
+  (solo se nominato; `.github/signin-continue.py`: via CDP un indirizzo finto su example.com, Continua, esito, risposte
+  fallite, errori della pagina, user agent e client hints; varianti con `Emulation.setUserAgentOverride`): rifiutati
+  l'identità da computer di myCar (user agent Linux, hints del telefono "Android WebView"/Android/mobile), la stessa con
+  hints coerenti (Linux, non mobile, x86: reCAPTCHA vede comunque un telefono, tocco e schermo) e il WebView com'è
+  ("wv"); passa l'identità di Chrome sul telefono ("Email isn't linked to a Spotify account"). X-Requested-With (il
+  WebView lo manda sempre, il metodo per toglierlo non fa più niente) non c'entra. Ora `WebMusicService.signInAsPhone`
+  (solo Spotify): la pagina d'accesso usa `phoneBrowserIdentity()` (`webmusic/PhoneBrowser.kt` + `PhoneBrowserTest`:
+  user agent di Chrome per Android ridotto, "Android 10; K", senza "wv" e Version/4.0; client hints con
+  `WebSettingsCompat.setUserAgentMetadata` dove c'è `USER_AGENT_METADATA`, i brand del motore senza "Android WebView",
+  il resto del motore). La pagina in auto resta da computer (sul telefono open.spotify.com non dà il lettore); i cookie
+  sono gli stessi. Verificato in CI (API 37.0) fino al passo dell'indirizzo; non provato con un account vero.
 - **Schermo condiviso**: con la musica accesa il player sta da solo accanto alla mappa
   (`CarNavigator.sidePanel` parte da `CONTROLS`), come nella vecchia barra in basso; la X lo
   chiude per il viaggio, un tocco sul brano nel dock lo riporta o lo toglie, tenerlo premuto apre
