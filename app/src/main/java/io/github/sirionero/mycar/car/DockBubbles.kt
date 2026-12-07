@@ -331,6 +331,11 @@ private fun DockBubble(
                             held = false
                         },
                         tapAfterHold = false,
+                        // Taken away while held (off to another screen, Roger's welcome): back where it rests, nothing done.
+                        onCancel = {
+                            moved = Offset.Zero
+                            held = false
+                        },
                     )
                 },
             )
