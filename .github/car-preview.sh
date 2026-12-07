@@ -147,6 +147,36 @@ shoot 1920x720 1920 720 240 "$GRID_BUTTON;72,66"
 
 # Each car app, opened from the grid and given a few seconds to draw.
 installed $VELA && shoot vela 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT"
+# Vela without a network (issue #36: on the car black with mobile data off, where on the phone the
+# offline map draws): the emulator in airplane mode, Milan's tiles cached by the shot above, Vela
+# from the grid, then Vela on the phone's own screen. Vela's own log beside myCar's. Only when named.
+vela_offline() {
+    case " ${ONLY:-} " in *" vela-offline "*) ;; *) return ;; esac
+    installed $VELA || { echo "vela-offline: no Vela"; return; }
+    local d=previews/vela-offline pid
+    BEFORE="adb shell cmd connectivity airplane-mode enable; sleep 4" \
+        shoot vela-offline 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
+    pid=$(adb shell pidof $VELA | tr -d '\r')
+    echo "vela-offline: Vela's process ${pid:-none}; network: $(adb shell dumpsys connectivity | grep -m1 -E 'Active default network')"
+    [ -n "$pid" ] && adb logcat -d -v time --pid="$pid" > $d/vela-car.txt
+    adb shell am force-stop "$PKG"; adb shell am force-stop $VELA
+    adb logcat -c
+    adb shell monkey -p $VELA -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+    sleep 20
+    adb exec-out screencap -p > $d/phone-vela.png
+    pid=$(adb shell pidof $VELA | tr -d '\r')
+    [ -n "$pid" ] && adb logcat -d -v time --pid="$pid" > $d/vela-phone.txt
+    adb shell am force-stop $VELA
+    adb shell cmd connectivity airplane-mode disable
+    sleep 5
+    echo "--- vela offline: myCar's host lines ---"
+    grep -h "host\|surface\|vela" $d/log.txt 2>/dev/null | head -40
+    echo "--- vela offline: Vela on the car, last lines ---"
+    tail -40 $d/vela-car.txt 2>/dev/null | cut -c1-300
+    echo "--- vela offline: Vela on the phone, last lines ---"
+    tail -25 $d/vela-phone.txt 2>/dev/null | cut -c1-300
+}
+vela_offline
 installed $PLANCIA && shoot plancia 1920 720 240 "$GRID_BUTTON;$(at plancia);$WAIT;$WAIT;$WAIT"
 installed $XONOS && shoot xonos 1920 720 240 "$GRID_BUTTON;$(at xonos);$WAIT;$WAIT;$WAIT"
 
