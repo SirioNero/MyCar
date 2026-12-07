@@ -275,6 +275,14 @@ BUBBLE_MOVES="$BUBBLE_MOVES;drag:84,654,980,140,700,16,900;wait:2500;snap:4-grid
 BUBBLE_MOVES="$BUBBLE_MOVES;tap:1500,560,1300;wait:3000;snap:5-song-held;key:4;wait:2500;snap:6-back"
 EXTRA="--ez demoSong true --es dockPlace bubbles --es script '$BUBBLE_MOVES'" shoot bubbles-move 1920 720 240 "" "sleep 32"
 EXTRA="--ez demoSong true --es dockPlace bubbles --es bubbles 'map=0.5,0;media=1,1;grid=0.5,0.1'" shoot bubbles-kept-800x480 800 480 160 "$WAIT;$WAIT"
+# The app grid's pages turned fast and an app tapped 2.5 s later (the emulator went away after such flings with
+# the bubbles, three runs in four, and the tap after one opened nothing twice): first with the dock down the
+# left at 800x480 (Settings on the second page, as in grid-choice), then the bubbles with a slow drag instead.
+SETTINGS_800=$(installed $PLANCIA && echo 712,110 || echo 536,110)
+EXTRA="--ez demoSong true --es script 'wait:7000;tap:48,436;wait:2500;snap:1-grid;fling:650,250,150,250,300;wait:2500;snap:2-page;tap:$SETTINGS_800;wait:3000;snap:3-settings'" \
+    shoot grid-fling-800x480 800 480 160 "" "sleep 22"
+EXTRA="--ez demoSong true --es dockPlace bubbles --es script 'wait:9000;tap:84,654;wait:2500;snap:1-grid;drag:1500,300,400,300,600;wait:2500;snap:2-page;tap:842,250;wait:3000;snap:3-settings'" \
+    shoot bubbles-grid-drag 1920 720 240 "" "sleep 25"
 # Off Home they gather in the maxi bubble across the foot (the screens end above it, the grid's wallpaper and
 # the player's cover go on under it): the grid from its bubble, Settings from the grid, Back twice to Home,
 # each back in its place. At 800x480 too.
