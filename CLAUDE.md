@@ -2238,9 +2238,10 @@ Tutti i token in un solo posto, `car/design/`:
   più vicino (`clear`); tenuta e lasciata senza muoverla fa quello che fa tenerla premuta nel dock (menu dell'app,
   lettore a tutto schermo, scelta del Jolly: `DockItem` passa tocco e pressione lunga alla bolla con `LocalBubbleHold`)
   o, se non c'è, il suo tocco. Mai spostate partono come il dock (`arrange`: in alto orologio, svolta, mappa, brano,
-  app; in basso griglia, microfono, Jolly; colonna dopo quando una è piena). Gli schermi sopra la Home lasciano spazio
-  alle bolle lungo un bordo (`BubbleRoom`, `room`: entro 32 dp, prima i lati), quelle in mezzo galleggiano; la mappa
-  ha sempre tutto lo schermo. Le bolle non sono ritagliate (il lampo del Jolly esce come dal dock): forma della bolla
+  app; in basso griglia, microfono, Jolly; colonna dopo quando una è piena). Ogni schermo, anche la mappa della Home,
+  lascia spazio alle bolle lungo un bordo (`BubbleRoom`, `room`: entro 32 dp, prima i lati; nella striscia lo
+  sfondo), quelle in mezzo galleggiano: sotto la colonna d'inizio scheda della svolta e stima d'arrivo dell'app di
+  navigazione sparirebbero. La superficie della mappa cambia misura solo quando cambia lo spazio (bolla lasciata). Le bolle non sono ritagliate (il lampo del Jolly esce come dal dock): forma della bolla
   per il riquadro acceso (`LocalDockItemShape`). "Rimetti a posto le nuvolette" in auto e sul telefono. Anteprima
   `--es dockPlace right|top|bottom|bubbles`, `--es bubbles "map=0.5,0;…"` (solo debug); scatti `dock-right`,
   `dock-top`, `dock-bottom` (anche `-800x480`), `dock-choice`, `bubbles`, `bubbles-800x480`, `bubbles-move`,

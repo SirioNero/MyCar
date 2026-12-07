@@ -140,7 +140,7 @@ object BubblePlaces {
     data class Room(val start: Float = 0f, val top: Float = 0f, val end: Float = 0f, val bottom: Float = 0f)
 
     /**
-     * The room the screens beside the map leave the bubbles along an edge ([ALONG] from it): as far in
+     * The room the screens (Home's map too) leave the bubbles along an edge ([ALONG] from it): as far in
      * as they reach. A side comes before the top or the foot (the grid in the bottom left corner is in
      * the column down the left); a bubble out in the screen floats over it and takes none.
      */

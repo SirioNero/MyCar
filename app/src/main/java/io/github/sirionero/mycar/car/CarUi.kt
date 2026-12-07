@@ -78,6 +78,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
 import io.github.sirionero.mycar.car.design.MyCarCarTheme
 import io.github.sirionero.mycar.car.design.MyCarMotion
+import io.github.sirionero.mycar.car.design.rememberWallpaper
+import io.github.sirionero.mycar.car.design.wallpaperBackground
 import io.github.sirionero.mycar.car.theme.GsColors
 import io.github.sirionero.mycar.car.theme.GsIconBox
 import io.github.sirionero.mycar.car.theme.GsIconButton
@@ -352,11 +354,18 @@ fun CarUi() {
                     // As bubbles there's no bar: the screen has all of it, and the bubbles float over it.
                     if (dockPlace.bar) CarDock(navigator)
                 }) {
-                    Box(Modifier.fillMaxSize()) {
+                    // As bubbles, every screen keeps clear of the ones along an edge, Home's map too (as of
+                    // the dock: under the bubbles of the column the map's card and buttons would be lost);
+                    // the strip shows the wallpaper. Bubbles out in the screen float over it.
+                    val room = if (dockPlace.bar) BubblePlaces.Room() else BubbleRoom.room
+                    val roomPad = Modifier.padding(start = room.start.dp, top = room.top.dp, end = room.end.dp, bottom = room.bottom.dp)
+                    val strip = if (room == BubblePlaces.Room()) Modifier
+                    else rememberWallpaper()?.let { Modifier.wallpaperBackground(it) } ?: Modifier.background(MaterialTheme.colorScheme.background)
+                    Box(Modifier.fillMaxSize().then(strip)) {
                         // Home never leaves the composition; other screens cover it. Dropping it
                         // would tear down the map's surface, and coming back would then show black
                         // while the nav app redrew on a new one.
-                        CarHome()
+                        Box(Modifier.fillMaxSize().then(roomPad)) { CarHome() }
                         if (screen != CarScreen.Home) {
                             // Each new screen settles in: a short fade and a slight grow, over an
                             // opaque background that's there at once, so the map never flashes
@@ -368,6 +377,7 @@ fun CarUi() {
                             Box(
                                 Modifier
                                     .fillMaxSize()
+                                    .then(roomPad)
                                     .background(MaterialTheme.colorScheme.background)
                                     // Keeps touches that miss this screen's controls off the map.
                                     .pointerInput(Unit) { detectTapGestures { } }
@@ -376,10 +386,7 @@ fun CarUi() {
                                         val grow = SCREEN_ENTER_SCALE + (1f - SCREEN_ENTER_SCALE) * enter.value
                                         scaleX = grow
                                         scaleY = grow
-                                    }
-                                    // As bubbles: clear of the ones along an edge, as of the dock (the map
-                                    // under Home has the whole screen).
-                                    .then(if (dockPlace.bar) Modifier else BubbleRoom.room.let { r -> Modifier.padding(start = r.start.dp, top = r.top.dp, end = r.end.dp, bottom = r.bottom.dp) }),
+                                    },
                             ) {
                                 when (screen) {
                                     CarScreen.Home -> Unit

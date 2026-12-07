@@ -68,7 +68,7 @@ internal object BubbleSetting {
     }
 }
 
-/** The room the screens beside the map leave the bubbles along the edges (see [BubblePlaces.room]), in dp. */
+/** The room every screen, Home's map too, leaves the bubbles along the edges (see [BubblePlaces.room]), in dp. */
 internal object BubbleRoom {
     var room by mutableStateOf(BubblePlaces.Room())
 }
@@ -79,8 +79,8 @@ internal object BubbleRoom {
  * driver puts where they want: held, a bubble lifts; dragged, it follows the finger and stays where it's
  * let go (beside the others, if let go over one), for the next drives too. Held and let go without moving,
  * it does what holding it does in the dock (an app's menu, the full player, the Jolly key's choice); a tap
- * is a tap. Never moved, they start as the dock had them, down the left; the screens beside the map keep
- * clear of the bubbles along an edge ([BubbleRoom]), and the ones out in the screen float over it.
+ * is a tap. Never moved, they start as the dock had them, down the left; every screen, Home's map too,
+ * keeps clear of the bubbles along an edge ([BubbleRoom]), and the ones out in the screen float over it.
  */
 @Composable
 internal fun DockBubbles(navigator: CarNavigator) {
