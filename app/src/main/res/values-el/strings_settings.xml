@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Στηρίξτε το myCar</string>
+    <string name="settings_support_title">Κεράστε με έναν καφέ</string>
     <string name="settings_support_footer">Το myCar είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Η στήριξή σας το κρατά ζωντανό.</string>
     <string name="settings_usage_notes_title">Σημειώσεις χρήσης</string>
     <string name="settings_updates_title">Ενημερώσεις</string>
@@ -183,7 +183,7 @@
     <string name="about_bitcoin_detail">Ανοίξτε το πορτοφόλι σας ή αντιγράψτε τη διεύθυνση</string>
     <string name="about_give_once">Εφάπαξ δωρεά</string>
     <string name="about_give_once_detail">Οποιοδήποτε ποσό, με κάρτα</string>
-    <string name="about_bitcoin_title">Στήριξη με Bitcoin</string>
+    <string name="about_bitcoin_title">Ένας καφές σε Bitcoin</string>
     <string name="about_bitcoin_text">Στείλτε οποιοδήποτε ποσό σε αυτή τη διεύθυνση από το πορτοφόλι Bitcoin σας.</string>
     <string name="about_bitcoin_open">Άνοιγμα στο πορτοφόλι</string>
     <string name="about_bitcoin_copy">Αντιγραφή διεύθυνσης</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Sostieni la traversata</string>
+    <string name="settings_support_title">Offri un caffè al capitano</string>
     <string name="settings_support_footer">myCar è gratuita, senza pubblicità e senza tracciamento. Il tuo sostegno le gonfia le vele.</string>
     <string name="settings_usage_notes_title">Note di bordo</string>
     <string name="settings_updates_title">Vele nuove</string>
@@ -113,7 +113,7 @@
 
     <string name="about_no_wallet">Nessuna app di portafoglio Bitcoin in vista. Copia invece l\'indirizzo.</string>
     <string name="about_give_once">Dona un doblone, una volta</string>
-    <string name="about_bitcoin_title">Sostieni la traversata con Bitcoin</string>
+    <string name="about_bitcoin_title">Un caffè al capitano, in Bitcoin</string>
     <string name="about_matrix_detail">La ciurma di Gearslip, il cantiere da cui è salpata myCar</string>
 
     <string name="voice_model_live_title">Pappagallo: parole in diretta</string>

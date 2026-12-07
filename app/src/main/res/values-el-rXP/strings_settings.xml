@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Στηρίξτε το πλήρωμα</string>
+    <string name="settings_support_title">Κεράστε τον καπετάνιο έναν καφέ</string>
     <string name="settings_support_footer">Το myCar είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Η στήριξή σας κρατά τα πανιά του φουσκωμένα.</string>
     <string name="settings_usage_notes_title">Σημειώσεις πλεύσης</string>
     <string name="settings_updates_title">Νέα πανιά</string>
@@ -107,7 +107,7 @@
 
     <string name="about_no_wallet">Ούτε ίχνος από εφαρμογή πορτοφολιού Bitcoin. Αντιγράψτε τη διεύθυνση.</string>
     <string name="about_give_once">Ένα δουβλόνι για το πλήρωμα</string>
-    <string name="about_bitcoin_title">Στηρίξτε το πλήρωμα με Bitcoin</string>
+    <string name="about_bitcoin_title">Ένας καφές για τον καπετάνιο, σε Bitcoin</string>
     <string name="about_matrix_detail">Το πλήρωμα του Gearslip, του ναυπηγείου από όπου σάλπαρε το myCar</string>
     <string name="about_voice_credits">Συντελεστές του παπαγάλου</string>
 

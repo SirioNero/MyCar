@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Den Törn unterstützen</string>
+    <string name="settings_support_title">Spendier dem Käpt’n einen Kaffee</string>
     <string name="settings_support_footer">myCar ist kostenlos, ohne Werbung und ohne Tracking: frei wie der Wind. Deine Unterstützung hält es auf Kurs.</string>
+    <string name="about_bitcoin_title">Ein Kaffee für den Käpt’n, in Bitcoin</string>
     <string name="settings_usage_notes_title">Törnberichte</string>
     <string name="settings_updates_title">Neue Segel</string>
 

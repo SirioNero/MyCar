@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Rema con myCar</string>
+    <string name="settings_support_title">Invita al capitán a un café</string>
     <string name="settings_support_footer">myCar es gratis, sin anuncios y sin rastreo. Tu apoyo la mantiene a flote.</string>
     <string name="settings_usage_notes_title">Notas de travesía</string>
     <string name="settings_updates_title">Astillero</string>
@@ -82,7 +82,7 @@
     <string name="settings_mic_blocked_title">El sonido a bordo necesita el permiso del micrófono</string>
 
     <string name="about_give_once_detail">Los doblones que quieras, con tarjeta</string>
-    <string name="about_bitcoin_title">Remar con Bitcoin</string>
+    <string name="about_bitcoin_title">Un café para el capitán, en Bitcoin</string>
     <string name="about_bitcoin_text">Envía los doblones que quieras a esta dirección desde tu monedero Bitcoin.</string>
     <string name="about_matrix">Taberna de Gearslip en Matrix</string>
     <string name="about_matrix_detail">La comunidad de Gearslip, el barco del que zarpó myCar</string>

@@ -6,7 +6,7 @@
 -->
 <resources>
     <!-- Settings (ui/SettingsScreen.kt): section titles -->
-    <string name="settings_support_title">Support myCar</string>
+    <string name="settings_support_title">Buy me a coffee</string>
     <string name="settings_support_footer">myCar is free, with no ads and no tracking. Your support keeps it going.</string>
     <string name="settings_usage_notes_title">Usage notes</string>
     <string name="settings_updates_title">Updates</string>
@@ -245,7 +245,7 @@
     <string name="about_bitcoin_detail">Open your wallet or copy the address</string>
     <string name="about_give_once">Give once</string>
     <string name="about_give_once_detail">Any amount, by card</string>
-    <string name="about_bitcoin_title">Support with Bitcoin</string>
+    <string name="about_bitcoin_title">A coffee in Bitcoin</string>
     <string name="about_bitcoin_text">Send any amount to this address from your Bitcoin wallet.</string>
     <string name="about_bitcoin_open">Open in wallet</string>
     <string name="about_bitcoin_copy">Copy address</string>

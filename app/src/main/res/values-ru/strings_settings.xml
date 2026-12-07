@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Поддержать myCar</string>
+    <string name="settings_support_title">Угостите меня кофе</string>
     <string name="settings_support_footer">myCar бесплатный, без рекламы и слежки. Ваша поддержка помогает проекту жить.</string>
     <string name="settings_usage_notes_title">Отчёты об использовании</string>
     <string name="settings_updates_title">Обновления</string>
@@ -187,7 +187,7 @@
     <string name="about_bitcoin_detail">Откройте кошелёк или скопируйте адрес</string>
     <string name="about_give_once">Разовое пожертвование</string>
     <string name="about_give_once_detail">Любая сумма, картой</string>
-    <string name="about_bitcoin_title">Поддержать через Bitcoin</string>
+    <string name="about_bitcoin_title">Кофе в Bitcoin</string>
     <string name="about_bitcoin_text">Отправьте любую сумму на этот адрес из своего Bitcoin-кошелька.</string>
     <string name="about_bitcoin_open">Открыть в кошельке</string>
     <string name="about_bitcoin_copy">Копировать адрес</string>

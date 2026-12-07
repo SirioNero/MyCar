@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_support_title">Soutenir myCar</string>
+    <string name="settings_support_title">Offrez-moi un café</string>
     <string name="settings_support_footer">myCar est gratuit, sans publicité ni pistage. Votre soutien le fait vivre.</string>
     <string name="settings_usage_notes_title">Notes d’utilisation</string>
     <string name="settings_updates_title">Mises à jour</string>
@@ -183,7 +183,7 @@
     <string name="about_bitcoin_detail">Ouvrez votre portefeuille ou copiez l’adresse</string>
     <string name="about_give_once">Don ponctuel</string>
     <string name="about_give_once_detail">Le montant de votre choix, par carte</string>
-    <string name="about_bitcoin_title">Soutenir avec Bitcoin</string>
+    <string name="about_bitcoin_title">Un café en Bitcoin</string>
     <string name="about_bitcoin_text">Envoyez le montant de votre choix à cette adresse depuis votre portefeuille Bitcoin.</string>
     <string name="about_bitcoin_open">Ouvrir dans le portefeuille</string>
     <string name="about_bitcoin_copy">Copier l’adresse</string>
