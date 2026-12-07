@@ -1390,7 +1390,7 @@ phone_settings
 # banner that says whose they are, and back; then "Car screen" for every car, which names the car left out.
 phone_cars() {
     case " ${ONLY:-phone-cars} " in *" phone-cars "*) ;; *) return ;; esac
-    local d=previews/phone-cars
+    local d=previews/phone-cars i
     mkdir -p $d
     adb shell am force-stop "$PKG"
     adb logcat -c
@@ -1401,7 +1401,12 @@ phone_cars() {
     tap_text "Settings of its own"; sleep 1.5; adb exec-out screencap -p > $d/04-own.png
     tap_match 'text="Same as every car (' && sleep 1.5 && adb exec-out screencap -p > $d/05-route-choices.png
     tap_text "Bluetooth"; sleep 1.5; adb exec-out screencap -p > $d/06-route.png
-    scroll_to "Change this car" && tap_match "text=\"Change this car"; sleep 2.5; adb exec-out screencap -p > $d/07-editing.png
+    # The row's name has an apostrophe: found by its start (scroll_to wants the whole text).
+    for i in 1 2 3 4 5 6 7 8; do
+        tap_match "text=\"Change this car" && break
+        adb shell input swipe 160 380 160 260 400; sleep 1
+    done
+    sleep 2.5; adb exec-out screencap -p > $d/07-editing.png
     scroll_to "Size of the player beside the map" && tap_text "Size of the player beside the map"; sleep 1.5
     tap_text "Large"; sleep 1.5; adb exec-out screencap -p > $d/08-edited.png
     scroll_back_to "Done" && tap_text "Done"; sleep 2; adb exec-out screencap -p > $d/09-back-to-car.png
