@@ -28,7 +28,7 @@ and some don't say.
 | Hyundai Santa Fe | 2017 | Wired (reported by a myCar driver) |
 | Jeep Cherokee | 2019 | Uconnect 8.4 (Delphi) |
 | Jeep Cherokee | 2027 | (reported by a myCar driver) |
-| Mazda 2 Hybrid | 2020 | Wired (reported by a myCar driver) |
+| Mazda 2 Hybrid | 2022 | Wired (reported by a myCar driver) |
 | Mazda 6 | 2015 | MZD Connect with firmware 74.00 and the newer USB hub (sold as a retrofit kit); needs the phone's Bluetooth address in Settings > Connection (reported by a myCar driver) |
 | MG | 2019 | Desay SV |
 | MG ZS hybrid | 2024 | Wireless adapter, since myCar 0.7.6 (reported by a myCar driver) |
