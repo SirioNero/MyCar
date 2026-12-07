@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>L\'arrembaggio a Spotify sul telefono (Timone &gt; Ballate &gt; «Arruolati sul telefono») non si arena più su «Oops! Something went wrong» dopo l\'indirizzo email: la pagina ora issa i colori del browser del telefono, e Spotify la lascia passare. Sei già a bordo? Non cambia niente.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: le nuvolette ora veleggiano sopra la mappa e le pagine e non spingono via nessuno: schede e tasti dell\'app della mappa, il lettore accanto alla mappa e le pagine restano all\'ancora dove sono, come senza nuvolette. Una nuvoletta sopra un tasto? Tienila premuta e portala altrove.</item>

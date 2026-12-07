@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>在手机上登上 Spotify 这条船（舵轮 &gt; 船歌 &gt; “在手机上入伙”）输入邮箱后不再搁浅在“Oops! Something went wrong”：页面现在挂起手机浏览器的旗号，Spotify 会放它通行。已经在船上了？那就什么都不变。</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger：气泡现在漂在地图和各页面上方，谁也不挤：地图应用的卡片和按钮、地图旁的播放器和各页面都在原处下锚，就像没有气泡一样。气泡挡住了按钮？按住它拖到别处去。</item>

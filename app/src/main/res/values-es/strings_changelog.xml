@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>El inicio de sesión de Spotify en el teléfono (Ajustes &gt; Música &gt; «Iniciar sesión en el teléfono») ya no se queda en «Oops! Something went wrong» tras el correo: la página ahora se presenta como el navegador del teléfono, que Spotify deja pasar. ¿Ya habías iniciado sesión? No cambia nada.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: las burbujas ahora flotan sobre el mapa y sus páginas y no mueven nada: las tarjetas y botones de la app del mapa, el reproductor junto al mapa y las páginas se quedan donde están, como sin burbujas. ¿Una burbuja sobre un botón? Mantenla pulsada y muévela.</item>

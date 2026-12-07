@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>手机上的 Spotify 登录（设置 &gt; 音乐 &gt; “在手机上登录”）输入邮箱后不再停在“Oops! Something went wrong”：页面现在以手机浏览器的身份出现，Spotify 会放行。已经登录了？那就什么都不变。</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger：气泡现在浮在地图和各页面上方，不再挤开任何东西：地图应用的卡片和按钮、地图旁的播放器和各页面都留在原处，就像没有气泡一样。气泡挡住了按钮？按住它再拖开即可。</item>

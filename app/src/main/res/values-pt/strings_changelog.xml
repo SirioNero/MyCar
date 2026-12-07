@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>O login do Spotify no telefone (Configurações &gt; Música &gt; “Entrar no telefone”) não para mais em “Oops! Something went wrong” depois do e-mail: a página agora se apresenta como o navegador do telefone, que o Spotify deixa passar. Já entrou? Nada muda.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: as bolhas agora flutuam sobre o mapa e as páginas sem mover nada: os cartões e botões do app de mapa, o player ao lado do mapa e as páginas ficam onde estão, como sem bolhas. Uma bolha sobre um botão? Mantenha-a pressionada e mova-a.</item>

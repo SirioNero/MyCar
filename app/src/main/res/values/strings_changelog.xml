@@ -5,6 +5,10 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>Spotify\'s sign-in on the phone (Settings &gt; Music &gt; \"Sign in on the phone\") no longer stops at \"Oops! Something went wrong\" after the email address: the page now introduces itself as the phone\'s own browser, which Spotify lets through. Already signed in? Nothing changes.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: the bubbles now float over the map and its pages and move nothing: the map app\'s cards and buttons, the player beside the map and the pages stay where they are, as without bubbles. A bubble over a button? Hold it and move it.</item>

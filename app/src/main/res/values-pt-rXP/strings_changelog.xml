@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>O embarque no Spotify pelo telefone (Leme &gt; Cantigas &gt; “Embarcar no telefone”) não encalha mais em “Oops! Something went wrong” depois do e-mail: a página agora iça as cores do navegador do telefone, e o Spotify a deixa passar. Já está a bordo? Nada muda.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: as bolhas agora navegam sobre o mapa e as páginas sem empurrar ninguém: os cartões e botões do app de mapa, o player ao lado do mapa e as páginas ficam ancorados onde estão, como sem bolhas. Uma bolha sobre um botão? Mantenha-a pressionada e leve-a para outro canto.</item>

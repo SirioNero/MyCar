@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>Die Spotify-Anmeldung auf dem Telefon (Einstellungen &gt; Musik &gt; „Auf dem Telefon anmelden“) bleibt nach der E-Mail-Adresse nicht mehr bei „Oops! Something went wrong“ hängen: Die Seite gibt sich jetzt als Browser des Telefons aus, den Spotify durchlässt. Schon angemeldet? Dann ändert sich nichts.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: Die Blasen schweben jetzt über der Karte und ihren Seiten und verschieben nichts: Kästen und Tasten der Karten-App, der Player neben der Karte und die Seiten bleiben, wo sie sind, wie ohne Blasen. Eine Blase über einer Taste? Halte sie gedrückt und verschieb sie.</item>
