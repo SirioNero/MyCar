@@ -108,7 +108,8 @@ private fun CarPage(car: CarProfileRules.Car, onEditScreen: (String) -> Unit) {
     // The audio route is kept for each car anyway (CarRoutes), with settings of its own or not.
     val driveRoute by CarSettings.audioRoute.collectAsState()
     var route by remember(car.key) { mutableStateOf(CarRoutes.routeFor(car.key)) }
-    LaunchedEffect(driveRoute) { route = CarRoutes.routeFor(car.key) }
+    // Read again when its own settings are turned on (the route copied with them) or copied again.
+    LaunchedEffect(driveRoute, car) { route = CarRoutes.routeFor(car.key) }
     val auto = stringResource(R.string.settings_audio_auto)
     val bluetooth = stringResource(R.string.common_bluetooth)
     val throughMyCar = stringResource(R.string.settings_audio_mycar)
@@ -118,11 +119,13 @@ private fun CarPage(car: CarProfileRules.Car, onEditScreen: (String) -> Unit) {
         AudioRoute.CAR_LINK -> throughMyCar
     }
     SettingsSection(stringResource(R.string.settings_audio_title)) {
+        // A car with settings of its own has its own route too: "the same as every car" would let every
+        // car's choice change it, so it's offered only to the cars that follow every car's settings.
+        val same = listOf(Pick<AudioRoute?>(null, stringResource(R.string.cars_route_same, label(CarSettings.everyCarRoute()))))
         PickRow(
             stringResource(R.string.settings_audio_title),
-            listOf(Pick<AudioRoute?>(null, stringResource(R.string.cars_route_same, label(CarSettings.everyCarRoute())))) +
-                AudioRoute.entries.map { Pick<AudioRoute?>(it, label(it)) },
-            route,
+            (if (car.own) emptyList() else same) + AudioRoute.entries.map { Pick<AudioRoute?>(it, label(it)) },
+            if (car.own) route ?: CarSettings.everyCarRoute() else route,
         ) {
             CarSettings.setCarRoute(car.key, it)
             route = it
