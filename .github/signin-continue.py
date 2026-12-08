@@ -345,16 +345,21 @@ def social(page, out, url, name, default_ua):
     page.pump(1)
     nxt = page.value(OTHER_NEXT)
     print(f"{tag} next button: {nxt}")
-    if nxt:
-        page.tap(*json.loads(nxt)["at"])
-    else:
-        page.call("Input.dispatchKeyEvent", {"type": "keyDown", "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13})
-        page.call("Input.dispatchKeyEvent", {"type": "keyUp", "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13})
-    for _ in range(20):
+    # Enter in the field, as the phone's keyboard's Go; then the button, tapped and clicked, if the page stays.
+    page.call("Input.dispatchKeyEvent", {"type": "rawKeyDown", "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13})
+    page.call("Input.dispatchKeyEvent", {"type": "char", "key": "Enter", "text": "\r", "windowsVirtualKeyCode": 13})
+    page.call("Input.dispatchKeyEvent", {"type": "keyUp", "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13})
+    for i in range(24):
         page.pump(1)
         state = json.loads(page.value(STATE) or "{}")
         if REFUSED.search(state.get("text", "")) or WENT_ON.search(state.get("text", "")):
             break
+        if i == 5 and nxt:
+            print(f"{tag} still there after Enter: the button tapped")
+            page.tap(*json.loads(nxt)["at"])
+        if i == 11:
+            print(f"{tag} still there: the button clicked")
+            page.value("(() => { const b = document.querySelector('#identifierNext button, #identifierNext'); b && b.click(); })()")
     text = state.get("text", "")
     result = "refused" if REFUSED.search(text) else ("went-on" if WENT_ON.search(text) else "unclear")
     print(f"{tag} result={result} at={state.get('at')} inputs={state.get('inputs')} text={text!r}")

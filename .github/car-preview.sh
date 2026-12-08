@@ -152,7 +152,7 @@ installed $VELA && shoot vela 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;
 # screen. Vela's own log beside myCar's. vela-offline after the shot above (which caches Milan and
 # whatever Vela fetches for the car); vela-stale the same with the clock 40 days on, as if the car's
 # map was last opened with a network weeks ago (what the map's server lets a copy be used for: the
-# headers printed first); vela-blackhole with the network there but silent (new connections dropped,
+# headers printed first), vela-stale-2h and vela-stale-30h 2 and 30 hours on; vela-blackhole with the network there but silent (new connections dropped,
 # DNS too), as a phone on a car adapter's Wi-Fi without internet; vela-offline-fresh with Vela's data
 # wiped first, as if never opened on a car with a network, and Vela's first screens on the phone gone
 # through. Only when named.
@@ -167,6 +167,15 @@ import json, sys
 s = json.load(sys.stdin)
 print(" ".join([v["url"] for v in s.get("sources", {}).values() if "url" in v] + ([s["sprite"] + ".json"] if isinstance(s.get("sprite"), str) else [])))
 print(s.get("glyphs", ""), file=sys.stderr)' 2>/dev/null); do
+        echo "$u"
+        curl -sI --max-time 20 "$u" | grep -iE "^(HTTP|cache-control|expires|etag|last-modified|age|date):" | tr -d '\r' | sed 's/^/    /'
+    done
+    # A tile of Milan at the tiles' top zoom, and a range of a font, from the source's TileJSON.
+    for u in $(curl -s --max-time 20 https://tiles.openfreemap.org/planet | python3 -c '
+import json, sys
+t = json.load(sys.stdin)["tiles"][0]
+print(t.replace("{z}", "14").replace("{x}", "8610").replace("{y}", "5859"))' 2>/dev/null) \
+        "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf"; do
         echo "$u"
         curl -sI --max-time 20 "$u" | grep -iE "^(HTTP|cache-control|expires|etag|last-modified|age|date):" | tr -d '\r' | sed 's/^/    /'
     done
@@ -201,7 +210,7 @@ vela_offline() {
         stale)
             adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
             adb shell settings put global auto_time 0
-            adb shell "date @$(( $(date +%s) + 40 * 86400 ))" >/dev/null
+            adb shell "date @$(( $(date +%s) + ${3:-960} * 3600 ))" >/dev/null
             echo "$1: the phone's clock now $(adb shell date | tr -d '\r')"
             ;;
         blackhole)
@@ -260,6 +269,8 @@ vela_offline() {
 }
 vela_offline vela-offline
 vela_offline vela-stale stale
+vela_offline vela-stale-2h stale 2
+vela_offline vela-stale-30h stale 30
 vela_offline vela-blackhole blackhole
 vela_offline vela-offline-fresh fresh
 installed $PLANCIA && shoot plancia 1920 720 240 "$GRID_BUTTON;$(at plancia);$WAIT;$WAIT;$WAIT"
