@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>L\'abordage de Spotify sur le téléphone (Timonerie &gt; Chants &gt; « S’enrôler sur le téléphone ») ne s\'échoue plus sur « Oops! Something went wrong » après l\'adresse e-mail : la page hisse désormais les couleurs du navigateur du téléphone, et Spotify la laisse passer. Déjà à bord ? Rien ne change.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger : les bulles voguent désormais sur la carte et ses pages sans bousculer personne : les fiches et boutons de l\'app de carte, le lecteur à côté de la carte et les pages restent à l\'ancre où ils sont, comme sans bulles. Une bulle sur un bouton ? Maintenez-la appuyée et menez-la ailleurs.</item>

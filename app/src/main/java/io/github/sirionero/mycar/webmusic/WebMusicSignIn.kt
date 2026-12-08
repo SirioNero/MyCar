@@ -48,7 +48,8 @@ import io.github.sirionero.mycar.ui.MyCarTheme
  * A music service's sign-in on the phone: its own page, in myCar's web engine - the one the car's
  * pages use, cookies and all - so signed in here, the service is signed in in the car too. Typed with
  * the phone's own keyboard and its password manager, rather than the car's keys. The page is as the
- * car's (a computer's), to zoom with two fingers; Back steps back in it first.
+ * car's (a computer's), to zoom with two fingers, or the phone browser's where the service wants that
+ * ([WebMusicService.signInAsPhone]); Back steps back in it first.
  */
 class WebMusicSignInActivity : ComponentActivity() {
     private var web: WebView? = null
@@ -77,7 +78,7 @@ class WebMusicSignInActivity : ComponentActivity() {
                 SignInScreen(service, onWeb = { web = it }, onClose = ::finish, onGone = ::pageGone)
             }
         }
-        MyCarLog.i("music: signing in to ${service.id} on the phone")
+        MyCarLog.i("music: signing in to ${service.id} on the phone${if (service.signInAsPhone) ", as the phone's browser" else ""}")
     }
 
     /** The web engine's page process died: the page is gone (destroyed by its client), and so is this screen. */
@@ -151,8 +152,13 @@ private fun signInWebView(context: Context, service: WebMusicService, onGone: ()
     settings.setSupportZoom(true)
     settings.builtInZoomControls = true
     settings.displayZoomControls = false
-    // As the car's page asks, so the service hands out the same sign-in.
-    settings.userAgentString = userAgentFor(this, desktop = true)
+    // As the car's page asks, so the service hands out the same sign-in; or as the phone's browser,
+    // for a service that turns the computer away there (Spotify, issue #47).
+    if (service.signInAsPhone) {
+        phoneBrowserIdentity()
+    } else {
+        settings.userAgentString = userAgentFor(this, desktop = true)
+    }
     CookieManager.getInstance().setAcceptCookie(true)
     webViewClient = object : WebViewClient() {
         // Pages only: a link into an app (the service's own) stays here.

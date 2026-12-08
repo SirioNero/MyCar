@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>L\'accesso a Spotify sul telefono (Impostazioni &gt; Musica &gt; «Accedi sul telefono») non si ferma più su «Oops! Something went wrong» dopo l\'indirizzo email: la pagina ora si presenta come il browser del telefono, che Spotify lascia passare. Hai già fatto l\'accesso? Non cambia niente.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: le nuvolette ora stanno sopra la mappa e le pagine e non spostano niente: schede e tasti dell\'app della mappa, il lettore accanto alla mappa e le pagine restano dove sono, come senza nuvolette. Una nuvoletta sopra un tasto? Tienila premuta e spostala.</item>

@@ -28,6 +28,11 @@ class WebMusicService(
     val url: String,
     /** Where its sign-in starts, for "Sign in on the phone"; null for [url], where the page has its own. */
     val signIn: String? = null,
+    /**
+     * Its sign-in shown as the phone's browser ([phoneBrowserIdentity]) rather than as the car's
+     * computer: Spotify's turns the computer away after the address ("Oops! Something went wrong").
+     */
+    val signInAsPhone: Boolean = false,
     /** The addresses its player lives on: myCar's scripts and messages are for these only. */
     val origins: List<String>,
     /** Where its sign-in lives: signing out takes every cookie of these, and their pages' storage. */
@@ -112,6 +117,7 @@ object WebMusic {
         "spotify", "Spotify", "https://open.spotify.com/",
         appPackage = "com.spotify.music",
         signIn = "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F",
+        signInAsPhone = true,
         origins = listOf("https://open.spotify.com"),
         domains = listOf("spotify.com"),
         bar = WebMusicService.Bar(

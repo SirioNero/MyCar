@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>El abordaje a Spotify en el teléfono (Aparejos &gt; Tonadas &gt; «Iniciar sesión en el teléfono») ya no encalla en «Oops! Something went wrong» tras el correo: la página ahora iza los colores del navegador del teléfono, y Spotify la deja pasar. ¿Ya estabas a bordo? No cambia nada.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: las burbujas ahora navegan sobre el mapa y sus páginas sin empujar a nadie: las tarjetas y botones de la app del mapa, el reproductor junto al mapa y las páginas siguen fondeados donde están, como sin burbujas. ¿Una burbuja sobre un botón? Mantenla pulsada y llévala a otra parte.</item>

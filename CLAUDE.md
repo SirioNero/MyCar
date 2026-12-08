@@ -180,7 +180,21 @@ Rispondi sempre in **italiano**.
   una parte, e "Voice"); `phone-music` (la sezione Musica, l'accesso a Spotify, "Add a service"; dentro le pagine d'accesso di
   Spotify e Deezer `.github/signin-probe.py` guarda, attraverso il socket devtools della build debug
   inoltrato con adb, altezze di html/body/main e se un tocco al centro del primo campo lo raggiunge:
-  "sign-in field: reachable"). Servizi
+  "sign-in field: reachable"; quella di Deezer ha sopra il banner dei cookie, "NOT reachable" finché non si sceglie).
+  `spotify-signin` (solo se nominato) prova il primo passo dell'accesso a Spotify (vedi "Musica: i servizi web",
+  0.8.2). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
+  dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Verificato (0.8.2):
+  la mappa di Vela per l'auto scarica lo stile da `https://tiles.openfreemap.org/styles/liberty` ("loading style
+  failed: Unable to resolve host" nel log di Vela, riprovato con attese crescenti): senza rete e senza averlo in cache
+  la superficie resta nera; dopo un'apertura in auto con la rete lo stile è nella cache di MapLibre e Vela disegna
+  anche offline. myCar presta la superficie subito: è di Vela, che dovrebbe mettere lo stile nel download offline.
+  `vela-stale` (orologio 40 giorni avanti, come argomento le ore: `vela-stale-2h`, `vela-stale-30h`), `vela-blackhole`
+  (rete presente ma muta: da root `iptables … --ctstate NEW -j DROP`, adb resta) e le intestazioni di cache dal runner
+  (`vela_style_headers`). Verificato (0.8.2, seconda causa): il TileJSON della fonte (`https://tiles.openfreemap.org/planet`)
+  ha `max-age=3600` con l'`Age` della CDN, quindi la copia vale meno di un'ora; scaduta, senza rete Vela in auto scrive
+  "Failed to load source openmaptiles" e resta nera (a 2 ore, 30 ore, 40 giorni), anche con stile (24 h), tile e
+  sprite (10 anni) e font (7 giorni) in cache. Con la copia fresca la rete muta non annerisce. Sul telefono Vela disegna
+  offline coi suoi download (detto dall'utente): quello che chiede la mappa per l'auto non c'è. Servizi
   musicali web (`--es webMusic <id>`, `--ez webMusicPlay true`, `--es webMusicSearch <parole>`, solo debug):
   `music-<servizio>` (pagina, user agent, Widevine, Media Session nel log), `music-spotify-800x480`,
   `music-<servizio>-play`, `music-<servizio>-search`, `music-grid`.
@@ -715,6 +729,25 @@ Tutti i token in un solo posto, `car/design/`:
   mandava `focusout`: ora il campo lasciato si dice dopo 250 ms e solo se nessun campo è attivo
   (`FOCUS_TRACKING_JS`). Accesso fatto sul telefono a viaggio in corso: la pagina in auto si ricarica
   (`WebMusicPlayer.signedIn`); pagina creata senza rete: il primo tasto la ricarica.
+  0.8.2 (issue #47, branch `fix/spotify-sign-in`): l'accesso a Spotify sul telefono si fermava su "Oops! Something went
+  wrong" dopo l'indirizzo (`accounts.spotify.com/login/code/send` → 400; reCAPTCHA Enterprise). Scatto `spotify-signin`
+  (solo se nominato; `.github/signin-continue.py`: via CDP un indirizzo finto su example.com, Continua, esito, risposte
+  fallite, errori della pagina, user agent e client hints; varianti con `Emulation.setUserAgentOverride`): rifiutati
+  l'identità da computer di myCar (user agent Linux, hints del telefono "Android WebView"/Android/mobile), la stessa con
+  hints coerenti (Linux, non mobile, x86: reCAPTCHA vede comunque un telefono, tocco e schermo) e il WebView com'è
+  ("wv"); passa l'identità di Chrome sul telefono ("Email isn't linked to a Spotify account"). X-Requested-With (il
+  WebView lo manda sempre, il metodo per toglierlo non fa più niente) non c'entra. Ora `WebMusicService.signInAsPhone`
+  (solo Spotify): la pagina d'accesso usa `phoneBrowserIdentity()` (`webmusic/PhoneBrowser.kt` + `PhoneBrowserTest`:
+  user agent di Chrome per Android ridotto, "Android 10; K", senza "wv" e Version/4.0; client hints con
+  `WebSettingsCompat.setUserAgentMetadata` dove c'è `USER_AGENT_METADATA`, i brand del motore senza "Android WebView",
+  il resto del motore). La pagina in auto resta da computer (sul telefono open.spotify.com non dà il lettore); i cookie
+  sono gli stessi. Verificato in CI (API 37.0) fino al passo dell'indirizzo; non provato con un account vero.
+  Altre origini provate (due corse): l'identità del telefono mai "Oops" (4 prove: due "Email isn't linked", due la
+  pagina di Spotify "We need to make sure that you're a human" con la casella reCAPTCHA, che nel WebView si vede: va
+  spuntata); lo stesso con i brand di un WebView senza client hints sue (`phone-wv`, il ripiego) e con i cookie di un
+  tentativo fallito prima (`app+keep`); quella da computer sempre "Oops" (3 su 3). "Continue with Google": la pagina di
+  Google si apre dentro myCar e passa l'indirizzo ("Couldn't find this account", non "This browser or app may not be
+  secure"); il passo della password non provato. "Continue with Facebook": la pagina d'accesso si apre.
 - **Schermo condiviso**: con la musica accesa il player sta da solo accanto alla mappa
   (`CarNavigator.sidePanel` parte da `CONTROLS`), come nella vecchia barra in basso; la X lo
   chiude per il viaggio, un tocco sul brano nel dock lo riporta o lo toglie, tenerlo premuto apre

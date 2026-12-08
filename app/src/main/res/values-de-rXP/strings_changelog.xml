@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.2-alpha -->
+    <string-array name="changelog_58">
+        <item>Das Anheuern bei Spotify auf dem Telefon (Takelage &gt; Shantys &gt; „Auf dem Telefon anheuern“) läuft nach der E-Mail-Adresse nicht mehr bei „Oops! Something went wrong“ auf Grund: Die Seite hisst jetzt die Flagge des Telefon-Browsers, und Spotify lässt sie passieren. Schon an Bord? Dann ändert sich nichts.</item>
+    </string-array>
     <!-- 0.8.1-alpha -->
     <string-array name="changelog_57">
         <item>Roger: Die Blasen segeln jetzt über der Karte und ihren Seiten und drängen niemanden beiseite: Kästen und Tasten der Karten-App, der Player neben der Karte und die Seiten bleiben vor Anker, wo sie sind, wie ohne Blasen. Eine Blase über einer Taste? Halte sie gedrückt und hol sie woandershin.</item>
