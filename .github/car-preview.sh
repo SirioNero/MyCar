@@ -150,40 +150,117 @@ installed $VELA && shoot vela 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;
 # Vela without a network (issue #36: on the car black with mobile data off, where on the phone the
 # offline map draws): the emulator in airplane mode, Vela from the grid, then Vela on the phone's own
 # screen. Vela's own log beside myCar's. vela-offline after the shot above (which caches Milan and
-# whatever Vela fetches for the car); vela-offline-fresh with Vela's data wiped first, as if never
-# opened on a car with a network. Only when named.
+# whatever Vela fetches for the car); vela-stale the same with the clock 40 days on, as if the car's
+# map was last opened with a network weeks ago (what the map's server lets a copy be used for: the
+# headers printed first); vela-blackhole with the network there but silent (new connections dropped,
+# DNS too), as a phone on a car adapter's Wi-Fi without internet; vela-offline-fresh with Vela's data
+# wiped first, as if never opened on a car with a network, and Vela's first screens on the phone gone
+# through. Only when named.
+VELA_STYLE=https://tiles.openfreemap.org/styles/liberty
+vela_style_headers() {
+    [ -n "${VELA_HEADERS_SAID:-}" ] && return
+    VELA_HEADERS_SAID=1
+    local u
+    echo "--- the car map's style and what it points to: cache headers from the runner ---"
+    for u in $VELA_STYLE $(curl -s --max-time 20 $VELA_STYLE | python3 -c '
+import json, sys
+s = json.load(sys.stdin)
+print(" ".join([v["url"] for v in s.get("sources", {}).values() if "url" in v] + ([s["sprite"] + ".json"] if isinstance(s.get("sprite"), str) else [])))
+print(s.get("glyphs", ""), file=sys.stderr)' 2>/dev/null); do
+        echo "$u"
+        curl -sI --max-time 20 "$u" | grep -iE "^(HTTP|cache-control|expires|etag|last-modified|age|date):" | tr -d '\r' | sed 's/^/    /'
+    done
+}
+# vela_onboard: Vela's first screens on the phone, through, one button after the other.
+vela_onboard() {
+    local i b
+    for i in 1 2 3 4 5 6 7; do
+        adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+        b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' |
+            grep -m1 -iE 'text="(Get started|Continue|Next|Skip|Not now|Later|Maybe later|No thanks|Done|OK|Allow|While using the app|Only this time|Start)"' |
+            sed -nE 's/.*text="([^"]*)".*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4 \5/p')
+        [ -z "$b" ] && break
+        set -- $b
+        while [ $# -gt 4 ]; do echo -n "$1 "; shift; done
+        echo "<- Vela on the phone: tapped"
+        adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+        sleep 4
+    done
+}
 vela_offline() {
     case " ${ONLY:-} " in *" $1 "*) ;; *) return ;; esac
     installed $VELA || { echo "$1: no Vela"; return; }
-    local d=previews/$1 pid
-    if [ "${2:-}" = fresh ]; then
-        adb shell pm clear $VELA >/dev/null
-        adb shell pm grant $VELA android.permission.ACCESS_FINE_LOCATION 2>/dev/null
-        adb shell pm grant $VELA android.permission.ACCESS_COARSE_LOCATION 2>/dev/null
-    fi
-    BEFORE="adb shell cmd connectivity airplane-mode enable; sleep 4" \
-        shoot $1 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
+    local d=previews/$1 pid net="adb shell cmd connectivity airplane-mode enable; sleep 4" undo now
+    vela_style_headers
+    case "${2:-}" in
+        fresh)
+            adb shell pm clear $VELA >/dev/null
+            adb shell pm grant $VELA android.permission.ACCESS_FINE_LOCATION 2>/dev/null
+            adb shell pm grant $VELA android.permission.ACCESS_COARSE_LOCATION 2>/dev/null
+            ;;
+        stale)
+            adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+            adb shell settings put global auto_time 0
+            adb shell "date @$(( $(date +%s) + 40 * 86400 ))" >/dev/null
+            echo "$1: the phone's clock now $(adb shell date | tr -d '\r')"
+            ;;
+        blackhole)
+            # New connections out dropped, the ones in (adb) left alone; DNS goes unanswered.
+            adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+            net=
+            for t in iptables ip6tables; do
+                adb shell "$t -w -I OUTPUT 1 ! -o lo -m conntrack --ctstate NEW -j DROP" ||
+                    adb shell "$t -w -I OUTPUT 1 ! -o lo -m state --state NEW -j DROP"
+            done
+            echo "$1: new connections out dropped: $(adb shell 'iptables -S OUTPUT | head -2' | tr -d '\r' | tr '\n' ' ')"
+            echo "$1: network: $(adb shell dumpsys connectivity | grep -m1 -E 'Active default network')"
+            ;;
+    esac
+    BEFORE="$net" shoot $1 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
     pid=$(adb shell pidof $VELA | tr -d '\r')
     echo "$1: Vela's process ${pid:-none}; network: $(adb shell dumpsys connectivity | grep -m1 -E 'Active default network')"
     [ -n "$pid" ] && adb logcat -d -v time --pid="$pid" > $d/vela-car.txt
     adb shell am force-stop "$PKG"; adb shell am force-stop $VELA
     adb logcat -c
     adb shell monkey -p $VELA -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-    sleep 20
+    sleep 12
+    adb exec-out screencap -p > $d/phone-vela-1.png
+    [ "${2:-}" = fresh ] && vela_onboard
+    sleep 15
     adb exec-out screencap -p > $d/phone-vela.png
     pid=$(adb shell pidof $VELA | tr -d '\r')
     [ -n "$pid" ] && adb logcat -d -v time --pid="$pid" > $d/vela-phone.txt
     adb shell am force-stop $VELA
-    adb shell cmd connectivity airplane-mode disable
+    case "${2:-}" in
+        stale)
+            adb shell "date @$(date +%s)" >/dev/null
+            adb shell settings put global auto_time 1
+            adb unroot >/dev/null 2>&1; sleep 3; adb wait-for-device
+            ;;
+        blackhole)
+            for t in iptables ip6tables; do
+                adb shell "$t -w -D OUTPUT ! -o lo -m conntrack --ctstate NEW -j DROP" 2>/dev/null ||
+                    adb shell "$t -w -D OUTPUT ! -o lo -m state --state NEW -j DROP" 2>/dev/null
+            done
+            adb unroot >/dev/null 2>&1; sleep 3; adb wait-for-device
+            ;;
+    esac
+    [ -n "$net" ] && adb shell cmd connectivity airplane-mode disable
     sleep 5
     echo "--- $1: myCar's host lines ---"
     grep -h "host\|surface\|vela" $d/log.txt 2>/dev/null | head -40
-    echo "--- $1: Vela on the car ---"
-    grep -v "nativeloader\|GraphicsEnvironment\|libprocessgroup" $d/vela-car.txt 2>/dev/null | tail -60 | cut -c1-300
+    echo "--- $1: Vela on the car, the style and the network ---"
+    grep -iE "style|offline|resolve|timeout|timed out|network|http|cache|theme|tile" $d/vela-car.txt 2>/dev/null | head -40 | cut -c1-300
+    echo "--- $1: Vela on the car, last lines ---"
+    grep -v "nativeloader\|GraphicsEnvironment\|libprocessgroup" $d/vela-car.txt 2>/dev/null | tail -40 | cut -c1-300
+    echo "--- $1: Vela on the phone, the style and the network ---"
+    grep -iE "style|offline|resolve|timeout|timed out|network|http|cache|theme|tile|asset" $d/vela-phone.txt 2>/dev/null | head -40 | cut -c1-300
     echo "--- $1: Vela on the phone, last lines ---"
     tail -25 $d/vela-phone.txt 2>/dev/null | cut -c1-300
 }
 vela_offline vela-offline
+vela_offline vela-stale stale
+vela_offline vela-blackhole blackhole
 vela_offline vela-offline-fresh fresh
 installed $PLANCIA && shoot plancia 1920 720 240 "$GRID_BUTTON;$(at plancia);$WAIT;$WAIT;$WAIT"
 installed $XONOS && shoot xonos 1920 720 240 "$GRID_BUTTON;$(at xonos);$WAIT;$WAIT;$WAIT"
@@ -1727,8 +1804,10 @@ phone_music
 
 # Spotify's sign-in on the phone, its first step tried for real (issue #47: "Oops! Something went
 # wrong" after the address, in myCar only): .github/signin-continue.py types a made-up address and
-# presses Continue in myCar's sign-in page as it is, then as a phone's Chrome for comparison. Going on
-# is "Email isn't linked to a Spotify account". Only when named.
+# presses Continue in myCar's sign-in page as it is; then as an older WebView would be (phone-wv: the
+# phone browser's user agent, WebView's own brands), with the cookies of a failed try before
+# (desktop, then app+keep), and through "Continue with Google/Facebook". Going on is "Email isn't
+# linked to a Spotify account". Only when named.
 spotify_signin() {
     case " ${ONLY:-} " in *" spotify-signin "*) ;; *) return ;; esac
     local d=previews/spotify-signin pid i
@@ -1752,7 +1831,7 @@ spotify_signin() {
     pid=$(adb shell pidof "$PKG" | tr -d '\r' | awk '{print $1}')
     if [ -n "$pid" ]; then
         adb forward tcp:9333 "localabstract:webview_devtools_remote_$pid" >/dev/null
-        python3 .github/signin-continue.py http://127.0.0.1:9333 "$d/mycar" "$url" ${SIGNIN_VARIANTS:-app phone} > $d/mycar.txt 2>&1
+        python3 .github/signin-continue.py http://127.0.0.1:9333 "$d/mycar" "$url" ${SIGNIN_VARIANTS:-app phone-wv desktop app+keep google facebook} > $d/mycar.txt 2>&1
         adb forward --remove tcp:9333 >/dev/null 2>&1
     else
         echo "no myCar process" > $d/mycar.txt

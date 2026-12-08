@@ -14,7 +14,10 @@ too, the runner's address is the reason, not the web engine.
 
 Usage: signin-continue.py http://127.0.0.1:<port> <out prefix> <sign-in address> <variant>...
 Variants: app (no override), desktop (myCar's desktop UA with Linux client hints), phone (a phone
-browser's UA and hints), webview (the engine's own UA, "wv" and all).
+browser's UA and hints), phone-wv (the phone browser's UA with WebView's own brands: what a WebView
+too old for client hints of its own gets), webview (the engine's own UA, "wv" and all). "+keep" after
+a variant keeps the cookies of the one before (a sign-in tried again after a failed one). google and
+facebook press "Continue with Google/Facebook" as the app is, and try that site's first step.
 Prints only numbers, answer codes, hosts and paths, and the page's own short messages.
 """
 import base64
@@ -83,6 +86,7 @@ class Page:
         self.ws = websocket.create_connection(url, timeout=60, suppress_origin=True)
         self.n = 0
         self.events = []
+        self.overridden = False
 
     def call(self, method, params=None):
         self.n += 1
@@ -143,23 +147,49 @@ def identity(variant, ua, default_ua):
                 "platform": "Linux armv81", "userAgentMetadata": {
             "brands": brands, "fullVersionList": full_list, "fullVersion": full, "platform": "Android",
             "platformVersion": "16.0.0", "architecture": "", "model": "", "mobile": True, "bitness": "", "wow64": False}}
+    if variant == "phone-wv":
+        wv = [{"brand": "Not_A Brand", "version": "24"}, {"brand": "Chromium", "version": major},
+              {"brand": "Android WebView", "version": major}]
+        wv_full = [{"brand": "Not_A Brand", "version": "24.0.0.0"}, {"brand": "Chromium", "version": full},
+                   {"brand": "Android WebView", "version": full}]
+        return {"userAgent": f"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{major}.0.0.0 Mobile Safari/537.36",
+                "platform": "Linux armv81", "userAgentMetadata": {
+            "brands": wv, "fullVersionList": wv_full, "fullVersion": full, "platform": "Android",
+            "platformVersion": "16.0.0", "architecture": "", "model": "", "mobile": True, "bitness": "", "wow64": False}}
     if variant == "webview":
         return {"userAgent": default_ua} if default_ua and "wv)" in default_ua else None
     return None
 
 
-def attempt(page, out, url, variant, default_ua):
-    page.events.clear()
-    page.call("Network.clearBrowserCookies")
+def wear(page, variant, default_ua):
+    """The identity of a variant on the page (app: the override of the one before taken off). False: none for it."""
     ua = page.value("navigator.userAgent") or ""
     override = identity(variant, ua, default_ua)
     if variant != "app" and override is None:
         print(f"[{variant}] skipped: no identity for it (engine UA {default_ua!r})")
-        return
+        return False
+    if override is None and page.overridden:
+        page.call("Emulation.setUserAgentOverride", {"userAgent": ""})
+        page.overridden = False
     if override:
         r = page.call("Emulation.setUserAgentOverride", override)
         if "error" in r:
             print(f"[{variant}] override refused: {r['error'].get('message')}")
+        page.overridden = True
+    return True
+
+
+def attempt(page, out, url, variant, default_ua):
+    page.events.clear()
+    name, keep = variant.split("+")[0], variant.endswith("+keep")
+    if keep:
+        print(f"[{variant}] cookies of the attempt before kept")
+    else:
+        page.call("Network.clearBrowserCookies")
+    if name in ("google", "facebook"):
+        return social(page, out, url, name, default_ua)
+    if not wear(page, name, default_ua):
+        return
     page.call("Page.navigate", {"url": url})
     field = None
     for _ in range(40):
@@ -232,6 +262,103 @@ def attempt(page, out, url, variant, default_ua):
     if watched:
         print(f"[{variant}]   risk checks seen: {sorted(set(watched))[:12]}")
     page.shot(f"{out}-{variant}.png")
+
+
+SOCIAL = r"""((name) => {
+  const b = [...document.querySelectorAll('button, a')].filter(b => b.offsetParent !== null)
+    .find(b => new RegExp('(continue|sign in|log in) with ' + name, 'i').test(b.innerText));
+  if (!b) return null;
+  b.scrollIntoView({ block: 'center' });
+  const r = b.getBoundingClientRect();
+  return JSON.stringify({ at: [r.left + r.width / 2, r.top + r.height / 2], text: b.innerText.trim().slice(0, 40) });
+})"""
+
+# The other site's first field and its button: Google's address and Next, Facebook's address.
+OTHER_FIELD = r"""(() => {
+  const f = document.querySelector('input[type=email], input#identifierId, input[name=email], input#m_login_email');
+  if (!f || f.offsetParent === null) return null;
+  f.scrollIntoView({ block: 'center' });
+  const r = f.getBoundingClientRect();
+  return JSON.stringify({ at: [r.left + r.width / 2, r.top + r.height / 2] });
+})()"""
+
+OTHER_NEXT = r"""(() => {
+  const b = document.querySelector('#identifierNext button, #identifierNext') ||
+    [...document.querySelectorAll('button, [role=button]')].filter(b => b.offsetParent !== null).find(b => /^(next|continue)$/i.test(b.innerText.trim()));
+  if (!b) return null;
+  b.scrollIntoView({ block: 'center' });
+  const r = b.getBoundingClientRect();
+  return JSON.stringify({ at: [r.left + r.width / 2, r.top + r.height / 2], text: b.innerText.trim().slice(0, 30) });
+})()"""
+
+# Words of a site that won't sign in an app's embedded page (Google: "This browser or app may not be
+# secure", disallowed_useragent; Facebook: "embedded browser"), and of one that went on to look for
+# the made-up address ("Couldn't find your Google Account").
+REFUSED = re.compile(r"may not be secure|disallowed_useragent|isn.t supported|embedded browser|browser or app|"
+                     r"access blocked|not compliant|unsupported browser", re.I)
+WENT_ON = re.compile(r"couldn.t find your google account|enter a valid email|find your account|password", re.I)
+
+
+def social(page, out, url, name, default_ua):
+    """"Continue with <name>" pressed in the sign-in as the app is, then that site's first step."""
+    tag = f"[{name}]"
+    wear(page, "app", default_ua)
+    page.call("Page.navigate", {"url": url})
+    button = None
+    for _ in range(40):
+        page.pump(1)
+        button = page.value(SOCIAL + f"({json.dumps(name)})")
+        if button:
+            break
+    if not button:
+        print(f"{tag} result=no-button state={page.value(STATE)}")
+        page.shot(f"{out}-{name}.png")
+        return
+    page.tap(*json.loads(button)["at"])
+    state = {}
+    for _ in range(25):
+        page.pump(1)
+        state = json.loads(page.value(STATE) or "{}")
+        if "spotify.com" not in state.get("at", "spotify.com") and (page.value(OTHER_FIELD) or REFUSED.search(state.get("text", ""))):
+            break
+    print(f"{tag} landed: at={state.get('at')} inputs={state.get('inputs')} text={state.get('text')!r}")
+    for e in page.events:
+        if e["method"] == "Network.requestWillBeSentExtraInfo":
+            h = {k.lower(): v for k, v in e["params"].get("headers", {}).items()}
+            if h.get("sec-fetch-dest") == "document" and ("google" in h.get(":authority", "") + h.get("host", "") or
+                                                           "facebook" in h.get(":authority", "") + h.get("host", "")):
+                sent = {k: v for k, v in h.items() if k.startswith("sec-ch-ua") or k in ("user-agent", "x-requested-with")}
+                print(f"{tag} its page request headers: {json.dumps(sent)}")
+                break
+    if REFUSED.search(state.get("text", "")):
+        print(f"{tag} result=refused-at-once")
+        page.shot(f"{out}-{name}.png")
+        return
+    field = page.value(OTHER_FIELD)
+    if not field:
+        print(f"{tag} result=no-field")
+        page.shot(f"{out}-{name}.png")
+        return
+    page.tap(*json.loads(field)["at"])
+    time.sleep(0.4)
+    page.call("Input.insertText", {"text": EMAIL})
+    page.pump(1)
+    nxt = page.value(OTHER_NEXT)
+    print(f"{tag} next button: {nxt}")
+    if nxt:
+        page.tap(*json.loads(nxt)["at"])
+    else:
+        page.call("Input.dispatchKeyEvent", {"type": "keyDown", "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13})
+        page.call("Input.dispatchKeyEvent", {"type": "keyUp", "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13})
+    for _ in range(20):
+        page.pump(1)
+        state = json.loads(page.value(STATE) or "{}")
+        if REFUSED.search(state.get("text", "")) or WENT_ON.search(state.get("text", "")):
+            break
+    text = state.get("text", "")
+    result = "refused" if REFUSED.search(text) else ("went-on" if WENT_ON.search(text) else "unclear")
+    print(f"{tag} result={result} at={state.get('at')} inputs={state.get('inputs')} text={text!r}")
+    page.shot(f"{out}-{name}.png")
 
 
 def main(base, out, url, variants):
