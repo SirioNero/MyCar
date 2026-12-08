@@ -1,0 +1,37 @@
+--------- beginning of main
+12-08 01:28:49.216  6757  7069 I chromium: [1208/012849.216741:INFO:android_webview/browser/variations/variations_seed_loader.cc:67] Failed to open file for reading.: No such file or directory (2)
+12-08 01:28:49.216  6757  7069 I chromium: [1208/012849.216918:INFO:android_webview/browser/variations/variations_seed_loader.cc:67] Failed to open file for reading.: No such file or directory (2)
+12-08 01:28:49.267  6757  6757 W chromium: [WARNING:android_webview/browser/network_service/net_helpers.cc:137] HTTP Cache size is: 20971520
+12-08 01:28:49.415  7072  7101 W chromium: [WARNING:content/child/runtime_features.cc:564] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-08 01:28:49.415  7072  7101 W chromium: [WARNING:content/child/runtime_features.cc:589] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-08 01:28:49.415  7072  7101 W chromium: [WARNING:content/child/runtime_features.cc:610] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-08 01:30:15.411  6757  6757 I chromium: [INFO:CONSOLE:25] " [33m[1m⚠[22m[39m Runtime config is deprecated and will be removed in Next.js 16. Please remove the usage of "next/config" from your project.", source: https://challenge.spotifycdn.com/_next/static/chunks/pages/_app-89aabcfed5126447.js (25)
+12-08 01:30:20.477  6757  6757 I chromium: [INFO:CONSOLE:629] "%c%s color: red; background: yellow; font-size: 24px; WARNING!", source: https://www.gstatic.com/_/mss/boq-identity/_/js/k=boq-identity.AccountsSignInUi.en_US.0z5k__f748E.es5.O/am=D_gRAgAAAACAIzwhAAAQAUDxGwBAgGANuKcFsAKEDAAAAAAAAAAAcBUAgFQJQA/d=1/excm=_b,_tp,identifierview/ed=1/dg=0/wt=2/ujg=1/rs=AOaEmlFv8P2aO_Gec1qi_3MvVjIaHbFsnQ/dti=1/m=_b,_tp (629)
+12-08 01:30:20.478  6757  6757 I chromium: [INFO:CONSOLE:629] "%c%s font-size: 18px; Using this console may allow attackers to impersonate you and steal your information using an attack called Self-XSS.
+12-08 01:30:20.478  6757  6757 I chromium: Do not enter or paste code that you do not understand.", source: https://www.gstatic.com/_/mss/boq-identity/_/js/k=boq-identity.AccountsSignInUi.en_US.0z5k__f748E.es5.O/am=D_gRAgAAAACAIzwhAAAQAUDxGwBAgGANuKcFsAKEDAAAAAAAAAAAcBUAgFQJQA/d=1/excm=_b,_tp,identifierview/ed=1/dg=0/wt=2/ujg=1/rs=AOaEmlFv8P2aO_Gec1qi_3MvVjIaHbFsnQ/dti=1/m=_b,_tp (629)
+12-08 01:30:22.403  6757  6757 I chromium: [INFO:CONSOLE:1] "Failed to create WebGPU Context Provider", source:  (1)
+12-08 01:30:22.406  6757  6757 I chromium: [INFO:CONSOLE:1] "Failed to create WebGPU Context Provider", source:  (1)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'bluetooth'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'compute-pressure'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'hid'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'local-fonts'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'otp-credentials'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'serial'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'shared-storage'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'shared-storage-select-url'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'usb'.", source:  (0)
+12-08 01:30:51.111  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-08 01:30:52.244  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'bluetooth'.", source:  (0)
+12-08 01:30:52.245  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'compute-pressure'.", source:  (0)
+12-08 01:30:52.245  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'hid'.", source:  (0)
+12-08 01:30:52.247  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.", source:  (0)
+12-08 01:30:52.247  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'local-fonts'.", source:  (0)
+12-08 01:30:52.248  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'otp-credentials'.", source:  (0)
+12-08 01:30:52.248  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'serial'.", source:  (0)
+12-08 01:30:52.248  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'shared-storage'.", source:  (0)
+12-08 01:30:52.248  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'shared-storage-select-url'.", source:  (0)
+12-08 01:30:52.248  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'usb'.", source:  (0)
+12-08 01:30:52.248  6757  6757 I chromium: [INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-08 01:30:52.806  6757  6757 I chromium: [INFO:CONSOLE:73] "Uncaught TypeError: Cannot read properties of undefined (reading 'getElementsByTagName')", source: https://z-m-static.xx.fbcdn.net/rsrc.php/v4iczx4/yn/l/en_US-j/NAEYckAnkDu.js (73)

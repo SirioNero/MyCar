@@ -1,0 +1,35 @@
+--------- beginning of main
+12-09 07:26:29.843  5753  5753 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261209-072629.log (process 5753)
+12-09 07:26:29.861  5753  5771 I myCar   : last exit: stopped on request at 2026-12-08 03:25:42 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 4829
+12-09 07:26:30.094  5753  5753 I myCar   : projecting 1920x720 @ 240dpi
+12-09 07:26:30.095  5753  5753 I myCar   : preview: displayId=6
+12-09 07:26:31.060  5753  5797 I myCar   : prefetch done in 771ms
+12-09 07:26:31.076  5753  5826 W myCar   : weather fetch failed: UnknownHostException
+12-09 07:26:33.110  5753  5826 W myCar   : weather fetch failed: UnknownHostException
+12-09 07:26:33.197  5753  5753 E myCar   : preview: no frame yet for step 0
+12-09 07:26:33.743  5753  5753 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-09 07:26:33.840  5753  5753 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-09 07:26:33.887  5753  5753 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-09 07:26:34.055  5753  5753 I myCar   : host: bound; requesting app info
+12-09 07:26:34.071  5753  5753 I myCar   : host: app api 1..7 (library 1.4.0), host 8 -> 7
+12-09 07:26:34.072  5753  5753 I myCar   : host: handshake accepted; creating the app
+12-09 07:26:34.161  5753  5753 I myCar   : host: created; starting
+12-09 07:26:34.164  5753  5840 I myCar   : host: app asked for a surface (callback=true)
+12-09 07:26:34.168  5753  5753 I myCar   : ============================================================
+12-09 07:26:34.169  5753  5753 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-09 07:26:34.169  5753  5753 I myCar   : Handshake completed at car API level 7.
+12-09 07:26:34.169  5753  5753 I myCar   : ============================================================
+12-09 07:26:34.237  5753  5753 I myCar   : stage: surface ready at 1776x720
+12-09 07:26:34.248  5753  5753 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-09 07:26:34.249  5753  5753 I myCar   : host: template = NavigationTemplate
+12-09 07:26:34.299  5753  5753 I myCar   : host: map start: NavigationTemplate counts as other
+12-09 07:26:37.857  5753  5753 I myCar   : preview: wrote preview-0.png
+12-09 07:26:39.779  5753  5753 I myCar   : preview: wrote preview-1.png
+12-09 07:26:42.281  5753  5753 I myCar   : preview: wrote preview-2.png
+12-09 07:26:44.770  5753  5753 I myCar   : preview: wrote preview-3.png
+12-09 07:26:47.272  5753  5753 I myCar   : preview: wrote preview-4.png
+12-09 07:26:49.771  5753  5753 I myCar   : preview: wrote preview-5.png
+12-09 07:26:52.270  5753  5753 I myCar   : preview: wrote preview-6.png
+12-09 07:26:54.773  5753  5753 I myCar   : preview: wrote preview-7.png
+12-09 07:26:57.271  5753  5753 I myCar   : preview: wrote preview-8.png
+12-09 07:26:59.772  5753  5753 I myCar   : preview: wrote preview-9.png

@@ -1,0 +1,29 @@
+01:24:21.260 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261208-012421.log (process 2919)
+01:24:21.762 I APP   projecting 1920x720 @ 240dpi
+01:24:21.764 I APP   preview: displayId=2
+01:24:26.540 I APP   prefetch done in 4504ms
+01:24:26.612 E APP   preview: no frame yet for step 0
+01:24:27.286 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+01:24:27.333 I APP   host: binding to app.vela/.car.VelaCarAppService
+01:24:28.650 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+01:24:28.653 I APP   host: bound; requesting app info
+01:24:28.693 I APP   host: app api 1..7 (library 1.4.0), host 8 -> 7
+01:24:28.742 I APP   host: handshake accepted; creating the app
+01:24:29.168 I APP   host: created; starting
+01:24:29.313 I APP   host: app asked for a surface (callback=true)
+01:24:29.971 I APP   ============================================================
+01:24:29.975 I APP   VERDICT: app.vela accepted myCar as a template host
+01:24:29.975 I APP   Handshake completed at car API level 7.
+01:24:29.976 I APP   ============================================================
+01:24:30.392 I APP   stage: surface ready at 1776x720
+01:24:30.467 I APP   host: lent the app a 1776x720 @240dpi surface
+01:24:32.098 I APP   preview: wrote preview-0.png
+01:24:32.119 I APP   host: template = NavigationTemplate
+01:24:32.158 I APP   host: map start: NavigationTemplate counts as other
+01:24:32.373 I APP   weather: loaded
+01:24:32.990 I APP   weather: loaded
+01:24:33.428 I APP   preview: wrote preview-1.png
+01:24:35.779 I APP   preview: wrote preview-2.png
+01:24:38.294 I APP   preview: wrote preview-3.png
+01:24:40.757 I APP   preview: wrote preview-4.png
+01:24:43.326 I APP   preview: wrote preview-5.png

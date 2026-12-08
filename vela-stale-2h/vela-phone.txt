@@ -1,0 +1,73 @@
+--------- beginning of main
+12-08 03:25:43.261 I/libprocessgroup( 4859): Created cgroup /sys/fs/cgroup/apps/uid_10236/pid_4859
+12-08 03:25:43.264 I/Zygote  ( 4859): Process 4859 created for app.vela
+12-08 03:25:43.265 I/app.vela( 4859): Using generational CollectorTypeCMC GC.
+12-08 03:25:43.270 W/app.vela( 4859): Unexpected CPU variant for x86: x86_64.
+12-08 03:25:43.270 W/app.vela( 4859): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-08 03:25:43.273 D/nativeloader( 4859): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 03:25:43.349 D/nativeloader( 4859): Configuring clns-9 for other apk /data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/lib/x86_64:/data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.vela
+12-08 03:25:43.350 D/CompatChangeReporter( 4859): Compat change id reported: 202956589; UID 10236; state: ENABLED
+12-08 03:25:43.353 V/GraphicsEnvironment( 4859): Currently set values for:
+12-08 03:25:43.353 V/GraphicsEnvironment( 4859):   angle_gl_driver_selection_pkgs=[]
+12-08 03:25:43.353 V/GraphicsEnvironment( 4859):   angle_gl_driver_selection_values=[]
+12-08 03:25:43.353 V/GraphicsEnvironment( 4859): app.vela is not listed in per-application setting
+12-08 03:25:43.353 V/GraphicsEnvironment( 4859): No special selections for ANGLE, returning default driver choice
+12-08 03:25:43.354 V/GraphicsEnvironment( 4859): Neither updatable production driver nor prerelease driver is supported.
+12-08 03:25:43.380 I/MemoryPressure( 4859): init lowRam=false heapClassMb=192 totalRamMb=3913 is32Bit=false forced=no
+12-08 03:25:43.388 I/VelaSim ( 4859): simulated location off
+--------- beginning of system
+12-08 03:25:43.402 I/DisplayManager( 4859): Choreographer implicitly registered for the refresh rate.
+12-08 03:25:43.403 D/DesktopExperienceFlags( 4859): Toggle override initialized to: false
+12-08 03:25:43.415 D/CompatChangeReporter( 4859): Compat change id reported: 309578419; UID 10236; state: ENABLED
+12-08 03:25:43.428 D/VelaAmbient( 4859): disk load: no file / decode failed
+12-08 03:25:43.451 I/TextToSpeech( 4859): Sucessfully bound to com.google.android.tts
+12-08 03:25:43.473 D/VelaPlaces( 4859): build changed (0 -> 52220), dropped 0 bytes of remembered place links
+12-08 03:25:43.473 I/GFXSTREAM( 4859): [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-08 03:25:43.474 I/GFXSTREAM( 4859): [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-08 03:25:43.474 W/libc    ( 4859): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-08 03:25:43.480 W/HWUI    ( 4859): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 03:25:43.483 D/CompatChangeReporter( 4859): Compat change id reported: 349153669; UID 10236; state: ENABLED
+12-08 03:25:43.488 W/HWUI    ( 4859): Unknown dataspace 0
+12-08 03:25:43.497 W/VelaUpdate( 4859): check failed: java.net.UnknownHostException: Unable to resolve host "api.github.com": No address associated with hostname
+12-08 03:25:43.504 D/WindowOnBackDispatcher( 4859): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@4accf33
+12-08 03:25:43.529 W/libc    ( 4859): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-08 03:25:43.542 D/VRI[Launcher]( 4859): WindowInsets changed: 320x640 statusBars:[0,24,0,0] mandatorySystemGestures:[0,24,0,0] 
+12-08 03:25:43.595 I/HWUI    ( 4859): Using FreeType backend (prop=Auto)
+12-08 03:25:43.629 I/Surface ( 4859): Creating surface for consumer unnamed-4859-0 with slotExpansion=1 for 64 slots
+12-08 03:25:43.630 I/Surface ( 4859): Creating surface for consumer VRI[Launcher]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-08 03:25:44.325 I/Choreographer( 4859): Skipped 48 frames!  The application may be doing too much work on its main thread.
+12-08 03:25:44.335 I/HWUI    ( 4859): Davey! duration=830ms; Flags=1, FrameTimelineVsyncId=11854, IntendedVsync=143310264573, Vsync=143310264573, InputEventId=0, HandleInputStart=143315763230, AnimationStart=143315765805, PerformTraversalsStart=143315766176, DrawStart=143456145950, FrameDeadline=143326931239, FrameStartTime=143315759503, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=143310264573, SyncQueued=143464777139, SyncStart=143467285375, IssueDrawCommandsStart=143467365425, SwapBuffers=143945885431, FrameCompleted=144143740441, DequeueBufferDuration=2495, QueueBufferDuration=116698, GpuCompleted=144143740441, SwapBuffersCompleted=144134036090, DisplayPresentTime=0, CommandSubmissionCompleted=143945885431, 
+12-08 03:25:44.372 I/TextToSpeech( 4859): Connected to TTS engine
+12-08 03:25:44.380 D/InsetsController( 4859): hide(ime())
+12-08 03:25:44.380 I/ImeTracker( 4859): app.vela:a3a15371: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-08 03:25:44.710 I/TextToSpeech( 4859): Setting up the connection to TTS engine...
+12-08 03:25:47.456 I/VelaWarm( 4859): webviews: booting the engine at a quiet moment
+12-08 03:25:47.458 I/WebViewFactory( 4859): Loading com.google.android.webview version 145.0.7632.218 (code 763221809)
+12-08 03:25:47.459 V/ResourcesManager( 4859): The following library key has been added: ResourcesKey{ mHash=7c1aad2 mResDir=null mSplitDirs=[] mOverlayDirs=[] mLibDirs=[/data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/WebViewGoogle.apk,/system/framework/android.test.base.jar,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v37 mCompatInfo={160dpi always-compat} mLoaders=[]}
+12-08 03:25:47.460 D/ApplicationLoaders( 4859): Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-08 03:25:47.460 D/ApplicationLoaders( 4859): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-08 03:25:47.461 D/nativeloader( 4859): Configuring clns-10 for other apk /data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/WebViewGoogle.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/lib/x86_64:/data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/WebViewGoogle.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-08 03:25:47.475 I/cr_WVCFactoryProvider( 4859): version=145.0.7632.218 (763221809) minSdkVersion=29 multiprocess=true packageId=2 splits=<none>
+12-08 03:25:47.477 D/nativeloader( 4859): Load /data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/WebViewGoogle.apk!/lib/x86_64/libwebviewchromium.so using class loader ns clns-10 (caller=/data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/WebViewGoogle.apk): ok
+12-08 03:25:47.479 D/nativeloader( 4859): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-10 (caller=/data/app/~~zSQ4N5W_jwAKDf65WO9fAg==/com.google.android.webview-GnK1qa5rqxC_aaoY-7Sn-g==/WebViewGoogle.apk): ok
+12-08 03:25:47.482 I/chromium( 4859): [1208/032547.481761:INFO:android_webview/browser/variations/variations_seed_loader.cc:67] Failed to open file for reading.: No such file or directory (2)
+12-08 03:25:47.484 I/cr_VariationsUtils( 4859): Failed reading seed file "/data/user/0/app.vela/app_webview/variations_seed_new"
+12-08 03:25:47.484 I/chromium( 4859): [1208/032547.484055:INFO:android_webview/browser/variations/variations_seed_loader.cc:67] Failed to open file for reading.: No such file or directory (2)
+12-08 03:25:47.484 I/cr_VariationsUtils( 4859): Failed reading seed file "/data/user/0/app.vela/app_webview/variations_seed"
+12-08 03:25:47.489 I/cr_LibraryLoader( 4859): Successfully loaded native library
+12-08 03:25:47.490 I/cr_CachingUmaRecorder( 4859): Flushed 18 samples from 18 histograms, 0 samples were dropped.
+12-08 03:25:47.492 I/cr_ChildProcLH( 4859): ScopedServiceBindingBatch.tryActivate: false
+12-08 03:25:47.493 I/cr_CombinedPProvider( 4859): #registerProvider() provider:WV.qk@5412061 isPolicyCacheEnabled:false policyProvidersSize:0
+12-08 03:25:47.494 I/cr_PolicyProvider( 4859): #setManagerAndSource() 0
+12-08 03:25:47.496 I/cr_DisplayManager( 4859): Is Display Topology available: false
+12-08 03:25:47.520 I/cr_CombinedPProvider( 4859): #linkNativeInternal() 1
+12-08 03:25:47.521 I/cr_AppResProvider( 4859): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-08 03:25:47.521 I/cr_PolicyProvider( 4859): #notifySettingsAvailable() 0
+12-08 03:25:47.524 I/cr_CombinedPProvider( 4859): #onSettingsAvailable() 0
+12-08 03:25:47.524 I/cr_CombinedPProvider( 4859): #flushPolicies()
+12-08 03:25:47.565 W/chromium( 4859): [WARNING:net/dns/dns_config_service_android.cc:69] Failed to read DnsConfig.
+12-08 03:25:47.585 W/chromium( 4859): [WARNING:android_webview/browser/network_service/net_helpers.cc:137] HTTP Cache size is: 20971520
+12-08 03:25:47.615 D/AutofillManager( 4859): Fill dialog is enabled:false, hints=[]
+12-08 03:25:47.625 I/CameraManagerGlobal( 4859): Connecting to camera service
+12-08 03:25:48.709 D/ProfileInstaller( 4859): Skipping profile installation for app.vela
+12-08 03:25:50.016 I/cr_VariationsUtils( 4859): Requesting new seed from IVariationsSeedServer

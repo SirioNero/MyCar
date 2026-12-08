@@ -1,0 +1,92 @@
+--------- beginning of main
+12-09 07:26:33.904 I/libprocessgroup( 5841): Created cgroup /sys/fs/cgroup/apps/uid_10236/pid_5841
+12-09 07:26:33.915 I/Zygote  ( 5841): Process 5841 created for app.vela
+12-09 07:26:33.920 I/app.vela( 5841): Using generational CollectorTypeCMC GC.
+12-09 07:26:33.920 W/app.vela( 5841): Unexpected CPU variant for x86: x86_64.
+12-09 07:26:33.920 W/app.vela( 5841): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-09 07:26:33.923 D/nativeloader( 5841): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-09 07:26:33.988 D/nativeloader( 5841): Configuring clns-9 for other apk /data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/lib/x86_64:/data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.vela
+12-09 07:26:33.991 D/CompatChangeReporter( 5841): Compat change id reported: 202956589; UID 10236; state: ENABLED
+12-09 07:26:34.003 V/GraphicsEnvironment( 5841): Currently set values for:
+12-09 07:26:34.003 V/GraphicsEnvironment( 5841):   angle_gl_driver_selection_pkgs=[]
+12-09 07:26:34.003 V/GraphicsEnvironment( 5841):   angle_gl_driver_selection_values=[]
+12-09 07:26:34.003 V/GraphicsEnvironment( 5841): app.vela is not listed in per-application setting
+12-09 07:26:34.003 V/GraphicsEnvironment( 5841): No special selections for ANGLE, returning default driver choice
+12-09 07:26:34.004 V/GraphicsEnvironment( 5841): Neither updatable production driver nor prerelease driver is supported.
+12-09 07:26:34.021 I/MemoryPressure( 5841): init lowRam=false heapClassMb=192 totalRamMb=3913 is32Bit=false forced=no
+12-09 07:26:34.029 I/VelaSim ( 5841): simulated location off
+12-09 07:26:34.259 I/Surface ( 5841): Creating surface for consumer 1b27ce7 SurfaceView[]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
+12-09 07:26:34.282 D/nativeloader( 5841): Load /data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/base.apk!/lib/x86_64/libmaplibre.so using class loader ns clns-9 (caller=/data/app/~~31nmLdfCAK5TYAJxrjhgvQ==/app.vela-B91_SISp_lGWXMEDEnhtlg==/base.apk!classes2.dex): ok
+12-09 07:26:34.414 I/VelaCar ( 5841): first fix from gps
+12-09 07:26:34.467 I/GFXSTREAM( 5841): [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-09 07:26:34.468 I/GFXSTREAM( 5841): [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-09 07:26:34.469 W/libc    ( 5841): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-09 07:26:34.472 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:34.547 I/VelaCar ( 5841): theme applied dark=false layers=111 in 92 ms
+12-09 07:26:34.548 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:34.654 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:34.654 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:34.655 E/Mbgl    ( 5841): {app.vela}[Style]: Failed to load source openmaptiles: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname
+12-09 07:26:34.659 I/Mbgl    ( 5841): {Snapshotter}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-09 07:26:34.901 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:34.901 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:34.901 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:34.904 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:34.904 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:34.904 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 8192-8447 for font stack Noto Sans Italic:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:35.552 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:35.552 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:35.655 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:35.655 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:35.656 E/Mbgl    ( 5841): {app.vela}[Style]: Failed to load source openmaptiles: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname
+12-09 07:26:35.903 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:35.903 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:35.907 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:35.908 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:35.908 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:35.909 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 8192-8447 for font stack Noto Sans Italic:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:37.561 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:37.562 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:37.656 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:37.657 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:37.657 E/Mbgl    ( 5841): {app.vela}[Style]: Failed to load source openmaptiles: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname
+12-09 07:26:37.905 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:37.906 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:37.906 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:37.909 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:37.909 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:37.909 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 8192-8447 for font stack Noto Sans Italic:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:39.209 D/ProfileInstaller( 5841): Skipping profile installation for app.vela
+12-09 07:26:41.578 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:41.578 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:41.658 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:41.658 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:41.658 E/Mbgl    ( 5841): {app.vela}[Style]: Failed to load source openmaptiles: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname
+12-09 07:26:41.907 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:41.907 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:41.908 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:41.910 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:41.910 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:41.910 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 8192-8447 for font stack Noto Sans Italic:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:49.617 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:49.617 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:49.659 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:49.659 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:49.659 E/Mbgl    ( 5841): {app.vela}[Style]: Failed to load source openmaptiles: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname
+12-09 07:26:49.908 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:49.908 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:49.909 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:26:49.910 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:26:49.911 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:26:49.911 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 8192-8447 for font stack Noto Sans Italic:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:27:05.695 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:27:05.695 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:27:05.695 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:27:05.695 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:27:05.695 E/Mbgl    ( 5841): {app.vela}[Style]: Failed to load source openmaptiles: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname
+12-09 07:27:05.910 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:27:05.910 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:27:05.910 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)
+12-09 07:27:05.911 I/Mbgl-HttpRequest( 5841): Request failed due to a connection error: Unable to resolve host "tiles.openfreemap.org": No address associated with hostname 
+12-09 07:27:05.911 D/Mbgl-HttpRequest( 5841): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-09 07:27:05.911 E/Mbgl    ( 5841): {Snapshotter}[Style]: Failed to load glyph range 8192-8447 for font stack Noto Sans Italic:( Unable to resolve host "tiles.openfreemap.org": No address associated with hostname)

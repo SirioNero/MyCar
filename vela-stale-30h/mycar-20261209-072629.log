@@ -1,0 +1,34 @@
+07:26:29.844 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261209-072629.log (process 5753)
+07:26:29.862 I APP   last exit: stopped on request at 2026-12-08 03:25:42 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 4829
+07:26:30.094 I APP   projecting 1920x720 @ 240dpi
+07:26:30.095 I APP   preview: displayId=6
+07:26:31.060 I APP   prefetch done in 771ms
+07:26:31.076 W APP   weather fetch failed: UnknownHostException
+07:26:33.112 W APP   weather fetch failed: UnknownHostException
+07:26:33.197 E APP   preview: no frame yet for step 0
+07:26:33.743 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+07:26:33.840 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+07:26:33.887 I APP   host: binding to app.vela/.car.VelaCarAppService
+07:26:34.055 I APP   host: bound; requesting app info
+07:26:34.071 I APP   host: app api 1..7 (library 1.4.0), host 8 -> 7
+07:26:34.072 I APP   host: handshake accepted; creating the app
+07:26:34.161 I APP   host: created; starting
+07:26:34.164 I APP   host: app asked for a surface (callback=true)
+07:26:34.168 I APP   ============================================================
+07:26:34.169 I APP   VERDICT: app.vela accepted myCar as a template host
+07:26:34.169 I APP   Handshake completed at car API level 7.
+07:26:34.169 I APP   ============================================================
+07:26:34.237 I APP   stage: surface ready at 1776x720
+07:26:34.249 I APP   host: lent the app a 1776x720 @240dpi surface
+07:26:34.249 I APP   host: template = NavigationTemplate
+07:26:34.299 I APP   host: map start: NavigationTemplate counts as other
+07:26:37.857 I APP   preview: wrote preview-0.png
+07:26:39.779 I APP   preview: wrote preview-1.png
+07:26:42.281 I APP   preview: wrote preview-2.png
+07:26:44.770 I APP   preview: wrote preview-3.png
+07:26:47.272 I APP   preview: wrote preview-4.png
+07:26:49.771 I APP   preview: wrote preview-5.png
+07:26:52.270 I APP   preview: wrote preview-6.png
+07:26:54.773 I APP   preview: wrote preview-7.png
+07:26:57.271 I APP   preview: wrote preview-8.png
+07:26:59.772 I APP   preview: wrote preview-9.png

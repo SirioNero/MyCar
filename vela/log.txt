@@ -1,0 +1,30 @@
+--------- beginning of main
+12-08 01:24:21.254  2919  2919 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261208-012421.log (process 2919)
+12-08 01:24:21.760  2919  2919 I myCar   : projecting 1920x720 @ 240dpi
+12-08 01:24:21.763  2919  2919 I myCar   : preview: displayId=2
+12-08 01:24:26.540  2919  3038 I myCar   : prefetch done in 4504ms
+12-08 01:24:26.612  2919  2919 E myCar   : preview: no frame yet for step 0
+12-08 01:24:27.286  2919  2919 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-08 01:24:27.333  2919  2919 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-08 01:24:28.650  2919  2919 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-08 01:24:28.653  2919  2919 I myCar   : host: bound; requesting app info
+12-08 01:24:28.693  2919  2919 I myCar   : host: app api 1..7 (library 1.4.0), host 8 -> 7
+12-08 01:24:28.741  2919  2919 I myCar   : host: handshake accepted; creating the app
+12-08 01:24:29.168  2919  2919 I myCar   : host: created; starting
+12-08 01:24:29.313  2919  2935 I myCar   : host: app asked for a surface (callback=true)
+12-08 01:24:29.971  2919  2919 I myCar   : ============================================================
+12-08 01:24:29.975  2919  2919 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-08 01:24:29.975  2919  2919 I myCar   : Handshake completed at car API level 7.
+12-08 01:24:29.975  2919  2919 I myCar   : ============================================================
+12-08 01:24:30.392  2919  2919 I myCar   : stage: surface ready at 1776x720
+12-08 01:24:30.466  2919  2919 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-08 01:24:32.098  2919  2919 I myCar   : preview: wrote preview-0.png
+12-08 01:24:32.119  2919  2919 I myCar   : host: template = NavigationTemplate
+12-08 01:24:32.158  2919  2919 I myCar   : host: map start: NavigationTemplate counts as other
+12-08 01:24:32.368  2919  3248 I myCar   : weather: loaded
+12-08 01:24:32.964  2919  3248 I myCar   : weather: loaded
+12-08 01:24:33.425  2919  2919 I myCar   : preview: wrote preview-1.png
+12-08 01:24:35.778  2919  2919 I myCar   : preview: wrote preview-2.png
+12-08 01:24:38.294  2919  2919 I myCar   : preview: wrote preview-3.png
+12-08 01:24:40.757  2919  2919 I myCar   : preview: wrote preview-4.png
+12-08 01:24:43.326  2919  2919 I myCar   : preview: wrote preview-5.png
