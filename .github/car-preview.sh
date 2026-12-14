@@ -1752,8 +1752,8 @@ DRIVE_RX="$PKG/io.github.sirionero.mycar.debug.AudioDriveReceiver"
 drive() { adb shell am broadcast -n "$DRIVE_RX" --es op "$@" >/dev/null; }
 # Android's question: its Start (Share screen from Android 15) by id where Android has one, else by text.
 tap_start() {
-    tap_match 'resource-id="android:id/button1"' 2>/dev/null ||
-        tap_match 'resource-id="com.android.systemui:id/button_start"' 2>/dev/null ||
+    tap_match 'resource-id="android:id/button1"' >/dev/null 2>&1 ||
+        tap_match 'resource-id="com.android.systemui:id/button_start"' >/dev/null 2>&1 ||
         tap_text "Share screen" || tap_text "Start now" || tap_text "Start"
 }
 projection_state() { adb shell dumpsys media_projection > "$1" 2>&1; grep -iE "projection|mycar" "$1" | head -8; }

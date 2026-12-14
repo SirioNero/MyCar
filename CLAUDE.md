@@ -882,6 +882,17 @@ Tutti i token in un solo posto, `car/design/`:
   rimandano ora alla scelta. Scatto CI `remember-choice` (solo se nominato; `debug/AudioDriveReceiver`, solo debug:
   viaggi finti con la sink di banco, `--es op start|end|keep|stop|boot|message|state`): domanda e Avvia toccato,
   fine, PIN e un minuto, nuovo viaggio senza domanda, sì tenuto 20 s che scade, notifica dopo un riavvio simulato.
+  Una revisione indipendente (sola lettura, prima della CI) ha trovato nove punti, corretti: la protezione delle notifiche
+  (ScreenShareGuard) rimessa a `park` (5 s dopo per un sì chiesto a casa: SystemUI la legge solo quando una proiezione
+  parte), così la condivisione di un'altra app iniziata mentre il sì è tenuto è protetta; "Answer Android's question now"
+  guarda se c'è un viaggio (`SessionStatus`) e non `CarAudio.stillWanted`, che "Through myCar" scelto a casa lascia acceso;
+  telefono smutato prima di ogni `stopSelf` e `restorePhoneIfLeftMuted` che salta solo una cattura che legge; `end()`
+  (`ending`) toglie il sì prima di `stopSelf`, così un viaggio che chiede in quel momento chiede ad Android; un `park` ripetuto
+  non fa ripartire il tempo; `resume` guarda se il tempo è scaduto, e oltre all'allarme inesatto un `Handler` lo fa
+  scadere in orario col telefono sveglio; ogni cattura ha il suo giro (`run == captureRun`); gli errori della domanda fatta
+  a casa non valgono come un "no" del viaggio, e un viaggio che chiede mentre è su la domanda fatta a casa prende quel sì;
+  la notifica dopo il riavvio guarda `areNotificationsEnabled` (Android 12). Da decidere con l'utente: passare a Bluetooth
+  tiene il sì (e l'indicatore) invece di lasciarlo.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
