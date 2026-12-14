@@ -1,0 +1,55 @@
+package io.github.sirionero.mycar.debug
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import io.github.sirionero.mycar.BenchAudioSink
+import io.github.sirionero.mycar.MyCarLog
+import io.github.sirionero.mycar.audio.AudioCaptureService
+import io.github.sirionero.mycar.audio.CarAudio
+import io.github.sirionero.mycar.audio.KeepYes
+import io.github.sirionero.mycar.audio.KeptYes
+import io.github.sirionero.mycar.audio.PrepareCarAudio
+
+/**
+ * Debug builds only: a drive's start and end for the car's audio, with no car (Car preview,
+ * "remember-choice"). The bench sink stands in for the car's media channel, as with --ez audio of
+ * the car preview; Android's question is asked by myCar's own screen (MyCarActivity), open first.
+ *
+ *   adb shell am broadcast -n io.github.sirionero.mycar.dev/io.github.sirionero.mycar.debug.AudioDriveReceiver --es op start
+ *
+ * op: start (the car offers its sink and wants the sound), end (the car goes), keep (--es keep
+ * drive|hours|reboot, --el ms <how long DRIVE and HOURS last>), stop (the notification's Stop),
+ * boot (what the phone's start does: the notification that offers the question at home), message (a
+ * test message notification), state (the capture and what's kept, in the log).
+ */
+class AudioDriveReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val op = intent.getStringExtra("op") ?: return
+        MyCarLog.i("debug drive: $op")
+        when (op) {
+            "start" -> {
+                CarAudio.attach(sink)
+                CarAudio.request()
+            }
+            "end" -> {
+                CarAudio.release()
+                CarAudio.detach(sink)
+            }
+            "keep" -> {
+                if (intent.hasExtra("ms")) KeptYes.testAfterDriveMs = intent.getLongExtra("ms", 0L)
+                KeptYes.set(context, KeepYes.of(intent.getStringExtra("keep")))
+                MyCarLog.i("debug drive: keep ${KeptYes.setting.value.id}, DRIVE and HOURS last ${KeptYes.testAfterDriveMs ?: "as set"} ms")
+            }
+            "stop" -> AudioCaptureService.stop()
+            "boot" -> PrepareCarAudio.offer(context.applicationContext)
+            // A message notification, to see what Android shows of it while the yes is kept.
+            "message" -> io.github.sirionero.mycar.notify.TestMessage.post(context.applicationContext)
+            "state" -> MyCarLog.i("debug drive: capture ${CarAudio.capture.value}, kept ${KeptYes.kept.value}")
+        }
+    }
+
+    companion object {
+        private val sink = BenchAudioSink()
+    }
+}

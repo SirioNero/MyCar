@@ -1741,6 +1741,90 @@ phone_app_icon() {
 }
 phone_app_icon
 
+# "Remember my choice" (audio/KeptYes.kt, AudioCaptureService.park): Android's yes to the audio
+# question, given once, kept when the drive ends and used again by the next drive with no question -
+# the phone locked by a PIN. The drives are the debug build's AudioDriveReceiver, with a bench sink
+# for the car's channel; myCar's own screen asks Android's question, and its Start is tapped here.
+# Then the yes kept for 20 s goes, and the next drive asks again. Only when named. In
+# remember-choice/: the question, the phone while the yes is kept (status bar, shade with a message),
+# Android's media projection state at each step (projection-*.txt), the log.
+DRIVE_RX="$PKG/io.github.sirionero.mycar.debug.AudioDriveReceiver"
+drive() { adb shell am broadcast -n "$DRIVE_RX" --es op "$@" >/dev/null; }
+# Android's question: its Start (Share screen from Android 15) by id where Android has one, else by text.
+tap_start() {
+    tap_match 'resource-id="android:id/button1"' 2>/dev/null ||
+        tap_match 'resource-id="com.android.systemui:id/button_start"' 2>/dev/null ||
+        tap_text "Share screen" || tap_text "Start now" || tap_text "Start"
+}
+projection_state() { adb shell dumpsys media_projection > "$1" 2>&1; grep -iE "projection|mycar" "$1" | head -8; }
+remember_choice() {
+    case " ${ONLY:-} " in *" remember-choice "*) ;; *) return ;; esac
+    local d=previews/remember-choice
+    rm -rf $d; mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
+    adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+    adb logcat -c
+    timeout 900 "$ADB_BIN" logcat -v time -s myCar > $d/stream.txt 2>&1 &
+    local streaming=$!
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 8
+    drive keep --es keep reboot
+    echo "remember-choice: 1. a drive starts, myCar asks, Start tapped"
+    drive start; sleep 5
+    adb exec-out screencap -p > $d/01-question.png
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > $d/01-question.xml
+    tap_start; sleep 8
+    drive state
+    projection_state $d/projection-1-drive.txt
+    echo "remember-choice: 2. the drive ends: the yes is kept"
+    drive end; sleep 4
+    drive state
+    projection_state $d/projection-2-kept.txt
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    drive message; sleep 2
+    adb exec-out screencap -p > $d/02-kept-home.png
+    adb shell cmd statusbar expand-notifications; sleep 2
+    adb exec-out screencap -p > $d/03-kept-shade.png
+    adb shell cmd statusbar collapse; sleep 1
+    echo "remember-choice: 3. the phone locked by a PIN, a minute, then the next drive"
+    adb shell locksettings set-pin $PIN
+    adb shell input keyevent KEYCODE_SLEEP; sleep 60
+    drive start; sleep 12
+    drive state
+    projection_state $d/projection-3-locked-drive.txt
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+    adb exec-out screencap -p > $d/04-locked-drive.png
+    adb shell input keyevent KEYCODE_SLEEP
+    echo "remember-choice: 4. kept for 20 s after the drive: it goes, and the next drive asks again"
+    drive keep --es keep drive --el ms 20000
+    drive end; sleep 45
+    drive state
+    projection_state $d/projection-4-expired.txt
+    drive start; sleep 6
+    drive state
+    drive end; sleep 2
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 1
+    adb shell input text $PIN; adb shell input keyevent KEYCODE_ENTER; sleep 3
+    adb shell locksettings clear --old $PIN || true
+    adb shell wm dismiss-keyguard || true
+    echo "remember-choice: 5. the notification after a restart (as the phone's start sends it)"
+    drive keep --es keep reboot
+    drive boot; sleep 2
+    adb shell dumpsys notification --noredact 2>/dev/null | grep -A3 -iE "prepare the audio|PREPARE_CAR_AUDIO" | head -12 > $d/boot-notification.txt
+    adb shell cmd statusbar expand-notifications; sleep 2
+    adb exec-out screencap -p > $d/05-after-restart.png
+    adb shell cmd statusbar collapse
+    kill $streaming 2>/dev/null
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- remember-choice: what the log says ---"
+    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|the phone restarted)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -80
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "remember-choice: no crash"
+    cat $d/boot-notification.txt
+}
+remember_choice
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
