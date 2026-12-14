@@ -1,0 +1,106 @@
+package io.github.sirionero.mycar.car
+
+/**
+ * The car keyboard's letters for myCar's languages ([CarKeyboard]): the letter rows of each language's
+ * own computer keyboard, and its accented letters on a page of their own behind one key, so that no
+ * row has more than 12 keys and every key stays at least 44 dp wide on a 800x480 screen. Chinese types
+ * Latin letters (QWERTY), with no characters to pick from. No Android: tried on the JVM
+ * (KeyboardLayoutsTest).
+ */
+enum class KeyboardLayout(val id: String, letterRows: List<String>, accentRows: List<String> = emptyList()) {
+    /** English, and Chinese with Latin letters. */
+    QWERTY("qwerty", listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")),
+
+    /** German: ü, ö, ä and ß where a German keyboard has them. */
+    QWERTZ("qwertz", listOf("qwertzuiopü", "asdfghjklöä", "yxcvbnmß")),
+
+    /** French. */
+    AZERTY("azerty", listOf("azertyuiop", "qsdfghjklm", "wxcvbn"), listOf("éèêëàâ", "çùûüîï", "ôœæÿ")),
+
+    ITALIAN("it", listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"), listOf("àèéìòù", "îíóú", "")),
+
+    /** Spanish: ñ where a Spanish keyboard has it. */
+    SPANISH("es", listOf("qwertyuiop", "asdfghjklñ", "zxcvbnm"), listOf("áéíóú", "ü¿¡", "")),
+
+    /** Portuguese (Brazil's ABNT2): ç where it has it. */
+    PORTUGUESE("pt", listOf("qwertyuiop", "asdfghjklç", "zxcvbnm"), listOf("áàâã", "éêíóôõ", "úü")),
+
+    /** Greek, its accented vowels on their page. */
+    GREEK("el", listOf("ςερτυθιοπ", "ασδφγηξκλ", "ζχψωβνμ"), listOf("άέήίό", "ύώϊϋ", "ΐΰ")),
+
+    /** Russian, ЙЦУКЕН. */
+    RUSSIAN("ru", listOf("йцукенгшщзхъ", "фывапролджэ", "ячсмитьбюё"));
+
+    /** Three rows of letters, one key each. */
+    val letters: List<List<String>> = letterRows.map(::keys)
+
+    /** The accented letters' page, three rows (some may be empty), or none. */
+    val accents: List<List<String>> = accentRows.map(::keys)
+
+    val hasAccents: Boolean get() = accents.any { it.isNotEmpty() }
+
+    /** What the key to the accents' page shows: its first two letters. */
+    val accentsLabel: String get() = accents.flatten().take(2).joinToString("")
+
+    /** Its name in the "Keyboard" choice: the language's own name, and the layout's where it has one. Not translated. */
+    val shownName: String
+        get() = when (this) {
+            QWERTY -> "English · QWERTY"
+            QWERTZ -> "Deutsch · QWERTZ"
+            AZERTY -> "Français · AZERTY"
+            ITALIAN -> "Italiano"
+            SPANISH -> "Español"
+            PORTUGUESE -> "Português"
+            GREEK -> "Ελληνικά"
+            RUSSIAN -> "Русский · ЙЦУКЕН"
+        }
+
+    /** What the key back to the letters shows, from the symbols or the accents: the alphabet's first three. */
+    val lettersLabel: String
+        get() = when (this) {
+            GREEK -> "αβγ"
+            RUSSIAN -> "абв"
+            else -> "abc"
+        }
+
+    companion object {
+        /** The layout of myCar's language [code] ("de", "zh-CN"...): QWERTY for English, Chinese and any other. */
+        fun forLanguage(code: String): KeyboardLayout = when (code.substringBefore('-').substringBefore('_').lowercase()) {
+            "de" -> QWERTZ
+            "fr" -> AZERTY
+            "it" -> ITALIAN
+            "es" -> SPANISH
+            "pt" -> PORTUGUESE
+            "el" -> GREEK
+            "ru" -> RUSSIAN
+            else -> QWERTY
+        }
+
+        /** The setting's value: a layout's id, or anything else (AUTO) for myCar's language. */
+        const val AUTO = "auto"
+
+        fun of(id: String?, languageCode: String): KeyboardLayout =
+            entries.firstOrNull { it.id == id } ?: forLanguage(languageCode)
+
+        /**
+         * A key's letter with Shift: its capital, unless that isn't one letter (ß gives "SS": it stays
+         * ß, as on a German keyboard without Caps Lock).
+         */
+        fun shifted(key: String): String {
+            val up = key.uppercase()
+            return if (up.codePointCount(0, up.length) == key.codePointCount(0, key.length)) up else key
+        }
+    }
+}
+
+/** A row's keys, one letter each. Outside the class: its entries are made before its companion object. */
+private fun keys(row: String): List<String> {
+    val out = ArrayList<String>()
+    var i = 0
+    while (i < row.length) {
+        val next = row.offsetByCodePoints(i, 1)
+        out += row.substring(i, next)
+        i = next
+    }
+    return out
+}
