@@ -386,12 +386,18 @@ internal class WebMusicPage(
                         triesOver(gen)
                     }
                 }, PLAY_CHECK_MS)
-                // A Play the page's player took, tried until the page's first moments were over, and
-                // still nothing plays: a look at why, in the log (issue #49).
-                patient && action == "play" && how == "\"page\"" && current() && !WebMusicPlayer.state(service.id).value.playing -> {
+                // A Play the page's player took once the page's first moments were over: no more tries, and
+                // if a moment later nothing plays (the page's state comes after its answer), a look at why,
+                // in the log (issue #49).
+                patient && action == "play" && how == "\"page\"" -> {
                     triesOver(gen)
-                    MyCarLog.i("music: ${service.id} play: taken by the page, still not playing - giving up")
-                    w.evaluateJavascript("window.__mycarMusicDiag && window.__mycarMusicDiag('the Play was taken, nothing plays')", null)
+                    MyCarLog.i("music: ${service.id} $action ($how)")
+                    main.postDelayed({
+                        if (current() && !WebMusicPlayer.state(service.id).value.playing) {
+                            MyCarLog.i("music: ${service.id} play: taken by the page, still not playing")
+                            w.evaluateJavascript("window.__mycarMusicDiag && window.__mycarMusicDiag('the Play was taken, nothing plays')", null)
+                        }
+                    }, PLAY_CHECK_MS)
                 }
                 else -> {
                     triesOver(gen)
