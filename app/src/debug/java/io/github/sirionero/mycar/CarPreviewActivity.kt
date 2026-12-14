@@ -162,6 +162,14 @@ class CarPreviewActivity : ComponentActivity() {
         // --es startUrl http://10.0.2.2:8002/select.html: the car's browser starts on that page. Set
         // every run, so other shots start on the usual one.
         io.github.sirionero.mycar.AppSettings.setStartupUrl(this, intent.getStringExtra("startUrl").orEmpty())
+        // --es nightMode day|night: the map's day or night, as chosen in the car's Settings. Auto every other run.
+        io.github.sirionero.mycar.car.CarSettings.setNightMode(
+            when (intent.getStringExtra("nightMode")) {
+                "day" -> io.github.sirionero.mycar.car.NightMode.DAY
+                "night" -> io.github.sirionero.mycar.car.NightMode.NIGHT
+                else -> io.github.sirionero.mycar.car.NightMode.AUTO
+            },
+        )
         // Xonos on in the car every run (Music, on the phone): the shots tap it where it is on the grid.
         io.github.sirionero.mycar.xonos.Xonos.setEnabled(this, true)
         // --es playerSize 1.2: the player beside the map at that size (Medium 1.1, Large 1.2); Small

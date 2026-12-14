@@ -147,6 +147,13 @@ shoot 1920x720 1920 720 240 "$GRID_BUTTON;72,66"
 
 # Each car app, opened from the grid and given a few seconds to draw.
 installed $VELA && shoot vela 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT"
+# The map in the car's Day and Night (forum #69: "the maps are always dark"): myCar hands the map app
+# UI_MODE_NIGHT_NO with Day and _YES with Night (CarAppConnection.carConfiguration). Vela from the grid with each;
+# if it stays dark with Day, it's Vela's own choice. Only when named.
+case " ${ONLY:-} " in *" vela-day "*|*" vela-night "*)
+    installed $VELA && EXTRA="--es nightMode day" shoot vela-day 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
+    installed $VELA && EXTRA="--es nightMode night" shoot vela-night 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT" ;;
+esac
 # Vela without a network (issue #36: on the car black with mobile data off, where on the phone the
 # offline map draws): the emulator in airplane mode, Vela from the grid, then Vela on the phone's own
 # screen. Vela's own log beside myCar's. vela-offline after the shot above (which caches Milan and
