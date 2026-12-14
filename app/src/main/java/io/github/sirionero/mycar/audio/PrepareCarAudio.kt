@@ -7,7 +7,6 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import io.github.sirionero.mycar.MyCarActivity
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
@@ -33,11 +32,12 @@ object PrepareCarAudio {
         val last = KeptYes.lastCaptureAt(context)
         if (!KeptYesRules.prepareAfterBoot(keep, last, System.currentTimeMillis())) return
         if (KeptYes.kept.value != null) return
-        if (context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        // Notifications off for myCar (Android 13 on: the permission; Android 12: the switch in its settings).
+        if (!manager.areNotificationsEnabled()) {
             MyCarLog.i("audio: the phone restarted - no notifications allowed, so the question waits for the next drive")
             return
         }
-        val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(AudioCaptureService.CHANNEL, Words.get(R.string.channel_audio), NotificationManager.IMPORTANCE_LOW),
         )

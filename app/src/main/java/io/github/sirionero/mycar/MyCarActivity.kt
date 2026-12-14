@@ -149,7 +149,12 @@ class MyCarActivity : ComponentActivity(), Projection {
             // Answered after the car went away, or after the sound moved to Bluetooth, or asked at home
             // (prepareCarAudio): starting now would mute the phone and send its music nowhere. The yes
             // is kept for the next drive instead, as "Remember my choice" says.
-            if (CarAudio.stillWanted && !forLater) {
+            // A drive that asked meanwhile, while this question was up for the next one (asked at home),
+            // gets this yes at once: asked again, Android would show its question a second time.
+            val driveWaits = CarAudio.stillWanted && (!forLater || CarAudio.capture.value == CarAudio.Capture.ASKING)
+            if (driveWaits) {
+                consentPending = false
+                CarAudio.waitsForMyCar(false)
                 AudioCaptureService.start(this, result.resultCode, data)
             } else {
                 MyCarLog.i("audio: capture allowed with no drive wanting it - the yes is kept for the next one")
@@ -375,7 +380,8 @@ class MyCarActivity : ComponentActivity(), Projection {
     override fun onStart() {
         super.onStart()
         // On screen, Android lets myCar give the phone its sound back, if a drive left it muted.
-        if (!AudioCaptureService.running) AudioCaptureService.restorePhoneIfLeftMuted(this)
+        // The function itself leaves a capture reading now alone (a yes kept between drives isn't one).
+        AudioCaptureService.restorePhoneIfLeftMuted(this)
         Prefetch.warm(this)
         UsageStats.onAppOpened(this)
         io.github.sirionero.mycar.update.UpdateChecker.onAppOpened(this)
@@ -529,9 +535,17 @@ class MyCarActivity : ComponentActivity(), Projection {
             MyCarLog.i("audio: Android's yes is kept already - nothing to ask")
             return
         }
-        // A drive under way asks for itself; the screen sharing would end with the question.
-        if (CarAudio.stillWanted || MirrorService.sharing) return
-        if (questionUp || !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) return
+        // A drive under way asks for itself, and the screen sharing would end with the question. Not
+        // CarAudio.stillWanted: "Through myCar" picked at home leaves it on, with no car.
+        val phase = SessionStatus.state.value.phase
+        if (phase == SessionStatus.Phase.PROJECTING || phase == SessionStatus.Phase.CONNECTING || MirrorService.sharing) {
+            MyCarLog.i("audio: a drive is under way - it asks Android for itself")
+            return
+        }
+        if (questionUp || !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+            MyCarLog.i("audio: another question is up, or myCar isn't on the screen - nothing asked now")
+            return
+        }
         preparing = true
         MyCarLog.i("audio: asking Android now, with no drive, for the next one")
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -570,7 +584,8 @@ class MyCarActivity : ComponentActivity(), Projection {
                 questionUp = false
                 audioAskedAt = 0L
                 MyCarLog.e("could not ask for audio capture", it)
-                CarAudio.denied()
+                // Asked at home: no drive's "no".
+                if (preparing) preparing = false else CarAudio.denied()
             }
     }
 
