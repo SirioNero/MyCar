@@ -580,6 +580,7 @@ internal class WebMusicPage(
             "media-error" -> MyCarLog.w(
                 "music: ${service.id} the page's ${o.optString("tag").take(8)} failed: " +
                     MEDIA_ERRORS.getOrElse(o.optInt("code")) { "code ${o.optInt("code")}" } +
+                    ", source ${o.optString("src").take(8)}" +
                     (if (o.optBoolean("muted") || o.optBoolean("loop")) " (a muted or looping one)" else ""),
             )
             "play-refused" -> MyCarLog.w("music: ${service.id} the web engine refused to play: ${o.optString("name").take(40)}")

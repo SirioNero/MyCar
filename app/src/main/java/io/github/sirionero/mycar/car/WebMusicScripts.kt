@@ -188,7 +188,8 @@ internal object WebMusicScripts {
       // audio it can't open): said to myCar's log by name. The page gets the same promise as before.
       var el = this;
       if (started && typeof started.catch === 'function' && !el.muted && !el.loop) {
-        started.catch(function (e) { sayRefused(e && e.name); });
+        // AbortError is routine (a play() cut short by a pause or a new source): not said.
+        started.catch(function (e) { if (!(e && e.name === 'AbortError')) sayRefused(e && e.name); });
       }
       return started;
     };
@@ -198,14 +199,20 @@ internal object WebMusicScripts {
   // A media element's error by its code (1 aborted, 2 network, 3 decode, 4 not supported); a play()
   // refused by the name of its error (NotAllowedError: no tap; NotSupportedError; AbortError).
   var errorsSaid = 0, refusalsSaid = 0, diagAt = 0;
+  // Only letters, digits, dashes: no page text can ride into the log on these.
+  function plain(t, n) { return String(t || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, n); }
+  function srcKind(el) { return !el.currentSrc ? 'none' : el.currentSrc.indexOf('blob:') === 0 ? 'blob' : 'address'; }
   function sayError(el) {
+    var src = srcKind(el), code = el.error ? el.error.code : 0;
+    // A player emptying its element (no source) gets "not supported" from the web engine: routine, not said.
+    if (src === 'none' && code === 4) return;
     if (errorsSaid++ >= 5) return;
-    car.postMessage(JSON.stringify({ type: 'media-error', tag: el.tagName.toLowerCase(), code: el.error ? el.error.code : 0,
+    car.postMessage(JSON.stringify({ type: 'media-error', tag: plain(el.tagName.toLowerCase(), 8), code: code, src: src,
       muted: !!el.muted, loop: !!el.loop }));
   }
   function sayRefused(name) {
     if (refusalsSaid++ >= 5) return;
-    car.postMessage(JSON.stringify({ type: 'play-refused', name: String(name || 'unknown').slice(0, 40) }));
+    car.postMessage(JSON.stringify({ type: 'play-refused', name: plain(name, 40) || 'unknown' }));
   }
   // What the page is like when a Play didn't bring music: its media elements, what its player says,
   // whether its bar plays on another device (Spotify Connect), its notices by data-testid and length,
@@ -219,23 +226,24 @@ internal object WebMusicScripts {
     var media = elements.map(function (el) {
       return { tag: el.tagName.toLowerCase(), paused: el.paused, ended: el.ended, muted: el.muted, loop: el.loop,
         ready: el.readyState, network: el.networkState, error: el.error ? el.error.code : 0, inPage: el.isConnected,
-        src: !el.currentSrc ? 'none' : el.currentSrc.indexOf('blob:') === 0 ? 'blob' : 'address' };
+        src: srcKind(el) };
     });
     var notices = [];
     document.querySelectorAll('[role="alert"], [role="status"], [aria-live="assertive"], [aria-live="polite"]').forEach(function (n) {
       var t = text(n);
       if (!t || notices.length >= 6) return;
       var holder = n.closest('[data-testid]');
-      notices.push((holder ? holder.getAttribute('data-testid') : 'no testid') + ', ' + t.length + ' letters');
+      notices.push((holder && plain(holder.getAttribute('data-testid'), 40) || 'no testid') + ', ' + t.length + ' letters');
     });
-    var out = { type: 'diag', why: String(why || '').slice(0, 80), playing: !!s.playing, remote: !!s.remote, song: !!s.title,
-      session: (session && session.playbackState) || 'none',
-      handlers: Object.keys(handlers).filter(function (k) { return typeof handlers[k] === 'function'; }),
+    var out = { type: 'diag', why: String(why || '').replace(/[^A-Za-z0-9 .,'-]/g, '').slice(0, 80), playing: !!s.playing,
+      remote: !!s.remote, song: !!s.title, session: plain(session && session.playbackState, 12) || 'none',
+      handlers: Object.keys(handlers).filter(function (k) { return typeof handlers[k] === 'function'; })
+        .map(function (k) { return plain(k, 20); }).slice(0, 12),
       button: !!(BAR && byTestId(BAR.playPause)), visible: document.visibilityState, media: media, notices: notices };
     function done(widevine) { out.widevine = widevine; car.postMessage(JSON.stringify(out)); }
     if (!navigator.requestMediaKeySystemAccess) done('no EME');
     else navigator.requestMediaKeySystemAccess('com.widevine.alpha', [{ audioCapabilities: [{ contentType: 'audio/mp4; codecs="mp4a.40.2"' }] }])
-      .then(function () { done('yes'); }, function (e) { done('no: ' + (e && e.name)); });
+      .then(function () { done('yes'); }, function (e) { done('no: ' + plain(e && e.name, 40)); });
   };
   // A tap on the service's own Play, on the car's screen, with nothing playing: if nothing plays 6 s
   // later, here or on another device, the same look into why (issue #49).
