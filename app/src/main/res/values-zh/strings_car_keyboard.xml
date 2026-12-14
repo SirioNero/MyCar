@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Keyboard": the letters of the car's keyboard, those of myCar's language or one chosen by hand
+  (car/KeyboardSetting.kt, car/KeyboardLayouts.kt). The layouts' names are each language's own, not translated.
+-->
+<resources>
+    <!-- Title of the setting: on the car's Settings screen after "Units", and on the phone in Car screen. -->
+    <string name="car_keyboard_title">键盘</string>
+    <!-- The first choice: the letters of myCar's language. -->
+    <string name="car_keyboard_auto">自动</string>
+    <!-- Under the choice in the car, and in its window on the phone. -->
+    <string name="car_keyboard_note">车机屏幕上键盘的字母。“自动”使用 myCar 语言的字母。中文输入的是拉丁字母，没有可选的汉字。</string>
+</resources>

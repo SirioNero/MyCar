@@ -211,6 +211,9 @@ private fun CarLookSection() {
             ),
             units,
         ) { CarSettings.setUnits(it) }
+        SettingsDivider()
+        // The letters of the car's keyboard: ui/KeyboardSettings.kt.
+        KeyboardRow()
     }
 }
 

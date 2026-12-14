@@ -71,6 +71,7 @@ fun CarSettingsScreen() {
     val locationWarning by CarSettings.locationWarning.collectAsState()
     val autoplay by CarSettings.autoplay.collectAsState()
     val radioFirst by CarSettings.radioFirst.collectAsState()
+    val keyboard by KeyboardSetting.choice.also { KeyboardSetting.init(LocalContext.current) }.collectAsState()
     val playerSize by CarSettings.playerSize.collectAsState()
     val appGrid by CarSettings.appGrid.collectAsState()
     val miniPlayer by MiniPlayerSetting.on.collectAsState()
@@ -214,6 +215,19 @@ fun CarSettingsScreen() {
             ),
             units,
         ) { CarSettings.setUnits(it) }
+
+        // The keyboard's letters: myCar's language's, or chosen here (KeyboardSetting).
+        ChoiceRow(
+            stringResource(R.string.car_keyboard_title),
+            listOf(KeyboardLayout.AUTO to stringResource(R.string.car_keyboard_auto)) +
+                KeyboardLayout.entries.map { it.id to it.shownName },
+            keyboard,
+        ) { KeyboardSetting.set(context, it) }
+        Text(
+            stringResource(R.string.car_keyboard_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         ChoiceRow(
             stringResource(R.string.car_settings_autoplay),
