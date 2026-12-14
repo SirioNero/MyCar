@@ -48,6 +48,13 @@ enum class KeyboardLayout(val id: String, letterRows: List<String>, accentRows: 
     /** The keys beside ?123 that change page: to the accents, where it has them, and to Latin letters, where it isn't Latin. */
     val pageKeys: Int get() = (if (hasAccents) 1 else 0) + (if (latin) 0 else 1)
 
+    /**
+     * The free room in the accents' row [row], in keys: those of the letters' row above it less its own, so
+     * that its keys (and Shift and Backspace, on the last one) are as wide as on the letters' page.
+     */
+    fun accentsPad(row: Int): Int =
+        ((letters.getOrNull(row)?.size ?: 0) - (accents.getOrNull(row)?.size ?: 0)).coerceAtLeast(0)
+
     /** What the key to the accents' page shows: its first two letters. */
     val accentsLabel: String get() = accents.flatten().take(2).joinToString("")
 

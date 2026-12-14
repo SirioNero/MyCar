@@ -130,6 +130,8 @@ fun CarKeyboard(
         KeyPage.LATIN -> KeyboardLayout.QWERTY.letters
         KeyPage.LETTERS -> layout.letters
     }
+    // On the accents' page the keys are as wide as the letters': its shorter rows centred, half the room either side.
+    val pad = { row: Int -> if (accentsShown) layout.accentsPad(row) / 2f else 0f }
     val keyHeight = keyHeight(LocalConfiguration.current.screenHeightDp)
     // A letter typed: Shift lets go, and from the accents' page the letters come back.
     fun typed(label: String) {
@@ -157,10 +159,12 @@ fun CarKeyboard(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
+                        if (pad(i) > 0f) Spacer(Modifier.weight(pad(i)))
                         row.forEach { key ->
                             val label = if (shifted && !symbols) KeyboardLayout.shifted(key) else key
                             Key(label, Modifier.weight(1f)) { typed(label) }
                         }
+                        if (pad(i) > 0f) Spacer(Modifier.weight(pad(i)))
                     }
                 }
 
@@ -173,12 +177,14 @@ fun CarKeyboard(
                     if (!symbols) {
                         Key(stringResource(if (shifted) R.string.car_keyboard_shift_on else R.string.car_keyboard_shift), Modifier.weight(1.6f)) { shifted = !shifted }
                     }
+                    // A short last row of accents: Shift and Backspace stay at its ends, as wide as on the letters.
+                    val last = rows.lastIndex
+                    if (pad(last) > 0f) Spacer(Modifier.weight(pad(last)))
                     rows.last().forEach { key ->
                         val label = if (shifted && !symbols) KeyboardLayout.shifted(key) else key
                         Key(label, Modifier.weight(1f)) { typed(label) }
                     }
-                    // A short last row of accents: Shift and Backspace stay at its ends.
-                    if (rows.last().isEmpty()) Spacer(Modifier.weight(1f))
+                    if (pad(last) > 0f) Spacer(Modifier.weight(pad(last)))
                     Key("⌫", Modifier.weight(1.6f)) {
                         if (text.isNotEmpty()) onTextChange(text.dropLast(1))
                     }

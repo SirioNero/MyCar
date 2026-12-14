@@ -95,6 +95,21 @@ class KeyboardLayoutsTest {
     }
 
     @Test
+    fun `the accents' keys are as wide as the letters'`() {
+        // Italian: six accents under ten letters, four under nine, none under seven.
+        assertEquals(4, KeyboardLayout.ITALIAN.accentsPad(0))
+        assertEquals(5, KeyboardLayout.ITALIAN.accentsPad(1))
+        assertEquals(7, KeyboardLayout.ITALIAN.accentsPad(2))
+        for (layout in KeyboardLayout.entries.filter { it.hasAccents }) {
+            for (row in 0..2) {
+                assertEquals(layout.name, layout.letters[row].size, layout.accents[row].size + layout.accentsPad(row))
+            }
+        }
+        // No accents: the whole row is room, and no fault.
+        assertEquals(KeyboardLayout.QWERTY.letters[0].size, KeyboardLayout.QWERTY.accentsPad(0))
+    }
+
+    @Test
     fun `every letter once, and each key one letter`() {
         for (layout in KeyboardLayout.entries) {
             val all = (layout.letters + layout.accents).flatten()
