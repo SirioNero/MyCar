@@ -748,6 +748,21 @@ Tutti i token in un solo posto, `car/design/`:
   tentativo fallito prima (`app+keep`); quella da computer sempre "Oops" (3 su 3). "Continue with Google": la pagina di
   Google si apre dentro myCar e passa l'indirizzo ("Couldn't find this account", non "This browser or app may not be
   secure"); il passo della password non provato. "Continue with Facebook": la pagina d'accesso si apre.
+- **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
+  Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
+  again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):
+  il codice d'errore di ogni elemento audio seguito (`media-error`: 1 aborted, 2 network, 3 decode, 4 source not
+  supported), il nome del rifiuto di `play()` del motore web (`play-refused`: NotAllowedError, NotSupportedError,
+  AbortError) e, quando un Play non porta musica (preso dalla pagina e ancora fermo dopo i 45 s dei tentativi, o un tocco
+  vero sul Play della pagina senza musica 6 s dopo, qui o su un altro dispositivo), un'istantanea (`diag`, al massimo una
+  al minuto): elementi audio (pausa, readyState, networkState, errore, sorgente blob/indirizzo), lo stato della Media
+  Session, i gestori, `remote` (Spotify Connect: la barra suona altrove), gli avvisi della pagina (role alert/status,
+  aria-live) per data-testid e lunghezza, `visibilityState` e Widevine (`requestMediaKeySystemAccess`). La sonda della prima
+  pagina già scriveva Widevine. Il WebView dei servizi ha `mediaPlaybackRequiresUserGesture = false`: la regola
+  dell'autoplay del motore web non dovrebbe c'entrare (il log lo dirà, NotAllowedError). Ipotesi da guardare nel log del
+  tester: Spotify Connect con l'app del telefono come dispositivo attivo (backlog "Spotify Web e Nascondi l'app del
+  telefono"), Widevine nel WebView di Vanadium. JS controllato con `node --check`. Non provato: niente CI (push rifiutato),
+  nessun account Spotify.
 - **Schermo condiviso**: con la musica accesa il player sta da solo accanto alla mappa
   (`CarNavigator.sidePanel` parte da `CONTROLS`), come nella vecchia barra in basso; la X lo
   chiude per il viaggio, un tocco sul brano nel dock lo riporta o lo toglie, tenerlo premuto apre
