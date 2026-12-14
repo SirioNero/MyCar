@@ -52,6 +52,12 @@ class AudioCaptureService : Service() {
     /** [driveEnded] has asked for [park], which runs next on the main thread: a drive asking now finds the yes kept. */
     @Volatile private var parking = false
 
+    /**
+     * The service is on its way out (Stop, its time over): from [stopSelf] to onDestroy the yes is no longer
+     * kept, and a drive asking meanwhile asks Android ([resumeKept] says no).
+     */
+    @Volatile private var ending = false
+
     /** When the drive that left the yes kept ended, on the clock since boot. */
     private var parkedAt = 0L
 
@@ -119,12 +125,13 @@ class AudioCaptureService : Service() {
             // While still in the foreground: Android 17 ignores volume calls from an app that
             // isn't, and the phone stayed muted after the drive.
             unmutePhone()
-            stopSelf()
+            end()
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_EXPIRE) {
-            // The alarm of a yes no longer kept, with the service started again just for it: it goes.
-            if (projection == null) stopSelf() else expireIfDue()
+            // The alarm of a yes no longer kept, with the service started again just for it (myCar's process
+            // ended meanwhile): it goes. A capture under way, even on the screen sharing's projection, stays.
+            if (projection == null && sharedProjection == null && thread == null) stopSelf() else expireIfDue()
             return START_NOT_STICKY
         }
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
@@ -168,7 +175,8 @@ class AudioCaptureService : Service() {
         }
         val token = projection
         if (token == null) {
-            CarAudio.denied()
+            // Asked at home, with no drive: not a drive's "no" (the next drive asks, as with none kept).
+            if (!prepare) CarAudio.denied()
             stopSelf()
             return START_NOT_STICKY
         }
@@ -197,7 +205,7 @@ class AudioCaptureService : Service() {
         }, null)
         if (prepare) {
             MyCarLog.i("audio: Android said yes with no drive under way - kept for the next one")
-            park()
+            park(justStarted = true)
         } else {
             beginCapture(token)
         }
@@ -212,17 +220,21 @@ class AudioCaptureService : Service() {
      * notification, for as long as [KeptYes] says. Nothing of its own to keep (the capture moved onto
      * the screen sharing's projection, or Android ended it): the service goes, as before.
      */
-    private fun park() {
+    private fun park(justStarted: Boolean = false) {
         parking = false
+        // Kept already (myCar's screen closed at home, the sound moved to Bluetooth): its time still counts
+        // from the drive's end.
+        if (parked || ending) return
         val token = projection
-        if (token == null || projectionStopped || handOver.stage != SharingHandOver.Stage.OWN) {
-            stopSelf()
-            return
-        }
         val keep = KeptYes.current(this)
         val now = android.os.SystemClock.elapsedRealtime()
-        if (KeptYesRules.expired(keep, now, now, KeptYes.afterDriveMs(keep))) {
-            stopSelf()
+        if (token == null || projectionStopped || handOver.stage != SharingHandOver.Stage.OWN ||
+            KeptYesRules.expired(keep, now, now, KeptYes.afterDriveMs(keep))
+        ) {
+            // Nothing of its own to keep. The speaker given back while the service is still in the
+            // foreground: Android 17 ignores volume calls from an app that isn't.
+            unmutePhone()
+            end()
             return
         }
         // The capture's own end gives the speaker back and says the capture stopped (see beginCapture).
@@ -232,8 +244,21 @@ class AudioCaptureService : Service() {
         unmutePhone()
         parked = true
         parkedAt = now
+        // The notifications' protection back on for the projections to come: another app's screen sharing
+        // started meanwhile has it. SystemUI decides for a projection as it starts, so this one stays as it
+        // was; one that has just started (asked at home) waits for SystemUI to have read it first.
+        if (justStarted) main.postDelayed(restoreGuard, GUARD_SETTLE_MS) else ScreenShareGuard.restore(this)
         showKept()
         MyCarLog.i("audio: Android's yes is kept ${keptFor(keep)} - nothing is captured meanwhile")
+    }
+
+    private val restoreGuard = Runnable { if (parked) ScreenShareGuard.restore(this) }
+
+    /** The service goes, the yes with it: from now on a drive asks Android. */
+    private fun end() {
+        ending = true
+        unpark()
+        stopSelf()
     }
 
     /** "for 10 min after the drive", "until the phone restarts": for the log. */
@@ -248,14 +273,19 @@ class AudioCaptureService : Service() {
         KeptYes.showKept(KeptYes.Kept(keep, goesAt))
         runCatching { getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(kept = true)) }
         val alarms = getSystemService(android.app.AlarmManager::class.java)
+        main.removeCallbacks(expireCheck)
         if (goesAt == null) {
             alarms.cancel(expiry())
         } else {
-            // Inexact, and allowed while the phone dozes: a few minutes late at worst.
+            // On time while the phone is awake (this process lives on, with its service); the alarm, which
+            // Android may run late (inexact), for a phone asleep meanwhile.
+            main.postDelayed(expireCheck, (goesAt - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
             runCatching { alarms.setAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, goesAt, expiry()) }
                 .onFailure { MyCarLog.w("audio: could not set when the kept yes goes: ${it.message}") }
         }
     }
+
+    private val expireCheck = Runnable { expireIfDue() }
 
     private fun expiry(): PendingIntent = PendingIntent.getService(
         this, 1,
@@ -265,6 +295,8 @@ class AudioCaptureService : Service() {
 
     /** No longer kept between drives: the alarm and what the screens say go. */
     private fun unpark() {
+        main.removeCallbacks(expireCheck)
+        main.removeCallbacks(restoreGuard)
         if (!parked) return
         parked = false
         KeptYes.showKept(null)
@@ -277,7 +309,7 @@ class AudioCaptureService : Service() {
         val keep = KeptYes.current(this)
         if (KeptYesRules.expired(keep, parkedAt, android.os.SystemClock.elapsedRealtime(), KeptYes.afterDriveMs(keep))) {
             MyCarLog.i("audio: Android's yes was kept ${keptFor(keep)} - it goes now")
-            stopSelf()
+            end()
         } else {
             // Not yet (an alarm early, or a longer setting): when it goes, from the same drive's end.
             showKept()
@@ -290,7 +322,14 @@ class AudioCaptureService : Service() {
      */
     private fun resume(): Boolean {
         val token = projection ?: return false
-        if (projectionStopped || !parked) return false
+        if (projectionStopped || !parked || ending) return false
+        // Past its time (the phone asleep, its alarm late): it goes, and Android is asked.
+        val keep = KeptYes.current(this)
+        if (KeptYesRules.expired(keep, parkedAt, android.os.SystemClock.elapsedRealtime(), KeptYes.afterDriveMs(keep))) {
+            MyCarLog.i("audio: Android's yes was kept ${keptFor(keep)} - its time is over, asking again")
+            end()
+            return false
+        }
         unpark()
         restarted = false
         runCatching { getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(kept = false)) }
@@ -363,7 +402,9 @@ class AudioCaptureService : Service() {
                 // The sound goes through myCar on this phone: after a restart, the question can be
                 // answered at home (KeptYesRules.prepareAfterBoot).
                 KeptYes.noteCapture(this)
-                while (reading) {
+                // Its own run: a capture started after this one (the next drive, on the kept yes) ends it,
+                // even if its stop came late.
+                while (reading && run == captureRun) {
                     val n = record.read(buffer, 0, buffer.size)
                     if (n <= 0) {
                         MyCarLog.e("audio: AudioRecord.read returned $n - capture has stopped")
@@ -459,6 +500,7 @@ class AudioCaptureService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        ending = true
         main.removeCallbacks(giveUp)
         unpark()
         reading = false
@@ -597,6 +639,9 @@ class AudioCaptureService : Service() {
 
         private const val KEY_LEFT_MUTED = "audio_phone_left_muted"
 
+        /** How long SystemUI has to read the notifications' protection for a projection just started. */
+        private const val GUARD_SETTLE_MS = 5_000L
+
         /** How long the capture waits for the screen sharing's projection, from the sharing's Start. */
         private const val HAND_OVER_MS = 10_000L
 
@@ -650,7 +695,8 @@ class AudioCaptureService : Service() {
          * Android - left the phone's music muted. Gives it back at the next start.
          */
         fun restorePhoneIfLeftMuted(context: Context) {
-            if (running) return
+            // A capture reading now has the phone muted on purpose; a yes kept between drives doesn't.
+            if (current?.reading == true) return
             if (io.github.sirionero.mycar.AppSettings.getString(context, KEY_LEFT_MUTED, "false") != "true") return
             MyCarLog.i("audio: the phone was left muted by an earlier drive")
             unmute(context.applicationContext)
@@ -717,7 +763,7 @@ class AudioCaptureService : Service() {
          */
         fun resumeKept(): Boolean {
             val service = current ?: return false
-            if (!(service.parked || service.parking) || service.projection == null || service.projectionStopped) return false
+            if (!(service.parked || service.parking) || service.ending || service.projection == null || service.projectionStopped) return false
             main().post {
                 if (current !== service || !service.resume()) CarAudio.keptGone()
             }
