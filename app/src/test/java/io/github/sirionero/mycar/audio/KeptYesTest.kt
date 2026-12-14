@@ -1,0 +1,79 @@
+package io.github.sirionero.mycar.audio
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** "Remember my choice": how long Android's yes is kept after a drive, and the offer after a restart. */
+class KeptYesTest {
+
+    private val min = 60_000L
+    private val hour = 60 * min
+    private val day = 24 * hour
+
+    @Test
+    fun `during the drive keeps it ten minutes after the drive's end`() {
+        val end = 1_000_000L
+        assertEquals(end + 10 * min, KeptYesRules.goesAt(KeepYes.DRIVE, end))
+        assertFalse(KeptYesRules.expired(KeepYes.DRIVE, end, end + 9 * min))
+        assertTrue(KeptYesRules.expired(KeepYes.DRIVE, end, end + 10 * min))
+    }
+
+    @Test
+    fun `a few hours keeps it four hours after the drive's end`() {
+        val end = 5L
+        assertFalse(KeptYesRules.expired(KeepYes.HOURS, end, end + 4 * hour - 1))
+        assertTrue(KeptYesRules.expired(KeepYes.HOURS, end, end + 4 * hour))
+    }
+
+    @Test
+    fun `until a restart never goes by itself`() {
+        assertNull(KeptYesRules.goesAt(KeepYes.REBOOT, 0L))
+        assertFalse(KeptYesRules.expired(KeepYes.REBOOT, 0L, 365 * day))
+        // A shortened length (the CI's) doesn't make it go either.
+        assertFalse(KeptYesRules.expired(KeepYes.REBOOT, 0L, 365 * day, afterDriveMs = 1L))
+    }
+
+    @Test
+    fun `a shortened length counts from the same drive's end`() {
+        assertEquals(120L + 20_000L, KeptYesRules.goesAt(KeepYes.DRIVE, 120L, afterDriveMs = 20_000L))
+        assertTrue(KeptYesRules.expired(KeepYes.HOURS, 0L, 20_000L, afterDriveMs = 20_000L))
+    }
+
+    @Test
+    fun `a shorter setting chosen later can end it at once`() {
+        // Kept until a restart since a drive two hours ago, then "during the drive" chosen: it goes now.
+        val end = 0L
+        assertTrue(KeptYesRules.expired(KeepYes.DRIVE, end, end + 2 * hour))
+        // "A few hours" instead: two more hours.
+        assertFalse(KeptYesRules.expired(KeepYes.HOURS, end, end + 2 * hour))
+    }
+
+    @Test
+    fun `after a restart the question is offered only to who keeps the yes until a restart`() {
+        val now = 100 * day
+        assertTrue(KeptYesRules.prepareAfterBoot(KeepYes.REBOOT, now - day, now))
+        assertFalse(KeptYesRules.prepareAfterBoot(KeepYes.HOURS, now - day, now))
+        assertFalse(KeptYesRules.prepareAfterBoot(KeepYes.DRIVE, now - day, now))
+    }
+
+    @Test
+    fun `after a restart nobody whose sound never went through myCar lately is asked`() {
+        val now = 100 * day
+        assertFalse(KeptYesRules.prepareAfterBoot(KeepYes.REBOOT, 0L, now))
+        assertFalse(KeptYesRules.prepareAfterBoot(KeepYes.REBOOT, now - 31 * day, now))
+        assertTrue(KeptYesRules.prepareAfterBoot(KeepYes.REBOOT, now - 30 * day, now))
+        // A clock set back since: still lately.
+        assertTrue(KeptYesRules.prepareAfterBoot(KeepYes.REBOOT, now + hour, now))
+    }
+
+    @Test
+    fun `an unknown or missing setting is the default`() {
+        assertEquals(KeepYes.DEFAULT, KeepYes.of(null))
+        assertEquals(KeepYes.DEFAULT, KeepYes.of("forever"))
+        assertEquals(KeepYes.HOURS, KeepYes.of("hours"))
+        assertEquals(KeepYes.DRIVE, KeepYes.of("drive"))
+    }
+}
