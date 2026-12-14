@@ -2,16 +2,37 @@
 <!--
   "Remember my choice": Android's yes to the audio question kept after a drive (audio/KeptYes.kt,
   AudioCaptureService.park), so the next drives start the sound through myCar with no question.
+  The yes lives in Android, not in myCar: a restart of the phone ends it.
 -->
 <resources>
+    <!-- Title of the setting: on the car's Settings screen after "Car audio", and on the phone in Settings > Connection > Car audio. -->
+    <string name="keep_yes_title">Remember my choice</string>
+    <!-- Its three choices: how long myCar keeps Android's yes after a drive. Short, they sit side by side on the car's screen. -->
+    <string name="keep_yes_drive">During the drive</string>
+    <string name="keep_yes_hours">4 hours after the drive</string>
+    <string name="keep_yes_reboot">Until the phone restarts</string>
+    <!-- On the car's Settings screen, under that choice. -->
+    <string name="keep_yes_car_note">After one tap on Android\'s question, myCar keeps your yes, so the sound comes back by itself when the Wi-Fi drops and at the next drives. While it\'s kept, the phone shows that its screen is shared, and from Android 15 it hides what notifications say.</string>
+    <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
+    <string name="keep_yes_phone_note">After one tap on Android\'s question, myCar keeps your yes and uses it again: when the car\'s Wi-Fi drops, after a stop, and at the next drives, also with the phone locked. Nothing is recorded between drives. While the yes is kept, Android shows that the screen is shared, and from Android 15 it hides what notifications say, as during any screen sharing. Restarting the phone, another app sharing the screen, or Stop in myCar\'s notification ends it, and the next drive asks once.</string>
+    <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
+    <string name="keep_yes_kept_now">Android\'s yes is kept</string>
+    <!-- Under it. %1$s: a time of day, as the phone writes it -->
+    <string name="keep_yes_kept_until">Until %1$s</string>
+    <!-- Under it, with "Until the phone restarts". -->
+    <string name="keep_yes_kept_reboot">Until the phone restarts</string>
+    <!-- Phone, Settings > Connection > Car audio: a row while nothing is kept; a tap asks Android's question now. -->
+    <string name="keep_yes_ask_now">Answer Android\'s question now</string>
+    <string name="keep_yes_ask_now_detail">At home, so the next drive starts the sound with no question</string>
+
     <!-- Notification while the yes is kept between drives (the capture's own notification, with Stop). -->
     <string name="keep_yes_notification_title">myCar keeps your yes for the car\'s audio</string>
-    <!-- Its text, with "Remember my choice" on "During the drive". -->
-    <string name="keep_yes_notification_drive">For 10 minutes after the drive, a car that comes back gets the sound with no question. Nothing is recorded meanwhile. Stop ends it now.</string>
-    <!-- Its text, with "For 4 hours after the drive". -->
+    <!-- Its text, with "During the drive". -->
+    <string name="keep_yes_notification_drive">For 10 minutes after the drive, a car that comes back gets the sound with no question. Nothing is recorded meanwhile, but Android shows that the screen is shared. Stop ends it now.</string>
+    <!-- Its text, with "4 hours after the drive". -->
     <string name="keep_yes_notification_hours">For 4 hours after the drive, the next drive gets the sound with no question. Nothing is recorded meanwhile, but Android shows that the screen is shared. Stop ends it now.</string>
     <!-- Its text, with "Until the phone restarts". -->
-    <string name="keep_yes_notification_reboot">Until the phone restarts, the next drives get the sound with no question. Nothing is recorded meanwhile, but Android shows that the screen is shared. Stop ends it.</string>
+    <string name="keep_yes_notification_reboot">Until the phone restarts, the next drives get the sound with no question. Nothing is recorded meanwhile, but Android shows that the screen is shared. Stop ends it now.</string>
     <!-- Notification after the phone restarts: a tap opens myCar, which asks Android's question. -->
     <string name="keep_yes_prepare_title">Prepare the audio for the car</string>
     <string name="keep_yes_prepare_text">The phone restarted, so Android will ask again before myCar can send the sound to the car. Tap to answer now, at home, instead of in the car.</string>

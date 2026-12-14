@@ -48,6 +48,8 @@ import io.github.sirionero.mycar.car.theme.GsThemes
 import io.github.sirionero.mycar.AppSettings
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.audio.AudioRoute
+import io.github.sirionero.mycar.audio.KeepYes
+import io.github.sirionero.mycar.audio.KeptYes
 import io.github.sirionero.mycar.ui.CertSummary
 import io.github.sirionero.mycar.webmusic.WebMusic
 import kotlinx.coroutines.Dispatchers
@@ -71,6 +73,7 @@ fun CarSettingsScreen() {
     val locationWarning by CarSettings.locationWarning.collectAsState()
     val autoplay by CarSettings.autoplay.collectAsState()
     val radioFirst by CarSettings.radioFirst.collectAsState()
+    val keepYes by KeptYes.setting.also { KeptYes.init(LocalContext.current) }.collectAsState()
     val playerSize by CarSettings.playerSize.collectAsState()
     val appGrid by CarSettings.appGrid.collectAsState()
     val miniPlayer by MiniPlayerSetting.on.collectAsState()
@@ -242,6 +245,21 @@ fun CarSettingsScreen() {
         ) { CarSettings.setRadioFirst(it) }
         Text(
             stringResource(R.string.car_settings_radio_first_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        // How long Android's yes to the audio question is kept after a drive (audio/KeptYes.kt).
+        ChoiceRow(
+            stringResource(R.string.keep_yes_title),
+            listOf(
+                KeepYes.DRIVE to stringResource(R.string.keep_yes_drive),
+                KeepYes.HOURS to stringResource(R.string.keep_yes_hours),
+                KeepYes.REBOOT to stringResource(R.string.keep_yes_reboot),
+            ),
+            keepYes,
+        ) { KeptYes.set(context, it) }
+        Text(
+            stringResource(R.string.keep_yes_car_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

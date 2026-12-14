@@ -266,6 +266,7 @@ class MyCarActivity : ComponentActivity(), Projection {
         }
         io.github.sirionero.mycar.wireless.WirelessAuto.rewatch(this)
         CarSettings.init(this)
+        io.github.sirionero.mycar.audio.KeptYes.init(this)
         // Before the car lists its services, which comes before the car's screen starts the drive's
         // services: the first drive of a process never offered to pair (no context to look with).
         io.github.sirionero.mycar.car.CarBluetooth.init(applicationContext)
