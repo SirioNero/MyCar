@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Remember my choice": Android's yes to the audio question kept after a drive (audio/KeptYes.kt,
+  AudioCaptureService.park), so the next drives start the sound through myCar with no question.
+-->
+<resources>
+    <!-- Notification while the yes is kept between drives (the capture's own notification, with Stop). -->
+    <string name="keep_yes_notification_title">myCar keeps your yes for the car\'s audio</string>
+    <!-- Its text, with "Remember my choice" on "During the drive". -->
+    <string name="keep_yes_notification_drive">For 10 minutes after the drive, a car that comes back gets the sound with no question. Nothing is recorded meanwhile. Stop ends it now.</string>
+    <!-- Its text, with "For 4 hours after the drive". -->
+    <string name="keep_yes_notification_hours">For 4 hours after the drive, the next drive gets the sound with no question. Nothing is recorded meanwhile, but Android shows that the screen is shared. Stop ends it now.</string>
+    <!-- Its text, with "Until the phone restarts". -->
+    <string name="keep_yes_notification_reboot">Until the phone restarts, the next drives get the sound with no question. Nothing is recorded meanwhile, but Android shows that the screen is shared. Stop ends it.</string>
+    <!-- Notification after the phone restarts: a tap opens myCar, which asks Android's question. -->
+    <string name="keep_yes_prepare_title">Prepare the audio for the car</string>
+    <string name="keep_yes_prepare_text">The phone restarted, so Android will ask again before myCar can send the sound to the car. Tap to answer now, at home, instead of in the car.</string>
+</resources>

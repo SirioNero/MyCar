@@ -13,11 +13,11 @@ import kotlinx.coroutines.flow.asStateFlow
  * phone is playing, and the car's audio channel, which is where it has to end up.
  *
  * Capture belongs to the car session, not to any one app. Android grants it through a consent
- * dialog that cannot be answered in advance or remembered, so myCar asks once, when a head unit
- * first offers a sink to play through, and then holds that grant for as long as the car is
- * connected. Switching between media apps, or starting playback from the phone, costs nothing
- * further: the capture is by audio usage rather than by app, so whatever the phone plays as media
- * goes to the car.
+ * dialog that cannot be answered in advance or stored, so myCar asks once, when a head unit first
+ * offers a sink to play through, and then holds that grant for as long as the car is connected - and
+ * after, as "Remember my choice" says ([KeptYes]): the next drives start on it with no question.
+ * Switching between media apps, or starting playback from the phone, costs nothing further: the
+ * capture is by audio usage rather than by app, so whatever the phone plays as media goes to the car.
  *
  * myCar's own music - Xonos inside myCar - needs no capture: it goes straight down the same sink
  * ([openDirect], [DirectFeed]). While the car's music is that, the consent question waits
@@ -194,6 +194,13 @@ object CarAudio {
 
     private fun ask() {
         _capture.value = Capture.ASKING
+        // Android's yes kept from an earlier drive ("Remember my choice"): the capture starts on it,
+        // with no question, the phone locked or not ([captureStarted], or [keptGone] if it can't).
+        if (AudioCaptureService.resumeKept()) return
+        askAndroid()
+    }
+
+    private fun askAndroid() {
         val request = onConsentRequested
         if (request == null) {
             MyCarLog.w("audio: nothing on the phone can ask for capture consent")
@@ -203,12 +210,22 @@ object CarAudio {
         }
     }
 
-    /** The car went away. Everything is torn down; the next connection asks again. */
+    /** The kept yes went as the drive came to use it (Android ended it meanwhile): Android is asked, as with none kept. */
+    internal fun keptGone() {
+        if (_capture.value != Capture.ASKING) return
+        MyCarLog.i("audio: the kept yes is gone - asking Android")
+        askAndroid()
+    }
+
+    /**
+     * The car went away, or the sound moved to Bluetooth. Everything is torn down; the next connection
+     * starts the capture again on Android's yes if it's kept ("Remember my choice"), or asks again.
+     */
     fun release() {
         wanted = false
         askedAgain = false
         _waitsForMyCar.value = false
-        AudioCaptureService.stop()
+        AudioCaptureService.driveEnded()
         _capture.value = Capture.OFF
         feed?.let {
             it.stop()
