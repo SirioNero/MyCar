@@ -314,10 +314,6 @@
         </activity-alias>
 
         <!--
-          Opens a locked phone for the assistant chosen in the car, then starts it: see-through,
-          over the lock screen, gone once that's done (car/AssistantUnlock.kt).
-        -->
-        <!--
           Android's audio question asked from over the lock screen, for a phone that answers it with no
           window (PROJECT_MEDIA allowed from a computer): gone once answered (audio/LockedAudioAsk.kt).
           Not noHistory: Android's answer comes back to it after its own screen.
@@ -330,6 +326,10 @@
             android:launchMode="singleInstance"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!--
+          Opens a locked phone for the assistant chosen in the car, then starts it: see-through,
+          over the lock screen, gone once that's done (car/AssistantUnlock.kt).
+        -->
         <activity
             android:name=".car.AssistantUnlockActivity"
             android:exported="false"

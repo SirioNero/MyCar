@@ -500,14 +500,16 @@ class MyCarActivity : ComponentActivity(), Projection {
         }
         if (!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
             CarAudio.waitsForMyCar(true)
+            // Allowed for good from a computer (PROJECT_MEDIA): Android answers with no window, to a screen
+            // over the lock (issue #50). At every question, not only the first of a wait: one answered that
+            // way leaves the wait marked until myCar is on the screen. The question still waits here, in case
+            // that screen can't open.
+            val overLock = io.github.sirionero.mycar.audio.LockedAudioAsk.askOverLock(this) {
+                io.github.sirionero.mycar.car.CarToasts.show(this, Words.get(R.string.activity_toast_open_for_music), androidx.car.app.CarToast.LENGTH_LONG)
+            }
             if (!consentPending) {
                 consentPending = true
                 MyCarLog.i("audio: myCar isn't on the phone's screen - the capture question waits for it")
-                // Allowed for good from a computer (PROJECT_MEDIA): Android answers with no window, to a
-                // screen over the lock (issue #50). The question still waits here, in case it can't open.
-                val overLock = io.github.sirionero.mycar.audio.LockedAudioAsk.askOverLock(this) {
-                    io.github.sirionero.mycar.car.CarToasts.show(this, Words.get(R.string.activity_toast_open_for_music), androidx.car.app.CarToast.LENGTH_LONG)
-                }
                 if (!overLock) {
                     io.github.sirionero.mycar.car.CarToasts.show(this, Words.get(R.string.activity_toast_open_for_music), androidx.car.app.CarToast.LENGTH_LONG)
                 }
