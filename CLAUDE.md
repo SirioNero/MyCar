@@ -845,7 +845,43 @@ Tutti i token in un solo posto, `car/design/`:
   (accessibilità o altro): è una protezione di sicurezza, ed è il trucco delle app spia; il
   tentativo (`fix/audio-consent`) è abbandonato e non va unito. Per non avere la domanda: il
   comando adb una tantum (PROJECT_MEDIA) già spiegato nell'aiuto, il Bluetooth, o la musica
-  suonata da myCar stesso (Xonos integrato, 0.5.11: nessuna domanda finché si ascolta lui).
+  suonata da myCar stesso (Xonos integrato, 0.5.11: nessuna domanda finché si ascolta lui). Dalla
+  0.8.3 il sì dato col tocco del guidatore resta per i viaggi dopo: vedi "Ricorda la mia scelta".
+- **Ricorda la mia scelta** (dopo la 0.8.2, branch `feature/remember-choice`; richiesta dell'utente: chi usa
+  "Tramite myCar" non deve premere "Condividi schermo" a ogni viaggio; `audio/KeptYes.kt`, regola pura
+  `audio/KeptYesRules.kt` + `KeptYesTest`, `audio/PrepareCarAudio.kt`, `ui/KeepYesSettings.kt`, testi
+  `strings_keep_yes.xml`; chiave `audio_keep_yes`, di tutto il telefono, non per auto: il sì è del telefono).
+  Il sì di Android è un gettone del sistema (MediaProjection), non un file: vive finché il processo di myCar tiene
+  un servizio in primo piano di tipo mediaProjection, e il riavvio lo chiude. A fine viaggio
+  (`CarAudio.release` → `AudioCaptureService.driveEnded` → `park`) il servizio della cattura non si chiude:
+  smette di leggere, ridà l'altoparlante al telefono, la sua notifica dice che il sì è tenuto (con Stop) e tiene
+  la proiezione. Il viaggio dopo (`CarAudio.ask` → `AudioCaptureService.resumeKept` → `resume`) cattura su di
+  lei senza domanda, anche a telefono bloccato; se intanto è andata, `CarAudio.keptGone` fa la domanda come prima.
+  Scelte (in auto dopo "Keep the car's radio", sul telefono in Connessione > Audio in auto): "During the drive"
+  (10 minuti dopo la fine della sessione: cadute del Wi-Fi, soste brevi), "4 hours after the drive", "Until the
+  phone restarts" (predefinito, come chiesto il 14/12). La scadenza è un allarme
+  (`AlarmManager.setAndAllowWhileIdle`, `ACTION_EXPIRE`, inesatto: qualche minuto di ritardo al massimo) e si
+  ricontrolla quando cambia la scelta. Un sì arrivato senza viaggio (l'auto già andata, o chiesto a casa) si tiene
+  (`AudioCaptureService.prepare`). Dopo un riavvio, al primo sblocco (`BOOT_COMPLETED`, `audio.BootReceiver`), con
+  "Until the phone restarts" e una cattura negli ultimi 30 giorni (`audio_last_capture_at`), la notifica "Prepare
+  the audio for the car" apre myCar, che fa la domanda (`MyCarActivity.prepareCarAudio`); sul telefono c'è anche
+  "Answer Android's question now". Il sì si perde col riavvio, se Android chiude myCar, se un'altra app avvia una
+  proiezione (Android ne tiene una), con un cast a uno schermo (MediaRouter REMOTE_DISPLAY), cambiando utente, con
+  lo Stop della barra di stato o della notifica: il viaggio dopo chiede una volta. La condivisione dello schermo
+  durante un viaggio va come prima (la cattura la segue, `SharingHandOver`; segue solo una cattura che gira, mai
+  un sì tenuto), e alla sua fine la domanda torna una volta. **Verificato in AOSP** (14, 15, 16, 16 QPR1; il mirror
+  `aosp-mirror` non ha Android 17): `AudioService.canProjectAudio` guarda solo che la proiezione sia la corrente
+  (niente `isValid`, i 5 minuti valgono per gli schermi virtuali); `MediaProjectionStopController` (16) chiude al
+  blocco e a fine chiamata solo le proiezioni con un VirtualDisplay; `handleForegroundServicesChanged` la chiude solo
+  senza un servizio di tipo mediaProjection; per l'FGS di tipo mediaProjection basta un gettone vivo
+  (`isAllowedMediaProjectionNoOpCheck`); nessun limite di tempo per quel tipo. **Costi**: finché il sì è tenuto la
+  barra di stato mostra la condivisione dello schermo, e da Android 15 SystemUI nasconde il contenuto delle notifiche
+  private, come in ogni condivisione a schermo intero (`SensitiveNotificationProtectionControllerImpl`; esenti solo con
+  WRITE_SECURE_SETTINGS dato via adb, `ScreenShareGuard`, che resta alzato finché c'è la proiezione); il servizio tiene
+  anche il tipo microphone, come durante il viaggio. I testi lo dicono. I testi che dicevano "a ogni viaggio"
+  rimandano ora alla scelta. Scatto CI `remember-choice` (solo se nominato; `debug/AudioDriveReceiver`, solo debug:
+  viaggi finti con la sink di banco, `--es op start|end|keep|stop|boot|message|state`): domanda e Avvia toccato,
+  fine, PIN e un minuto, nuovo viaggio senza domanda, sì tenuto 20 s che scade, notifica dopo un riavvio simulato.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
@@ -2318,9 +2354,9 @@ Tutti i token in un solo posto, `car/design/`:
   tutte le auto, tranne quelle con impostazioni proprie: …". In auto, in cima alle Impostazioni, "Impostazioni di
   quest'auto" (`car/ThisCarSettings.kt`). Anteprima `--es fakeCars "Golf 2019,Tayron 2025"` (solo debug, auto come se
   guidate una volta), scatto `phone-cars`. **Il sì di Android** alla condivisione dello schermo e all'audio tramite
-  myCar non si può ricordare per auto: la proiezione dura una sessione, e far premere Avvia a myCar resta escluso
-  (vedi "Domanda di Android per l'audio"). Restano il comando adb una tantum (PROJECT_MEDIA), il Bluetooth, la musica
-  suonata da myCar stessa, e l'idea del backlog di tenere la proiezione fra due sessioni dello stesso viaggio.
+  myCar non si può ricordare per auto: è del telefono. Dalla 0.8.3 resta per i viaggi dopo, qualunque auto (vedi
+  "Ricorda la mia scelta"); restano anche il comando adb una tantum (PROJECT_MEDIA), il Bluetooth, la musica suonata
+  da myCar stessa.
   Non provato in auto.
 - **Posizione del dock e nuvolette** (dopo la 0.7.9, `feature/dock-place` e `feature/dock-bubbles`; richiesta
   dell'utente: "personalizzare tutto, anche la barra delle app, da sinistra a in basso a destra a in alto", poi
@@ -2410,10 +2446,6 @@ Tutti i token in un solo posto, `car/design/`:
   un'auto che lo perde e non ripete PROJECTED (che rimanda CodecConfig, `pictureAgain`) resta nera.
   Rimedi possibili, da provare col log: rimandare il CodecConfig prima dei fotogrammi chiave nei primi
   30 s, o `KEY_PREPEND_HEADER_TO_SYNC_FRAMES` nell'encoder; toccano il video di tutte le auto.
-- **Audio tramite myCar a ogni ricollegamento**: la domanda di Android si rifà a ogni sessione nuova dello
-  stesso viaggio (Wi-Fi che cade, l'auto che riavvia Android Auto). Idea della revisione: a fine sessione
-  "parcheggiare" la proiezione (servizio in primo piano tenuto ~2 minuti, lettura ferma, telefono non più
-  muto) e riprenderla se un'auto torna, invece di chiederla di nuovo.
 - **Dal secondo giro della notte 0.6.7, non fatti** (trovati e confermati da uno scettico, lasciati per
   tempo o rischio): chiamate dall'auto ferme sulla scelta della SIM (doppia SIM con "Chiedi ogni volta":
   un tasto Chiama per SIM); "Leggi"/"Rispondi" del popup che legge solo l'ultimo messaggio
