@@ -182,7 +182,11 @@ Rispondi sempre in **italiano**.
   inoltrato con adb, altezze di html/body/main e se un tocco al centro del primo campo lo raggiunge:
   "sign-in field: reachable"; quella di Deezer ha sopra il banner dei cookie, "NOT reachable" finché non si sceglie).
   `spotify-signin` (solo se nominato) prova il primo passo dell'accesso a Spotify (vedi "Musica: i servizi web",
-  0.8.2). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
+  0.8.2). `vela-day` / `vela-night` (solo se nominati; `--es nightMode day|night`, solo debug; forum #69, "le mappe sono
+  sempre scure"): Vela dalla griglia con "Map day/night" su Day e su Night. myCar passa all'app UI_MODE_NIGHT_NO con Day,
+  UI_MODE_NIGHT_YES con Night, e con Auto il sensore notte dell'auto o, se l'auto non lo manda, l'ora (notte dalle 20 alle
+  6) (`CarAppConnection.carConfiguration`, `CarEnvironment.refresh`): se la mappa resta scura con Day, i colori li sceglie
+  l'app. Non ancora girati (push rifiutato). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
   dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Verificato (0.8.2):
   la mappa di Vela per l'auto scarica lo stile da `https://tiles.openfreemap.org/styles/liberty` ("loading style
   failed: Unable to resolve host" nel log di Vela, riprovato con attese crescenti): senza rete e senza averlo in cache
