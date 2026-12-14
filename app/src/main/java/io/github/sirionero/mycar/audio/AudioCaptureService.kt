@@ -483,7 +483,9 @@ class AudioCaptureService : Service() {
 
     /** See [followSharing]. */
     private fun prepareHandOver(): Boolean {
-        if (!handOver.sharingStarts(ownAlive = projection != null)) return false
+        // Only a capture that runs: a yes kept between drives (the drive's sound on Bluetooth) goes
+        // with the sharing's projection, as with another app's, and the next drive asks once.
+        if (!handOver.sharingStarts(ownAlive = projection != null && !parked && !parking)) return false
         // Notifications stay hidden in the shared screen, as Android has them while a screen is shown:
         // the guard is for the sound alone. Back on before the sharing's projection starts.
         ScreenShareGuard.restore(this)
