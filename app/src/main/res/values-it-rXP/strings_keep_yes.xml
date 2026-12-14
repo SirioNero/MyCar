@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Remember my choice": Android's yes to the audio question kept after a drive (audio/KeptYes.kt,
+  AudioCaptureService.park), so the next drives start the sound through myCar with no question.
+  The yes lives in Android, not in myCar: a restart of the phone ends it.
+-->
+<resources>
+    <!-- Title of the setting: on the car's Settings screen after "Car audio", and on the phone in Settings > Connection > Car audio. -->
+    <string name="keep_yes_title">Ricorda la scelta del capitano</string>
+    <!-- Its three choices: how long myCar keeps Android's yes after a drive. Short, they sit side by side on the car's screen. -->
+    <string name="keep_yes_drive">Solo durante la traversata</string>
+    <string name="keep_yes_hours">Per 4 ore dopo la traversata</string>
+    <!-- On the car's Settings screen, under that choice. -->
+    <string name="keep_yes_car_note">Dopo un tocco sulla domanda di Android, myCar tiene il tuo sì, così il suono torna a bordo da solo dopo una caduta del Wi-Fi e nelle traversate successive. Finché lo tiene, il telefono mostra che il suo schermo è condiviso, e da Android 15 nasconde il testo delle notifiche.</string>
+    <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
+    <string name="keep_yes_phone_note">Dopo un tocco sulla domanda di Android, myCar tiene il tuo sì e lo riusa: quando cade il Wi-Fi della nave, dopo uno scalo e nelle traversate successive, anche col telefono bloccato. Tra una traversata e l\'altra non si registra niente. Finché myCar tiene il sì, Android mostra che lo schermo è condiviso e, da Android 15, nasconde il testo delle notifiche, come durante ogni condivisione dello schermo. Il sì si perde col riavvio del telefono, se un\'altra app condivide lo schermo o con «Interrompi» nella notifica di myCar: alla traversata dopo la domanda torna, una volta.</string>
+    <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
+    <string name="keep_yes_kept_now">myCar tiene il sì del capitano</string>
+    <!-- Phone, Settings > Connection > Car audio: under the row that asks Android's question now. -->
+    <string name="keep_yes_ask_now_detail">A casa, così alla prossima traversata il suono sale a bordo senza domande</string>
+
+    <!-- Notification while the yes is kept between drives (the capture's own notification, with Stop). -->
+    <string name="keep_yes_notification_title">myCar tiene il tuo sì per l\'audio a bordo</string>
+    <!-- Its text, with "During the drive". -->
+    <string name="keep_yes_notification_drive">Per 10 minuti dopo la traversata, una nave che torna riceve il suono senza domande. Intanto non si registra niente, ma Android mostra che lo schermo è condiviso. Con «Interrompi» finisce subito.</string>
+    <!-- Its text, with "4 hours after the drive". -->
+    <string name="keep_yes_notification_hours">Per 4 ore dopo la traversata, alla prossima traversata il suono arriva a bordo senza domande. Intanto non si registra niente, ma Android mostra che lo schermo è condiviso. Con «Interrompi» finisce subito.</string>
+    <!-- Its text, with "Until the phone restarts". -->
+    <string name="keep_yes_notification_reboot">Fino al riavvio del telefono, nelle prossime traversate il suono arriva a bordo senza domande. Intanto non si registra niente, ma Android mostra che lo schermo è condiviso. Con «Interrompi» finisce subito.</string>
+    <!-- Notification after the phone restarts: a tap opens myCar, which asks Android's question. -->
+    <string name="keep_yes_prepare_title">Prepara l\'audio per la nave</string>
+    <string name="keep_yes_prepare_text">Il telefono si è riavviato, quindi Android chiederà di nuovo prima che myCar possa mandare il suono a bordo. Tocca per rispondere ora, a casa e non a bordo.</string>
+</resources>

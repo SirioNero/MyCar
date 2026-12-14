@@ -38,7 +38,7 @@
     <string name="settings_audio_auto_detail">Bluetooth, если автомобиль принимает так музыку с телефона, иначе через myCar</string>
     <string name="settings_audio_bluetooth_detail">Без вопроса в каждой поездке, и голос навигатора звучит в автомобиле. Некоторые автомобили принимают по нему только звонки</string>
     <string name="settings_audio_mycar">Через myCar</string>
-    <string name="settings_audio_mycar_detail">По кабелю или Wi-Fi, как Android Auto. В каждой поездке Android один раз просит разрешить трансляцию звука</string>
+    <string name="settings_audio_mycar_detail">По кабелю или Wi-Fi, как Android Auto. Android просит разрешить трансляцию звука, и myCar сохраняет разрешение, как задано в настройке «Запомнить мой выбор»</string>
 
     <string name="settings_apps_title">Приложения</string>
     <string name="settings_apps_recommended">Рекомендуемые приложения</string>
@@ -172,7 +172,7 @@
     <string name="settings_phone_typing_search">Поиск на экране автомобиля</string>
 
     <string name="settings_audio_choice_title">Передавать звук в автомобиль по Bluetooth?</string>
-    <string name="settings_audio_choice_text">Android считает музыку, которую передаёт myCar, трансляцией экрана, поэтому спрашивает в каждой поездке. По Bluetooth он не спрашивает никогда, если ваш автомобиль так воспроизводит музыку с телефона. Это можно изменить позже в настройках.</string>
+    <string name="settings_audio_choice_text">Android считает музыку, которую передаёт myCar, трансляцией экрана, поэтому сначала спрашивает, а myCar сохраняет ваше разрешение, как задано в настройке «Запомнить мой выбор». По Bluetooth Android не спрашивает никогда, если ваш автомобиль так воспроизводит музыку с телефона. Это можно изменить позже в настройках.</string>
     <string name="settings_audio_choice_command">Или оставьте как есть и избавьтесь от вопроса навсегда: подключите телефон к компьютеру с включённой отладкой по USB и один раз выполните эту команду.</string>
     <string name="settings_audio_choice_never_ask">Не спрашивать: через компьютер</string>
     <string name="settings_audio_choice_bluetooth">Использовать Bluetooth</string>

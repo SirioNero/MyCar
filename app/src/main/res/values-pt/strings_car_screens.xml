@@ -35,7 +35,7 @@
     <string name="car_settings_car_audio">Áudio no carro</string>
     <string name="car_settings_car_audio_auto">Automático</string>
     <string name="car_settings_car_audio_through_mycar">Pelo myCar</string>
-    <string name="car_settings_car_audio_note">A opção Pelo myCar envia o som do telefone pela própria conexão do myCar, o cabo ou o Wi-Fi, como faz o Android Auto. O Android pede para compartilhar sua tela a cada viagem, e alguns apps bloqueiam isso. O Bluetooth toca como o telefone tocaria normalmente, e o Android nunca pergunta, mas alguns carros só aceitam chamadas por ele. A opção Automático usa o Bluetooth quando o carro aceita a música do telefone assim, e a conexão do myCar quando não aceita.</string>
+    <string name="car_settings_car_audio_note">A opção Pelo myCar envia o som do telefone pela própria conexão do myCar, o cabo ou o Wi-Fi, como faz o Android Auto. O Android pede para compartilhar sua tela, e o myCar guarda o seu sim conforme a opção “Lembrar minha escolha”. Alguns apps não deixam o myCar passar o som deles. O Bluetooth toca como o telefone tocaria normalmente, e o Android nunca pergunta, mas alguns carros só aceitam chamadas por ele. A opção Automático usa o Bluetooth quando o carro aceita a música do telefone assim, e a conexão do myCar quando não aceita.</string>
     <string name="car_settings_bluetooth_warning">Avisar se o Bluetooth não estiver conectado</string>
     <string name="car_settings_location_warning">Avisar se a localização estiver desativada</string>
     <string name="car_settings_spoken_directions">Instruções por voz</string>

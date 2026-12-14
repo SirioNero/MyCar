@@ -38,7 +38,7 @@
     <string name="settings_audio_auto_detail">Bluetooth όταν το αυτοκίνητο παίρνει έτσι τη μουσική του τηλεφώνου, αλλιώς μέσω του myCar</string>
     <string name="settings_audio_bluetooth_detail">Χωρίς ερώτηση σε κάθε διαδρομή, και η φωνή της εφαρμογής χαρτών σας φτάνει στο αυτοκίνητο. Μερικά αυτοκίνητα δέχονται από εκεί μόνο κλήσεις</string>
     <string name="settings_audio_mycar">Μέσω του myCar</string>
-    <string name="settings_audio_mycar_detail">Με το καλώδιο ή το Wi-Fi, όπως το Android Auto. Το Android ζητά κοινή χρήση του ήχου μία φορά σε κάθε διαδρομή</string>
+    <string name="settings_audio_mycar_detail">Με το καλώδιο ή το Wi-Fi, όπως το Android Auto. Το Android ζητά κοινή χρήση του ήχου, και το myCar κρατά το «ναι» όπως ορίζει η «Απομνημόνευση της επιλογής μου»</string>
 
     <string name="settings_apps_title">Εφαρμογές</string>
     <string name="settings_apps_recommended">Προτεινόμενες εφαρμογές</string>
@@ -168,7 +168,7 @@
     <string name="settings_phone_typing_search">Αναζήτηση στην οθόνη του αυτοκινήτου</string>
 
     <string name="settings_audio_choice_title">Ήχος στο αυτοκίνητο μέσω Bluetooth;</string>
-    <string name="settings_audio_choice_text">Το Android θεωρεί τη μουσική που στέλνεται μέσω του myCar κοινή χρήση της οθόνης σας, οπότε ρωτά σε κάθε διαδρομή. Μέσω Bluetooth δεν ρωτά ποτέ, αν το αυτοκίνητό σας παίζει έτσι τη μουσική του τηλεφώνου. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="settings_audio_choice_text">Το Android θεωρεί τη μουσική που στέλνεται μέσω του myCar κοινή χρήση της οθόνης σας, οπότε ρωτά πρώτα, και το myCar κρατά το «ναι» σας όπως ορίζει η «Απομνημόνευση της επιλογής μου». Μέσω Bluetooth δεν ρωτά ποτέ, αν το αυτοκίνητό σας παίζει έτσι τη μουσική του τηλεφώνου. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
     <string name="settings_audio_choice_command">Ή κρατήστε το και σταματήστε την ερώτηση για πάντα: συνδέστε το τηλέφωνο σε έναν υπολογιστή με ενεργό τον εντοπισμό σφαλμάτων USB και εκτελέστε αυτό μία φορά.</string>
     <string name="settings_audio_choice_never_ask">Να μη ρωτά ποτέ, με έναν υπολογιστή</string>
     <string name="settings_audio_choice_bluetooth">Χρήση Bluetooth</string>

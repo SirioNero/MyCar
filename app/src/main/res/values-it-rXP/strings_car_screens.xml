@@ -15,7 +15,7 @@
     <string name="car_settings_app_theme">Tema di bordo</string>
     <string name="car_settings_autoplay">Suona all\'abbordaggio</string>
     <string name="car_settings_car_audio">Audio a bordo</string>
-    <string name="car_settings_car_audio_note">«Tramite myCar» manda il suono del telefono sul collegamento di myCar, il cavo o il Wi-Fi, come fa Android Auto. Android chiede di condividere lo schermo a ogni traversata, e alcune app lo bloccano. Il Bluetooth suona come farebbe normalmente il telefono, e Android non chiede mai niente, ma alcune navi lo usano solo per le chiamate. «Automatico» usa il Bluetooth quando la nave riceve così le ballate del telefono, e il collegamento di myCar quando no.</string>
+    <string name="car_settings_car_audio_note">«Tramite myCar» manda il suono del telefono sul collegamento di myCar, il cavo o il Wi-Fi, come fa Android Auto. Android chiede di condividere lo schermo, e myCar tiene il tuo sì per il tempo che scegli in «Ricorda la scelta del capitano». Alcune app non lasciano condividere il loro suono. Il Bluetooth suona come farebbe normalmente il telefono, e Android non chiede mai niente, ma alcune navi lo usano solo per le chiamate. «Automatico» usa il Bluetooth quando la nave riceve così le ballate del telefono, e il collegamento di myCar quando no.</string>
     <string name="car_settings_bluetooth_warning">Dai l\'allarme se il Bluetooth non è collegato</string>
     <string name="car_settings_location_warning">Dai l\'allarme se la posizione è disattivata</string>
     <string name="car_settings_spoken_directions">Rotta a voce</string>

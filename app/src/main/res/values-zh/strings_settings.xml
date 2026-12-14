@@ -38,7 +38,7 @@
     <string name="settings_audio_auto_detail">汽车能通过蓝牙播放手机音乐时用蓝牙，否则通过 myCar</string>
     <string name="settings_audio_bluetooth_detail">每次行车无需确认，地图应用的语音也能传到车上。部分汽车通过蓝牙只接收通话</string>
     <string name="settings_audio_mycar">通过 myCar</string>
-    <string name="settings_audio_mycar_detail">像 Android Auto 一样，通过数据线或 WLAN 传输。每次行车 Android 会请求一次共享音频</string>
+    <string name="settings_audio_mycar_detail">像 Android Auto 一样，通过数据线或 WLAN 传输。Android 会请求共享音频，myCar 会按照“记住我的选择”保留这份同意</string>
 
     <string name="settings_apps_title">应用</string>
     <string name="settings_apps_recommended">推荐应用</string>
@@ -166,7 +166,7 @@
     <string name="settings_phone_typing_search">在车机屏幕上搜索</string>
 
     <string name="settings_audio_choice_title">通过蓝牙播放车载音频？</string>
-    <string name="settings_audio_choice_text">Android 会把通过 myCar 发送的音乐当作共享屏幕，所以每次行车都会询问。如果你的汽车能通过蓝牙播放手机音乐，用蓝牙就不会再询问。以后可以在“设置”中更改。</string>
+    <string name="settings_audio_choice_text">Android 会把通过 myCar 发送的音乐当作共享屏幕，所以会先询问，myCar 会按照“记住我的选择”保留你的同意。如果你的汽车能通过蓝牙播放手机音乐，用蓝牙就不会再询问。以后可以在“设置”中更改。</string>
     <string name="settings_audio_choice_command">或者保留这种方式，彻底不再询问：在手机上开启 USB 调试，连接到电脑，然后运行一次这条命令。</string>
     <string name="settings_audio_choice_never_ask">借助电脑，不再询问</string>
     <string name="settings_audio_choice_bluetooth">使用蓝牙</string>

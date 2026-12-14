@@ -14,7 +14,7 @@
     <string name="car_settings_controls_theme">Pintura</string>
     <string name="car_settings_autoplay">Tocar ao abordar</string>
     <string name="car_settings_car_audio">Som a bordo</string>
-    <string name="car_settings_car_audio_note">A opção Pelo myCar envia o som do telefone pela própria conexão do myCar, o cabo ou o Wi-Fi, como faz o Android Auto. O Android pede para compartilhar sua tela a cada viagem, e alguns apps bloqueiam isso. O Bluetooth toca como o telefone tocaria normalmente, e o Android nunca pergunta, mas alguns navios só aceitam chamadas por ele. A opção Automático usa o Bluetooth quando o navio aceita as cantigas do telefone assim, e a conexão do myCar quando não aceita.</string>
+    <string name="car_settings_car_audio_note">A opção Pelo myCar envia o som do telefone pela própria conexão do myCar, o cabo ou o Wi-Fi, como faz o Android Auto. O Android pede para compartilhar sua tela, e o myCar guarda o seu sim conforme a opção “Guardar minha escolha no baú”. Alguns apps não deixam o myCar passar o som deles. O Bluetooth toca como o telefone tocaria normalmente, e o Android nunca pergunta, mas alguns navios só aceitam chamadas por ele. A opção Automático usa o Bluetooth quando o navio aceita as cantigas do telefone assim, e a conexão do myCar quando não aceita.</string>
     <string name="car_settings_spoken_directions_note">O myCar lê cada conversão em voz alta pelos alto-falantes do navio, e as cantigas abaixam enquanto ele fala. Desative se a voz do seu app de mapas já toca a bordo.</string>
     <string name="car_settings_experimental">Águas inexploradas</string>
     <string name="car_settings_experimental_hide">Recolher</string>

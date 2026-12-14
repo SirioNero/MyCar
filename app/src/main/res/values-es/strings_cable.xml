@@ -10,5 +10,5 @@
 
     <string name="setup_audio_auto_effect">En cada viaje myCar elige una de las dos opciones de abajo: Bluetooth cuando tu coche recibe así la música del teléfono; si no, a través de myCar.</string>
     <string name="setup_audio_bluetooth_effect">Android no pregunta nada en cada viaje, y la radio del coche sigue sonando. La música del teléfono solo llega al coche si el coche la recibe por Bluetooth: algunos coches solo admiten llamadas así.</string>
-    <string name="setup_audio_mycar_effect">El coche reproduce el sonido del teléfono, por cable o Wi-Fi. En cada viaje Android pide compartir la pantalla: basta un toque para aceptar. Ese permiso es lo que permite a myCar pasar el sonido de tus otras apps.</string>
+    <string name="setup_audio_mycar_effect">El coche reproduce el sonido del teléfono, por cable o Wi-Fi. Android pide compartir la pantalla: basta un toque para aceptar, y myCar conserva tu sí durante el tiempo que elijas en «Recordar mi elección» (Ajustes, Conexión). Ese permiso es lo que permite a myCar pasar el sonido de tus otras apps.</string>
 </resources>

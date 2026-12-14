@@ -36,7 +36,7 @@
     <string name="settings_audio_auto">Automatisch (Tipp vom Käpt\'n)</string>
     <string name="settings_audio_auto_detail">Bluetooth, wenn das Schiff die Shantys des Telefons so annimmt, sonst über myCar</string>
     <string name="settings_audio_bluetooth_detail">Keine Frage bei jedem Törn, und die Stimme deiner Karten-App kommt an Bord an. Manche Schiffe nehmen darüber nur Anrufe an</string>
-    <string name="settings_audio_mycar_detail">Per Kabel oder WLAN, wie bei Android Auto. Android fragt bei jedem Törn einmal nach der Audiofreigabe</string>
+    <string name="settings_audio_mycar_detail">Per Kabel oder WLAN, wie bei Android Auto. Android fragt nach der Audiofreigabe, und myCar behält dein Ja, wie unter „Meine Wahl festzurren“ eingestellt</string>
 
     <string name="settings_apps_recommended">Tipps vom Käpt\'n</string>
 
@@ -97,7 +97,7 @@
     <string name="settings_phone_typing_search">Auf dem Bordbildschirm absuchen</string>
 
     <string name="settings_audio_choice_title">Ton an Bord über Bluetooth aufspielen?</string>
-    <string name="settings_audio_choice_text">Android behandelt Musik, die über myCar gesendet wird, wie das Teilen deines Bildschirms und fragt deshalb bei jedem Törn. Über Bluetooth fragt es nie, wenn dein Schiff die Musik des Telefons so aufspielt. Du kannst das später in der Takelage ändern.</string>
+    <string name="settings_audio_choice_text">Android behandelt Musik, die über myCar gesendet wird, wie das Teilen deines Bildschirms und fragt deshalb vorher. myCar behält dein Ja, wie unter „Meine Wahl festzurren“ eingestellt. Über Bluetooth fragt Android nie, wenn dein Schiff die Musik des Telefons so aufspielt. Du kannst das später in der Takelage ändern.</string>
     <string name="settings_audio_choice_command">Oder bleib auf Kurs und schick die Frage für immer über Bord: Schließ das Telefon mit aktiviertem USB-Debugging an einen Computer an und führe das hier einmal aus.</string>
     <string name="settings_audio_choice_never_ask">Frage versenken, mit einem Computer</string>
     <string name="settings_audio_choice_bluetooth">Kurs auf Bluetooth</string>

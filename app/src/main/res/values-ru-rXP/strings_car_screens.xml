@@ -17,7 +17,7 @@
     <string name="car_settings_controls_theme">Окраска кнопок</string>
     <string name="car_settings_autoplay">Заводить шарманку при абордаже</string>
     <string name="car_settings_car_audio">Звук на борту</string>
-    <string name="car_settings_car_audio_note">«Через myCar» передаёт звук телефона по собственному соединению myCar — кабелю или Wi-Fi, как Android Auto. Android в каждой поездке просит разрешить трансляцию экрана, а некоторые приложения её блокируют. Bluetooth работает как обычно на телефоне, и Android ничего не спрашивает, но некоторые автомобили принимают по нему только звонки. «Автоматически» использует Bluetooth, если автомобиль так принимает песни с телефона, а иначе — соединение myCar.</string>
+    <string name="car_settings_car_audio_note">«Через myCar» передаёт звук телефона по собственному соединению myCar — кабелю или Wi-Fi, как Android Auto. Android просит разрешить трансляцию экрана, и myCar сохраняет ваше разрешение, как задано в настройке «Запомнить мой приказ». Некоторые приложения блокируют трансляцию. Bluetooth работает как обычно на телефоне, и Android ничего не спрашивает, но некоторые автомобили принимают по нему только звонки. «Автоматически» использует Bluetooth, если автомобиль так принимает песни с телефона, а иначе — соединение myCar.</string>
     <string name="car_settings_bluetooth_warning">Подавать сигнал, если Bluetooth не подключён</string>
     <string name="car_settings_location_warning">Подавать сигнал, если геолокация отключена</string>
     <string name="car_settings_spoken_directions">Подсказки попугая</string>
