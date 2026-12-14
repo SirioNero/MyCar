@@ -118,6 +118,11 @@ class MyCarActivity : ComponentActivity(), Projection {
         // as blocked, so only once myCar has asked before.
         val askedBefore = AppSettings.getString(this, KEY_MIC_ASKED, "") == "1"
         if (!granted) AppSettings.putString(this, KEY_MIC_ASKED, "1")
+        if (!granted && preparing) {
+            preparing = false
+            MyCarLog.w("audio: record permission declined - nothing kept for the next drive")
+            return@registerForActivityResult
+        }
         if (granted) askAudioCapture()
         else if (askedBefore && !shouldShowRequestPermissionRationale(android.Manifest.permission.RECORD_AUDIO)) {
             // Refused twice: Android now says no without showing anything, so the phone must.
@@ -137,12 +142,21 @@ class MyCarActivity : ComponentActivity(), Projection {
         val waited = audioAskedAt.takeIf { it > 0L }?.let { "${SystemClock.elapsedRealtime() - it} ms" } ?: "an unknown time"
         audioAskedAt = 0L
         val data = result.data
+        val forLater = preparing
+        preparing = false
         if (result.resultCode == RESULT_OK && data != null) {
             MyCarLog.i("audio: Android said yes after $waited")
-            // Answered after the car went away, or after the sound moved to Bluetooth: starting now
-            // would mute the phone and send its music nowhere.
-            if (CarAudio.stillWanted) AudioCaptureService.start(this, result.resultCode, data)
-            else MyCarLog.i("audio: capture allowed, but the car no longer wants it")
+            // Answered after the car went away, or after the sound moved to Bluetooth, or asked at home
+            // (prepareCarAudio): starting now would mute the phone and send its music nowhere. The yes
+            // is kept for the next drive instead, as "Remember my choice" says.
+            if (CarAudio.stillWanted && !forLater) {
+                AudioCaptureService.start(this, result.resultCode, data)
+            } else {
+                MyCarLog.i("audio: capture allowed with no drive wanting it - the yes is kept for the next one")
+                AudioCaptureService.prepare(this, result.resultCode, data)
+            }
+        } else if (forLater) {
+            MyCarLog.i("audio: Android said no after $waited - nothing kept for the next drive")
         } else {
             MyCarLog.w("audio: Android said no after $waited - capture consent declined")
             CarAudio.denied()
@@ -391,6 +405,10 @@ class MyCarActivity : ComponentActivity(), Projection {
         }
         // The "Allow" for connecting by itself that couldn't show while myCar was behind.
         io.github.sirionero.mycar.wireless.WirelessAuto.askWaiting(this)
+        if (preparePending) {
+            preparePending = false
+            prepareCarAudio()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -499,6 +517,40 @@ class MyCarActivity : ComponentActivity(), Projection {
                 }
         }
     }
+
+    /**
+     * Asked for Android's yes to the car's audio with no drive under way, at home ("Remember my
+     * choice"): from the notification after the phone restarts, or from Settings. A yes is kept for the
+     * next drive, which then starts its capture with no question.
+     */
+    internal fun prepareCarAudio() {
+        if (io.github.sirionero.mycar.audio.KeptYes.kept.value != null) {
+            MyCarLog.i("audio: Android's yes is kept already - nothing to ask")
+            return
+        }
+        // A drive under way asks for itself; the screen sharing would end with the question.
+        if (CarAudio.stillWanted || MirrorService.sharing) return
+        if (questionUp || !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) return
+        preparing = true
+        MyCarLog.i("audio: asking Android now, with no drive, for the next one")
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            askAudioCapture()
+        } else {
+            questionUp = true
+            runCatching { audioPermission.launch(android.Manifest.permission.RECORD_AUDIO) }
+                .onFailure {
+                    questionUp = false
+                    preparing = false
+                    MyCarLog.e("could not ask for the microphone", it)
+                }
+        }
+    }
+
+    /** The audio question on the phone is [prepareCarAudio]'s, for the next drive, not a drive's own. */
+    private var preparing = false
+
+    /** [prepareCarAudio] asked for by the notification, waiting for myCar to be on the screen (onResume). */
+    private var preparePending = false
 
     private fun askAudioCapture() {
         val manager = getSystemService(MediaProjectionManager::class.java)
@@ -644,6 +696,16 @@ class MyCarActivity : ComponentActivity(), Projection {
     }
 
     private fun handleIntent(intent: Intent?) {
+        if (intent?.action == io.github.sirionero.mycar.audio.PrepareCarAudio.ACTION) {
+            io.github.sirionero.mycar.audio.PrepareCarAudio.dismiss(this)
+            // Asked once myCar is on the screen: Android drops a question asked from onCreate.
+            preparePending = true
+            if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                preparePending = false
+                prepareCarAudio()
+            }
+            return
+        }
         if (intent?.action == io.github.sirionero.mycar.wireless.WirelessAuto.ACTION_CAR_NEARBY) {
             connectToNearbyCar(intent.getStringExtra(io.github.sirionero.mycar.wireless.WirelessAuto.EXTRA_ADDRESS))
             return
