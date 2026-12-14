@@ -19,12 +19,13 @@ and some don't say.
 | Chevrolet, with MyLink | 2017 | MyLink |
 | Dacia | | Media Nav (LG ULC 4.1) |
 | Dacia | | LG ULC 4.5 |
+| Ferrari Amalfi | 2027 | Wired; Vela Maps works too (reported by a myCar driver) |
 | Ford | 2018 | SYNC 3.0 (Panasonic) |
 | Ford Fiesta | 2019 | SYNC 3.2 (Panasonic) |
 | Ford Fusion | 2018 | SYNC 3.1 (Panasonic) |
 | Honda CR-V | 2025 | Wireless adapter (reported by a myCar driver) |
 | Hyundai Inster | 2026 | Wired, with the CarService certificate (reported by a myCar driver) |
-| Hyundai Ioniq 5 | 2023 | Wireless through an Ottocast Mini adapter, with the CarService certificate (reported by a myCar driver) |
+| Hyundai Ioniq 5 | 2023 | Wired, and wireless through an Ottocast Mini adapter, with the CarService certificate (reported by myCar drivers) |
 | Hyundai Santa Fe | 2017 | Wired (reported by a myCar driver) |
 | Jeep Cherokee | 2019 | Uconnect 8.4 (Delphi) |
 | Jeep Cherokee | 2027 | (reported by a myCar driver) |
@@ -40,6 +41,7 @@ and some don't say.
 | Subaru Outback | 2020 | Denso |
 | Toyota GR86 | | (reported by a myCar driver) |
 | Toyota RAV4 | 2020 | Pioneer T1 |
+| Toyota RAV4 | 2026 | Wired, with the CarService certificate; wireless doesn't work yet (reported by a myCar driver) |
 | Volkswagen | 2018 | MIB Standard2 (Delphi) |
 | Volkswagen | 2024 | ICAS3 |
 | Volkswagen Golf 8 | 2023 | With the CarService certificate (reported by a myCar driver) |
