@@ -1825,6 +1825,57 @@ remember_choice() {
 }
 remember_choice
 
+# Android's audio question with the phone locked by a PIN, for a phone that answers it with no window
+# (PROJECT_MEDIA allowed with adb, as How to connect says): myCar asks from a see-through screen over
+# the lock (audio/LockedAudioAsk.kt, issue #50) and the capture starts without unlocking. Android lets
+# myCar open that screen from behind the lock only with a reason: here myCar's accessibility service.
+# Then the two controls: the same without the accessibility service (the question waits for the
+# unlock), and without PROJECT_MEDIA (as before: it waits). Only when named. In locked-audio/: the
+# phone's screen during each run, the log of each (log-*.txt).
+locked_audio_run() {   # locked_audio_run <name> <accessibility on|off> <PROJECT_MEDIA allow|default>
+    local d=previews/locked-audio
+    adb shell am force-stop "$PKG"
+    adb shell appops set "$PKG" PROJECT_MEDIA "$3"
+    if [ "$2" = on ]; then
+        adb shell settings put secure enabled_accessibility_services $A11Y_SERVICE
+        adb shell settings put secure accessibility_enabled 1
+    else
+        adb shell settings delete secure enabled_accessibility_services
+        adb shell settings put secure accessibility_enabled 0
+    fi
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 8
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    adb shell locksettings set-pin $PIN
+    adb shell input keyevent KEYCODE_SLEEP; sleep 8
+    echo "locked-audio [$1]: the drive asks for the car's audio, the phone locked"
+    drive start; sleep 12
+    adb exec-out screencap -p > $d/$1-phone.png
+    drive state; sleep 1
+    drive end; sleep 2
+    adb logcat -d -s myCar > $d/log-$1.txt
+    grep -hE "audio: (Android|myCar isn't|asking|capturing|nothing to ask|could not)|bench sink: [0-9]+ chunks|debug drive: (start|state)" $d/log-$1.txt | cut -c1-200 | head -14
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 1
+    adb shell input text $PIN; adb shell input keyevent KEYCODE_ENTER; sleep 3
+    adb shell locksettings clear --old $PIN || true
+    adb shell wm dismiss-keyguard || true
+}
+locked_audio() {
+    case " ${ONLY:-} " in *" locked-audio "*) ;; *) return ;; esac
+    rm -rf previews/locked-audio; mkdir -p previews/locked-audio
+    adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
+    locked_audio_run 1-allowed-a11y on allow
+    locked_audio_run 2-allowed-no-a11y off allow
+    locked_audio_run 3-not-allowed on default
+    adb shell appops set "$PKG" PROJECT_MEDIA default
+    adb shell settings delete secure enabled_accessibility_services
+    adb shell settings put secure accessibility_enabled 0
+    adb logcat -d -b crash > previews/locked-audio/crash.txt 2>&1
+    grep -h "FATAL\|AndroidRuntime" previews/locked-audio/crash.txt || echo "locked-audio: no crash"
+}
+locked_audio
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
