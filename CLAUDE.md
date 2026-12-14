@@ -2291,6 +2291,19 @@ Tutti i token in un solo posto, `car/design/`:
   del pacchetto, quindi una vecchia icona sulla home può restare col disegno vecchio: la finestra dice di
   toglierla e rimetterla dall'elenco delle app. Non si cambia durante un viaggio (`SessionService.running`: il
   launcher si ridisegnerebbe a metà viaggio). Scatto `app-icon`.
+- **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
+  GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
+  `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del
+  guidatore e non per auto). `CarKeyboard` prende le lettere della lingua di myCar o di quella scelta in "Keyboard" (in
+  auto dopo "Units", sul telefono in Schermo dell'auto): QWERTY (inglese; cinese con lettere latine, senza caratteri da
+  scegliere: lo dice la nota), QWERTZ con ü ö ä ß, AZERTY, italiana, spagnola con ñ, portoghese (ABNT2) con ç, greca
+  (ς ε ρ τ…), russa ЙЦУКЕН con ъ e ё. Gli accenti (é è ê à ç ù, à è é ì ò ù, á é í ó ú ¿ ¡, ã õ â ê ô, ά έ ή ί ό ύ ώ ϊ ϋ ΐ
+  ΰ) stanno in una pagina loro dietro un tasto accanto a ?123 (niente pressione lunga, come prima): dopo una lettera si
+  torna alle lettere; le righe vuote della pagina tengono l'altezza. Shift dà la maiuscola, ma ß resta ß. Al massimo
+  12 tasti per riga: `KeyboardLayoutsTest` controlla che a 800x480 (Normale) ogni tasto resti di almeno 44 dp. I nomi
+  delle disposizioni sono quelli delle lingue, non tradotti. Scatti `keyboard-<id>` e `keyboard-<id>-800x480`
+  (`shots: keyboard` per tutti; `--es keyboard <id>`, solo debug; pagina con un campo dal runner) e `cinema-keyboard`
+  (ricerca dei canali di Cinema, lista di 30 canali, greco). Non provato: niente CI (push rifiutato), in auto.
 - **Profili auto** (dopo la 0.7.9, `feature/car-profiles`; richiesta dell'utente: "con un'auto l'audio sul Bluetooth e
   con l'altra Automatico", "uno può configurare le sue auto in modi diversi", poi "non ci possono essere impostazioni
   generali che vanno a cambiare un settaggio personalizzato di una macchina"). myCar ricorda ogni auto in cui è stata
