@@ -751,14 +751,18 @@ Tutti i token in un solo posto, `car/design/`:
 - **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
   Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
   again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):
-  il codice d'errore di ogni elemento audio seguito (`media-error`: 1 aborted, 2 network, 3 decode, 4 source not
-  supported), il nome del rifiuto di `play()` del motore web (`play-refused`: NotAllowedError, NotSupportedError,
-  AbortError) e, quando un Play non porta musica (preso dalla pagina e ancora fermo dopo i 45 s dei tentativi, o un tocco
-  vero sul Play della pagina senza musica 6 s dopo, qui o su un altro dispositivo), un'istantanea (`diag`, al massimo una
-  al minuto): elementi audio (pausa, readyState, networkState, errore, sorgente blob/indirizzo), lo stato della Media
-  Session, i gestori, `remote` (Spotify Connect: la barra suona altrove), gli avvisi della pagina (role alert/status,
-  aria-live) per data-testid e lunghezza, `visibilityState` e Widevine (`requestMediaKeySystemAccess`). La sonda della prima
-  pagina già scriveva Widevine. Il WebView dei servizi ha `mediaPlaybackRequiresUserGesture = false`: la regola
+  il codice d'errore di ogni elemento audio seguito e la sua sorgente (`media-error`: 1 aborted, 2 network, 3 decode, 4
+  source not supported; nessuna, blob, indirizzo; non l'errore 4 di un elemento svuotato, di routine), il nome del rifiuto
+  di `play()` del motore web (`play-refused`: NotAllowedError, NotSupportedError; non AbortError, di routine) e, quando
+  un Play non porta musica (preso dalla pagina dopo i 45 s dei tentativi e fermo ancora `PLAY_CHECK_MS` dopo, quando lo
+  stato della pagina è arrivato; o un tocco vero sul Play della pagina senza musica 6 s dopo, qui o su un altro
+  dispositivo), un'istantanea (`diag`, al massimo una al minuto): elementi audio (pausa, readyState, networkState,
+  errore, sorgente blob/indirizzo), lo stato della Media Session, i gestori, `remote` (Spotify Connect: la barra suona
+  altrove), gli avvisi della pagina (role alert/status, aria-live) per data-testid e lunghezza, `visibilityState` e
+  Widevine (`requestMediaKeySystemAccess`). Dalla pagina solo lettere, cifre e trattini, tagliati (`plain`). Il catch
+  sulla promessa di `play()` la segna come gestita: i suoi rifiuti non arrivano più all'`unhandledrejection` della
+  pagina (la promessa resta la stessa). La sonda della prima pagina già scriveva Widevine. Una revisione indipendente
+  ha trovato la diagnosi partita troppo presto, prima dello stato della pagina, e i casi di routine: corretti. Il WebView dei servizi ha `mediaPlaybackRequiresUserGesture = false`: la regola
   dell'autoplay del motore web non dovrebbe c'entrare (il log lo dirà, NotAllowedError). Ipotesi da guardare nel log del
   tester: Spotify Connect con l'app del telefono come dispositivo attivo (backlog "Spotify Web e Nascondi l'app del
   telefono"), Widevine nel WebView di Vanadium. JS controllato con `node --check`. Non provato: niente CI (push rifiutato),
