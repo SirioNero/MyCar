@@ -400,7 +400,8 @@ class MyCarActivity : ComponentActivity(), Projection {
         // The capture question that waited for myCar to be on screen. Not from onStart: there the
         // lifecycle still reads CREATED - it moves to STARTED only once onStart has returned.
         if (consentPending) {
-            if (CarAudio.stillWanted) {
+            // Not when answered meanwhile from over the lock screen (LockedAudioAsk): the capture runs.
+            if (CarAudio.stillWanted && CarAudio.capture.value == CarAudio.Capture.ASKING) {
                 requestAudioCapture()
             } else {
                 consentPending = false
@@ -502,7 +503,14 @@ class MyCarActivity : ComponentActivity(), Projection {
             if (!consentPending) {
                 consentPending = true
                 MyCarLog.i("audio: myCar isn't on the phone's screen - the capture question waits for it")
-                io.github.sirionero.mycar.car.CarToasts.show(this, Words.get(R.string.activity_toast_open_for_music), androidx.car.app.CarToast.LENGTH_LONG)
+                // Allowed for good from a computer (PROJECT_MEDIA): Android answers with no window, to a
+                // screen over the lock (issue #50). The question still waits here, in case it can't open.
+                val overLock = io.github.sirionero.mycar.audio.LockedAudioAsk.askOverLock(this) {
+                    io.github.sirionero.mycar.car.CarToasts.show(this, Words.get(R.string.activity_toast_open_for_music), androidx.car.app.CarToast.LENGTH_LONG)
+                }
+                if (!overLock) {
+                    io.github.sirionero.mycar.car.CarToasts.show(this, Words.get(R.string.activity_toast_open_for_music), androidx.car.app.CarToast.LENGTH_LONG)
+                }
             }
             return
         }
