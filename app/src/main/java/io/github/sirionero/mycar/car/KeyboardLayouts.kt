@@ -3,9 +3,9 @@ package io.github.sirionero.mycar.car
 /**
  * The car keyboard's letters for myCar's languages ([CarKeyboard]): the letter rows of each language's
  * own computer keyboard, and its accented letters on a page of their own behind one key, so that no
- * row has more than 12 keys and every key stays at least 44 dp wide on a 800x480 screen. Chinese types
- * Latin letters (QWERTY), with no characters to pick from. No Android: tried on the JVM
- * (KeyboardLayoutsTest).
+ * row has more than 12 keys and every key stays at least 44 dp wide on a 800x480 screen. Greek and Russian
+ * also have QWERTY's Latin letters behind one more key. Chinese types Latin letters (QWERTY), with no
+ * characters to pick from. No Android: tried on the JVM (KeyboardLayoutsTest).
  */
 enum class KeyboardLayout(val id: String, letterRows: List<String>, accentRows: List<String> = emptyList()) {
     /** English, and Chinese with Latin letters. */
@@ -38,6 +38,15 @@ enum class KeyboardLayout(val id: String, letterRows: List<String>, accentRows: 
     val accents: List<List<String>> = accentRows.map(::keys)
 
     val hasAccents: Boolean get() = accents.any { it.isNotEmpty() }
+
+    /**
+     * Whether its letters are Latin ones. Greek and Russian aren't: their keyboard has a page of Latin
+     * letters (QWERTY's) behind one more key, for addresses, e-mail and passwords.
+     */
+    val latin: Boolean = letters.flatten().all { Character.UnicodeScript.of(it.codePointAt(0)) == Character.UnicodeScript.LATIN }
+
+    /** The keys beside ?123 that change page: to the accents, where it has them, and to Latin letters, where it isn't Latin. */
+    val pageKeys: Int get() = (if (hasAccents) 1 else 0) + (if (latin) 0 else 1)
 
     /** What the key to the accents' page shows: its first two letters. */
     val accentsLabel: String get() = accents.flatten().take(2).joinToString("")
@@ -78,6 +87,17 @@ enum class KeyboardLayout(val id: String, letterRows: List<String>, accentRows: 
 
         /** The setting's value: a layout's id, or anything else (AUTO) for myCar's language. */
         const val AUTO = "auto"
+
+        /** How wide a key that changes page is, beside ?123 (to the accents, to Latin letters), in keys. */
+        const val PAGE_KEY_WEIGHT = 1.2f
+
+        /**
+         * The space bar's width on the bottom row, in keys: narrower by the [pageKeys] beside ?123, so the
+         * keys around keep their size, but never under 1.6 keys (Greek, with two of them and the key that
+         * hides the keyboard).
+         */
+        fun spaceWeight(dismiss: Boolean, pageKeys: Int): Float =
+            ((if (dismiss) 3.2f else 4f) - pageKeys * PAGE_KEY_WEIGHT).coerceAtLeast(1.6f)
 
         fun of(id: String?, languageCode: String): KeyboardLayout =
             entries.firstOrNull { it.id == id } ?: forLanguage(languageCode)

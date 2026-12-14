@@ -474,6 +474,8 @@ private fun WebPageSetting() {
                 onSubmit = { editing = false },
                 onDismiss = { editing = false },
                 modifier = Modifier.bringIntoViewRequester(keyboardInView),
+                // A web address: on a Greek or Russian keyboard, its Latin letters first.
+                latinFirst = true,
             )
         }
     }

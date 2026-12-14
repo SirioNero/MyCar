@@ -63,6 +63,38 @@ class KeyboardLayoutsTest {
     }
 
     @Test
+    fun `Greek and Russian get Latin letters too, the others are Latin already`() {
+        for (layout in KeyboardLayout.entries) {
+            val expected = layout != KeyboardLayout.GREEK && layout != KeyboardLayout.RUSSIAN
+            assertEquals(layout.name, expected, layout.latin)
+        }
+        assertEquals(0, KeyboardLayout.QWERTY.pageKeys)
+        assertEquals(0, KeyboardLayout.QWERTZ.pageKeys)
+        assertEquals(1, KeyboardLayout.AZERTY.pageKeys)
+        assertEquals(1, KeyboardLayout.RUSSIAN.pageKeys)
+        assertEquals(2, KeyboardLayout.GREEK.pageKeys)
+    }
+
+    @Test
+    fun `the bottom row fits a 800x480 screen with keys of 44 dp, and space never gets too narrow`() {
+        val width = 800 - 96 - 12
+        for (layout in KeyboardLayout.entries) {
+            // The fullest bottom row, the browser's: ?123, the page keys, Paste, Copy, space, hide, submit.
+            val space = KeyboardLayout.spaceWeight(dismiss = true, pageKeys = layout.pageKeys)
+            val weights = listOf(1.4f) + List(layout.pageKeys) { KeyboardLayout.PAGE_KEY_WEIGHT } +
+                listOf(1f, 1f, space, 1.4f, 1.6f)
+            val unit = (width - (weights.size - 1) * 4) / weights.sum()
+            assertTrue("${layout.name}: $unit dp a key", unit >= 44f)
+            assertTrue("${layout.name}: space $space", space >= 1.6f)
+        }
+        // Without page keys, the space bar as it always was.
+        assertEquals(3.2f, KeyboardLayout.spaceWeight(dismiss = true, pageKeys = 0), 0.001f)
+        assertEquals(4f, KeyboardLayout.spaceWeight(dismiss = false, pageKeys = 0), 0.001f)
+        // Narrower by the page keys exactly, so the keys around keep their size.
+        assertEquals(4f - 1.2f, KeyboardLayout.spaceWeight(dismiss = false, pageKeys = 1), 0.001f)
+    }
+
+    @Test
     fun `every letter once, and each key one letter`() {
         for (layout in KeyboardLayout.entries) {
             val all = (layout.letters + layout.accents).flatten()
