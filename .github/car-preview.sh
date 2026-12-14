@@ -670,6 +670,8 @@ http://10.0.2.2:8001/tv/live.m3u8
 #EXTINF:-1 group-title="Films",Test film
 http://10.0.2.2:8001/test-video.mp4
 M3U
+# A list long enough for its channel search (more than 24 channels: the cinema-keyboard shot).
+{ echo "#EXTM3U"; for i in $(seq 1 30); do echo "#EXTINF:-1 group-title=\"Test\",Channel $i"; echo "http://10.0.2.2:8001/tv/live.m3u8"; done; } > "$CINEMA_MEDIA/tv-many.m3u"
 python3 -m http.server 8001 --bind 127.0.0.1 --directory "$CINEMA_MEDIA" > /tmp/cinema-media.txt 2>&1 &
 adb push "$CINEMA_MEDIA/test-video.mp4" /sdcard/Movies/test-video.mp4
 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/test-video.mp4 > /dev/null
@@ -930,6 +932,39 @@ EXTRA="--es startUrl http://10.0.2.2:8002/select.html" LOGTAGS="chromium cr_Sele
 echo "--- a dropdown in the car's browser ---"
 if [ -s previews/browser-select/crash.txt ]; then head -20 previews/browser-select/crash.txt; else echo "browser-select: no crash"; fi
 grep -h "change " previews/browser-select/log.txt previews/browser-select/stream.txt 2>/dev/null | head -3 || true
+
+# The car keyboard in each layout (car/KeyboardLayouts.kt, "Keyboard"): the car's browser on a page that is one
+# big text field (from the runner, as browser-select's), a tap in it for the keyboard, then its accents' page
+# where it has one, at 1920x720 and 800x480. --es keyboard <id> sets the layout for the shot. "keyboard" in
+# shots takes them all; one by name: keyboard-<id>, keyboard-<id>-800x480. Then Cinema's search keyboard.
+cat > /tmp/select-page/keyboard.html <<'HTML'
+<html><body style="margin:0;background:#202830"><textarea placeholder="Type here" style="position:fixed;left:0;top:0;width:100%;height:100%;font-size:40px;color:#fff;background:#202830;border:0"></textarea></body></html>
+HTML
+keyboard_shots() {   # keyboard_shots <id> <accents' key label, or "">
+    local id=$1 accents=$2
+    case " ${ONLY:-} " in *" keyboard "*) ONLY="$ONLY keyboard-$id keyboard-$id-800x480" ;; esac
+    local more=""
+    [ -n "$accents" ] && more=";tapText:$accents;wait:1500;snap:2-accents;tapText:?123;wait:1500;snap:3-symbols"
+    local big="wait:3000;tap:72,654;wait:2500;tapText:Browser;wait:7000;tap:1000,250;wait:2500;snap:1-letters$more"
+    local small="wait:3000;tap:48,436;wait:2500;tapText:Browser;wait:7000;tap:450,150;wait:2500;snap:1-letters$more"
+    EXTRA="--es startUrl http://10.0.2.2:8002/keyboard.html --es keyboard $id --es script '$big'" \
+        shoot "keyboard-$id" 1920 720 240 "" "sleep 25"
+    EXTRA="--es startUrl http://10.0.2.2:8002/keyboard.html --es keyboard $id --es script '$small'" \
+        shoot "keyboard-$id-800x480" 800 480 160 "" "sleep 25"
+}
+keyboard_shots qwerty ""
+keyboard_shots qwertz ""
+keyboard_shots azerty "éè"
+keyboard_shots it "àè"
+keyboard_shots es "áé"
+keyboard_shots pt "áà"
+keyboard_shots el "άέ"
+keyboard_shots ru ""
+# Cinema's search: its TV list's channel search (a list of 30 channels, more than SEARCH_FROM), here with the
+# Greek letters. Only by its name, cinema-keyboard (the runner's list is made for cinema- shots).
+CINEMA_KEYS="wait:3000;tap:72,654;wait:2500;tapText:Cinema;wait:3000;tapText:TV;wait:5000;tapText:Find a channel;wait:2500;snap:1-search"
+EXTRA="--es tvList http://10.0.2.2:8001/tv-many.m3u --es keyboard el --es script '$CINEMA_KEYS'" \
+    shoot cinema-keyboard 1920 720 240 "" "sleep 22"
 
 # A page in the car's browser asking for the phone's location (car/WebLocation.kt, issue #26): the card on
 # the car's screen, "Allow", and the page writes the position it got (the emulator's geo fix, above) in its
