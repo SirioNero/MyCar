@@ -129,7 +129,9 @@ class AudioAskActivity : Activity() {
                 AudioCaptureService.start(this, resultCode, data)
                 CarAudio.waitsForMyCar(false)
             } else {
-                MyCarLog.i("audio: capture allowed, but the car no longer wants it")
+                // The car went meanwhile: the yes is kept for the next drive ("Remember my choice").
+                MyCarLog.i("audio: capture allowed with no drive wanting it - the yes is kept for the next one")
+                AudioCaptureService.prepare(this, resultCode, data)
             }
         } else {
             // Not a "no" of the driver's: Android asked with a window after all (PROJECT_MEDIA taken
