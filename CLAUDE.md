@@ -893,6 +893,21 @@ Tutti i token in un solo posto, `car/design/`:
   a casa non valgono come un "no" del viaggio, e un viaggio che chiede mentre è su la domanda fatta a casa prende quel sì;
   la notifica dopo il riavvio guarda `areNotificationsEnabled` (Android 12). Da decidere con l'utente: passare a Bluetooth
   tiene il sì (e l'indicatore) invece di lasciarlo.
+- **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
+  `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
+  (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
+  (`hasProjectionPermission` prima di ogni dialogo e di ogni richiesta di sblocco, verificato in AOSP 16 QPR1), ma il
+  risultato arriva solo a una schermata in primo piano: `MyCarActivity` dietro il blocco aspettava lo sblocco e la
+  musica partiva solo allora. Ora, se myCar non è sullo schermo e PROJECT_MEDIA è concesso
+  (`unsafeCheckOpNoThrow("android:project_media")`), `AudioAskActivity` (trasparente, `showWhenLocked`,
+  `turnScreenOn`: lo schermo si accende un momento, il blocco resta) fa la domanda, prende la risposta, avvia la
+  cattura e si chiude; un sì arrivato quando l'auto non c'è più resta per il viaggio dopo. Android la lascia aprire
+  dallo sfondo solo con un motivo (`BackgroundActivityStartController`): l'accessibilità di myCar accesa o un'auto
+  associata per il collegamento da solo ("Companion App"); senza, dopo 3 s il log lo dice e la domanda aspetta lo
+  sblocco come prima (l'auto dice di aprire myCar). `MyCarActivity.onResume` non rifà la domanda se intanto la cattura
+  è partita. `MediaProjectionStopController.isStartForbidden` non tocca le proiezioni senza VirtualDisplay. Con
+  "Ricorda la mia scelta" serve solo la prima volta dopo un riavvio. Scatto CI `locked-audio` (solo se nominato): con
+  PIN e accessibilità, senza accessibilità, senza PROJECT_MEDIA. Non provato: GrapheneOS, in auto.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
