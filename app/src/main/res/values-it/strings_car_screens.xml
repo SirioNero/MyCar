@@ -31,6 +31,7 @@
     <string name="car_settings_units_auto">Automatiche</string>
     <string name="car_settings_units_imperial">Imperiali (mi, ft, °F)</string>
     <string name="car_settings_units_metric">Metriche (km, m, °C)</string>
+    <string name="car_settings_units_uk">Regno Unito (mi, yd, °C)</string>
     <string name="car_settings_autoplay">Riproduci al collegamento</string>
     <string name="car_settings_car_audio">Audio in auto</string>
     <string name="car_settings_car_audio_auto">Automatico</string>

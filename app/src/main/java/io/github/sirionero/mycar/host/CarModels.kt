@@ -77,9 +77,10 @@ private fun CharSequence.withSpansFilledIn(): String {
  * which is what makes it usable as a cache key. Capacity is in bytes: icons are small, but an
  * app may hand over cover art or photos at full size, and two hundred of those don't fit in memory.
  */
-private val iconCache = object : android.util.LruCache<String, ImageBitmap>((Runtime.getRuntime().maxMemory() / 16).toInt()) {
-    override fun sizeOf(key: String, value: ImageBitmap) = value.asAndroidBitmap().allocationByteCount
-}
+private val iconCache =
+    object : android.util.LruCache<String, ImageBitmap>((Runtime.getRuntime().maxMemory() / 16).toInt()) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.asAndroidBitmap().allocationByteCount
+    }
 
 /**
  * Loads an icon the app described.
@@ -130,12 +131,15 @@ fun CarIcon?.image(context: Context): ImageBitmap? {
  */
 private fun androidx.core.graphics.drawable.IconCompat.cacheKey(context: Context): String? = when (type) {
     androidx.core.graphics.drawable.IconCompat.TYPE_RESOURCE -> {
-        val installed = runCatching { context.packageManager.getPackageInfo(resPackage, 0).lastUpdateTime }.getOrDefault(0L)
+        val installed =
+            runCatching { context.packageManager.getPackageInfo(resPackage, 0).lastUpdateTime }.getOrDefault(0L)
         "${describe()}@$installed"
     }
+
     androidx.core.graphics.drawable.IconCompat.TYPE_URI,
     androidx.core.graphics.drawable.IconCompat.TYPE_URI_ADAPTIVE_BITMAP,
-    -> describe()
+        -> describe()
+
     else -> null
 }
 
@@ -143,7 +147,8 @@ private fun androidx.core.graphics.drawable.IconCompat.cacheKey(context: Context
 private fun androidx.core.graphics.drawable.IconCompat.describe(): String = when (type) {
     androidx.core.graphics.drawable.IconCompat.TYPE_URI,
     androidx.core.graphics.drawable.IconCompat.TYPE_URI_ADAPTIVE_BITMAP,
-    -> "uri=$uri"
+        -> "uri=$uri"
+
     androidx.core.graphics.drawable.IconCompat.TYPE_RESOURCE -> "resource=$resPackage:$resId"
     else -> "type=$type"
 }
@@ -172,10 +177,15 @@ fun CarColor?.color(dark: Boolean, default: Color): Color = when (this?.type) {
  */
 fun Distance?.display(): String {
     val distance = this ?: return ""
-    val appImperial = displayUnit in setOf(Distance.UNIT_MILES, Distance.UNIT_MILES_P1, Distance.UNIT_FEET, Distance.UNIT_YARDS)
+    val resolved = io.github.sirionero.mycar.car.CarSettings.resolvedUnits()
     val appMetric = displayUnit in setOf(Distance.UNIT_METERS, Distance.UNIT_KILOMETERS, Distance.UNIT_KILOMETERS_P1)
-    val imperial = io.github.sirionero.mycar.car.CarSettings.imperial()
-    if ((imperial && appMetric) || (!imperial && appImperial)) return convertDistance(distance.meters(), imperial)
+    val appImperial =
+        displayUnit in setOf(Distance.UNIT_MILES, Distance.UNIT_MILES_P1, Distance.UNIT_FEET, Distance.UNIT_YARDS)
+    val wrongShortUnit = (resolved.shortYards && displayUnit == Distance.UNIT_FEET) ||
+            (!resolved.shortYards && displayUnit == Distance.UNIT_YARDS)
+    if ((resolved.imperialDistances && appMetric) || (!resolved.imperialDistances && appImperial) || wrongShortUnit) {
+        return convertDistance(distance.meters(), resolved)
+    }
     val unit = when (displayUnit) {
         Distance.UNIT_METERS -> R.string.car_nav_meters
         Distance.UNIT_KILOMETERS, Distance.UNIT_KILOMETERS_P1 -> R.string.car_nav_kilometers
@@ -193,6 +203,7 @@ fun Distance?.display(): String {
     return unit?.let { Words.get(it, number) } ?: number
 }
 
+
 internal fun Distance.meters(): Double = displayDistance * when (displayUnit) {
     Distance.UNIT_KILOMETERS, Distance.UNIT_KILOMETERS_P1 -> 1000.0
     Distance.UNIT_MILES, Distance.UNIT_MILES_P1 -> 1609.344
@@ -205,18 +216,16 @@ internal fun Distance.meters(): Double = displayDistance * when (displayUnit) {
  * Rounded the way a nav app would: feet in steps of 50 under a tenth of a mile, metres in steps
  * of 10 (50 past 300) under a kilometre, one decimal under 10 miles or km, whole numbers above.
  */
-private fun convertDistance(meters: Double, imperial: Boolean): String {
-    if (imperial) {
-        val miles = meters / 1609.344
-        if (miles < 0.1) return Words.get(R.string.car_nav_feet, "${(meters / 0.3048 / 50).roundToInt() * 50}")
-        return Words.get(R.string.car_nav_miles, if (miles < 10) "%.1f".format(miles) else "%.0f".format(miles))
+private fun convertDistance(meters: Double, resolved: io.github.sirionero.mycar.car.ResolvedUnits): String {
+    val (number, unit) = io.github.sirionero.mycar.car.UnitSystem.formatDistance(meters, resolved)
+    val resId = when (unit) {
+        "mi" -> R.string.car_nav_miles
+        "ft" -> R.string.car_nav_feet
+        "yd" -> R.string.car_nav_yards
+        "km" -> R.string.car_nav_kilometers
+        else -> R.string.car_nav_meters
     }
-    if (meters < 1000) {
-        val step = if (meters < 300) 10 else 50
-        return Words.get(R.string.car_nav_meters, "${(meters / step).roundToInt() * step}")
-    }
-    val km = meters / 1000
-    return Words.get(R.string.car_nav_kilometers, if (km < 10) "%.1f".format(km) else "%.0f".format(km))
+    return Words.get(resId, number)
 }
 
 /**
@@ -235,7 +244,11 @@ fun remainingTimeShown(seconds: Long): String {
     if (seconds <= 0) return ""
     val hours = TimeUnit.SECONDS.toHours(seconds)
     val minutes = TimeUnit.SECONDS.toMinutes(seconds) % 60
-    return if (hours > 0) Words.get(R.string.car_nav_hours_minutes, hours, minutes) else Words.get(R.string.car_nav_minutes, minutes)
+    return if (hours > 0) Words.get(
+        R.string.car_nav_hours_minutes,
+        hours,
+        minutes
+    ) else Words.get(R.string.car_nav_minutes, minutes)
 }
 
 /**

@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
 enum class NightMode { AUTO, DAY, NIGHT }
 
 /** Distances and temperatures. [AUTO] goes by the phone's region. */
-enum class Units { AUTO, IMPERIAL, METRIC }
+enum class Units { AUTO, IMPERIAL, METRIC, UK }
 
 /** Where a new message shows: [NAV_BAR] turns the clock button into it, [CARD] floats a card top right. */
 
@@ -35,12 +35,13 @@ object CarSettings {
     private const val KEY_PLAYER_SIZE = "car_player_size"
     private const val KEY_OPEN = "car_open_on_connect"
     private const val KEY_NIGHT = "car_night_mode"
+
     /** Before Automatic: "true" for USB, "false" for Bluetooth. Read once, to carry the choice over. */
     private const val KEY_PIPE_AUDIO = "car_pipe_audio"
     private const val KEY_AUDIO_ROUTE = "car_audio_route"
-private const val KEY_SPEAK_DIRECTIONS = "car_speak_directions"
-private const val KEY_BLUETOOTH_WARNING = "car_bluetooth_warning"
-private const val KEY_LOCATION_WARNING = "car_location_warning"
+    private const val KEY_SPEAK_DIRECTIONS = "car_speak_directions"
+    private const val KEY_BLUETOOTH_WARNING = "car_bluetooth_warning"
+    private const val KEY_LOCATION_WARNING = "car_location_warning"
     private const val KEY_AUDIO_CHOICE_ASKED = "car_audio_choice_asked"
     private const val KEY_LAST_NAV = "car_last_nav"
     private const val KEY_LAST_MEDIA = "car_last_media"
@@ -126,10 +127,14 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         AppSettings.putString(app, KEY_WHATS_NEW, on.toString())
     }
 
-    fun openWhatsNew() { whatsNewOpenFlow.value = true }
+    fun openWhatsNew() {
+        whatsNewOpenFlow.value = true
+    }
 
     /** At the end of a drive: opened by hand, the notes came back at the start of the next one, moving or not. Still unread. */
-    fun forgetOpenWhatsNew() { whatsNewOpenFlow.value = false }
+    fun forgetOpenWhatsNew() {
+        whatsNewOpenFlow.value = false
+    }
 
     /** Closes the notes and marks [versionCode]'s as read. */
     fun closeWhatsNew(versionCode: Int) {
@@ -139,13 +144,12 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
     }
 
 
+    /** Resolved units for distances, speeds and temperatures; [Units.AUTO] follows the phone's region. */
+    fun resolvedUnits(): ResolvedUnits =
+        UnitSystem.resolve(unitsFlow.value, io.github.sirionero.mycar.AppLanguage.country())
 
     /** Whether to show miles, feet and °F; [Units.AUTO] follows the countries that still use them. */
-    fun imperial(): Boolean = when (unitsFlow.value) {
-        Units.IMPERIAL -> true
-        Units.METRIC -> false
-        Units.AUTO -> io.github.sirionero.mycar.AppLanguage.country() in setOf("US", "LR", "MM")
-    }
+    fun imperial(): Boolean = resolvedUnits() == ResolvedUnits.IMPERIAL
 
     fun setUnits(units: Units) {
         unitsFlow.value = units
@@ -302,7 +306,9 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
     /** The settings in [CarProfileRules.PER_CAR], as they are now: every car's, or the active car's own. */
     private fun readCarOwn() {
         scaleFlow.value = AppSettings.getString(app, KEY_SCALE, "1.0").toFloatOrNull() ?: 1f
-        playerSizeFlow.value = AppSettings.getString(app, KEY_PLAYER_SIZE, "").toFloatOrNull()?.takeIf { it in PLAYER_SIZES } ?: PLAYER_SMALL
+        playerSizeFlow.value =
+            AppSettings.getString(app, KEY_PLAYER_SIZE, "").toFloatOrNull()?.takeIf { it in PLAYER_SIZES }
+                ?: PLAYER_SMALL
         openFlow.value = AppSettings.getString(app, KEY_OPEN, HOME)
         themeFlow.value = runCatching {
             AppTheme.valueOf(AppSettings.getString(app, KEY_THEME, AppTheme.DARK.name))
@@ -520,7 +526,8 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
      * didn't: turned on, myCar speaks - with the car's radio on, the map app's voice over Bluetooth
      * isn't heard, and the setting said "On" while nothing was said.
      */
-    @Volatile var speakDirectionsChosen = false
+    @Volatile
+    var speakDirectionsChosen = false
         private set
 
     fun setBluetoothWarning(on: Boolean) {

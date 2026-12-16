@@ -104,7 +104,8 @@ fun CarSettingsScreen() {
 
         ChoiceRow(
             stringResource(R.string.car_settings_open_on_connect),
-            listOf(CarSettings.HOME to stringResource(R.string.car_settings_open_home)) + CarApps.all.filter { it.id != "settings" }.map { it.id to it.shownLabel },
+            listOf(CarSettings.HOME to stringResource(R.string.car_settings_open_home)) + CarApps.all.filter { it.id != "settings" }
+                .map { it.id to it.shownLabel },
             open,
         ) { CarSettings.setOpenOnConnect(it) }
 
@@ -126,7 +127,10 @@ fun CarSettingsScreen() {
         if (WebMusic.CATALOG.any { it.id in webMusicOn && it.videoCovers.isNotEmpty() }) {
             ChoiceRow(
                 stringResource(R.string.car_settings_cover),
-                listOf(false to stringResource(R.string.car_settings_cover_still), true to stringResource(R.string.car_settings_cover_video)),
+                listOf(
+                    false to stringResource(R.string.car_settings_cover_still),
+                    true to stringResource(R.string.car_settings_cover_video)
+                ),
                 videoCover,
             ) { VideoCoverSetting.setOn(it) }
             Text(
@@ -209,8 +213,10 @@ fun CarSettingsScreen() {
             stringResource(R.string.car_settings_units),
             listOf(
                 Units.AUTO to stringResource(R.string.car_settings_units_auto),
+                Units.UK to stringResource(R.string.car_settings_units_uk),
                 Units.IMPERIAL to stringResource(R.string.car_settings_units_imperial),
                 Units.METRIC to stringResource(R.string.car_settings_units_metric),
+
             ),
             units,
         ) { CarSettings.setUnits(it) }
@@ -282,7 +288,10 @@ fun CarSettingsScreen() {
 
         ChoiceRow(
             stringResource(R.string.car_settings_experimental),
-            listOf(false to stringResource(R.string.car_settings_experimental_hide), true to stringResource(R.string.car_settings_experimental_show)),
+            listOf(
+                false to stringResource(R.string.car_settings_experimental_hide),
+                true to stringResource(R.string.car_settings_experimental_show)
+            ),
             experimentalFeatures,
         ) { CarSettings.setExperimentalFeaturesEnabled(it) }
         if (experimentalFeatures) {
@@ -290,21 +299,35 @@ fun CarSettingsScreen() {
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.car_settings_connection), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(R.string.car_settings_connection),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
             Info(stringResource(R.string.car_settings_info_phone), "${Build.MANUFACTURER} ${Build.MODEL}")
             Info(
                 stringResource(R.string.car_settings_info_vehicle),
                 if (vehicle == UNKNOWN_VEHICLE) stringResource(R.string.car_settings_unknown_vehicle) else vehicle.ifEmpty { "-" },
             )
             Info(stringResource(R.string.car_settings_info_video), display.ifEmpty { "-" })
-            Info(stringResource(R.string.car_settings_info_certificate), cert?.headline ?: stringResource(R.string.car_settings_checking))
+            Info(
+                stringResource(R.string.car_settings_info_certificate),
+                cert?.headline ?: stringResource(R.string.car_settings_checking)
+            )
             ClusterTurnsSetting()
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.car_settings_about), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(R.string.car_settings_about),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
             Info(stringResource(R.string.car_settings_version), io.github.sirionero.mycar.BuildConfig.VERSION_NAME)
-            Info(stringResource(R.string.car_settings_build), io.github.sirionero.mycar.BuildConfig.VERSION_CODE.toString())
+            Info(
+                stringResource(R.string.car_settings_build),
+                io.github.sirionero.mycar.BuildConfig.VERSION_CODE.toString()
+            )
             ExperimentalFeatureRow(
                 stringResource(R.string.car_settings_whats_new_after_updates),
                 stringResource(R.string.car_settings_whats_new_after_updates_note),
@@ -328,10 +351,12 @@ internal fun <T> ChoiceRow(title: String, options: List<Pair<T, String>>, select
         // that scroll, as the ones beside the map do.
         var width by remember { mutableIntStateOf(0) }
         val density = LocalDensity.current
-        val roomy = width == 0 || with(density) { (width.toDp() - 12.dp * (options.size - 1)) / options.size } >= ROOMY_CHOICE
+        val roomy =
+            width == 0 || with(density) { (width.toDp() - 12.dp * (options.size - 1)) / options.size } >= ROOMY_CHOICE
         val scroll = rememberScrollState()
         Row(
-            Modifier.fillMaxWidth().onSizeChanged { width = it.width }.then(if (roomy) Modifier else Modifier.horizontalScroll(scroll)),
+            Modifier.fillMaxWidth().onSizeChanged { width = it.width }
+                .then(if (roomy) Modifier else Modifier.horizontalScroll(scroll)),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             options.forEach { (value, label) ->
@@ -429,7 +454,11 @@ private fun WebPageSetting() {
     BackCloses(editing) { editing = false }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.car_settings_web_page), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        Text(
+            stringResource(R.string.car_settings_web_page),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
         Surface(
             onClick = { editing = !editing },
             shape = MaterialTheme.shapes.large,
@@ -468,7 +497,12 @@ private fun WebPageSetting() {
 @Composable
 private fun Info(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 4.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(end = 4.dp)
+        )
         Text(value, style = MaterialTheme.typography.bodyLarge)
     }
 }
@@ -496,11 +530,25 @@ private fun ScreenFit(vehicle: String) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.car_settings_screen_fit), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-        Stepper(stringResource(R.string.car_settings_fit_top), insets.top) { change(insets.copy(top = (insets.top + it).coerceAtLeast(0))) }
-        Stepper(stringResource(R.string.car_settings_fit_bottom), insets.bottom) { change(insets.copy(bottom = (insets.bottom + it).coerceAtLeast(0))) }
         Text(
-            stringResource(R.string.car_settings_usable_height, frame.height - insets.top - insets.bottom, frame.height),
+            stringResource(R.string.car_settings_screen_fit),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Stepper(
+            stringResource(R.string.car_settings_fit_top),
+            insets.top
+        ) { change(insets.copy(top = (insets.top + it).coerceAtLeast(0))) }
+        Stepper(
+            stringResource(R.string.car_settings_fit_bottom),
+            insets.bottom
+        ) { change(insets.copy(bottom = (insets.bottom + it).coerceAtLeast(0))) }
+        Text(
+            stringResource(
+                R.string.car_settings_usable_height,
+                frame.height - insets.top - insets.bottom,
+                frame.height
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -544,4 +592,3 @@ private fun StepButton(text: String, modifier: Modifier, onClick: () -> Unit) {
         Text(text, style = MaterialTheme.typography.titleLarge)
     }
 }
-
