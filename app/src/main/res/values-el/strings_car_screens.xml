@@ -31,6 +31,7 @@
     <string name="car_settings_units_auto">Αυτόματα</string>
     <string name="car_settings_units_imperial">Αγγλοσαξονικές (mi, ft, °F)</string>
     <string name="car_settings_units_metric">Μετρικές (χλμ., μ., °C)</string>
+    <string name="car_settings_units_uk">Ηνωμένο Βασίλειο (mi, yd, °C)</string>
     <string name="car_settings_autoplay">Αυτόματη αναπαραγωγή στη σύνδεση</string>
     <string name="car_settings_car_audio">Ήχος στο αυτοκίνητο</string>
     <string name="car_settings_car_audio_auto">Αυτόματα</string>

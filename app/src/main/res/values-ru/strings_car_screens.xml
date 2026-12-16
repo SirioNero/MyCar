@@ -31,6 +31,7 @@
     <string name="car_settings_units_auto">Авто</string>
     <string name="car_settings_units_imperial">Имперские (ми, фт, °F)</string>
     <string name="car_settings_units_metric">Метрические (км, м, °C)</string>
+    <string name="car_settings_units_uk">Великобритания (ми, ярд, °C)</string>
     <string name="car_settings_autoplay">Автовоспроизведение при подключении</string>
     <string name="car_settings_car_audio">Звук в автомобиле</string>
     <string name="car_settings_car_audio_auto">Автоматически</string>

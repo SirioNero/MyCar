@@ -40,6 +40,7 @@ class WeatherData(
 
 sealed interface WeatherState {
     data object Loading : WeatherState
+
     /** [reason]: why, in words for the car's screen. */
     data class Unavailable(@StringRes val reason: Int) : WeatherState
     data class Ready(val data: WeatherData) : WeatherState
@@ -94,15 +95,15 @@ object Weather {
             flow.value = WeatherState.Ready(data)
             // No place name: logs get shared in bug reports.
             MyCarLog.i("weather: loaded")
-        }
-        else if (flow.value !is WeatherState.Ready) flow.value = WeatherState.Unavailable(R.string.car_weather_unreachable)
+        } else if (flow.value !is WeatherState.Ready) flow.value =
+            WeatherState.Unavailable(R.string.car_weather_unreachable)
     }
 
     // --- location -------------------------------------------------------------------------
 
     private fun hasLocationPermission(context: Context) =
         context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-            context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     private fun locate(context: Context): Location? {
         if (!hasLocationPermission(context)) return null
@@ -112,9 +113,10 @@ object Weather {
             .maxByOrNull { it.time }
         if (known != null && System.currentTimeMillis() - known.time < FIX_MAX_AGE_MS) return known
 
-        val provider = listOf(LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
-            .firstOrNull { it in manager.allProviders && manager.isProviderEnabled(it) }
-            ?: return known
+        val provider =
+            listOf(LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
+                .firstOrNull { it in manager.allProviders && manager.isProviderEnabled(it) }
+                ?: return known
         val latch = CountDownLatch(1)
         var fresh: Location? = null
         runCatching {
@@ -143,14 +145,18 @@ object Weather {
     // --- network --------------------------------------------------------------------------
 
     private fun fetch(context: Context, location: Location): WeatherData {
-        val imperial = CarSettings.imperial()
+        val units = CarSettings.resolvedUnits()
+        val unitParams = buildString {
+            if (units.fahrenheit) append("&temperature_unit=fahrenheit")
+            if (units.imperialDistances) append("&wind_speed_unit=mph")
+        }
         val url = URL(
-            "https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}" +
-                "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
-                "&hourly=temperature_2m,weather_code,precipitation_probability,is_day" +
-                "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-                "&timezone=auto&timeformat=unixtime&forecast_days=7" +
-                if (imperial) "&temperature_unit=fahrenheit&wind_speed_unit=mph" else "",
+            "https://open-meteo.com{location.latitude}&longitude=${location.longitude}" +
+                    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
+                    "&hourly=temperature_2m,weather_code,precipitation_probability,is_day" +
+                    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+                    "&timezone=auto&timeformat=unixtime&forecast_days=7" +
+                    unitParams,
         )
         val body = (url.openConnection() as HttpURLConnection).run {
             connectTimeout = 6_000
@@ -194,8 +200,8 @@ object Weather {
             isDay = cur.getInt("is_day") == 1,
             humidity = cur.getInt("relative_humidity_2m"),
             wind = Math.round(cur.getDouble("wind_speed_10m")).toInt(),
-            tempUnit = if (imperial) "°F" else "°C",
-            windUnit = if (imperial) "mph" else "km/h",
+            tempUnit = if (units.fahrenheit) "°F" else "°C",
+            windUnit = if (units.imperialDistances) "mph" else "km/h",
             hours = hours,
             days = days,
             fetchedAt = System.currentTimeMillis(),

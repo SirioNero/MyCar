@@ -101,7 +101,8 @@ private fun CarHomeSection() {
     val entries = rememberAllEntries()
     // As in the car: not the phone's app of a music service that takes its place.
     val replaced = rememberReplacedByWeb()
-    val apps = entries.filter { it.fitsBesideMap && it.componentId != null && !replaced(it) }.sortedBy { it.label.lowercase() }
+    val apps =
+        entries.filter { it.fitsBesideMap && it.componentId != null && !replaced(it) }.sortedBy { it.label.lowercase() }
     // As in the car: a choice saved with the Plancia or Xonos app is the one inside myCar now.
     // An app since gone (uninstalled, a service turned off) shows as the music, as in the car.
     val shownSide = if (side == SidePaneChoice.NOTHING) SidePaneChoice.NOTHING
@@ -109,11 +110,14 @@ private fun CarHomeSection() {
     val appNames = apps.map { it.shownLabel }
     val carApps = CarApps.all.filter { it.id != "settings" }
     val carAppNames = carApps.map { it.shownLabel }
-    SettingsSection(stringResource(R.string.car_settings_open_home), footer = stringResource(R.string.car_side_explained)) {
+    SettingsSection(
+        stringResource(R.string.car_settings_open_home),
+        footer = stringResource(R.string.car_side_explained)
+    ) {
         PickRow(
             stringResource(R.string.car_settings_open_on_connect),
             listOf(Pick(CarSettings.HOME, stringResource(R.string.car_settings_open_home))) +
-                carApps.mapIndexed { i, app -> Pick(app.id, carAppNames[i]) },
+                    carApps.mapIndexed { i, app -> Pick(app.id, carAppNames[i]) },
             open,
         ) { CarSettings.setOpenOnConnect(it) }
         SettingsDivider()
@@ -123,7 +127,7 @@ private fun CarHomeSection() {
                 Pick(SidePaneChoice.MUSIC, stringResource(R.string.car_side_music)),
                 Pick(SidePaneChoice.NOTHING, stringResource(R.string.car_side_nothing)),
             ) +
-                apps.mapIndexedNotNull { i, app -> app.componentId?.let { Pick(it, appNames[i]) } },
+                    apps.mapIndexedNotNull { i, app -> app.componentId?.let { Pick(it, appNames[i]) } },
             shownSide,
         ) { SidePaneChoice.set(it) }
         SettingsDivider()
@@ -206,8 +210,10 @@ private fun CarLookSection() {
             stringResource(R.string.car_settings_units),
             listOf(
                 Pick(Units.AUTO, stringResource(R.string.car_settings_units_auto)),
+                Pick(Units.UK, stringResource(R.string.car_settings_units_uk)),
                 Pick(Units.IMPERIAL, stringResource(R.string.car_settings_units_imperial)),
                 Pick(Units.METRIC, stringResource(R.string.car_settings_units_metric)),
+
             ),
             units,
         ) { CarSettings.setUnits(it) }
@@ -328,9 +334,16 @@ private fun CarDriveSection() {
             stringResource(R.string.car_settings_spoken_directions_note),
         ) { CarSettings.setSpeakDirections(it) }
         SettingsDivider()
-        SwitchRow(stringResource(R.string.car_settings_bluetooth_warning), bluetooth) { CarSettings.setBluetoothWarning(it) }
+        SwitchRow(stringResource(R.string.car_settings_bluetooth_warning), bluetooth) {
+            CarSettings.setBluetoothWarning(
+                it
+            )
+        }
         SettingsDivider()
-        SwitchRow(stringResource(R.string.car_settings_location_warning), location) { CarSettings.setLocationWarning(it) }
+        SwitchRow(
+            stringResource(R.string.car_settings_location_warning),
+            location
+        ) { CarSettings.setLocationWarning(it) }
     }
 }
 
@@ -339,7 +352,10 @@ private fun CarDriveSection() {
 private fun CarWebPageSection() {
     val context = LocalContext.current
     var url by remember { mutableStateOf(AppSettings.startupUrl(context)) }
-    SettingsSection(stringResource(R.string.car_settings_web_page), footer = stringResource(R.string.car_settings_web_page_note)) {
+    SettingsSection(
+        stringResource(R.string.car_settings_web_page),
+        footer = stringResource(R.string.car_settings_web_page_note)
+    ) {
         OutlinedTextField(
             value = url,
             onValueChange = {
@@ -394,7 +410,11 @@ private fun CarScreenFitSection() {
             }
             SettingsDivider()
             SettingsRow(
-                stringResource(R.string.car_settings_usable_height, frame.height - insets.top - insets.bottom, frame.height),
+                stringResource(
+                    R.string.car_settings_usable_height,
+                    frame.height - insets.top - insets.bottom,
+                    frame.height
+                ),
                 titleColor = dim,
             )
             SettingsDivider()
@@ -453,7 +473,10 @@ private fun CarMoreSection() {
             stringResource(R.string.car_settings_whats_new_after_updates_note),
         ) { CarSettings.setWhatsNewAfterUpdates(it) }
         SettingsDivider()
-        SwitchRow(stringResource(R.string.car_settings_experimental), experimental) { CarSettings.setExperimentalFeaturesEnabled(it) }
+        SwitchRow(
+            stringResource(R.string.car_settings_experimental),
+            experimental
+        ) { CarSettings.setExperimentalFeaturesEnabled(it) }
         if (experimental) {
             SettingsDivider()
             SwitchRow(
