@@ -237,6 +237,14 @@ class AudioCaptureService : Service() {
             end()
             return
         }
+        // Every car on Bluetooth: no drive would use it, and Android's sign of a shared screen would stay on
+        // for nothing.
+        if (!KeptYes.worthKeeping()) {
+            MyCarLog.i("audio: every car takes its sound over Bluetooth - Android's yes isn't kept")
+            unmutePhone()
+            end()
+            return
+        }
         // The capture's own end gives the speaker back and says the capture stopped (see beginCapture).
         reading = false
         runCatching { thread?.join(500) }
@@ -301,6 +309,13 @@ class AudioCaptureService : Service() {
         parked = false
         KeptYes.showKept(null)
         runCatching { getSystemService(android.app.AlarmManager::class.java).cancel(expiry()) }
+    }
+
+    /** The car audio routes changed: with every car on Bluetooth now, the kept yes goes at once. */
+    private fun letGoIfNoUse() {
+        if (!parked || KeptYes.worthKeeping()) return
+        MyCarLog.i("audio: every car takes its sound over Bluetooth now - Android's yes goes")
+        end()
     }
 
     /** The alarm, or the setting changed: past its time the kept yes goes. */
@@ -774,6 +789,15 @@ class AudioCaptureService : Service() {
         fun keepChanged() {
             val service = current ?: return
             main().post { if (current === service) service.expireIfDue() }
+        }
+
+        /**
+         * A car audio route changed (every car's, one car's, or a car was forgotten): a yes kept now
+         * goes if no car takes the sound through myCar any more ([KeptYes.worthKeeping]).
+         */
+        fun routesChanged() {
+            val service = current ?: return
+            main().post { if (current === service) service.letGoIfNoUse() }
         }
 
         private fun main() = android.os.Handler(android.os.Looper.getMainLooper())

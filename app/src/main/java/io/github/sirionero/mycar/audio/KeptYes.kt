@@ -51,6 +51,16 @@ object KeptYes {
     /** The length of DRIVE and HOURS now (shortened in debug builds by the CI). */
     fun afterDriveMs(keep: KeepYes): Long? = testAfterDriveMs?.takeIf { keep != KeepYes.REBOOT } ?: keep.afterDriveMs
 
+    /**
+     * Whether any car can still take the sound through myCar (see [KeptYesRules.worthKeeping]): the
+     * cars myCar has been in and those a route is kept for, each by its own route or every car's.
+     */
+    fun worthKeeping(): Boolean = runCatching {
+        val everyCar = io.github.sirionero.mycar.car.CarSettings.everyCarRoute() != AudioRoute.BLUETOOTH
+        val cars = io.github.sirionero.mycar.car.CarProfiles.cars.value.map { it.key }.toSet() + CarRoutes.keys()
+        KeptYesRules.worthKeeping(everyCar, cars.map { key -> CarRoutes.routeFor(key)?.let { it != AudioRoute.BLUETOOTH } })
+    }.getOrDefault(true)   // The settings not read yet: kept, as before.
+
     internal fun showKept(kept: Kept?) {
         keptFlow.value = kept
     }

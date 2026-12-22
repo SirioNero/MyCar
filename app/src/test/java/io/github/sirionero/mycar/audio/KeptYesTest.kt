@@ -70,6 +70,24 @@ class KeptYesTest {
     }
 
     @Test
+    fun `with every car on Bluetooth the yes isn't worth keeping`() {
+        // No car known yet: every car's route decides.
+        assertTrue(KeptYesRules.worthKeeping(everyCar = true, cars = emptyList()))
+        assertFalse(KeptYesRules.worthKeeping(everyCar = false, cars = emptyList()))
+        // Cars that follow every car's route.
+        assertTrue(KeptYesRules.worthKeeping(everyCar = true, cars = listOf(null, null)))
+        assertFalse(KeptYesRules.worthKeeping(everyCar = false, cars = listOf(null, null)))
+        // One car of its own through myCar, the rest on Bluetooth: kept for that car.
+        assertTrue(KeptYesRules.worthKeeping(everyCar = false, cars = listOf(null, true)))
+        assertTrue(KeptYesRules.worthKeeping(everyCar = false, cars = listOf(false, true)))
+        // The only car set to Bluetooth from its own screen, every car's route still Automatic: nothing to keep it for.
+        assertFalse(KeptYesRules.worthKeeping(everyCar = true, cars = listOf(false)))
+        // Two cars, one on Bluetooth and one following Automatic: kept.
+        assertTrue(KeptYesRules.worthKeeping(everyCar = true, cars = listOf(false, null)))
+        assertFalse(KeptYesRules.worthKeeping(everyCar = true, cars = listOf(false, false)))
+    }
+
+    @Test
     fun `an unknown or missing setting is the default`() {
         assertEquals(KeepYes.DEFAULT, KeepYes.of(null))
         assertEquals(KeepYes.DEFAULT, KeepYes.of("forever"))
