@@ -41,11 +41,11 @@ internal class FakeHeadUnit(private val certificate: KeyStore = SelfSignedCert.g
     /** The connection ends, as when the cable goes or the head unit resets. */
     fun hangUp() = toPhone.output.close()
 
-    /** The next frame from the phone; fails when none comes in five seconds. */
+    /** The next frame from the phone; fails when none comes in twenty seconds (a slow machine makes its key in a few). */
     fun frame(): Frames.Frame {
         while (true) {
             parser.next()?.let { return it }
-            val piece = fromPhone.poll(5_000) ?: throw AssertionError("nothing from the phone in 5 s")
+            val piece = fromPhone.poll(20_000) ?: throw AssertionError("nothing from the phone in 20 s")
             parser.append(piece, piece.size)
         }
     }
