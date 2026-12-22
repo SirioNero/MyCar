@@ -291,7 +291,9 @@ Rispondi sempre in **italiano**.
   allo sperimentale il workflow mette in cima cos'è e come si prova
   (`.github/release-experimental-notes.sh`); l'elenco dei cambi di GitHub parte dal rilascio normale di
   prima (`.github/release-before.sh`). Gli script si provano a mano
-  (`bash .github/release-kind.sh v0.8.3-alpha`). Il workflow intero no: parte solo da un tag.
+  (`bash .github/release-kind.sh v0.8.3-alpha`). Il workflow intero no: parte solo da un tag. Gli script
+  scritti dentro i workflow (`run:`) li controlla `tools/check_workflows.py`, anche nella Build (passo
+  «Workflow scripts»): ognuno passa da `bash -n`.
   **Nell'app**: Impostazioni > Generali > Aggiornamenti, canali Stable (chiede `/releases/latest`) ed
   Experimental (tutti i rilasci, pre-release compresi). Le vecchie scelte «BETA» e «ALPHA» e il vecchio
   interruttore valgono Experimental; una build sperimentale senza una scelta sta su Experimental finché non
@@ -302,7 +304,8 @@ Rispondi sempre in **italiano**.
   `…/releases/new?tag=v0.8.3-alpha&target=release/v0.8.3-alpha&title=myCar%200.8.3-alpha&prerelease=1`.
   (3) Dopo la pubblicazione: sulla pagina dei rilasci dev'essere «Pre-release» e «Latest» dev'essere rimasto
   il rilascio di prima; poi Release check su quel tag. (4) Correzioni: un altro sperimentale (`-alpha2`,
-  stesso versionCode). (5) Quando va bene, il normale dallo stesso commit, senza `prerelease`:
+  stesso versionCode); anche quando la corsa Release cade: il tag non si riusa, si corregge e si pubblica il
+  nome dopo. (5) Quando va bene, il normale dallo stesso commit, senza `prerelease`:
   `…/releases/new?tag=v0.8.3-beta&target=<ramo>&title=myCar%200.8.3-beta`.
   Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
   app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
@@ -315,9 +318,21 @@ Rispondi sempre in **italiano**.
   `EXPERIMENTAL`); «Check now» chiede a GitHub sui due canali; la build sperimentale si installa sopra la
   normale e la normale sopra di lei con lo stesso versionCode («Success»); senza una scelta la sperimentale
   sta su Experimental e trova il rilascio normale sopra di sé, dall'elenco e da «latest»; la bandiera a ogni
-  passaggio, le Novità sull'auto una volta sola. Non provato: il workflow Release intero (solo gli script, a
-  mano), il parametro `prerelease=1` del link (docs.github.com dalla sessione non si raggiunge: all'utente si
-  dice di guardare che «Set as a pre-release» sia segnato), l'aggiornamento scaricato dall'app stessa.
+  passaggio, le Novità sull'auto una volta sola.
+  **Le prime due corse vere** (22 dicembre). `v0.8.3-alpha` (cc3873e6, corsa 51083558298): caduta al passo
+  «The release before this one», per un apostrofo dentro `"${previous:-…}"` nello script scritto nel
+  workflow (bash: «unexpected EOF»); gli script di `.github/` erano provati a mano, quello no. Il rilascio è
+  rimasto un pre-release senza APK: il primo passo l'aveva già segnato, e l'app non offre un rilascio senza
+  APK. Da lì `tools/check_workflows.py`. `v0.8.3-alpha2` (46487188, corsa 51124867413): verde, tutti i passi
+  (pre-release dal primo passo, tipo, build col nome del tag e `EXPERIMENTAL` true, nome dell'APK, «changes
+  listed since: v0.8.2-alpha», note, APK e mappa caricati sul rilascio che c'era già). Il link con
+  `&prerelease=1` segna davvero «Set as a pre-release» (i due rilasci sono nati pre-release), e «Latest» è
+  rimasto v0.8.2-alpha. L'APK allegato è firmato con la chiave di myCar (certificato letto dal blocco di
+  firma dell'APK scaricato). Release check sul tag (corsa 51126964419, API 37.0, `lan`): si installa, si apre
+  («v0.8.3-alpha2» sulla Home), le due righe «At home:», nessun crash, e nel log dell'app «update: nothing
+  newer than 0.8.3-alpha2 (on experimental, the newest there is 0.8.3-alpha2)»: la build pubblicata sta da
+  sola su Experimental e legge GitHub vero. Non provato: il passo «Create release» del rilascio normale (gira
+  solo col suo tag), l'aggiornamento scaricato dall'app stessa.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
