@@ -260,8 +260,63 @@ Rispondi sempre in **italiano**.
   dell'utente: col piratesco scelto, anche le descrizioni dei prossimi aggiornamenti sono pirata, più
   colorite, ogni termine un emblema della libertà): lo stesso `changelog_<versionCode>` in ognuna delle
   cartelle `values-<lingua>-rXP` (vedi "Il piratesco").
-- Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio
-  (non pre-release, così Obtainium lo trova).
+- Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio. Un tag
+  normale (`v0.8.3-alpha`) dà un rilascio normale (non pre-release, così Obtainium lo trova); un tag con
+  «beta» (`v0.8.3-beta1`) dà il rilascio sperimentale: vedi "Due rilasci".
+- **Due rilasci: sperimentale e normale** (dalla 0.8.3; richiesta dell'utente: "l'idea è avere due release, una
+  sperimentale dove proviamo tutte le cose prima di metterle in live"). Prima del rilascio normale esce una
+  **beta**: pre-release su GitHub, firmata come le altre, che l'utente installa sopra la sua myCar per provarla in
+  auto e che si propone a chi ha segnalato il problema che corregge.
+  **Nomi**: `v<numeri>-beta<n>` (`v0.8.3-beta1`, poi `-beta2`…), coi numeri del rilascio normale a cui porta; il
+  rilascio normale resta `v<numeri>-alpha`. `.github/release-kind.sh` riconosce il tag: uno con «beta» scritto in
+  altro modo, o coi numeri diversi da quelli di `build.gradle.kts`, ferma la corsa.
+  **Stesso commit, stesso versionCode**: nessun commit apposta per una beta. La build di un tag beta prende il
+  nome dal tag (`-PmyCarVersionName=0.8.3-beta1`, e il workflow controlla con aapt2 che l'APK lo porti); lo stesso
+  commit col tag `v0.8.3-alpha` dà la 0.8.3-alpha. Il versionCode è uno per versione (59 per tutte le 0.8.3):
+  Android installa una build sopra un'altra con lo stesso codice e la stessa firma (rifiuta solo un codice più
+  basso, `checkDowngrade`), quindi beta, beta dopo e rilascio normale si installano una sull'altra. Un codice per
+  ogni beta avrebbe voluto un commit per build e una numerazione da cui non si torna indietro; così invece Android
+  lascia anche rimettere una beta sopra il rilascio a mano, ma myCar non la offre mai. Chi è più nuova lo dice il
+  nome.
+  **Ordine** (`update/ReleaseOrder.kt` + `ReleaseOrderTest`): prima i numeri; a numeri uguali il rilascio normale
+  («-alpha» o senza suffisso) è più nuovo di ogni sua beta, e fra due beta vince il numero più alto. Chi ha la
+  0.8.3-alpha non riceve mai una beta della 0.8.3. Il codice fino alla 0.8.2 metteva una beta sopra un'alpha.
+  **Canali** (Impostazioni > Generali > Aggiornamenti, `ui/UpdateViews.kt`, testi `update_channel_*` in 9 lingue e
+  in piratesco): **Stable**, predefinito (solo `releases/latest`, e mai una versione chiamata beta, nemmeno
+  pubblicata per sbaglio come rilascio normale), e **Beta** (ogni rilascio non in bozza, pre-release compresi). Il
+  vecchio interruttore dei pre-release (`beta` nelle preferenze `updates`) e la vecchia scelta `ALPHA` valgono
+  Beta. Una build che è una beta, senza una scelta fatta, sta su Beta (chi l'ha installata a mano riceve la beta
+  dopo) e torna su Stable col rilascio normale. Nel log l'esito di ogni controllo, col canale.
+  **Su GitHub**: per un tag con «beta» il primo passo del workflow segna subito pre-release il rilascio creato
+  dal sito, e l'ultimo lo aggiorna con `prerelease: true` e `make_latest: false` (prima `prerelease: false` fisso
+  avrebbe riportato a normale un pre-release creato dal sito: letto nel sorgente di softprops/action-gh-release
+  2.6.2, che aggiorna il rilascio e poi carica l'APK). Le note di una beta cominciano con cos'è e come si prova
+  (`.github/release-beta-notes.sh`), poi quelle della versione. L'elenco dei cambiamenti che GitHub aggiunge sotto
+  parte dal rilascio normale precedente (`.github/release-before.sh`): lasciato a GitHub, il rilascio normale
+  dopo una beta dello stesso commit rischiava un elenco vuoto. La pagina delle statistiche conta una promessa
+  («X.Y.Z, coming shortly») come mantenuta solo col rilascio `-alpha`, non con una beta.
+  **Dopo un aggiornamento**: la bandiera sventola anche fra due build con lo stesso codice e nome diverso
+  (`update/UpdateSeen.kt` + test; `update_flag` annota anche `version_name`); le Novità dell'auto vanno per
+  versionCode, quindi una volta sola fra beta e rilascio, e portano il nome della build in uso.
+  **Chi ha ancora la 0.8.2 o prima** (codice vecchio, senza scelta del canale: dalla 0.3.02, la più vecchia che si
+  vede nel repository, la scelta è sempre stata nascosta): su Stable non riceve le beta, e riceve la 0.8.3-alpha
+  anche con le beta ancora elencate. Solo col vecchio interruttore acceso il codice vecchio sceglie l'ultima beta
+  invece del rilascio normale, e da lì il codice nuovo porta al rilascio: un passaggio in più. Lo si evita
+  togliendo i pre-release quando esce il rilascio normale. I test rifanno questi passaggi col codice della 0.8.2
+  copiato com'era.
+  **Procedura**: (1) il ramo `release/v<versione>` pronto e verde, con versione, novità e note del rilascio
+  normale; (2) il link per la beta, con la casella del pre-release già spuntata:
+  `https://github.com/SirioNero/MyCar/releases/new?tag=v<numeri>-beta<n>&target=<ramo>&title=myCar%20<numeri>-beta<n>&prerelease=1`
+  (se la casella non fosse spuntata, il workflow la mette lo stesso entro un minuto); (3) uscita la beta, la
+  **Release check** su quel tag e la prova dell'utente: dalla pagina del pre-release scaricare `myCar-release.apk`
+  e aprirlo, Android aggiorna myCar e tiene le impostazioni; (4) se serve una correzione, i commit sul ramo e
+  `-beta2` con lo stesso link; (5) il rilascio normale col link solito, senza `prerelease`, dallo stesso ramo o da
+  `main` dopo l'unione: chi ha una beta lo riceve da solo. Un tag beta va solo su un commit che ha già in
+  `build.gradle.kts` i numeri della sua versione.
+  Scatto CI `update-channel` (solo se nominato): il workflow fa una seconda build di prova col nome di una beta
+  del rilascio che è ora l'ultimo su GitHub (`third-party/mycar-beta.apk`, stesso versionCode); lo scatto apre la
+  finestra degli aggiornamenti, sceglie i canali e tocca «Check now» (risponde GitHub vero), installa la beta
+  sopra la build normale e poi la normale sopra la beta, con la bandiera e le Novità dell'auto a ogni passo.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
