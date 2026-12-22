@@ -79,9 +79,30 @@ class KeptYesTest {
         assertFalse(KeptYesRules.restarted(bootNow = 8, bootAtCapture = 7, bootOffered = 8))
         // The next restart is offered for again.
         assertTrue(KeptYesRules.restarted(bootNow = 9, bootAtCapture = 7, bootOffered = 8))
-        // A count that can't be read, or was never kept: a restart, as before.
-        assertTrue(KeptYesRules.restarted(bootNow = null, bootAtCapture = 7, bootOffered = 7))
-        assertTrue(KeptYesRules.restarted(bootNow = 8, bootAtCapture = null, bootOffered = null))
+    }
+
+    @Test
+    fun `where the count of the phone's starts can't be read the clock tells a restart`() {
+        val capture = 50 * day
+        // The phone started an hour after the last capture: a restart.
+        assertTrue(KeptYesRules.restarted(null, null, null, startedAt = capture + hour, lastCaptureAt = capture))
+        // It started before that capture: the same start, myCar only stopped and opened again.
+        assertFalse(KeptYesRules.restarted(null, null, null, startedAt = capture - hour, lastCaptureAt = capture))
+        // Offered since this start already: not again in it.
+        assertFalse(
+            KeptYesRules.restarted(null, null, null, startedAt = capture + hour, lastCaptureAt = capture, lastOfferAt = capture + 2 * hour),
+        )
+        // The start after that one is offered for again.
+        assertTrue(
+            KeptYesRules.restarted(null, null, null, startedAt = capture + day, lastCaptureAt = capture, lastOfferAt = capture + 2 * hour),
+        )
+        // A count kept at the capture but not readable now, or the other way round: the clock too.
+        assertFalse(KeptYesRules.restarted(bootNow = null, bootAtCapture = 7, bootOffered = null, startedAt = capture - hour, lastCaptureAt = capture))
+        assertTrue(KeptYesRules.restarted(bootNow = 8, bootAtCapture = null, bootOffered = null, startedAt = capture + hour, lastCaptureAt = capture))
+        // The count wins over a clock set forward since: no restart.
+        assertFalse(KeptYesRules.restarted(bootNow = 7, bootAtCapture = 7, bootOffered = null, startedAt = capture + hour, lastCaptureAt = capture))
+        // Nothing to go by at all: a restart, as before.
+        assertTrue(KeptYesRules.restarted(null, null, null))
     }
 
     @Test
