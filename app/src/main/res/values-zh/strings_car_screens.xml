@@ -31,6 +31,7 @@
     <string name="car_settings_units_auto">自动</string>
     <string name="car_settings_units_imperial">英制（mi、ft、°F）</string>
     <string name="car_settings_units_metric">公制（km、m、°C）</string>
+    <string name="car_settings_units_uk">英国（mi、yd、°C）</string>
     <string name="car_settings_autoplay">连接时自动播放</string>
     <string name="car_settings_car_audio">车载音频</string>
     <string name="car_settings_car_audio_auto">自动</string>

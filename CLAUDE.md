@@ -2346,6 +2346,15 @@ Tutti i token in un solo posto, `car/design/`:
   (vedi "Domanda di Android per l'audio"). Restano il comando adb una tantum (PROJECT_MEDIA), il Bluetooth, la musica
   suonata da myCar stessa, e l'idea del backlog di tenere la proiezione fra due sessioni dello stesso viaggio.
   Non provato in auto.
+- **Unità del Regno Unito** (dopo la 0.8.2, branch `feature/uk-units`; dalla PR #54 di aliicex, rifatta qui con lui come
+  coautore: la PR riformattava decine di righe e rovinava l'indirizzo del meteo; `car/UnitSystem.kt` + `UnitSystemTest`):
+  «Units» ha una scelta in più, **UK (mi, yd, °C)**: distanze in miglia e, sotto un decimo di miglio, in iarde (a passi di
+  10, di 50 da 100), vento in mph, temperature in °C. Con Auto la prendono i telefoni del Regno Unito, di Man, Jersey e
+  Guernsey (`UnitSystem.resolve`; prima avevano le metriche). `CarSettings.resolvedUnits()` al posto di `imperial()`;
+  l'enum `Units` sta ora in `UnitSystem.kt`, senza Android. Una distanza che l'app di mappe dà in piedi diventa iarde con
+  le unità UK (`Distance.display`); le iarde dell'app restano come arrivano, anche con «Imperial», come prima. I numeri
+  convertiti seguono la lingua come prima (1,5 km in italiano). Testo nuovo `car_settings_units_uk` in 9 lingue. Resta
+  del guidatore, non per auto, come le unità. Non provato: in auto, con un'app di mappe che manda piedi.
 - **Posizione del dock e nuvolette** (dopo la 0.7.9, `feature/dock-place` e `feature/dock-bubbles`; richiesta
   dell'utente: "personalizzare tutto, anche la barra delle app, da sinistra a in basso a destra a in alto", poi
   "sostituire la barra creando delle nuvolette movibili ... ogni cosa è spostabile dove si vuole"). "Posizione del
