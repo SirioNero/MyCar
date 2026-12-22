@@ -211,6 +211,7 @@ fun CarSettingsScreen() {
                 Units.AUTO to stringResource(R.string.car_settings_units_auto),
                 Units.IMPERIAL to stringResource(R.string.car_settings_units_imperial),
                 Units.METRIC to stringResource(R.string.car_settings_units_metric),
+                Units.UK to stringResource(R.string.car_settings_units_uk),
             ),
             units,
         ) { CarSettings.setUnits(it) }

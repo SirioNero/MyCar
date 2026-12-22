@@ -46,6 +46,8 @@
     <string name="car_settings_units_auto">Auto</string>
     <string name="car_settings_units_imperial">Imperial (mi, ft, °F)</string>
     <string name="car_settings_units_metric">Metric (km, m, °C)</string>
+    <!-- A choice under "Units": the United Kingdom's, miles and yards with °C -->
+    <string name="car_settings_units_uk">UK (mi, yd, °C)</string>
     <!-- Whether the music starts by itself when the car connects -->
     <string name="car_settings_autoplay">Autoplay on connect</string>
     <!-- How the phone's sound reaches the car. The choices: Automatic, Bluetooth (a name), Through myCar -->
