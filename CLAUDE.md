@@ -2310,7 +2310,11 @@ Tutti i token in un solo posto, `car/design/`:
   I nomi delle disposizioni sono quelli delle lingue, non tradotti. Scatti, solo se nominati: `keyboard-<id>` e
   `keyboard-<id>-800x480` (`shots: keyboard` per tutti, 17 scatti, circa 13 minuti; lettere, accenti, latine, simboli;
   `--es keyboard <id>`, solo debug; pagina con un campo dal runner) e `cinema-keyboard` (ricerca dei canali di Cinema,
-  lista di 30 canali, greco). Non provato: niente CI (push rifiutato), in auto.
+  lista di 30 canali, greco). Verificato in CI (22 dicembre, API 34): le 8 disposizioni a 800x480 e una scelta a
+  1920x720, tasti interi e leggibili, accenti centrati, pagina latina per greco e russo, simboli, ricerca di Cinema.
+  La riga «Keyboard» delle impostazioni dell'auto ha nove scelte dai nomi lunghi: a 1920x720 (115 dp l'una) andavano a
+  capo contro i bordi e in russo «Автоматически» si spezzava; ora la riga scorre finché ogni scelta non ha 180 dp
+  (`ChoiceRow(roomFor = ROOMY_NAMES)`), come già a 800x480. Non provato: in auto.
 - **Profili auto** (dopo la 0.7.9, `feature/car-profiles`; richiesta dell'utente: "con un'auto l'audio sul Bluetooth e
   con l'altra Automatico", "uno può configurare le sue auto in modi diversi", poi "non ci possono essere impostazioni
   generali che vanno a cambiare un settaggio personalizzato di una macchina"). myCar ricorda ogni auto in cui è stata
