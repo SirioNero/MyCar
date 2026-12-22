@@ -38,6 +38,7 @@ and some don't say.
 | Renault Arkana | 2024 | Wireless adapter (reported by a myCar driver) |
 | Renault Clio V | 2019-2024 | Easy Link |
 | Škoda | 2018 | MIB Standard2 (TechniSat) |
+| Škoda Superb III | 2023 | MIB3 High (Columbus); wireless without an adapter, with the CarService certificate (reported by a myCar driver) |
 | Subaru Outback | 2020 | Denso |
 | Toyota GR86 | | (reported by a myCar driver) |
 | Toyota RAV4 | 2020 | Pioneer T1 |
