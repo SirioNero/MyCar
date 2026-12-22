@@ -11,6 +11,8 @@ object KeptYes {
 
     private const val KEY = "audio_keep_yes"
     private const val KEY_LAST_CAPTURE = "audio_last_capture_at"
+    private const val KEY_LAST_CAPTURE_BOOT = "audio_last_capture_boot"
+    private const val KEY_OFFERED_BOOT = "audio_prepare_offered_boot"
 
     private val settingFlow = MutableStateFlow(KeepYes.DEFAULT)
 
@@ -68,6 +70,24 @@ object KeptYes {
     /** The capture has started: the sound goes through myCar on this phone (see KeptYesRules.prepareAfterBoot). */
     fun noteCapture(context: Context) {
         AppSettings.putString(context, KEY_LAST_CAPTURE, System.currentTimeMillis().toString())
+        bootCount(context)?.let { AppSettings.putString(context, KEY_LAST_CAPTURE_BOOT, it.toString()) }
+    }
+
+    /** Android's count of the phone's starts, or null when it can't be read. */
+    private fun bootCount(context: Context): Int? = runCatching {
+        android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.BOOT_COUNT)
+    }.getOrNull()
+
+    /** Whether the phone has restarted since the last capture, with nothing offered for this start yet (KeptYesRules.restarted). */
+    fun restartedSinceCapture(context: Context): Boolean = KeptYesRules.restarted(
+        bootCount(context),
+        AppSettings.getString(context, KEY_LAST_CAPTURE_BOOT, "").toIntOrNull(),
+        AppSettings.getString(context, KEY_OFFERED_BOOT, "").toIntOrNull(),
+    )
+
+    /** The question has been offered for this start of the phone: not again until the next one. */
+    fun noteOffered(context: Context) {
+        bootCount(context)?.let { AppSettings.putString(context, KEY_OFFERED_BOOT, it.toString()) }
     }
 
     fun lastCaptureAt(context: Context): Long =
