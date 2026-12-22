@@ -1,9 +1,14 @@
 package io.github.sirionero.mycar.ui
 
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Surface
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -35,8 +40,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -51,6 +58,7 @@ import io.github.sirionero.mycar.Words
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,8 +68,28 @@ fun LogsScreen(onBack: () -> Unit) {
     val version by MyCarLog.version.collectAsStateWithLifecycle()
     val lines = remember(version) { MyCarLog.snapshot() }
 
+    // Save as file (issue #58): Android's file picker, then myCar writes the log there. Which log
+    // waits across the picker, which can outlive this screen: "" the current one, else the earlier one's path.
+    var saving by rememberSaveable { mutableStateOf<String?>(null) }
+    val saveAs = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { target ->
+        val what = saving
+        saving = null
+        if (target != null && what != null) {
+            scope.launch { LogSave.write(context, target, what.takeIf { it.isNotEmpty() }?.let(::File)) }
+        }
+    }
+    val save: (File?) -> Unit = { past ->
+        saving = past?.path ?: ""
+        // A phone without Android's file picker: say so, nothing else.
+        runCatching { saveAs.launch(LogSave.suggestedName(past)) }.onFailure {
+            saving = null
+            MyCarLog.w("logs: no file picker to save the log: ${it.javaClass.simpleName}")
+            LogSave.tell(context, saved = false)
+        }
+    }
+
     var pastOpen by remember { mutableStateOf(false) }
-    if (pastOpen) PastLogsDialog(onDismiss = { pastOpen = false })
+    if (pastOpen) PastLogsDialog(onDismiss = { pastOpen = false }, onSave = save)
 
     val listState = rememberLazyListState()
     val atEnd by remember {
@@ -97,33 +125,42 @@ fun LogsScreen(onBack: () -> Unit) {
         },
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-                Row(
+                Column(
                     Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Button(
-                        onClick = {
-                            scope.launch {
-                            // A full phone (the file can't be written) must not close myCar, and the car's session with it.
-                            runCatching {
-                            val uri = withContext(Dispatchers.IO) { MyCarLog.shareableFile(context) }
-                            shareLog(context, uri)
-                            }.onFailure { MyCarLog.w("logs: couldn't share the log: ${it.message}") }
-                        }
-                        },
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                        contentPadding = LOG_BUTTON_PADDING,
-                    ) { Text(stringResource(R.string.logs_share)) }
-                    OutlinedButton(
-                        onClick = { pastOpen = true },
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                        contentPadding = LOG_BUTTON_PADDING,
-                    ) { Text(stringResource(R.string.logs_earlier)) }
-                    OutlinedButton(
-                        onClick = { MyCarLog.clearLive() },
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                        contentPadding = LOG_BUTTON_PADDING,
-                    ) { Text(stringResource(R.string.logs_clear)) }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Button(
+                            onClick = {
+                                scope.launch {
+                                    // A full phone (the file can't be written) must not close myCar, and the car's session with it.
+                                    runCatching {
+                                        val uri = withContext(Dispatchers.IO) { MyCarLog.shareableFile(context) }
+                                        shareLog(context, uri)
+                                    }.onFailure { MyCarLog.w("logs: couldn't share the log: ${it.message}") }
+                                }
+                            },
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            contentPadding = LOG_BUTTON_PADDING,
+                        ) { Text(stringResource(R.string.logs_share)) }
+                        FilledTonalButton(
+                            onClick = { save(null) },
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            contentPadding = LOG_BUTTON_PADDING,
+                        ) { Text(stringResource(R.string.logs_save_file)) }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        OutlinedButton(
+                            onClick = { pastOpen = true },
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            contentPadding = LOG_BUTTON_PADDING,
+                        ) { Text(stringResource(R.string.logs_earlier)) }
+                        OutlinedButton(
+                            onClick = { MyCarLog.clearLive() },
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            contentPadding = LOG_BUTTON_PADDING,
+                        ) { Text(stringResource(R.string.logs_clear)) }
+                    }
                 }
             }
         },
@@ -180,7 +217,7 @@ private fun shareLog(context: android.content.Context, uri: android.net.Uri) {
  * saw the crash is only reachable here.
  */
 @Composable
-private fun PastLogsDialog(onDismiss: () -> Unit) {
+private fun PastLogsDialog(onDismiss: () -> Unit, onSave: (File) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val logs by androidx.compose.runtime.produceState<List<MyCarLog.PastLog>?>(null) {
@@ -201,31 +238,35 @@ private fun PastLogsDialog(onDismiss: () -> Unit) {
                 list.isEmpty() -> Text(stringResource(R.string.logs_earlier_empty))
                 else -> LazyColumn {
                     itemsIndexed(list) { _, log ->
-                        androidx.compose.foundation.layout.Column(
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    scope.launch {
-                                        // As Share: a full phone must not close myCar.
-                                        runCatching {
-                                            val uri = withContext(Dispatchers.IO) { MyCarLog.shareableFile(context, log.file) }
-                                            shareLog(context, uri)
-                                        }.onFailure { MyCarLog.w("logs: couldn't share the earlier log: ${it.message}") }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.foundation.layout.Column(
+                                Modifier
+                                    .weight(1f)
+                                    .clickable {
+                                        scope.launch {
+                                            // As Share: a full phone must not close myCar.
+                                            runCatching {
+                                                val uri = withContext(Dispatchers.IO) { MyCarLog.shareableFile(context, log.file) }
+                                                shareLog(context, uri)
+                                            }.onFailure { MyCarLog.w("logs: couldn't share the earlier log: ${it.message}") }
+                                        }
                                     }
-                                }
-                                .padding(vertical = 12.dp),
-                        ) {
-                            Text(log.started?.let(format::format) ?: log.file.name, style = MaterialTheme.typography.titleMedium)
-                            val detail = listOfNotNull(
-                                stringResource(R.string.logs_crashed).takeIf { log.crashed },
-                                log.car,
-                                stringResource(R.string.logs_size_kb, (log.file.length() + 1023) / 1024),
-                            ).joinToString(" · ")
-                            Text(
-                                detail,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = if (log.crashed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                                    .padding(vertical = 12.dp),
+                            ) {
+                                Text(log.started?.let(format::format) ?: log.file.name, style = MaterialTheme.typography.titleMedium)
+                                val detail = listOfNotNull(
+                                    stringResource(R.string.logs_crashed).takeIf { log.crashed },
+                                    log.car,
+                                    stringResource(R.string.logs_size_kb, (log.file.length() + 1023) / 1024),
+                                ).joinToString(" · ")
+                                Text(
+                                    detail,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = if (log.crashed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            // A tap on the log shares it, as before; this saves it as a file.
+                            TextButton(onClick = { onSave(log.file) }) { Text(stringResource(R.string.common_save)) }
                         }
                     }
                 }
@@ -243,5 +284,5 @@ private fun colorFor(line: String): Color = when (line.getOrNull(13)) {
     else -> MaterialTheme.colorScheme.onSurface
 }
 
-/** Three side by side on a narrow phone: the buttons' usual 24 dp each side broke "Earlier" in two. */
+/** Side by side on a narrow phone: the buttons' usual 24 dp each side broke "Earlier" in two. */
 private val LOG_BUTTON_PADDING = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
