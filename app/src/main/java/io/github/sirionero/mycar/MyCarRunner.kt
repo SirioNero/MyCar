@@ -61,10 +61,10 @@ class MyCarRunner(
     private val certAcceptedBefore: (CertProvider.Identity) -> Boolean = { false },
     /** myCar's icon as 32, 64 and 128 px PNGs, for a car on protocol 1.0 or 1.1 ([DiscoveryRequest], [PhoneIcons]). */
     private val phoneIcons: () -> List<ByteArray> = { emptyList() },
-    /** Whether this head unit (its certificate's fingerprint) answered the discovery request only with the icons; see [SdrIconCars]. */
-    private val sdrIconsLearned: (String) -> Boolean = { false },
-    /** Remembers which discovery request this head unit answers: true with the icons, false without. */
-    private val rememberSdrIcons: (String, Boolean) -> Unit = { _, _ -> },
+    /** The discovery request this head unit (its certificate's fingerprint) gets for what it did before: true with the icons, false without, null as its version gives; see [SdrIconCars]. */
+    private val sdrIconsLearned: (String) -> Boolean? = { null },
+    /** Remembers which discovery request this head unit gets: true with the icons, false without, null as its version gives. */
+    private val rememberSdrIcons: (String, Boolean?) -> Unit = { _, _ -> },
 ) {
     private val log = MyCarLog.tagged("PROTO")
 
@@ -530,18 +530,21 @@ class MyCarRunner(
     private var carMajor = 0
     private var carMinor = 0
 
-    /** When the discovery request went, whether it had the icons, and whether this head unit was sent them for an earlier silence. */
-    private var sdrSentAt = 0L
+    /** Whether the discovery request went and when, whether it had the icons, and what this head unit was sent it for (see [SdrIconCars.learned]). */
+    @Volatile private var sdrSent = false
+    @Volatile private var sdrSentAt = 0L
     private var sdrSentIcons = false
-    private var sdrLearned = false
-    @Volatile private var sdrSilenceNoted = false
+    private var sdrLearned: Boolean? = null
+    /** This head unit didn't answer the request it was last sent; and the other one is noted for its next. */
+    @Volatile private var sdrUnansweredNoted = false
+    @Volatile private var sdrOtherNoted = false
 
     private fun sendServiceDiscoveryRequest() {
         // A car on 1.0 or 1.1 also gets myCar's icon and an id for this connection, as a phone with
-        // Android Auto sends them: without, it never answered. So does a head unit that stayed silent
-        // without them before (SdrIconCars). Every other car, the same as ever.
+        // Android Auto sends them: without, it never answered. A head unit that didn't answer one
+        // request gets the other (SdrIconCars). Every other car, the same as ever.
         val key = tls.headUnitKey
-        sdrLearned = key != null && runCatching { sdrIconsLearned(key) }.getOrDefault(false)
+        sdrLearned = key?.let { runCatching { sdrIconsLearned(it) }.getOrNull() }
         val old = DiscoveryRequest.withIcons(carMajor, carMinor, sdrLearned)
         val id = if (old) java.util.UUID.randomUUID().toString() else null
         val model = Build.MODEL.orEmpty()
@@ -550,36 +553,49 @@ class MyCarRunner(
         val body = DiscoveryRequest.body("myCar", model, icons, id)
         sdrSentIcons = old
         sdrSentAt = SystemClock.elapsedRealtime()
+        sdrSent = true
         send(MSG_SERVICE_DISCOVERY_REQUEST, body, encrypted = true)
-        val why = if (DiscoveryRequest.wantsIcons(carMajor, carMinor)) "for a car on $carMajor.$carMinor" else "for this head unit, which didn't answer without them"
+        val why = if (sdrLearned == true) "for this head unit, which didn't answer without them" else "for a car on $carMajor.$carMinor"
         log.i(
-            "-> ServiceDiscoveryRequest (encrypted)" +
-                if (old) ", with ${icons.size} icons and an id for this connection, $why (${body.size} bytes)" else "",
+            "-> ServiceDiscoveryRequest (encrypted)" + when {
+                old -> ", with ${icons.size} icons and an id for this connection, $why (${body.size} bytes)"
+                sdrLearned == false -> ", without the icons, for this head unit, which didn't answer with them"
+                else -> ""
+            },
         )
     }
 
     /**
-     * The head unit has said nothing [SDR_SILENCE_MS] after the discovery request: the next connection
-     * to it tries the other request ([DiscoveryRequest.afterSilence]). Once a connection, from the watchdog.
+     * The head unit didn't answer the discovery request: it [how] (said nothing for [SDR_SILENCE_MS],
+     * hung up). The next connection to it sends the other one ([DiscoveryRequest.afterNoAnswer]).
+     * Once a request: a head unit that goes
+     * quiet and then hangs up isn't sent back to the request it ignored.
      */
-    private fun noteSdrSilence() {
-        if (sdrSilenceNoted || sdrSentAt == 0L || SystemClock.elapsedRealtime() - sdrSentAt < SDR_SILENCE_MS) return
-        sdrSilenceNoted = true
+    @Synchronized private fun noteSdrUnanswered(how: String) {
+        if (sdrUnansweredNoted || !sdrSent) return
+        sdrUnansweredNoted = true
         val key = tls.headUnitKey ?: return
-        val next = DiscoveryRequest.afterSilence(carMajor, carMinor, sdrSentIcons) ?: return
-        runCatching { rememberSdrIcons(key, next) }
+        val next = DiscoveryRequest.afterNoAnswer(sdrSentIcons)
+        runCatching { rememberSdrIcons(key, DiscoveryRequest.toLearn(carMajor, carMinor, next)) }
+        sdrOtherNoted = true
         log.w(
-            "the car hasn't answered the ServiceDiscoveryRequest in ${SDR_SILENCE_MS / 1000}s - the next " +
-                "connection to this head unit sends it " + if (next) "with myCar's icons and an id" else "without the icons again",
+            "the car $how without answering the ServiceDiscoveryRequest - the next one to this head unit " +
+                "goes " + if (next) "with myCar's icons and an id" else "without the icons",
         )
+    }
+
+    /** From the watchdog: silence since the discovery request counts once it has lasted [SDR_SILENCE_MS]. */
+    private fun noteSdrSilence() {
+        if (!sdrSent || SystemClock.elapsedRealtime() - sdrSentAt < SDR_SILENCE_MS) return
+        noteSdrUnanswered("has said nothing for ${SDR_SILENCE_MS / 1000}s")
     }
 
     private fun onServiceDiscoveryResponse(body: ByteArray) {
         log.i("<- ServiceDiscoveryResponse (${body.size} bytes, decrypted successfully)")
-        // Late, or after the icons it was sent for an earlier silence: the request it answers is the one to keep.
+        // Late, or after the request it was sent for what it did before: the one it answers is the one to keep.
         tls.headUnitKey?.let { key ->
-            DiscoveryRequest.afterAnswer(carMajor, carMinor, sdrSentIcons, sdrLearned, sdrSilenceNoted)?.let { icons ->
-                runCatching { rememberSdrIcons(key, icons) }
+            DiscoveryRequest.afterAnswer(sdrSentIcons, sdrLearned, sdrUnansweredNoted)?.let { icons ->
+                runCatching { rememberSdrIcons(key, DiscoveryRequest.toLearn(carMajor, carMinor, icons)) }
             }
         }
         // Field 5 is the car's serial number, and the Bluetooth service carries the car's
@@ -1573,6 +1589,8 @@ class MyCarRunner(
     }
 
     private fun reportDisconnect() {
+        // Hung up on the discovery request: the next connection to this head unit sends the other one.
+        if (state == State.WAIT_SDR) noteSdrUnanswered("hung up")
         // Hung up while checking the certificate: likely a refusal, but a loose cable does it too.
         when (state) {
             State.TLS_HANDSHAKE -> verdict(CertVerdict.Refused(hard = false, why = "dropped during TLS"))
@@ -1606,7 +1624,9 @@ class MyCarRunner(
             }
             State.WAIT_SDR -> SessionStatus.failed(
                 R.string.connection_hung_up_after_cert,
-                R.string.connection_hung_up_after_cert_detail,
+                // The other request is noted for this head unit: connecting again isn't the same try.
+                if (sdrOtherNoted && !gaveUp) R.string.connection_hung_up_after_cert_again_detail
+                else R.string.connection_hung_up_after_cert_detail,
             )
         }
         when (state) {
@@ -1633,8 +1653,9 @@ class MyCarRunner(
             State.WAIT_SDR -> log.verdict(
                 "INCONCLUSIVE (accepted, then dropped before service discovery)",
                 "AuthComplete said success, so the certificate was accepted - but our " +
-                    "ServiceDiscoveryRequest drew no reply. Suspect our own encryption or " +
-                    "framing rather than the head unit.",
+                    "ServiceDiscoveryRequest drew no reply. Some head units answer only the request " +
+                    "with the phone's icons, others only the one without: the next connection " +
+                    "sends the other one.",
             )
             State.DONE -> log.i("connection closed after the run completed")
         }

@@ -37,6 +37,7 @@
     <string name="connection_hung_up_setup_link_detail">La connexion s’est fermée pendant sa sécurisation, plus probablement à cause du câble ou du Wi-Fi de la voiture que du certificat. Reconnectez-vous.</string>
     <string name="connection_hung_up_after_cert">La voiture a raccroché après le certificat</string>
     <string name="connection_hung_up_after_cert_detail">La voiture a accepté le certificat, mais a mis fin à la connexion avant la fin de la configuration.</string>
+    <string name="connection_hung_up_after_cert_again_detail">La voiture a accepté le certificat, mais a mis fin à la connexion avant la fin de la configuration. Reconnectez-vous : myCar le lui demandera d\'une autre façon.</string>
 
     <string name="wireless_link_bt_reaching">Bluetooth : connexion à %1$s</string>
     <string name="wireless_link_bt_talking">Bluetooth : dialogue avec %1$s</string>

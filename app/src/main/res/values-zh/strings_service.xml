@@ -37,6 +37,7 @@
     <string name="connection_hung_up_setup_link_detail">连接在加密过程中断开，原因更可能是数据线或汽车的 Wi-Fi，而不是证书。请重新连接。</string>
     <string name="connection_hung_up_after_cert">汽车在检查证书后断开了连接</string>
     <string name="connection_hung_up_after_cert_detail">汽车接受了证书，但在设置完成前断开了连接。</string>
+    <string name="connection_hung_up_after_cert_again_detail">汽车接受了证书，但在设置完成前断开了连接。请重新连接：myCar 会换一种方式询问汽车。</string>
 
     <string name="wireless_link_bt_reaching">蓝牙：正在连接 %1$s</string>
     <string name="wireless_link_bt_talking">蓝牙：正在与 %1$s 通信</string>
