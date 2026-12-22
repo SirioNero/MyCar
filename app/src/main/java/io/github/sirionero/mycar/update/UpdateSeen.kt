@@ -4,8 +4,8 @@ package io.github.sirionero.mycar.update
  * Whether this opening of myCar is the first after an update, for the flag (ui/UpdateSplash).
  * Pure, so it is tested (UpdateSeenTest).
  *
- * By the build's version code and, since a beta and the release it leads to share one
- * (ReleaseOrder), by its name too: going from "0.8.3-beta1" to "0.8.3-alpha" is an update like any
+ * By the build's version code and, since an experimental release and the normal one it leads to
+ * share one (ReleaseOrder), by its name too: going from the one to the other is an update like any
  * other.
  */
 object UpdateSeen {
@@ -30,7 +30,7 @@ object UpdateSeen {
         same(seenCode, seenName, nowCode, nowName) -> false
         introDue -> false
         seenCode == NOTHING -> usedBefore()
-        // The same code under another name: a beta, then the next beta or the release it led to.
+        // The same code under another name: an experimental release, then the next one or the normal one it led to.
         else -> seenCode <= nowCode
     }
 

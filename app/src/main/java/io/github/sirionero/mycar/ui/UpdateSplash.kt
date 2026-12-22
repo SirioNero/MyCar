@@ -20,7 +20,7 @@ import kotlinx.coroutines.delay
 object UpdateFlag {
     private const val PREFS = "update_flag"
     private const val KEY = "version_code"
-    /** The build's name too: a beta and the release it leads to share a version code (ReleaseOrder). */
+    /** The build's name too: an experimental release and the normal one it leads to share a version code (ReleaseOrder). */
     private const val KEY_NAME = "version_name"
 
     /**

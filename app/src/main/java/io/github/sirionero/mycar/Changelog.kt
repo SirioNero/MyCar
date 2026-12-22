@@ -12,8 +12,8 @@ object Changelog {
 
     class Release(val versionCode: Int, name: String, @ArrayRes private val notes: Int) {
         /**
-         * The release's name; for the one this build is, the build's own. A beta has the notes of the
-         * release it leads to and its own name ("0.8.3-beta1", with the version code of 0.8.3-alpha).
+         * The release's name; for the one this build is, the build's own. An experimental release has
+         * the notes and the version code of the normal one it leads to, under its own name.
          */
         val versionName: String = if (versionCode == BuildConfig.VERSION_CODE) BuildConfig.VERSION_NAME else name
 
@@ -22,7 +22,7 @@ object Changelog {
     }
 
     val releases = listOf(
-        Release(59, "0.8.3-alpha", R.array.changelog_59),
+        Release(59, "0.8.3", R.array.changelog_59),
         Release(58, "0.8.2-alpha", R.array.changelog_58),
         Release(57, "0.8.1-alpha", R.array.changelog_57),
         Release(56, "0.8.0-alpha", R.array.changelog_56),
