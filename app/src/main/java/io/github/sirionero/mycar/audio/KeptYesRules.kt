@@ -55,13 +55,26 @@ object KeptYesRules {
      * Whether Android's "boot completed" is the phone restarted, and one not offered for yet. From
      * Android 15 an app taken out of the stopped state (stopped by hand in Android's settings, or by
      * a phone that stops the apps swiped away, then opened) is sent the same broadcast with no
-     * restart at all, and "The phone restarted" came up at every opening. [bootNow] is Android's
-     * count of the phone's starts, [bootAtCapture] that count at the last capture, [bootOffered] at
-     * the last offer; null where it couldn't be read or was never kept, and then it's taken for a
-     * restart, as before.
+     * restart at all, and "The phone restarted" came up at every opening.
+     *
+     * By Android's own count of the phone's starts where it can be read ([bootNow]; [bootAtCapture]
+     * at the last capture, [bootOffered] at the last offer): exact, whatever the clock does. Where
+     * it can't (null), by the clock: the phone started ([startedAt], on the wall clock: now less the
+     * time since it started) after the last capture and after the last offer. With neither to go
+     * by, it's taken for a restart, as before.
      */
-    fun restarted(bootNow: Int?, bootAtCapture: Int?, bootOffered: Int?): Boolean =
-        bootNow == null || (bootNow != bootAtCapture && bootNow != bootOffered)
+    fun restarted(
+        bootNow: Int?,
+        bootAtCapture: Int?,
+        bootOffered: Int?,
+        startedAt: Long? = null,
+        lastCaptureAt: Long = 0L,
+        lastOfferAt: Long = 0L,
+    ): Boolean = when {
+        bootNow != null && bootAtCapture != null -> bootNow != bootAtCapture && bootNow != bootOffered
+        startedAt != null -> startedAt > lastCaptureAt && startedAt > lastOfferAt
+        else -> true
+    }
 
     /**
      * Whether a kept yes can still serve a drive. [everyCar]: the car audio route chosen for every car

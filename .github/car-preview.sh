@@ -1892,6 +1892,32 @@ remember_choice() {
     drive state
     projection_state $d/projection-5-bluetooth.txt
     drive route --es route auto
+    echo "remember-choice: 7. Android's boot completed, as the system sends it, with myCar's process gone"
+    # First with the phone not restarted: from Android 15 an app that was stopped and is opened again is sent
+    # it too, and "The phone restarted" came up with no restart. Then with the phone's count of starts moved
+    # on by one, as after a restart. As root: only the system may send this broadcast. The process is killed,
+    # not force-stopped (a stopped app gets no broadcast), so Android starts it for the receiver alone.
+    if adb root >/dev/null 2>&1; then
+        sleep 3; adb wait-for-device
+        local boots since receiver="$PKG/io.github.sirionero.mycar.audio.BootReceiver"
+        boots=$(adb shell settings get global boot_count | tr -d '\r')
+        case "$boots" in ''|*[!0-9]*) echo "remember-choice: no count of the phone's starts to read ($boots), taken for 1"; boots=1 ;; esac
+        adb shell input keyevent KEYCODE_HOME; sleep 2
+        since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+        adb shell "kill -9 \$(pidof $PKG)" 2>/dev/null; sleep 2
+        adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -n "$receiver" >/dev/null; sleep 4
+        adb logcat -d -t "$since" -s myCar > $d/boot-same-start.txt 2>&1
+        adb shell settings put global boot_count $((boots + 1))
+        since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+        adb shell "kill -9 \$(pidof $PKG)" 2>/dev/null; sleep 2
+        adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -n "$receiver" >/dev/null; sleep 4
+        adb logcat -d -t "$since" -s myCar > $d/boot-new-start.txt 2>&1
+        adb shell dumpsys notification --noredact 2>/dev/null | grep -A3 -iE "prepare the audio|PREPARE_CAR_AUDIO" | head -12 > $d/boot-new-start-notification.txt
+        adb shell settings put global boot_count "$boots"
+        adb unroot >/dev/null 2>&1; sleep 3; adb wait-for-device
+    else
+        echo "remember-choice: no root on this image, step 7 left out"
+    fi
     kill $streaming 2>/dev/null
     adb logcat -d -s myCar > $d/log.txt
     adb logcat -d -b crash > $d/crash.txt 2>&1
@@ -1899,6 +1925,8 @@ remember_choice() {
     grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|the phone restarted|every car)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -100
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "remember-choice: no crash"
     cat $d/boot-notification.txt
+    echo "--- remember-choice: boot completed with no restart, then after one ---"
+    grep -h "audio:" $d/boot-same-start.txt $d/boot-new-start.txt 2>/dev/null | cut -c1-200
 }
 remember_choice
 

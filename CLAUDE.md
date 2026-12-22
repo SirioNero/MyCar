@@ -926,8 +926,12 @@ Tutti i token in un solo posto, `car/design/`:
   metteva la notifica «The phone restarted…» a ogni riapertura (visto in CI su API 37.0 nei log di `locked-audio`, mai
   su 34). Ora `PrepareCarAudio.offer` la mette solo se il conto dei riavvii di Android (`Settings.Global.BOOT_COUNT`,
   salvato a ogni cattura) è cambiato dall'ultima cattura, e una volta sola per riavvio (`KeptYes.restartedSinceCapture`,
-  regola pura `KeptYesRules.restarted` + test; un conto che non si legge vale come un riavvio, come prima); se no il log
-  dice «Android started myCar again with no restart of the phone». L'operazione di debug `boot` la forza.
+  regola pura `KeptYesRules.restarted` + test). Dove il conto non si legge decide l'orologio: il telefono si è avviato
+  (ora meno il tempo dall'avvio) dopo l'ultima cattura e dopo l'ultima offerta; senza niente dei due vale come un
+  riavvio, come prima. Se no il log dice «Android started myCar again with no restart of the phone». L'operazione di
+  debug `boot` la forza. Passo 7 dello scatto `remember-choice` (da root): col processo di myCar ucciso (non fermato:
+  un'app fermata non riceve niente), il BOOT_COMPLETED vero al `BootReceiver`, prima senza riavvio
+  (`boot-same-start.txt`), poi col conto dei riavvii avanti di uno (`boot-new-start.txt`, la notifica).
 - **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
   `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
   (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
