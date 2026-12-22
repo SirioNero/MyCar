@@ -260,13 +260,60 @@ Rispondi sempre in **italiano**.
   dell'utente: col piratesco scelto, anche le descrizioni dei prossimi aggiornamenti sono pirata, più
   colorite, ogni termine un emblema della libertà): lo stesso `changelog_<versionCode>` in ognuna delle
   cartelle `values-<lingua>-rXP` (vedi "Il piratesco").
-- Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio
-  (non pre-release, così Obtainium lo trova).
+- Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio.
+- **Due rilasci per versione** (dalla 0.8.3; richiesta dell'utente: «l'idea è avere due release, una
+  sperimentale, dove proviamo tutte le cose prima di metterle in live»). Prima uno **sperimentale**, per chi
+  vuole provare: su GitHub un pre-release, mai «latest», lo offre solo il canale Experimental dell'app. Poi
+  quello **normale**, per tutti: rilascio normale, «latest», per Obtainium e il canale Stable. Escono dallo
+  stesso commit: la build prende il nome dal tag (`-PmyCarVersionName`) e sa se è sperimentale
+  (`-PmyCarExperimental` → `BuildConfig.EXPERIMENTAL`), con lo **stesso versionCode**. Perché lo stesso:
+  Android rifiuta solo un codice più basso, quindi l'uno si installa sopra l'altro; le Novità vanno per
+  versionCode ed escono una volta sola, alla prima delle due; la bandiera va anche per nome
+  (`update/UpdateSeen.kt`).
+  **Nomi** (22 dicembre: da confermare dall'utente): sperimentale `v0.8.3-alpha`, poi `-alpha2`, `-alpha3`;
+  normale `v0.8.3-beta`. L'altra possibilità: normale `-alpha` e sperimentale `-test1`. Stanno in **un posto
+  solo**: i due pattern in cima a `.github/release-kind.sh` (e i due esempi nel messaggio lì sotto). Per
+  cambiarli: quel file, questo paragrafo, il nome scritto nei link. Il `versionName` predefinito in
+  `build.gradle.kts` resta `<numeri>-alpha` in tutti e due i casi; in `Changelog.kt` la riga della versione
+  ha solo i numeri (`"0.8.3"`). L'app non guarda i nomi per sapere di che tipo è un rilascio: glielo dice
+  GitHub (pre-release o no). Serve solo che lo sperimentale si chiami **più in basso** del normale a cui
+  porta, nell'ordine di `update/ReleaseOrder.kt`: senza suffisso > «beta» > «alpha» > altro, poi il numero in
+  coda («alpha2» sopra «alpha»). È l'ordine di sempre, quello della 0.8.2 che i telefoni hanno installata:
+  **non invertirlo** (un primo tentativo metteva «beta» sotto «alpha», e una 0.8.2 col vecchio interruttore
+  avrebbe preso lo sperimentale al posto del normale). `ReleaseOrderTest` rifà tutti i passaggi coi due modi
+  di chiamarli, anche col codice della 0.8.2 copiato com'era.
+  **Workflow**: è normale solo il tag scritto come normale. Tutto il resto è un pre-release con
+  `make_latest: false`: lo segna il primo passo (`.github/release-prerelease.sh`, prima della build) e lo
+  riscrive l'ultimo. Un tag scritto in nessuno dei due modi, o coi numeri diversi da `build.gradle.kts`,
+  ferma la corsa. Il workflow di prima aveva `prerelease: false` fisso, e l'azione (softprops 2.6.2) lo
+  scrive anche sul rilascio che c'è già: un pre-release creato dal sito sarebbe tornato normale e «latest».
+  Le note: `.github/release-notes.md` vale per tutti e due (dentro niente nomi di versione: «myCar 0.8.3»);
+  allo sperimentale il workflow mette in cima cos'è e come si prova
+  (`.github/release-experimental-notes.sh`); l'elenco dei cambi di GitHub parte dal rilascio normale di
+  prima (`.github/release-before.sh`). Gli script si provano a mano
+  (`bash .github/release-kind.sh v0.8.3-alpha`). Il workflow intero no: parte solo da un tag.
+  **Nell'app**: Impostazioni > Generali > Aggiornamenti, canali Stable (chiede `/releases/latest`) ed
+  Experimental (tutti i rilasci, pre-release compresi). Le vecchie scelte «BETA» e «ALPHA» e il vecchio
+  interruttore valgono Experimental; una build sperimentale senza una scelta sta su Experimental finché non
+  arriva la normale. Nella 0.8.2 la scelta non c'era: chi è su Stable il primo sperimentale lo installa a
+  mano dalla pagina del pre-release, poi ci pensa l'app.
+  **Procedura**: (1) ramo `release/v<versione>` verde. (2) Link dello sperimentale all'utente, col
+  pre-release già segnato (`&prerelease=1`):
+  `…/releases/new?tag=v0.8.3-alpha&target=release/v0.8.3-alpha&title=myCar%200.8.3-alpha&prerelease=1`.
+  (3) Dopo la pubblicazione: sulla pagina dei rilasci dev'essere «Pre-release» e «Latest» dev'essere rimasto
+  il rilascio di prima; poi Release check su quel tag. (4) Correzioni: un altro sperimentale (`-alpha2`,
+  stesso versionCode). (5) Quando va bene, il normale dallo stesso commit, senza `prerelease`:
+  `…/releases/new?tag=v0.8.3-beta&target=<ramo>&title=myCar%200.8.3-beta`.
+  Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
+  app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
+  finestra coi due canali e «Check now» su GitHub vero, la sperimentale installata sopra la build normale
+  (bandiera, Novità sull'auto) e la normale di nuovo sopra (bandiera, Novità non una seconda volta).
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
   scritti: `https://github.com/SirioNero/MyCar/releases/new?tag=v<versionName>&target=<branch>&title=myCar%20<versionName>`
-  (es. `…?tag=v0.5.14-alpha&target=main&title=myCar%200.5.14-alpha`): gli resta solo Publish.
+  (es. `…?tag=v0.5.14-alpha&target=main&title=myCar%200.5.14-alpha`): gli resta solo Publish. Per un
+  rilascio sperimentale in più `&prerelease=1`, che segna «Set as a pre-release» (vedi "Due rilasci").
   Insieme ai link, **sempre** quante volte sono state scaricate le ultime 4 versioni (richiesta dell'utente,
   "anche in futuro"): `gh api repos/SirioNero/MyCar/releases?per_page=4`, somma dei `download_count` degli
   APK (`assets`) di ogni rilascio.
