@@ -307,7 +307,17 @@ Rispondi sempre in **italiano**.
   Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
   app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
   finestra coi due canali e «Check now» su GitHub vero, la sperimentale installata sopra la build normale
-  (bandiera, Novità sull'auto) e la normale di nuovo sopra (bandiera, Novità non una seconda volta).
+  (bandiera, Novità sull'auto) e la normale di nuovo sopra (bandiera, Novità non una seconda volta). La
+  seconda build sta in `third-party/update-channel/`: in `third-party/` lo script la installava all'inizio,
+  con le altre app, sopra la build normale, e la prima parte dello scatto non apriva la finestra.
+  Verificato (22 dicembre, corse 51058393889 e 51060974812, API 34; i due installi anche su API 37.0, corsa
+  51055847357): su una build normale Stable è la scelta di partenza e la scelta fatta resta (`channel` =
+  `EXPERIMENTAL`); «Check now» chiede a GitHub sui due canali; la build sperimentale si installa sopra la
+  normale e la normale sopra di lei con lo stesso versionCode («Success»); senza una scelta la sperimentale
+  sta su Experimental e trova il rilascio normale sopra di sé, dall'elenco e da «latest»; la bandiera a ogni
+  passaggio, le Novità sull'auto una volta sola. Non provato: il workflow Release intero (solo gli script, a
+  mano), il parametro `prerelease=1` del link (docs.github.com dalla sessione non si raggiunge: all'utente si
+  dice di guardare che «Set as a pre-release» sia segnato), l'aggiornamento scaricato dall'app stessa.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
