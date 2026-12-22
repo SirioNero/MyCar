@@ -2138,6 +2138,126 @@ charging_no_car() {
 }
 charging_no_car
 
+# The update channel and the two kinds of release (update/ReleaseOrder.kt, the Release workflow), only
+# when named: the workflow then makes a second build for it, the same app named as a beta of the release
+# that is GitHub's latest now (third-party/mycar-beta.apk: 0.8.2-beta1 while 0.8.2-alpha is the latest),
+# with the same version code. Three parts, each with what Android said and what myCar kept:
+#  1. This build: Settings > General > Updates, the dialog with Stable and Beta, Beta picked, "Check
+#     now" on each channel (GitHub itself answers), the row with the channel's name.
+#  2. The beta installed over this build - the same version code, as a beta and the release it leads
+#     to have - with the notes of the version before (the flag's, What's new's): the flag under the
+#     beta's name, the dialog on Beta with nothing chosen, "Check now" on Beta and on Stable (GitHub's
+#     latest release has the beta's numbers: the normal release over its beta must be offered, from
+#     the list and from "latest"), Home's card, and What's new on the car screen under the beta's name.
+#  3. This build installed over the beta, the same version code again: the flag once more, under the
+#     normal name, and What's new not a second time.
+has_like() {
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb shell cat /sdcard/ui.xml | grep -qF "$1"
+}
+update_channel() {
+    case " ${ONLY:-} " in *" update-channel "*) ;; *) return ;; esac
+    local d=previews/update-channel beta=third-party/mycar-beta.apk code release i
+    mkdir -p $d
+    if [ ! -f "$beta" ]; then echo "update-channel: no $beta (the workflow builds it when the shot is named)"; return; fi
+    code=$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -1)
+    release=$(sed -nE 's/.*versionName = .*"([0-9]+\.[0-9]+)\.[0-9]+[^"]*".*/\1/p' app/build.gradle.kts | head -1)
+    installed() { adb shell dumpsys package "$PKG" | grep -m2 -E "versionCode=|versionName=" | tr -d '\r' | tr -s ' \n' ' '; }
+    # Settings > General, scrolled until the Updates row is in sight: its second line starts with the
+    # channel's name ($1), and a tap on it opens the dialog.
+    updates() {
+        adb shell am force-stop "$PKG"
+        adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+        sleep 4
+        tap_text "General"; sleep 3
+        for i in 1 2 3 4 5 6 7 8; do
+            has_like "text=\"$1 " && break
+            adb shell input swipe 160 380 160 260 400; sleep 1
+        done
+        sleep 1
+    }
+    # Opens myCar as after an update: the flag (animations on for it), then a tap to go on.
+    flag() {
+        adb shell am force-stop "$PKG"
+        adb shell settings put global animator_duration_scale 1
+        adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+        sleep 3; adb exec-out screencap -p > "$d/$1-flag.png"
+        adb shell input tap 160 320; sleep 2.5; adb exec-out screencap -p > "$d/$1-after-flag.png"
+        adb shell settings put global animator_duration_scale 0
+    }
+    # The car screen with nothing skipped (What's new shows if it's due), and the steps given.
+    car() {
+        EXTRA="--ez skipIntro false --es script '$2'" shoot update-channel 800 480 160 "" "sleep ${3:-10}"
+        mv -f $d/log.txt "$d/$1-car-log.txt" 2>/dev/null
+    }
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    adb logcat -c
+
+    # 1. This build.
+    echo "update-channel: 1. this build: $(installed)"
+    updates "Stable"; adb exec-out screencap -p > $d/01-row.png
+    tap_match 'text="Stable '; sleep 2; adb exec-out screencap -p > $d/02-dialog.png
+    tap_text "Beta"; sleep 1.5; adb exec-out screencap -p > $d/03-beta-picked.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/04-beta-checked.png
+    tap_text "Stable"; sleep 1.5
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/05-stable-checked.png
+    tap_text "Beta"; sleep 1.5
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/06-row-beta.png
+    adb shell run-as "$PKG" cat shared_prefs/updates.xml > $d/1-updates-prefs.xml 2>/dev/null
+    adb logcat -d -s myCar | grep "update:" > $d/1-log.txt
+    echo "update-channel: what myCar kept: $(grep -o 'name="channel">[A-Z]*' $d/1-updates-prefs.xml || echo 'no channel')"
+    cat $d/1-log.txt
+
+    # 2. The beta over this build. First the car screen once, so that What's new has something noted
+    # (a new install notes nothing), then the notes as the version before left them.
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    adb shell "am start -n $ACT --ei w 800 --ei h 480 --ei dpi 160 --ez skipIntro true --es taps ''" >/dev/null
+    sleep 10
+    adb shell am force-stop "$PKG"
+    adb install -r -g "$beta" > $d/2-install-beta.txt 2>&1
+    echo "update-channel: 2. the beta over it: $(tail -1 $d/2-install-beta.txt | tr -d '\r'): $(installed)"
+    adb shell "run-as $PKG sh -c 'printf \"<map><string name=\\\"seen_release\\\">$release</string></map>\" > shared_prefs/intro.xml'"
+    adb shell "run-as $PKG sh -c 'printf \"<map><int name=\\\"version_code\\\" value=\\\"$((code - 1))\\\" /></map>\" > shared_prefs/update_flag.xml'"
+    adb shell "run-as $PKG sed -i 's#name=\"car_whats_new_seen_code\">[0-9]*<#name=\"car_whats_new_seen_code\">$((code - 1))<#' shared_prefs/mycar_settings.xml"
+    echo "update-channel: What's new noted before: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
+    adb logcat -c
+    flag 07-beta
+    updates "Beta"; adb exec-out screencap -p > $d/08-beta-row.png
+    tap_match 'text="Beta '; sleep 2; adb exec-out screencap -p > $d/09-beta-dialog.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/10-beta-on-beta-checked.png
+    tap_text "Stable"; sleep 1.5
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/11-beta-on-stable-checked.png
+    tap_text "Done"; sleep 1
+    adb shell am force-stop "$PKG"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen home >/dev/null
+    sleep 5; adb exec-out screencap -p > $d/12-beta-home-card.png
+    adb logcat -d -s myCar | grep "update:" > $d/2-log.txt
+    cat $d/2-log.txt
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    car 2-beta "wait:6000;snap:13-beta-car-whats-new;tapText:Got it;wait:2000;snap:14-beta-car-after" 12
+    echo "update-channel: What's new noted on the beta: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
+
+    # 3. This build over the beta.
+    adb shell am force-stop "$PKG"
+    adb install -r -g build/myCar-debug.apk > $d/3-install-normal.txt 2>&1
+    echo "update-channel: 3. this build over the beta: $(tail -1 $d/3-install-normal.txt | tr -d '\r'): $(installed)"
+    flag 15-normal
+    car 3-normal "wait:6000;snap:16-normal-car-no-whats-new" 10
+    {
+        adb shell run-as "$PKG" cat shared_prefs/update_flag.xml
+        adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*'
+    } > $d/3-prefs.txt 2>&1
+    echo "update-channel: at the end: $(tr -d '\r' < $d/3-prefs.txt | grep -o 'version_name">[^<]*\|version_code" value="[0-9]*\|car_whats_new_seen_code">[0-9]*' | tr '\n' ' ')"
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "update-channel: no crash"
+}
+update_channel
+
 setup_phone() {
     case " ${ONLY:-setup-phone} " in *" setup-phone "*) ;; *) return ;; esac
     local d=previews/setup-phone i

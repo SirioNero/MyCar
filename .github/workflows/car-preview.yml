@@ -55,7 +55,22 @@ jobs:
       # Kotlin's compile daemon stays on after --no-daemon and holds gigabytes the emulator needs next
       # (as build-apps.sh says): the emulator went away in two runs in a row with it on.
       - name: Build the debug app
+        env:
+          SHOTS: ${{ inputs.shots }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The update-channel shot installs a second build over the first: the same app named as a
+          # beta of the release that is GitHub's latest now (0.8.2-beta1 while that is 0.8.2-alpha),
+          # so that the app's own check, asking GitHub itself, finds the normal release over its beta.
+          case " $SHOTS " in *" update-channel "*)
+            latest=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)
+            numbers=$(sed -nE 's/^v([0-9]+(\.[0-9]+)*).*/\1/p' <<< "$latest")
+            [ -n "$numbers" ] || numbers=$(sed -nE 's/.*versionName = .*\?: "([0-9]+(\.[0-9]+)*)[^"]*".*/\1/p' app/build.gradle.kts | head -1)
+            ./gradlew :app:assembleDebug --no-daemon "-PmyCarVersionName=${numbers}-beta1"
+            cp build/myCar-debug.apk third-party/mycar-beta.apk
+            echo "the beta for the update-channel shot: ${numbers}-beta1 (GitHub's latest: ${latest:-not read})"
+            ;;
+          esac
           ./gradlew :app:assembleDebug --no-daemon
           pkill -f KotlinCompileDaemon || true
           free -m || true
