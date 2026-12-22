@@ -68,7 +68,9 @@ jobs:
             numbers=$(sed -nE 's/^v([0-9]+(\.[0-9]+)*).*/\1/p' <<< "$latest")
             [ -n "$numbers" ] || numbers=$(sed -nE 's/.*versionName = .*\?: "([0-9]+(\.[0-9]+)*)[^"]*".*/\1/p' app/build.gradle.kts | head -1)
             ./gradlew :app:assembleDebug --no-daemon "-PmyCarVersionName=${numbers}-test1" -PmyCarExperimental=true
-            cp build/myCar-debug.apk third-party/mycar-experimental.apk
+            # In a folder of its own: car-preview.sh installs every third-party/*.apk at its start.
+            mkdir -p third-party/update-channel
+            cp build/myCar-debug.apk third-party/update-channel/mycar-experimental.apk
             echo "the experimental build for the update-channel shot: ${numbers}-test1 (GitHub's latest: ${latest:-not read})"
             ;;
           esac

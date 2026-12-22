@@ -2140,9 +2140,11 @@ charging_no_car
 
 # The update channel and the two kinds of release (update/ReleaseOrder.kt, the Release workflow), only
 # when named: the workflow then makes a second build for it, the same app built as an experimental
-# release of the version that is GitHub's latest now (third-party/mycar-experimental.apk: 0.8.2-test1
-# while 0.8.2-alpha is the latest; "-test1" is below any normal release's name in the order), with the
-# same version code. Three parts, each with what Android said and what myCar kept:
+# release of the version that is GitHub's latest now (third-party/update-channel/mycar-experimental.apk:
+# 0.8.2-test1 while 0.8.2-alpha is the latest; "-test1" is below any normal release's name in the order),
+# with the same version code. It sits in a folder of its own: the start of this script installs every
+# third-party/*.apk, and there it went over this build before the first part. Three parts, each with
+# what Android said and what myCar kept:
 #  1. This build: Settings > General > Updates, the dialog with Stable and Experimental, Experimental
 #     picked, "Check now" on each channel (GitHub itself answers), the row with the channel's name.
 #  2. The experimental build installed over this one - the same version code, as an experimental
@@ -2159,7 +2161,7 @@ has_like() {
 }
 update_channel() {
     case " ${ONLY:-} " in *" update-channel "*) ;; *) return ;; esac
-    local d=previews/update-channel other=third-party/mycar-experimental.apk code release i
+    local d=previews/update-channel other=third-party/update-channel/mycar-experimental.apk code release i
     mkdir -p $d
     if [ ! -f "$other" ]; then echo "update-channel: no $other (the workflow builds it when the shot is named)"; return; fi
     code=$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -1)
