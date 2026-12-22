@@ -37,7 +37,8 @@ button:disabled{opacity:.6;cursor:progress}
 .note{font-size:14px;color:var(--ink2);margin:0}
 .up{color:var(--ok);font-weight:600}
 .last4{display:grid;gap:6px;margin-top:10px}
-.row{display:grid;grid-template-columns:4.6em 1fr 3.4em;gap:8px;align-items:center;font-size:14px}
+.row{display:grid;grid-template-columns:7.2em 1fr 3.4em;gap:8px;align-items:center;font-size:14px}
+.row span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .bar{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--muted)}
 .row.now .bar i{background:var(--accent)}
@@ -110,7 +111,7 @@ footer a{color:var(--accent)}
   <div class="charts">
     <div class="panel" id="chart-versions">
       <h2>Download di ogni versione</h2>
-      <p class="note">Una barra per versione, in ordine di uscita. In blu l'ultima.</p>
+      <p class="note">Una barra per versione, in ordine di uscita. In blu l'ultima per tutti, più chiare le sperimentali.</p>
       <div class="fig" id="fig-versions"><svg id="svg-versions" role="img" aria-label="Download per versione"></svg><div class="tip" id="tip-versions"></div></div>
       <details><summary>Tabella delle versioni</summary><div class="scroll"><table><thead><tr><th>Versione</th><th>Uscita</th><th class="n">Download</th></tr></thead><tbody id="table-versions"></tbody></table></div></details>
     </div>
@@ -141,7 +142,8 @@ footer a{color:var(--accent)}
   const fullFmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const timeFmt = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit' });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const short = (tag) => tag.replace(/^v/, '').replace(/-alpha$/, '');
+  // A normal release by its numbers, an experimental one (a pre-release on GitHub) by its whole name.
+  const short = (r) => MyCarStats.shortName(r);
   const safeUrl = (u) => (/^https:\/\//.test(u) ? u : '#');
   const signed = (n) => (n < 0 ? `−${nf.format(-n)}` : `+${nf.format(n)}`);
 
@@ -250,24 +252,30 @@ footer a{color:var(--accent)}
     const rel = state.releases;
     const req = requests();
     if (rel.length) {
-      const latest = rel[rel.length - 1];
+      // The headline is the release everyone gets, the newest normal one. An experimental release
+      // (a pre-release on GitHub) that came out after it is named in the note under the number.
+      const normal = rel.filter((r) => !r.prerelease);
+      const latest = normal.length ? normal[normal.length - 1] : rel[rel.length - 1];
+      const newest = rel[rel.length - 1];
+      const trial = newest !== latest && newest.prerelease ? newest : null;
       const total = rel.reduce((s, r) => s + r.downloads, 0);
       const top = rel.reduce((a, b) => (b.downloads > a.downloads ? b : a));
-      $('title').textContent = `myCar ${short(latest.tag)}: ${nf.format(latest.downloads)} download ${since(latest.published)}`;
+      $('title').textContent = `myCar ${short(latest)}: ${nf.format(latest.downloads)} download ${since(latest.published)}`;
       const waitN = req.reply.length;
       $('subtitle').textContent = waitN
         ? `${waitN} ${waitN === 1 ? 'richiesta aspetta' : 'richieste aspettano'} una tua risposta. In tutto ${nf.format(total)} download.`
         : `Nessuno aspetta una tua risposta. In tutto ${nf.format(total)} download.`;
       $('latest-n').textContent = nf.format(latest.downloads);
       const day = deltaDay(latest.tag);
-      $('latest-note').innerHTML = `${esc(short(latest.tag))}, uscita ${esc(ago(latest.published))}` + (day != null ? ` · <span class="up">${esc(signed(day))} nelle ultime 24 ore</span>` : '');
+      $('latest-note').innerHTML = `${esc(short(latest))}, uscita ${esc(ago(latest.published))}` + (day != null ? ` · <span class="up">${esc(signed(day))} nelle ultime 24 ore</span>` : '')
+        + (trial ? ` · sperimentale ${esc(short(trial))}: ${esc(nf.format(trial.downloads))} download` : '');
       const last4 = rel.slice(-4).reverse();
       const max4 = Math.max(1, ...last4.map((r) => r.downloads));
-      $('last4').innerHTML = last4.map((r, i) => `<div class="row${i === 0 ? ' now' : ''}"><span>${esc(short(r.tag))}</span><span class="bar"><i style="width:${(r.downloads / max4 * 100).toFixed(1)}%"></i></span><b>${esc(nf.format(r.downloads))}</b></div>`).join('');
+      $('last4').innerHTML = last4.map((r) => `<div class="row${r === latest ? ' now' : ''}"><span>${esc(short(r))}</span><span class="bar"><i style="width:${(r.downloads / max4 * 100).toFixed(1)}%"></i></span><b>${esc(nf.format(r.downloads))}</b></div>`).join('');
       $('total-n').textContent = nf.format(total);
       const totalDay = deltaTotal();
-      $('total-note').innerHTML = `${rel.length} versioni · la più scaricata è la ${esc(short(top.tag))} (${esc(nf.format(top.downloads))})` + (totalDay != null ? ` · <span class="up">${esc(signed(totalDay))} in 24 ore</span>` : '');
-      $('table-versions').innerHTML = rel.slice().reverse().map((r) => `<tr><td>${esc(short(r.tag))}</td><td>${esc(dayFmt.format(new Date(r.published)))}</td><td class="n">${esc(nf.format(r.downloads))}</td></tr>`).join('');
+      $('total-note').innerHTML = `${rel.length} versioni · la più scaricata è la ${esc(short(top))} (${esc(nf.format(top.downloads))})` + (totalDay != null ? ` · <span class="up">${esc(signed(totalDay))} in 24 ore</span>` : '');
+      $('table-versions').innerHTML = rel.slice().reverse().map((r) => `<tr><td>${esc(short(r))}</td><td>${esc(dayFmt.format(new Date(r.published)))}${r.prerelease ? ' · sperimentale' : ''}</td><td class="n">${esc(nf.format(r.downloads))}</td></tr>`).join('');
     }
     $('wait-n').textContent = String(req.reply.length);
     const fN = req.reply.filter((x) => x.source === 'forum').length;
@@ -332,14 +340,16 @@ footer a{color:var(--accent)}
     let lastMonth = '';
     const labelled = new Set();
     const sorted = rel.map((r, i) => [r.downloads, i]).sort((a, b) => b[0] - a[0]).slice(0, narrow ? 2 : 3).map((x) => x[1]);
-    sorted.concat([rel.length - 1]).forEach((i) => labelled.add(i));
+    // Lit: the newest normal release, the one everyone gets. An experimental one is drawn paler.
+    const lit = rel.reduce((found, r, i) => (r.prerelease ? found : i), rel.length - 1);
+    sorted.concat([rel.length - 1, lit]).forEach((i) => labelled.add(i));
     rel.forEach((r, i) => {
       const x = L + i * step + (step - bw) / 2;
       const top = y(r.downloads), h = Math.max(0, H - B - top);
-      const latest = i === rel.length - 1;
+      const latest = i === lit;
       const rad = Math.min(4, bw / 2, h);
-      s += `<path d="M${x},${H - B}V${top + rad}q0,-${rad} ${rad},-${rad}h${bw - 2 * rad}q${rad},0 ${rad},${rad}V${H - B}Z" fill="${latest ? 'var(--accent)' : 'var(--muted)'}"/>`;
-      if (labelled.has(i)) s += `<text x="${x + bw / 2}" y="${top - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(short(r.tag))}</text>`;
+      s += `<path d="M${x},${H - B}V${top + rad}q0,-${rad} ${rad},-${rad}h${bw - 2 * rad}q${rad},0 ${rad},${rad}V${H - B}Z" fill="${latest ? 'var(--accent)' : 'var(--muted)'}"${r.prerelease ? ' fill-opacity="0.45"' : ''}/>`;
+      if (labelled.has(i)) s += `<text x="${x + bw / 2}" y="${top - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(short(r))}</text>`;
       const d = new Date(r.published);
       const m = `${d.getFullYear()}-${d.getMonth()}`;
       if (m !== lastMonth) {
@@ -355,7 +365,7 @@ footer a{color:var(--accent)}
       const rect = svg.getBoundingClientRect();
       const i = Math.max(0, Math.min(rel.length - 1, Math.floor((ev.clientX - rect.left - L) / step)));
       const r = rel[i];
-      tip.textContent = `${short(r.tag)} · ${nf.format(r.downloads)} download · ${dayFmt.format(new Date(r.published))}`;
+      tip.textContent = `${short(r)}${r.prerelease ? ' (sperimentale)' : ''} · ${nf.format(r.downloads)} download · ${dayFmt.format(new Date(r.published))}`;
       tip.style.left = `${Math.max(90, Math.min(W - 90, L + i * step + step / 2))}px`;
       tip.style.top = `${y(r.downloads)}px`;
       tip.classList.add('on');
@@ -454,7 +464,8 @@ footer a{color:var(--accent)}
     const more = x.count > 1 ? ` · ${esc(x.count)} messaggi` : '';
     const to = x.to && x.to.length ? ` · risponde a ${esc(x.to.join(', '))}` : '';
     const opening = x.opening ? ' · ha aperto la issue' : '';
-    const hint = x.released ? `<span class="tag hint">La ${esc(x.released)} promessa è uscita: chiedi se ora va</span>` : '';
+    const hint = x.released ? `<span class="tag hint">La ${esc(x.released)} promessa è uscita: chiedi se ora va</span>`
+      : (x.trial ? `<span class="tag hint">La ${esc(x.trial)} sperimentale è uscita: può provarla</span>` : '');
     const who = x.kind === 'waiting' ? `Tocca a <span class="who">${esc(x.user)}</span> · tua risposta ${esc(ago(x.at))}` : `<span class="who">${esc(x.user)}</span> · ${esc(ago(x.at))}${more}${to}${opening}`;
     const label = x.kind === 'waiting' ? 'Apri la issue' : (x.source === 'forum' ? 'Apri il messaggio' : 'Apri su GitHub');
     return `<article class="panel card"><div class="meta">${src}${hint}</div><p class="where">${esc(x.where)}</p><div class="meta">${who}</div>${x.text ? `<p class="text">${esc(x.text)}</p>` : ''}<a class="btn ghost" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${label}</a></article>`;
