@@ -17,6 +17,19 @@
 
   const time = (s) => Date.parse(s);
 
+  /** A version's numbers: "0.8.3" for v0.8.3-alpha, v0.8.3-alpha2 and v0.8.3-beta alike. */
+  const numbers = (tag) => String(tag).replace(/^v/, '').replace(/-.*$/, '');
+
+  /**
+   * A release's name on the page. myCar comes out in two kinds of release, and GitHub says which
+   * is which, not the name: a normal one, for everyone, goes by its numbers; an experimental one
+   * (a pre-release on GitHub, out first for whoever wants to try it) by its whole name, so the
+   * two never read the same.
+   */
+  function shortName(release) {
+    return release.prerelease ? String(release.tag).replace(/^v/, '') : numbers(release.tag);
+  }
+
   /**
    * The forum: a post by someone else waits for an answer until the owner writes a later post
    * that mentions its author (@name) or replies to one of their posts. In the main thread every
@@ -100,10 +113,15 @@
         }));
       } else if (issue.state === 'open') {
         const promised = (last.text.match(/\b(\d+\.\d+\.\d+)\b[^.\n]{0,40}\bcoming shortly\b/i) || [])[1];
-        const out = promised && (releases || []).find((r) => r.tag.replace(/^v/, '').replace(/-alpha$/, '') === promised && time(r.published) > time(last.at));
+        // The promised version is out once its normal release is. Out so far only as an
+        // experimental release (the newest of them, by its whole name), the reporter can try that.
+        const after = promised ? (releases || []).filter((r) => numbers(r.tag) === promised && time(r.published) > time(last.at)) : [];
+        const out = after.find((r) => !r.prerelease);
+        const trial = after.filter((r) => r.prerelease).pop();
         waiting.push(Object.assign(base, {
           kind: 'waiting', user: issue.user.login, at: last.at, text: last.text,
           released: out ? promised : null,
+          trial: !out && trial ? shortName(trial) : null,
         }));
       }
     }
@@ -127,16 +145,21 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  /** The releases as the API gives them, down to what the page draws, oldest first. */
+  /**
+   * The releases as the API gives them, down to what the page draws, oldest first. One with no
+   * APK attached isn't there to download (its build is under way, or failed) and is left out.
+   */
   function releaseRows(api) {
-    return api.filter((r) => !r.draft).map((r) => ({
+    const apks = (r) => (r.assets || []).filter((a) => a.name.endsWith('.apk'));
+    return api.filter((r) => !r.draft && apks(r).length).map((r) => ({
       tag: r.tag_name,
       published: r.published_at,
-      downloads: r.assets.filter((a) => a.name.endsWith('.apk')).reduce((s, a) => s + a.download_count, 0),
+      prerelease: Boolean(r.prerelease),
+      downloads: apks(r).reduce((s, a) => s + a.download_count, 0),
     })).sort((a, b) => time(a.published) - time(b.published));
   }
 
-  const api = { isThanks, forumPending, githubPending, perDay, releaseRows, localDay };
+  const api = { isThanks, forumPending, githubPending, perDay, releaseRows, localDay, numbers, shortName };
   if (typeof module !== 'undefined') module.exports = api;
   else root.MyCarStats = api;
 })(this);
