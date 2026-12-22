@@ -29,10 +29,10 @@ Rispondi sempre in **italiano**.
   testo pronto da incollare, senza piè di pagina. Mai "Reviewed by" su un testo che l'utente non ha
   approvato: i commenti già pubblicati senza quella riga la ricevono solo dopo che li ha riletti. Le
   risposte del forum di GrapheneOS le pubblica sempre l'utente.
-- **Modello**: l'utente ha scelto **Opus 5.5** (`claude-opus-5-5`) per questo progetto. Se la
-  sessione gira su un modello diverso o inferiore (cambio o ripiego automatico: controllare con
-  `get_session`, `session_context.model` e `last_served_model`), non fare modifiche, commit né
-  push: fermarsi subito e chiedere all'utente di riselezionare Opus 5.5.
+- **Modello**: dal 22 dicembre 2026 l'utente ha scelto **Fable 5.2** per questo progetto (prima
+  Opus 5.5). Se la sessione gira su un modello diverso o inferiore (cambio o ripiego automatico:
+  controllare con `get_session`, `session_context.model` e `last_served_model`), non fare
+  modifiche, commit né push: fermarsi subito e chiedere all'utente di riselezionare Fable 5.2.
 - **Ripresa automatica**: quando la sessione si sblocca (limiti di utilizzo, crediti finiti,
   riavvii), riprendere da soli il lavoro in sospeso dalla lista delle attività, senza aspettare
   che l'utente lo richieda.
