@@ -37,6 +37,7 @@
     <string name="connection_hung_up_setup_link_detail">Η σύνδεση έκλεισε την ώρα που προστατευόταν, πιθανότατα λόγω του καλωδίου ή του Wi-Fi του αυτοκινήτου και όχι λόγω του πιστοποιητικού. Συνδεθείτε ξανά.</string>
     <string name="connection_hung_up_after_cert">Το αυτοκίνητο έκλεισε τη σύνδεση μετά το πιστοποιητικό</string>
     <string name="connection_hung_up_after_cert_detail">Το αυτοκίνητο δέχτηκε το πιστοποιητικό, αλλά τερμάτισε τη σύνδεση πριν ολοκληρωθεί η ρύθμιση.</string>
+    <string name="connection_hung_up_after_cert_again_detail">Το αυτοκίνητο δέχτηκε το πιστοποιητικό, αλλά τερμάτισε τη σύνδεση πριν ολοκληρωθεί η ρύθμιση. Συνδεθείτε ξανά: το myCar θα το ζητήσει από το αυτοκίνητο με άλλον τρόπο.</string>
 
     <string name="wireless_link_bt_reaching">Bluetooth: σύνδεση με %1$s</string>
     <string name="wireless_link_bt_talking">Bluetooth: επικοινωνία με %1$s</string>

@@ -37,6 +37,7 @@
     <string name="connection_hung_up_setup_link_detail">Die Verbindung endete, während sie gesichert wurde, wahrscheinlich wegen des Kabels oder des WLANs des Autos und nicht wegen des Zertifikats. Verbinde erneut.</string>
     <string name="connection_hung_up_after_cert">Das Auto hat nach dem Zertifikat aufgelegt</string>
     <string name="connection_hung_up_after_cert_detail">Das Auto hat das Zertifikat akzeptiert, aber die Verbindung beendet, bevor die Einrichtung fertig war.</string>
+    <string name="connection_hung_up_after_cert_again_detail">Das Auto hat das Zertifikat akzeptiert, aber die Verbindung beendet, bevor die Einrichtung fertig war. Verbinde erneut: myCar fragt das Auto dann auf andere Weise.</string>
 
     <string name="wireless_link_bt_reaching">Bluetooth: Verbindung zu %1$s</string>
     <string name="wireless_link_bt_talking">Bluetooth: Austausch mit %1$s</string>

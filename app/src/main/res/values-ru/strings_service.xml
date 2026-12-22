@@ -37,6 +37,7 @@
     <string name="connection_hung_up_setup_link_detail">Соединение закрылось во время защиты, скорее всего из-за кабеля или Wi-Fi автомобиля, а не из-за сертификата. Подключитесь снова.</string>
     <string name="connection_hung_up_after_cert">Автомобиль разорвал соединение после сертификата</string>
     <string name="connection_hung_up_after_cert_detail">Автомобиль принял сертификат, но разорвал соединение до завершения настройки.</string>
+    <string name="connection_hung_up_after_cert_again_detail">Автомобиль принял сертификат, но разорвал соединение до завершения настройки. Подключитесь снова: myCar обратится к автомобилю по-другому.</string>
 
     <string name="wireless_link_bt_reaching">Bluetooth: подключение к %1$s</string>
     <string name="wireless_link_bt_talking">Bluetooth: обмен данными с %1$s</string>

@@ -2102,6 +2102,60 @@ Tutti i token in un solo posto, `car/design/`:
   risponde resta; una lenta che risponde senza dopo i 10 s torna senza) + `DiscoveryRequestTest`. Col cavo l'aiuto di
   45 s dice già di staccarlo e riattaccarlo; senza fili l'avvio ricomincia da solo dopo 30 s. Le auto che rispondono
   subito non cambiano. Non provato con la Telluride (manca la riga della versione nel pezzo di log).
+- **Autoradio che cade sulla richiesta dei servizi con le icone** (dopo la 0.8.2, branch `fix/dynavin-restart`; issue
+  #53: Dynavin N7 Pro, autoradio Android su una Škoda Octavia, protocollo 1.1, certificato JVC Kenwood n. 27, col cavo e
+  con un adattatore senza fili; con Android Auto di Google funziona). Coi tre certificati accettati, l'autoradio si
+  riavviava appena riceveva la richiesta: col cavo EIO 77-80 ms dopo, a ogni tentativo (uno ogni 2 s); con
+  l'adattatore un nuovo VersionRequest 0,1-0,3 s dopo, sulla stessa connessione TCP. Tre cose, tutte in `MyCarRunner` e
+  nelle regole pure di `DiscoveryRequest`.
+  **Un frame solo**: l'icona di myCar è un'immagine con la grana, i tre PNG pesavano 26 KB e la richiesta partiva in
+  due frame (Gearslip ha un'icona piatta, pochi KB: un frame). Il primo ricevitore open source (`mikereidis/headunit`,
+  da cui derivano molte autoradio Android: parla 1.1 e ha quel certificato) legge il primo pezzo di un messaggio
+  spezzato solo sul canale video (`chan == AA_CH_VID && flags == 9` in `hu_aap.c`); sul canale di controllo passa i 4
+  byte della lunghezza alla decifratura e si ferma. Funzionava coi telefoni veri: la richiesta di Android Auto sta
+  quindi in un frame. Che il Dynavin abbia quel codice non è dimostrato. Ora `PhoneIcons` tiene i tre PNG entro
+  `DiscoveryRequest.ICONS_MAX_BYTES` (15 000 byte: un frame porta 16 122 byte di richiesta, il resto è per i campi,
+  l'etichetta, il modello e l'id; il protocollo non chiede meno) togliendo colori (`IconDepth` + `IconDepthTest`: 8, 6,
+  5, 4, 3, 2 bit per colore, al livello più vicino e non a quello sotto, se no il fondo scuro si riempie di puntini).
+  Stime con PIL sull'icona vera, secondo il filtro e la densità: 8 bit 26-30 KB, 6 bit 16-19, 5 bit 11-13, 4 bit 9-11;
+  quindi 5 bit, con margine. A 5 bit l'icona da 128 px è buona (bande leggere sul lucchetto, visibili solo ingrandita),
+  a 4 bit le righe si vedono. Il log scrive "phone icons: N bytes at B bits a colour". `DiscoveryRequest.fitting`
+  lascia fuori le icone più grandi se la richiesta non sta comunque in un frame (`oneFrame`).
+  **L'altra richiesta a chi non risponde** (come Gearslip dopo la 0.3.40, commit 5f87840 dell'8 novembre, per una Fiat
+  500 del 2019 che riattacca sulla richiesta con le icone, la loro issue #91): un'autoradio che dopo la richiesta tace
+  10 s, riattacca o ricomincia riceve l'altra, a qualunque versione (`afterNoAnswer`, al posto di `afterSilence`;
+  prima per le 1.0/1.1 decideva solo la versione). Il silenzio conta subito, come dalla 0.7.7; un riaggancio o un nuovo
+  inizio solo la seconda volta di fila sulla stessa richiesta (`DiscoveryRequest.HANG_UPS`, `SdrIconCars.hangUps`,
+  chiave `hangups:` + impronta): uno solo può essere il cavo o il Wi-Fi, e un'auto che a quella richiesta risponde
+  (una Hyundai con le icone, la Golf senza) non deve riceverne un'altra per uno spinotto lento. Una risposta azzera il
+  conto (`noteSdrAnswered`). `SdrIconCars` ricorda tre stati per impronta del
+  certificato dell'autoradio: icone (la chiave, come dalla 0.7.7), semplice (`plain:` + chiave), niente; si scrive solo
+  ciò che la versione non dà già (`toLearn`), e una risposta tiene la richiesta a cui è arrivata (`afterAnswer`). Una
+  volta per richiesta (`noteSdrUnanswered`): un'autoradio che tace e poi riattacca non torna alla richiesta ignorata.
+  Col cavo il Dynavin si riattacca da solo ogni 2 s: se cade anche sulle icone in un frame, il terzo tentativo parte
+  con la richiesta semplice. Sul telefono,
+  quando l'altra richiesta è annotata, "L'auto ha chiuso dopo il certificato" dice di ricollegarsi perché myCar chiederà
+  in un altro modo (`connection_hung_up_after_cert_again_detail`, 9 lingue). Un'autoradio senza certificato non ha
+  chiave: niente si ricorda, come prima.
+  **Autoradio che ricomincia sulla stessa connessione** (`startOver`): dietro un adattatore la connessione col telefono
+  resta su mentre l'autoradio riparte; myCar rispondeva al nuovo VersionRequest ma al nuovo ClientHello dava la sessione
+  TLS finita di prima, che non dice niente, e le due aspettavano per sempre ("awaiting AuthComplete" ogni 4 s nel log).
+  Ora un VersionRequest dopo i primi byte di TLS (`tlsBytesSeen`) fa una sessione TLS nuova (`laterTls`, stesso
+  certificato) e l'avvio riparte lì; prima si annota la richiesta rimasta senza risposta, così dalla seconda volta di
+  fila la seguente è l'altra.
+  Ogni messaggio si cifra con la sessione TLS del momento in cui è stato consegnato (`send`). Al massimo 3 volte
+  (`MAX_START_OVERS`: ogni richiesta due volte), poi la sessione si chiude col motivo; a viaggio in corso si chiude
+  subito (non si riprende sul posto; prima restava appesa in "securing"). Due VersionRequest prima di ogni byte di TLS
+  ricevono due risposte e non contano (Open Headunit, issue #163 di Gearslip).
+  Test: `DiscoveryRequestTest` (15), `IconDepthTest` (7), `HeadUnitStartsOverTest` (9) con `FakeHeadUnit`, una finta
+  autoradio che parla per prima, fa da client TLS con un suo certificato e decifra frame per frame come aasdk: gira col
+  vero `MyCarRunner` solo nella Build. Nella sessione cloud `FakeHeadUnit` si prova contro `PhoneTls` e `Framing` veri
+  col progetto JVM della scratchpad (stub di `MyCarLog` e `SessionReport`, più `PhoneTls.kt` e `SelfSignedCert.kt`).
+  Le auto dalla 1.2 in su che rispondono subito ricevono la stessa richiesta di prima, byte per byte. Non provato col
+  Dynavin: se cade anche sulla richiesta semplice le due si alternano, e serve il nome del suo ricevitore. Da guardare,
+  se parte e poi cade: un ricevitore così non regge nessun messaggio in più frame fuori dal canale video, e myCar ne
+  manda ancora due, solo sui canali che l'autoradio dichiara: la copertina dell'album (`CarMediaStatus`, PNG) e
+  l'immagine della svolta per i quadri strumenti di tipo IMAGE (`ClusterImage`).
 - **Canale Bluetooth aperto dopo il viaggio** (dopo la 0.7.8, branch `fix/channel-after-drive`; issue #40: Honda CR-V
   2025 con un adattatore senza fili, che con la telecamera della retromarcia chiude il viaggio e spegne il suo Wi-Fi ma
   tiene aperto il canale Bluetooth, zitto per minuti; nel log, dopo la fine, nessuna riga "Bluetooth: the drive is

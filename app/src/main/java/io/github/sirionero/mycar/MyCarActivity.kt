@@ -752,6 +752,8 @@ class MyCarActivity : ComponentActivity(), Projection {
             phoneIcons = { PhoneIcons.pngs(applicationContext) },
             sdrIconsLearned = { SdrIconCars.learned(applicationContext, it) },
             rememberSdrIcons = { key, icons -> SdrIconCars.remember(applicationContext, key, icons) },
+            sdrHangUps = { SdrIconCars.hangUps(applicationContext, it) },
+            rememberSdrHangUps = { key, inARow -> SdrIconCars.rememberHangUps(applicationContext, key, inARow) },
         )
         this.runner = runner
         worker = runSession(runner)
@@ -822,6 +824,8 @@ class MyCarActivity : ComponentActivity(), Projection {
             phoneIcons = { PhoneIcons.pngs(applicationContext) },
             sdrIconsLearned = { SdrIconCars.learned(applicationContext, it) },
             rememberSdrIcons = { key, icons -> SdrIconCars.remember(applicationContext, key, icons) },
+            sdrHangUps = { SdrIconCars.hangUps(applicationContext, it) },
+            rememberSdrHangUps = { key, inARow -> SdrIconCars.rememberHangUps(applicationContext, key, inARow) },
         )
         this.runner = runner
         worker = runSession(runner)
