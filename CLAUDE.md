@@ -2494,7 +2494,9 @@ Tutti i token in un solo posto, `car/design/`:
   l'enum `Units` sta ora in `UnitSystem.kt`, senza Android. Una distanza che l'app di mappe dà in piedi diventa iarde con
   le unità UK (`Distance.display`); le iarde dell'app restano come arrivano, anche con «Imperial», come prima. I numeri
   convertiti seguono la lingua come prima (1,5 km in italiano). Testo nuovo `car_settings_units_uk` in 9 lingue. Resta
-  del guidatore, non per auto, come le unità. Non provato: in auto, con un'app di mappe che manda piedi.
+  del guidatore, non per auto, come le unità. Scatti `settings-rows`, `settings-rows-800x480`, `settings-rows-ru` (solo
+  se nominati): le impostazioni dell'auto da cima a fondo, una foto a ogni trascinamento, per vedere le righe nuove della
+  0.8.3 (unità, tastiera, sì di Android tenuto). Non provato: in auto, con un'app di mappe che manda piedi.
 - **Posizione del dock e nuvolette** (dopo la 0.7.9, `feature/dock-place` e `feature/dock-bubbles`; richiesta
   dell'utente: "personalizzare tutto, anche la barra delle app, da sinistra a in basso a destra a in alto", poi
   "sostituire la barra creando delle nuvolette movibili ... ogni cosa è spostabile dove si vuole"). "Posizione del

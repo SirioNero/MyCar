@@ -923,6 +923,20 @@ SETTINGS_SCROLL="$SETTINGS_SCROLL;drag:1500,620,1500,170,900;wait:2500;snap:2-sc
 SETTINGS_SCROLL="$SETTINGS_SCROLL;tap:72,66;wait:2500;snap:4-dashboard;key:4;wait:2500;snap:5-back"
 SETTINGS_SCROLL="$SETTINGS_SCROLL;knob:1;wait:1500;snap:6-knob;knob:1;wait:1500;snap:7-knob-2"
 EXTRA="--es script '$SETTINGS_SCROLL'" shoot settings-scroll 1920 720 240 "" "sleep 25"
+# The car's settings from top to bottom, a picture after each drag: the rows 0.8.3 adds are further down (the
+# units with the UK's, "Keyboard", how long Android's yes is kept). Only when named: settings-rows (1920x720),
+# settings-rows-800x480, settings-rows-ru (Russian, where the units' names are the longest).
+case " ${ONLY:-} " in *" settings-rows "*|*" settings-rows-800x480 "*|*" settings-rows-ru "*)
+    ROWS_BIG="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;snap:0-top"
+    ROWS_BIG="$ROWS_BIG;rep:12;drag:1500,620,1500,170,900;wait:1500;snap:;end"
+    ROWS_SMALL="wait:6000;tap:48,436;wait:2500;drag:650,250,150,250,250;wait:2500;tap:$SETTINGS_800;wait:3000;snap:0-top"
+    ROWS_SMALL="$ROWS_SMALL;rep:12;drag:500,430,500,80,700;wait:1500;snap:;end"
+    EXTRA="--es script '$ROWS_BIG'" shoot settings-rows 1920 720 240 "" "sleep 65"
+    EXTRA="--es script '$ROWS_SMALL'" shoot settings-rows-800x480 800 480 160 "" "sleep 65"
+    BEFORE="adb shell cmd locale set-app-locales $PKG --locales ru" EXTRA="--es script '$ROWS_BIG'" \
+        shoot settings-rows-ru 1920 720 240 "" "sleep 65"
+    adb shell cmd locale set-app-locales "$PKG" --locales en-US ;;
+esac
 
 # The car's browser on a page that is one big dropdown (<select>): a tap opens myCar's own list over
 # the car's screen (car/WebSelect.kt; Android's dialog can't show there, and before 0.5.19 it closed
