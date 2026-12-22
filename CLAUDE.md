@@ -186,7 +186,7 @@ Rispondi sempre in **italiano**.
   sempre scure"): Vela dalla griglia con "Map day/night" su Day e su Night. myCar passa all'app UI_MODE_NIGHT_NO con Day,
   UI_MODE_NIGHT_YES con Night, e con Auto il sensore notte dell'auto o, se l'auto non lo manda, l'ora (notte dalle 20 alle
   6) (`CarAppConnection.carConfiguration`, `CarEnvironment.refresh`): se la mappa resta scura con Day, i colori li sceglie
-  l'app. Non ancora girati (push rifiutato). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
+  l'app. Verificato in CI (22 dicembre, API 34): con Day la mappa di Vela è chiara, con Night scura. `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
   dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Verificato (0.8.2):
   la mappa di Vela per l'auto scarica lo stile da `https://tiles.openfreemap.org/styles/liberty` ("loading style
   failed: Unable to resolve host" nel log di Vela, riprovato con attese crescenti): senza rete e senza averlo in cache
@@ -769,8 +769,9 @@ Tutti i token in un solo posto, `car/design/`:
   ha trovato la diagnosi partita troppo presto, prima dello stato della pagina, e i casi di routine: corretti. Il WebView dei servizi ha `mediaPlaybackRequiresUserGesture = false`: la regola
   dell'autoplay del motore web non dovrebbe c'entrare (il log lo dirà, NotAllowedError). Ipotesi da guardare nel log del
   tester: Spotify Connect con l'app del telefono come dispositivo attivo (backlog "Spotify Web e Nascondi l'app del
-  telefono"), Widevine nel WebView di Vanadium. JS controllato con `node --check`. Non provato: niente CI (push rifiutato),
-  nessun account Spotify.
+  telefono"), Widevine nel WebView di Vanadium. JS controllato con `node --check`. In CI (22 dicembre, API 34, senza account: `music-spotify`,
+  `music-spotify-search`, `music-soundcloud-play`, `music-youtube-music-play`) nessun crash, la diagnosi non scrive righe
+  e le sequenze del log sono quelle di `main`. Non provato: con un account Spotify (la diagnosi che scatta davvero).
 - **Schermo condiviso**: con la musica accesa il player sta da solo accanto alla mappa
   (`CarNavigator.sidePanel` parte da `CONTROLS`), come nella vecchia barra in basso; la X lo
   chiude per il viaggio, un tocco sul brano nel dock lo riporta o lo toglie, tenerlo premuto apre
@@ -932,6 +933,14 @@ Tutti i token in un solo posto, `car/design/`:
   debug `boot` la forza. Passo 7 dello scatto `remember-choice` (da root): col processo di myCar ucciso (non fermato:
   un'app fermata non riceve niente), il BOOT_COMPLETED vero al `BootReceiver`, prima senza riavvio
   (`boot-same-start.txt`), poi col conto dei riavvii avanti di uno (`boot-new-start.txt`, la notifica).
+  Verificato in CI (22 dicembre, API 34 e 37.0, sul ramo e sul ramo della release): domanda con un tocco (su Android 17
+  «Share your screen with myCar?» / «Share screen»), sì tenuto con la sua notifica, viaggio dopo senza domanda col PIN,
+  scadenza, notifica dopo il riavvio simulato, e col Bluetooth «worth keeping: false» e il sì che va via. Su API 37.0 il
+  passo 7: senza riavvio «Android started myCar again with no restart of the phone - the question isn't offered» (anche
+  a ogni avvio dei tre casi di `locked-audio`, dove prima usciva la notifica), col conto avanti di uno «the phone
+  restarted - offered…» e la notifica, in un processo nuovo avviato da Android per il solo ricevitore. Non provato:
+  audio vero (l'emulatore non suona), le notifiche nascoste da Android 15 (l'app della CI ha il permesso che le tiene
+  visibili), più auto con strade diverse (solo test JVM), un riavvio vero del telefono, un telefono vero, GrapheneOS, in auto.
 - **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
   `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
   (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
@@ -946,7 +955,9 @@ Tutti i token in un solo posto, `car/design/`:
   sblocco come prima (l'auto dice di aprire myCar). `MyCarActivity.onResume` non rifà la domanda se intanto la cattura
   è partita. `MediaProjectionStopController.isStartForbidden` non tocca le proiezioni senza VirtualDisplay. Con
   "Ricorda la mia scelta" serve solo la prima volta dopo un riavvio. Scatto CI `locked-audio` (solo se nominato): con
-  PIN e accessibilità, senza accessibilità, senza PROJECT_MEDIA. Non provato: GrapheneOS, in auto.
+  PIN e accessibilità, senza accessibilità, senza PROJECT_MEDIA. Verificato in CI (22 dicembre, API 34 e 37.0): con
+  l'accessibilità il sì arriva sopra il blocco e la cattura parte; senza, dopo 3 s il log lo dice e la domanda aspetta lo
+  sblocco; senza PROJECT_MEDIA aspetta. Non provato: l'auto che si collega da sola (Companion), GrapheneOS, in auto.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
@@ -2469,7 +2480,8 @@ Tutti i token in un solo posto, `car/design/`:
   1920x720, tasti interi e leggibili, accenti centrati, pagina latina per greco e russo, simboli, ricerca di Cinema.
   La riga «Keyboard» delle impostazioni dell'auto ha nove scelte dai nomi lunghi: a 1920x720 (115 dp l'una) andavano a
   capo contro i bordi e in russo «Автоматически» si spezzava; ora la riga scorre finché ogni scelta non ha 180 dp
-  (`ChoiceRow(roomFor = ROOMY_NAMES)`), come già a 800x480. Non provato: in auto.
+  (`ChoiceRow(roomFor = ROOMY_NAMES)`), come già a 800x480: visto in CI su API 37.0 (scatti `settings-rows`), nomi interi
+  su una riga, «Автоматически» intero, l'ultima scelta tagliata sul bordo a dire che la riga scorre. Non provato: in auto.
 - **Profili auto** (dopo la 0.7.9, `feature/car-profiles`; richiesta dell'utente: "con un'auto l'audio sul Bluetooth e
   con l'altra Automatico", "uno può configurare le sue auto in modi diversi", poi "non ci possono essere impostazioni
   generali che vanno a cambiare un settaggio personalizzato di una macchina"). myCar ricorda ogni auto in cui è stata
@@ -2511,7 +2523,8 @@ Tutti i token in un solo posto, `car/design/`:
   convertiti seguono la lingua come prima (1,5 km in italiano). Testo nuovo `car_settings_units_uk` in 9 lingue. Resta
   del guidatore, non per auto, come le unità. Scatti `settings-rows`, `settings-rows-800x480`, `settings-rows-ru` (solo
   se nominati): le impostazioni dell'auto da cima a fondo, una foto a ogni trascinamento, per vedere le righe nuove della
-  0.8.3 (unità, tastiera, sì di Android tenuto). Non provato: in auto, con un'app di mappe che manda piedi.
+  0.8.3 (unità, tastiera, sì di Android tenuto). Verificato in CI (22 dicembre): la riga «Units» con le quattro scelte
+  intere a 1920x720, a 800x480 e in russo. Lo stesso su API 37.0. Non provato: in auto, con un'app di mappe che manda piedi.
 - **Posizione del dock e nuvolette** (dopo la 0.7.9, `feature/dock-place` e `feature/dock-bubbles`; richiesta
   dell'utente: "personalizzare tutto, anche la barra delle app, da sinistra a in basso a destra a in alto", poi
   "sostituire la barra creando delle nuvolette movibili ... ogni cosa è spostabile dove si vuole"). "Posizione del
