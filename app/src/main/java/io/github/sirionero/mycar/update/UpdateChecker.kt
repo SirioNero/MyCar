@@ -22,6 +22,7 @@ import io.github.sirionero.mycar.Words
 import io.github.sirionero.mycar.notify.CarMotion
 import io.github.sirionero.mycar.notify.CarNotification
 import io.github.sirionero.mycar.notify.CarNotifications
+import io.github.sirionero.mycar.update.ReleaseOrder.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,10 +35,10 @@ import java.security.MessageDigest
 /**
  * Looks for a newer myCar on GitHub and installs it through Android's own installer.
  *
- * Which releases count depends on the driver's channel. Stable takes only GitHub's "latest"
- * release, which leaves out pre-releases and drafts. Beta adds pre-releases tagged "beta", and
- * Alpha adds every pre-release. The app checks at most once a day: when
- * it opens, and when a drive ends. With automatic checks off it never asks GitHub on its own,
+ * Which releases count depends on the driver's channel (ReleaseOrder). Stable takes only GitHub's
+ * "latest" release, which leaves out pre-releases and drafts. Beta adds the pre-releases: the
+ * experimental builds, "0.8.3-beta1" and on, that come out before a normal release. The app checks
+ * at most once a day: when it opens, and when a drive ends. With automatic checks off it never asks GitHub on its own,
  * only when the driver taps Check for updates. After a drive a new version also gets
  * a notification, once per version, since the driver is parked and the app is likely closed. The
  * car screen shows the same news once per version, at plug-in and only while parked.
@@ -69,7 +70,7 @@ object UpdateChecker {
     private const val KEY_FOUND = "found"
     /** Named for the notifications toggle it grew out of; it now covers every automatic check. */
     private const val KEY_AUTO = "notify"
-    /** The old on/off switch for pre-releases. On meant every pre-release, which is now Alpha. */
+    /** The old on/off switch for pre-releases. On meant every pre-release, which is now Beta. */
     private const val KEY_BETA = "beta"
     private const val KEY_CHANNEL = "channel"
     private const val KEY_NOTIFIED = "notified_version"
@@ -99,17 +100,14 @@ object UpdateChecker {
         if (!on) NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
     }
 
-    /** Which releases count as updates. Each channel also takes everything the one before it does. */
-    enum class Channel { STABLE, BETA, ALPHA }
-
+    /** Which releases count as updates: the driver's choice, or what ReleaseOrder takes without one. */
     fun channel(context: Context): Channel {
         val p = prefs(context)
-        p.getString(KEY_CHANNEL, null)?.let { saved -> Channel.entries.firstOrNull { it.name == saved }?.let { return it } }
-        return if (p.getBoolean(KEY_BETA, false)) Channel.ALPHA else Channel.STABLE
+        return ReleaseOrder.channel(p.getString(KEY_CHANNEL, null), p.getBoolean(KEY_BETA, false), BuildConfig.VERSION_NAME)
     }
 
     /**
-     * Switching channels forgets what the old one found: an alpha found earlier shouldn't still be
+     * Switching channels forgets what the old one found: a beta found earlier shouldn't still be
      * offered on Stable. Checks again right away if automatic checks are on.
      */
     fun setChannel(context: Context, channel: Channel) {
@@ -237,11 +235,12 @@ object UpdateChecker {
     private fun checkNow(app: Context): State = runCatching { fetchNewest(channel(app)) }.fold(
         onSuccess = { release ->
             prefs(app).edit().putLong(KEY_CHECKED_AT, System.currentTimeMillis()).apply()
-            if (release != null && isNewer(release.version, BuildConfig.VERSION_NAME)) {
-                MyCarLog.i("update: ${release.version} is out (this is ${BuildConfig.VERSION_NAME})")
+            if (release != null && ReleaseOrder.isNewer(release.version, BuildConfig.VERSION_NAME)) {
+                MyCarLog.i("update: ${release.version} is out (this is ${BuildConfig.VERSION_NAME}, on ${channel(app).name.lowercase()})")
                 save(app, release)
                 State.Available(release)
             } else {
+                MyCarLog.i("update: nothing newer than ${BuildConfig.VERSION_NAME} (on ${channel(app).name.lowercase()}, the newest there is ${release?.version ?: "none"})")
                 prefs(app).edit().remove(KEY_FOUND).apply()
                 updatesDir(app).deleteRecursively()
                 State.UpToDate
@@ -322,6 +321,14 @@ object UpdateChecker {
         }
     }
 
+    /** A release with an APK, and what ReleaseOrder goes by to choose among them. */
+    private class Found(val listed: ReleaseOrder.Listed, val release: Release)
+
+    private fun found(json: JSONObject): Found? {
+        val release = release(json) ?: return null
+        return Found(ReleaseOrder.Listed(release.version, json.optBoolean("prerelease"), json.optBoolean("draft")), release)
+    }
+
     /** The newest release with an APK that [channel] takes. Drafts never count. */
     private fun fetchNewest(channel: Channel): Release? {
         val stable = channel == Channel.STABLE
@@ -335,16 +342,12 @@ object UpdateChecker {
             if (conn.responseCode == 404) return null // no stable release yet
             if (conn.responseCode !in 200..299) error("GitHub answered ${conn.responseCode}")
             val body = conn.inputStream.bufferedReader().use { it.readText() }
-            if (stable) return release(JSONObject(body))
-            val list = org.json.JSONArray(body)
-            return (0 until list.length()).map { list.getJSONObject(it) }
-                .filterNot { it.optBoolean("draft") }
-                .filter {
-                    channel == Channel.ALPHA || !it.optBoolean("prerelease") ||
-                        it.optString("tag_name").contains("beta", ignoreCase = true)
-                }
-                .mapNotNull(::release)
-                .reduceOrNull { best, next -> if (isNewer(next.version, best.version)) next else best }
+            val listed = if (stable) {
+                listOf(JSONObject(body))
+            } else {
+                org.json.JSONArray(body).let { list -> (0 until list.length()).map { list.getJSONObject(it) } }
+            }
+            return ReleaseOrder.newest(channel, listed.mapNotNull(::found)) { it.listed }?.release
         } finally {
             conn.disconnect()
         }
@@ -431,32 +434,6 @@ object UpdateChecker {
             sha256 = json.optString("sha256").ifBlank { null },
             pageUrl = json.optString("pageUrl"),
         )
-        return release.takeIf { isNewer(it.version, BuildConfig.VERSION_NAME) }
-    }
-
-    /**
-     * "0.2.00-alpha" beats "0.1.10-alpha": the numbers before the dash compare one by one. With the
-     * same numbers, a plain release beats a beta, and a beta beats an alpha, so "0.3.0" reaches
-     * someone on "0.3.0-beta".
-     */
-    internal fun isNewer(candidate: String, installed: String): Boolean {
-        fun parts(v: String) = v.removePrefix("v").substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
-        fun stage(v: String): Int {
-            val tag = v.substringAfter('-', "").lowercase()
-            return when {
-                tag.isEmpty() -> 3
-                "beta" in tag -> 2
-                "alpha" in tag -> 1
-                else -> 0
-            }
-        }
-        val a = parts(candidate)
-        val b = parts(installed)
-        for (i in 0 until maxOf(a.size, b.size)) {
-            val x = a.getOrElse(i) { 0 }
-            val y = b.getOrElse(i) { 0 }
-            if (x != y) return x > y
-        }
-        return stage(candidate) > stage(installed)
+        return release.takeIf { ReleaseOrder.isNewer(it.version, BuildConfig.VERSION_NAME) }
     }
 }
