@@ -1,5 +1,7 @@
 package io.github.sirionero.mycar
 
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.Assert.assertEquals
@@ -157,6 +159,26 @@ class HeadUnitStartsOverTest {
         repeat(3) { unit.start(1, 1) }
         unit.hangUp()
         ended(session)
+    }
+
+    @Test fun `a head unit that starts over in the middle of a drive ends the session`() {
+        val closed = AtomicBoolean()
+        val output = ByteArrayOutputStream()
+        val runner = MyCarRunner(ByteArrayInputStream(byteArrayOf()), output, ::identity, closeTransport = { closed.set(true) })
+        fun field(name: String) = MyCarRunner::class.java.getDeclaredField(name).apply { isAccessible = true }
+        val state = field("state")
+        state.set(runner, state.type.enumConstants.first { (it as Enum<*>).name == "DONE" })
+        try {
+            MyCarRunner::class.java.getDeclaredMethod("onVersionRequest", ByteArray::class.java)
+                .apply { isAccessible = true }.invoke(runner, byteArrayOf(0, 1, 0, 1))
+            // No answer: the drive can't be taken up again in place, the next call starts a clean one.
+            assertFalse(field("running").get(runner) as Boolean)
+            assertTrue(closed.get())
+            Thread.sleep(100)
+            assertEquals(0, output.size())
+        } finally {
+            runner.stop()
+        }
     }
 
     @Test(timeout = 60_000)

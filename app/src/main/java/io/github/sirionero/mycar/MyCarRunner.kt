@@ -436,7 +436,9 @@ class MyCarRunner(
                 else -> SessionReport.Category.TLS
             }
             SessionReport.fail(category, "the head unit $why", state.name, "started over")
-            // Not the certificate's doing, nor the cluster's: the texts and the blame of a car that gave up.
+            // A drive the car ended, as when it closes the connection (the cluster's rule looks at those).
+            carEnded(null)
+            // During the start it's not the certificate's doing: the texts of a start that was given up.
             gaveUp = true
             reportDisconnect()
             running = false
