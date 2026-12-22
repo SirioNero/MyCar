@@ -50,4 +50,14 @@ object KeptYesRules {
      */
     fun prepareAfterBoot(keep: KeepYes, lastCaptureAt: Long, now: Long): Boolean =
         keep == KeepYes.REBOOT && lastCaptureAt > 0 && now - lastCaptureAt <= PREPARE_WITHIN_MS
+
+    /**
+     * Whether a kept yes can still serve a drive. [everyCar]: the car audio route chosen for every car
+     * takes the sound through myCar (Automatic or Through myCar, not Bluetooth). [cars]: the same for
+     * each car myCar knows, from the route kept for it, or null where it follows every car's. With
+     * every car on Bluetooth no drive captures, and the yes is let go at once rather than kept, with
+     * Android's sign of a shared screen on, for nothing. No car known yet: every car's route decides.
+     */
+    fun worthKeeping(everyCar: Boolean, cars: Collection<Boolean?>): Boolean =
+        if (cars.isEmpty()) everyCar else cars.any { it ?: everyCar }
 }

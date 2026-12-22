@@ -57,6 +57,9 @@ object CarRoutes {
     /** The route kept for the car [key], if one is. */
     fun routeFor(key: String): AudioRoute? = prefs()?.getString(key, null)?.let(AudioRoute::of)
 
+    /** The cars a route is kept for. */
+    fun keys(): Set<String> = prefs()?.all?.keys.orEmpty()
+
     /** Keeps [route] for the car [key], connected or not; null: that car follows every car's route. */
     fun keepFor(key: String, route: AudioRoute?) {
         val edit = prefs()?.edit() ?: return

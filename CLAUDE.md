@@ -891,8 +891,13 @@ Tutti i token in un solo posto, `car/design/`:
   non fa ripartire il tempo; `resume` guarda se il tempo è scaduto, e oltre all'allarme inesatto un `Handler` lo fa
   scadere in orario col telefono sveglio; ogni cattura ha il suo giro (`run == captureRun`); gli errori della domanda fatta
   a casa non valgono come un "no" del viaggio, e un viaggio che chiede mentre è su la domanda fatta a casa prende quel sì;
-  la notifica dopo il riavvio guarda `areNotificationsEnabled` (Android 12). Da decidere con l'utente: passare a Bluetooth
-  tiene il sì (e l'indicatore) invece di lasciarlo.
+  la notifica dopo il riavvio guarda `areNotificationsEnabled` (Android 12). **Con tutte le auto sul Bluetooth il sì non si tiene** (deciso dall'utente
+  il 22 dicembre; `KeptYesRules.worthKeeping` + test, `KeptYes.worthKeeping`): nessun viaggio lo userebbe, e il segno della
+  condivisione resterebbe acceso per niente. Contano le auto che myCar conosce (`CarProfiles`, più quelle con una strada in
+  `CarRoutes`), ognuna con la sua strada o, se non ne ha, con quella di tutte; senza auto conosciute decide la strada di
+  tutte. Se nessuna è su Automatico o «Tramite myCar»: a fine viaggio il sì non si tiene (`park`), e uno già tenuto va via
+  subito quando cambia una strada o si dimentica un'auto (`AudioCaptureService.routesChanged`, da `CarSettings.setAudioRoute`,
+  `setCarRoute`, `CarProfiles.forget`). I testi non cambiano. Passo 6 dello scatto `remember-choice` (`drive route`).
 - **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
   `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
   (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
