@@ -121,8 +121,8 @@
     <string name="update_once_a_day">Μία φορά την ημέρα</string>
     <string name="update_channel_stable">Σταθερό</string>
     <string name="update_channel_stable_detail">Μόνο οι ολοκληρωμένες εκδόσεις</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_beta_detail">Και οι δοκιμαστικές εκδόσεις, μόλις βγουν. Να περιμένετε σφάλματα.</string>
+    <string name="update_channel_experimental">Πειραματικό</string>
+    <string name="update_channel_experimental_detail">Και οι δοκιμαστικές εκδόσεις, μόλις βγουν. Να περιμένετε σφάλματα.</string>
     <string name="update_notification_text">Πατήστε για ενημέρωση.</string>
     <string name="update_car_notification_text">Ενημερώστε από την εφαρμογή myCar ή από το GitHub</string>
     <string name="update_error_no_github">Δεν ήταν δυνατή η πρόσβαση στο GitHub. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>

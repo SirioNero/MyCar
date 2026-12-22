@@ -44,8 +44,8 @@
     <string name="update_status_ready">La version %1$s est parée à être installée</string>
     <string name="update_channel_stable">Eaux calmes</string>
     <string name="update_channel_stable_detail">Uniquement les versions finalisées, éprouvées en mer</string>
-    <string name="update_channel_beta">Eaux inexplorées</string>
-    <string name="update_channel_beta_detail">Les versions bêta aussi, dès qu\'elles lèvent l\'ancre. Attendez-vous à quelques voies d\'eau, capitaine.</string>
+    <string name="update_channel_experimental">Eaux inexplorées</string>
+    <string name="update_channel_experimental_detail">Les versions de test aussi, dès qu\'elles lèvent l\'ancre. Attendez-vous à quelques voies d\'eau, capitaine.</string>
     <string name="update_notification_text">Appuyez pour hisser les voiles neuves.</string>
     <string name="update_car_notification_text">Hissez les voiles neuves dans l’app myCar ou depuis GitHub</string>
     <string name="update_error_damaged">Le téléchargement est arrivé avarié. Réessayez.</string>

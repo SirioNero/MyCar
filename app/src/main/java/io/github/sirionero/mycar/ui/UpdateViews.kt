@@ -131,7 +131,7 @@ private fun statusLine(state: State): String = when (state) {
  */
 private val CHANNELS = listOf(
     Triple(Channel.STABLE, R.string.update_channel_stable, R.string.update_channel_stable_detail),
-    Triple(Channel.BETA, R.string.update_channel_beta, R.string.update_channel_beta_detail),
+    Triple(Channel.EXPERIMENTAL, R.string.update_channel_experimental, R.string.update_channel_experimental_detail),
 )
 
 /** The one Settings row for updates. Checking, the channel and automatic checks all sit behind it. */

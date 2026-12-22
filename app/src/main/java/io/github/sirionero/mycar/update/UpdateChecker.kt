@@ -36,9 +36,9 @@ import java.security.MessageDigest
  * Looks for a newer myCar on GitHub and installs it through Android's own installer.
  *
  * Which releases count depends on the driver's channel (ReleaseOrder). Stable takes only GitHub's
- * "latest" release, which leaves out pre-releases and drafts. Beta adds the pre-releases: the
- * experimental builds, "0.8.3-beta1" and on, that come out before a normal release. The app checks
- * at most once a day: when it opens, and when a drive ends. With automatic checks off it never asks GitHub on its own,
+ * "latest" release, which leaves out pre-releases and drafts. Experimental adds the pre-releases:
+ * the experimental builds that come out before a normal release. The app checks at most once a
+ * day: when it opens, and when a drive ends. With automatic checks off it never asks GitHub on its own,
  * only when the driver taps Check for updates. After a drive a new version also gets
  * a notification, once per version, since the driver is parked and the app is likely closed. The
  * car screen shows the same news once per version, at plug-in and only while parked.
@@ -70,7 +70,7 @@ object UpdateChecker {
     private const val KEY_FOUND = "found"
     /** Named for the notifications toggle it grew out of; it now covers every automatic check. */
     private const val KEY_AUTO = "notify"
-    /** The old on/off switch for pre-releases. On meant every pre-release, which is now Beta. */
+    /** The old on/off switch for pre-releases. On meant every pre-release, which is now Experimental. */
     private const val KEY_BETA = "beta"
     private const val KEY_CHANNEL = "channel"
     private const val KEY_NOTIFIED = "notified_version"
@@ -81,7 +81,7 @@ object UpdateChecker {
     private const val NOTIFICATION_ID = 4100
     private const val DAY_MS = 24 * 60 * 60 * 1000L
     private const val LATEST = "https://api.github.com/repos/sirionero/mycar/releases/latest"
-    /** Newest first, pre-releases included. Ten covers any run of betas between two releases. */
+    /** Newest first, pre-releases included. Ten covers any run of experimental releases between two normal ones. */
     private const val ALL = "https://api.github.com/repos/sirionero/mycar/releases?per_page=10"
 
     /** Set when the driver tapped Install but first had to allow installs from myCar. */
@@ -103,12 +103,12 @@ object UpdateChecker {
     /** Which releases count as updates: the driver's choice, or what ReleaseOrder takes without one. */
     fun channel(context: Context): Channel {
         val p = prefs(context)
-        return ReleaseOrder.channel(p.getString(KEY_CHANNEL, null), p.getBoolean(KEY_BETA, false), BuildConfig.VERSION_NAME)
+        return ReleaseOrder.channel(p.getString(KEY_CHANNEL, null), p.getBoolean(KEY_BETA, false), BuildConfig.EXPERIMENTAL)
     }
 
     /**
-     * Switching channels forgets what the old one found: a beta found earlier shouldn't still be
-     * offered on Stable. Checks again right away if automatic checks are on.
+     * Switching channels forgets what the old one found: an experimental release found earlier
+     * shouldn't still be offered on Stable. Checks again right away if automatic checks are on.
      */
     fun setChannel(context: Context, channel: Channel) {
         prefs(context).edit().putString(KEY_CHANNEL, channel.name).remove(KEY_BETA).remove(KEY_FOUND).remove(KEY_CHECKED_AT).apply()

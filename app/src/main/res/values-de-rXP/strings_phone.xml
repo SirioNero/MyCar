@@ -50,8 +50,8 @@
     <string name="update_check_automatically">Von selbst peilen</string>
     <string name="update_channel_stable">Ruhige See</string>
     <string name="update_channel_stable_detail">Nur fertige Versionen, auf See erprobt</string>
-    <string name="update_channel_beta">Unbekannte Gewässer</string>
-    <string name="update_channel_beta_detail">Auch die Beta-Versionen, sobald sie auslaufen. Rechne mit dem einen oder anderen Leck, Käpt\'n.</string>
+    <string name="update_channel_experimental">Unbekannte Gewässer</string>
+    <string name="update_channel_experimental_detail">Auch die Testversionen, sobald sie auslaufen. Rechne mit dem einen oder anderen Leck, Käpt\'n.</string>
     <string name="update_notification_text">Tippen, um neue Segel zu setzen.</string>
     <string name="update_error_no_github">GitHub ist außer Sichtweite. Prüfe die Verbindung und versuche es erneut.</string>
     <string name="update_error_no_space">Nicht genug Stauraum auf dem Telefon für das Update. Schaff etwas Platz und versuche es dann erneut.</string>

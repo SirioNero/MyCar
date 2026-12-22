@@ -54,8 +54,8 @@
     <string name="update_check_automatically">自动瞭望新帆</string>
     <string name="update_channel_stable">平静海域</string>
     <string name="update_channel_stable_detail">只接收正式版本，都经过风浪考验</string>
-    <string name="update_channel_beta">未知海域</string>
-    <string name="update_channel_beta_detail">也接收测试版，一出港就到。船长，可能会漏点水。</string>
+    <string name="update_channel_experimental">未知海域</string>
+    <string name="update_channel_experimental_detail">也接收测试版本，一出港就到。船长，可能会漏点水。</string>
     <string name="update_notification_text">点按即可换帆。</string>
     <string name="update_car_notification_text">在 myCar 应用中或从 GitHub 换帆</string>
     <string name="update_error_no_space">手机的货舱空间不足，无法换帆。请释放一些空间后重试。</string>

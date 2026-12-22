@@ -45,6 +45,10 @@ android {
         // Where opted-in phones send their daily usage note: the stats-worker/ Worker's address,
         // set as myCarStatsUrl in gradle.properties. Left empty, nothing is ever sent.
         buildConfigField("String", "STATS_URL", "\"${project.findProperty("myCarStatsUrl") ?: ""}\"")
+        // -PmyCarExperimental=true marks the build of an experimental release (the Release workflow
+        // says which tags are one, .github/release-kind.sh): with no update channel chosen it follows
+        // the experimental releases (update/ReleaseOrder.kt).
+        buildConfigField("boolean", "EXPERIMENTAL", (project.findProperty("myCarExperimental")?.toString() == "true").toString())
     }
 
     signingConfigs {

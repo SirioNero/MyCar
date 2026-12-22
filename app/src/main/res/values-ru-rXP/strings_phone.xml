@@ -49,8 +49,8 @@
     <string name="update_check_automatically">Высматривать автоматически</string>
     <string name="update_channel_stable">Тихие воды</string>
     <string name="update_channel_stable_detail">Только готовые версии, проверенные морем</string>
-    <string name="update_channel_beta">Неизведанные воды</string>
-    <string name="update_channel_beta_detail">Бета-версии тоже, как только выйдут из порта. Возможны течи, капитан.</string>
+    <string name="update_channel_experimental">Неизведанные воды</string>
+    <string name="update_channel_experimental_detail">Тестовые версии тоже, как только выйдут из порта. Возможны течи, капитан.</string>
     <string name="update_notification_text">Нажмите, чтобы поставить новые паруса.</string>
     <string name="update_car_notification_text">Поставьте новые паруса в приложении myCar или на GitHub</string>
     <string name="update_splash_updated_to">Под новыми парусами</string>

@@ -120,8 +120,8 @@
     <string name="update_once_a_day">每天一次</string>
     <string name="update_channel_stable">稳定版</string>
     <string name="update_channel_stable_detail">只接收正式版本</string>
-    <string name="update_channel_beta">测试版</string>
-    <string name="update_channel_beta_detail">也接收测试版本，一发布就能用。可能会有问题。</string>
+    <string name="update_channel_experimental">实验版</string>
+    <string name="update_channel_experimental_detail">也接收测试版本，一发布就能用。可能会有问题。</string>
     <string name="update_notification_text">点按即可更新。</string>
     <string name="update_car_notification_text">在 myCar 应用中或从 GitHub 更新</string>
     <string name="update_error_no_github">无法连接 GitHub。请检查网络连接后重试。</string>

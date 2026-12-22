@@ -39,8 +39,8 @@
     <string name="update_check_automatically">Procurar velas novas sozinho</string>
     <string name="update_channel_stable">Águas calmas</string>
     <string name="update_channel_stable_detail">Somente as versões finalizadas, já provadas no mar</string>
-    <string name="update_channel_beta">Águas desconhecidas</string>
-    <string name="update_channel_beta_detail">As versões beta também, assim que zarpam. Espere algum rombo no casco, capitão.</string>
+    <string name="update_channel_experimental">Águas desconhecidas</string>
+    <string name="update_channel_experimental_detail">As versões de teste também, assim que zarpam. Espere algum rombo no casco, capitão.</string>
     <string name="update_error_stopped">O download encalhou. Verifique a conexão e tente de novo.</string>
     <string name="update_error_stopped_early">O download encalhou antes do fim. Tente de novo.</string>
     <string name="update_error_damaged">O download chegou avariado. Tente de novo.</string>
