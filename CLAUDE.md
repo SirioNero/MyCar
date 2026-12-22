@@ -299,10 +299,12 @@ Rispondi sempre in **italiano**.
   interruttore valgono Experimental; una build sperimentale senza una scelta sta su Experimental finché non
   arriva la normale. Nella 0.8.2 la scelta non c'era: chi è su Stable il primo sperimentale lo installa a
   mano dalla pagina del pre-release, poi ci pensa l'app.
-  **Obtainium** (letto nel suo sorgente, `lib/app_sources/github.dart`, il 22 dicembre; non provato su un
-  telefono): di suo salta i pre-release, quindi resta sul rilascio normale; chi vuole le sperimentali
-  accende «Includi prerelease» nelle opzioni dell'app in Obtainium. Da quel file: ordina i rilasci per
-  nome, e coi nomi alpha, alpha2, beta l'ordine torna.
+  **Obtainium** di suo salta i pre-release: chi vuole le sperimentali accende «Includi prerelease» nelle
+  opzioni dell'app. Con l'ordinamento predefinito (per data di pubblicazione) prende l'ultimo rilascio
+  pubblicato che ha un APK: sperimentali e normale arrivano nell'ordine in cui escono. Con l'ordinamento
+  «smartname» confronta solo la parte standard del nome, e due rilasci della stessa versione («alpha» e
+  «alpha2», o «alpha2» e «beta») possono risultare pari: lì l'ordine non è garantito. Letto nel sorgente di
+  Obtainium (`lib/app_sources/github.dart`, ramo main, 22/12/2026); non provato su un telefono.
   **Procedura**: (1) ramo `release/v<versione>` verde. (2) Link dello sperimentale all'utente, col
   pre-release già segnato (`&prerelease=1`):
   `…/releases/new?tag=v0.8.3-alpha&target=release/v0.8.3-alpha&title=myCar%200.8.3-alpha&prerelease=1`.
