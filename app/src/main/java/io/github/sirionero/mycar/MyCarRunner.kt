@@ -543,9 +543,11 @@ class MyCarRunner(
         val key = tls.headUnitKey
         sdrLearned = key != null && runCatching { sdrIconsLearned(key) }.getOrDefault(false)
         val old = DiscoveryRequest.withIcons(carMajor, carMinor, sdrLearned)
-        val icons = if (old) runCatching(phoneIcons).getOrDefault(emptyList()) else emptyList()
         val id = if (old) java.util.UUID.randomUUID().toString() else null
-        val body = DiscoveryRequest.body("myCar", Build.MODEL, icons, id)
+        val model = Build.MODEL.orEmpty()
+        // In one frame, as a phone with Android Auto's goes: a head unit reset on the request in two (issue #53).
+        val icons = if (old) DiscoveryRequest.fitting("myCar", model, runCatching(phoneIcons).getOrDefault(emptyList()), id) else emptyList()
+        val body = DiscoveryRequest.body("myCar", model, icons, id)
         sdrSentIcons = old
         sdrSentAt = SystemClock.elapsedRealtime()
         send(MSG_SERVICE_DISCOVERY_REQUEST, body, encrypted = true)

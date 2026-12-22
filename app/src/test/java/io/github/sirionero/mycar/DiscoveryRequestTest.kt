@@ -72,4 +72,42 @@ class DiscoveryRequestTest {
         assertEquals(false, DiscoveryRequest.afterAnswer(1, 4, sentIcons = false, learned = false, noted = true))
         assertNull(DiscoveryRequest.afterAnswer(1, 1, sentIcons = true, learned = false, noted = true))
     }
+
+    private fun frames(body: ByteArray): Int = Frames.writeMessage(
+        java.io.ByteArrayOutputStream(), Frames.CHANNEL_CONTROL, true, Frames.MESSAGE_SPECIFIC, byteArrayOf(0, 5) + body,
+    ) { it + ByteArray(29) }
+
+    @Test fun `icons within the budget leave the request in one frame`() {
+        val id = "123e4567-e89b-12d3-a456-426614174000"
+        val most = listOf(ByteArray(1_000), ByteArray(3_000), ByteArray(DiscoveryRequest.ICONS_MAX_BYTES - 4_000))
+        val body = DiscoveryRequest.body("myCar", "A phone with quite a long model name, longer than any", most, id)
+        assertTrue(DiscoveryRequest.oneFrame(body))
+        assertEquals(1, frames(body))
+        assertEquals(most, DiscoveryRequest.fitting("myCar", "Pixel 6a", most, id))
+    }
+
+    @Test fun `myCar's icon at full colour took two frames`() {
+        // Issue #53: 26391 bytes, and the head unit reset when the first of the two frames reached it.
+        val was = DiscoveryRequest.body("myCar", "Pixel 6a", listOf(ByteArray(1_900), ByteArray(5_700), ByteArray(18_700)), "id")
+        assertFalse(DiscoveryRequest.oneFrame(was))
+        assertEquals(2, frames(was))
+    }
+
+    @Test fun `icons too large for one frame are left out, the largest first`() {
+        val small = ByteArray(2_000)
+        val medium = ByteArray(6_000)
+        val large = ByteArray(19_000)
+        assertEquals(listOf(small, medium), DiscoveryRequest.fitting("myCar", "x", listOf(small, medium, large), "id"))
+        assertEquals(emptyList<ByteArray>(), DiscoveryRequest.fitting("myCar", "x", listOf(ByteArray(17_000)), "id"))
+        val kept = DiscoveryRequest.fitting("myCar", "x", listOf(small, medium, large), "id")
+        assertTrue(DiscoveryRequest.oneFrame(DiscoveryRequest.body("myCar", "x", kept, "id")))
+    }
+
+    @Test fun `a request exactly one frame long is one frame, a byte more is two`() {
+        val exact = ByteArray(Frames.MAX_FRAME_PAYLOAD - 2)
+        assertTrue(DiscoveryRequest.oneFrame(exact))
+        assertEquals(1, frames(exact))
+        assertFalse(DiscoveryRequest.oneFrame(exact + 0))
+        assertEquals(2, frames(exact + 0))
+    }
 }

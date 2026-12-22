@@ -12,6 +12,16 @@ package io.github.sirionero.mycar
  */
 internal object DiscoveryRequest {
 
+    /**
+     * The most the three PNGs weigh together, so that the request goes out in one frame, as a phone
+     * with Android Auto's does: room is left for the label, the model and the id ([oneFrame]). myCar's
+     * icon at full colour came to 26 KB, the request went out in two frames, and a head unit reset
+     * when it came (issue #53). The first open-source head unit receiver, which many are made from,
+     * reads the first part of a split message on the video channel only: on the control channel it
+     * takes the length for ciphertext and stops.
+     */
+    const val ICONS_MAX_BYTES = 12_000
+
     /** Whether a car whose VersionRequest says [major].[minor] gets the icons and the id: 1.0 and 1.1. */
     fun wantsIcons(major: Int, minor: Int): Boolean = major == 1 && minor <= 1
 
@@ -49,5 +59,18 @@ internal object DiscoveryRequest {
         body += Protobuf.stringField(4, label) + Protobuf.stringField(5, model)
         if (sessionId != null) body += Protobuf.bytesField(6, Protobuf.stringField(1, sessionId))
         return body
+    }
+
+    /** Whether a request with this [body] goes out in one frame, its two-byte message id included. */
+    fun oneFrame(body: ByteArray): Boolean = body.size + 2 <= Frames.MAX_FRAME_PAYLOAD
+
+    /**
+     * The [icons] that leave the request in one frame: all of them when they keep to [ICONS_MAX_BYTES],
+     * as [PhoneIcons] makes them; otherwise the largest are left out until it fits.
+     */
+    fun fitting(label: String, model: String, icons: List<ByteArray>, sessionId: String?): List<ByteArray> {
+        var kept = icons.take(3)
+        while (kept.isNotEmpty() && !oneFrame(body(label, model, kept, sessionId))) kept = kept.dropLast(1)
+        return kept
     }
 }
