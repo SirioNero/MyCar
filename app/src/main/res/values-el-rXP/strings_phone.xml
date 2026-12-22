@@ -77,6 +77,8 @@
     <string name="logs_empty">Το ημερολόγιο πλοίου είναι ακόμη άγραφο. Οι γραμμές εμφανίζονται εδώ ζωντανά όσο κρατά ένα ταξίδι.</string>
     <string name="logs_share_subject">Ημερολόγιο πλοίου του myCar</string>
     <string name="logs_share_chooser">Μοιρασιά του ημερολογίου πλοίου</string>
+    <string name="logs_saved">Το ημερολόγιο πλοίου αποθηκεύτηκε.</string>
+    <string name="logs_save_failed">Δεν ήταν δυνατή η αποθήκευση του ημερολογίου πλοίου.</string>
     <string name="logs_earlier_title">Παλαιότερα ημερολόγια πλοίου</string>
     <string name="logs_earlier_empty">Δεν υπάρχουν ακόμη παλαιότερα ημερολόγια πλοίου. Κάθε φορά που σαλπάρει το myCar, ξεκινά ένα νέο.</string>
     <string name="logs_crashed">Ναυάγιο</string>

@@ -156,6 +156,9 @@
     <string name="logs_empty">还没有日志。会话进行时，日志会实时显示在这里。</string>
     <string name="logs_share_subject">myCar 日志</string>
     <string name="logs_share_chooser">分享日志</string>
+    <string name="logs_save_file">保存为文件</string>
+    <string name="logs_saved">日志已保存。</string>
+    <string name="logs_save_failed">无法保存日志。</string>
     <string name="logs_earlier_title">更早的日志</string>
     <string name="logs_earlier_empty">还没有更早的日志。myCar 每次启动都会新建一份。</string>
     <string name="logs_crashed">已崩溃</string>

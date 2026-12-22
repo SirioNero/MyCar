@@ -157,6 +157,9 @@
     <string name="logs_empty">Nada registrado ainda. As linhas aparecem aqui ao vivo enquanto uma sessão está em andamento.</string>
     <string name="logs_share_subject">Log do myCar</string>
     <string name="logs_share_chooser">Compartilhar log</string>
+    <string name="logs_save_file">Salvar como arquivo</string>
+    <string name="logs_saved">Log salvo.</string>
+    <string name="logs_save_failed">Não foi possível salvar o log.</string>
     <string name="logs_earlier_title">Logs anteriores</string>
     <string name="logs_earlier_empty">Nenhum log anterior ainda. Cada vez que o myCar inicia, ele começa um novo.</string>
     <string name="logs_crashed">Travou</string>

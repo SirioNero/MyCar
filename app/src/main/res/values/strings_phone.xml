@@ -216,7 +216,7 @@
 
     <!-- Live logs (Settings) -->
     <string name="logs_title">Live logs</string>
-    <!-- Three buttons side by side: keep them short -->
+    <!-- Two buttons side by side: keep them short -->
     <string name="logs_share">Share</string>
     <string name="logs_earlier">Earlier</string>
     <string name="logs_clear">Clear</string>
@@ -226,6 +226,11 @@
     <string name="logs_share_subject">myCar log</string>
     <!-- Title of Android's list of apps to share with -->
     <string name="logs_share_chooser">Share log</string>
+    <!-- Next to Share: Android's file picker keeps a copy of the log where you choose -->
+    <string name="logs_save_file">Save as file</string>
+    <!-- After Save as file -->
+    <string name="logs_saved">Log saved.</string>
+    <string name="logs_save_failed">Couldn\'t save the log.</string>
     <string name="logs_earlier_title">Earlier logs</string>
     <string name="logs_earlier_empty">No earlier logs yet. Each time myCar starts, it begins a new one.</string>
     <!-- Next to an earlier log: myCar crashed during it -->

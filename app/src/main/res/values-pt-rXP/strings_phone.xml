@@ -59,6 +59,8 @@
     <string name="logs_empty">O diário de bordo ainda está em branco. As linhas aparecem aqui ao vivo enquanto uma sessão está em andamento.</string>
     <string name="logs_share_subject">Diário de bordo do myCar</string>
     <string name="logs_share_chooser">Compartilhar diário</string>
+    <string name="logs_saved">Diário salvo.</string>
+    <string name="logs_save_failed">Não foi possível salvar o diário.</string>
     <string name="logs_earlier_title">Diários anteriores</string>
     <string name="logs_earlier_empty">Nenhum diário anterior ainda. Cada vez que o myCar zarpa, ele começa um novo.</string>
     <string name="logs_crashed">Naufragou</string>

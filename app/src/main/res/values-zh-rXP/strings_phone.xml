@@ -78,6 +78,8 @@
     <string name="logs_empty">航海日志还是空的。航程进行时，每一行都会实时记在这里。</string>
     <string name="logs_share_subject">myCar 航海日志</string>
     <string name="logs_share_chooser">分享航海日志</string>
+    <string name="logs_saved">航海日志已保存。</string>
+    <string name="logs_save_failed">无法保存航海日志。</string>
     <string name="logs_earlier_title">更早的航海日志</string>
     <string name="logs_earlier_empty">还没有更早的航海日志。myCar 每次起航都会新开一本。</string>
     <string name="logs_crashed">已触礁</string>

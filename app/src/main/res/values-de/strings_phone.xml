@@ -157,6 +157,9 @@
     <string name="logs_empty">Noch nichts protokolliert. Zeilen erscheinen hier live, während eine Sitzung läuft.</string>
     <string name="logs_share_subject">myCar-Protokoll</string>
     <string name="logs_share_chooser">Protokoll teilen</string>
+    <string name="logs_save_file">Als Datei speichern</string>
+    <string name="logs_saved">Protokoll gespeichert.</string>
+    <string name="logs_save_failed">Das Protokoll konnte nicht gespeichert werden.</string>
     <string name="logs_earlier_title">Ältere Protokolle</string>
     <string name="logs_earlier_empty">Noch keine älteren Protokolle. Bei jedem Start beginnt myCar ein neues.</string>
     <string name="logs_crashed">Abgestürzt</string>

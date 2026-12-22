@@ -157,6 +157,9 @@
     <string name="logs_empty">Δεν έχει καταγραφεί τίποτα ακόμη. Οι γραμμές εμφανίζονται εδώ ζωντανά όσο διαρκεί μια σύνδεση.</string>
     <string name="logs_share_subject">Αρχείο καταγραφής του myCar</string>
     <string name="logs_share_chooser">Κοινοποίηση αρχείου καταγραφής</string>
+    <string name="logs_save_file">Αποθήκευση ως αρχείο</string>
+    <string name="logs_saved">Το αρχείο καταγραφής αποθηκεύτηκε.</string>
+    <string name="logs_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου καταγραφής.</string>
     <string name="logs_earlier_title">Παλαιότερα αρχεία καταγραφής</string>
     <string name="logs_earlier_empty">Δεν υπάρχουν ακόμη παλαιότερα αρχεία καταγραφής. Κάθε φορά που ξεκινά το myCar, αρχίζει ένα νέο.</string>
     <string name="logs_crashed">Κατέρρευσε</string>

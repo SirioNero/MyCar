@@ -157,6 +157,9 @@
     <string name="logs_empty">Aún no hay nada registrado. Las líneas aparecen aquí en directo mientras hay una sesión.</string>
     <string name="logs_share_subject">Registro de myCar</string>
     <string name="logs_share_chooser">Compartir registro</string>
+    <string name="logs_save_file">Guardar como archivo</string>
+    <string name="logs_saved">Registro guardado.</string>
+    <string name="logs_save_failed">No se pudo guardar el registro.</string>
     <string name="logs_earlier_title">Registros anteriores</string>
     <string name="logs_earlier_empty">Aún no hay registros anteriores. Cada vez que myCar se inicia, empieza uno nuevo.</string>
     <string name="logs_crashed">Cierre inesperado</string>

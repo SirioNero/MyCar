@@ -157,6 +157,9 @@
     <string name="logs_empty">Rien n’est encore journalisé. Les lignes apparaissent ici en direct pendant une session.</string>
     <string name="logs_share_subject">Journal myCar</string>
     <string name="logs_share_chooser">Partager le journal</string>
+    <string name="logs_save_file">Enregistrer sous…</string>
+    <string name="logs_saved">Journal enregistré.</string>
+    <string name="logs_save_failed">Impossible d\'enregistrer le journal.</string>
     <string name="logs_earlier_title">Journaux précédents</string>
     <string name="logs_earlier_empty">Pas encore de journaux précédents. myCar en commence un nouveau à chaque démarrage.</string>
     <string name="logs_crashed">Plantage</string>
