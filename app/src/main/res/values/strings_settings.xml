@@ -55,7 +55,7 @@
     <!-- Under the choice named Bluetooth -->
     <string name="settings_audio_bluetooth_detail">No prompt each drive, and your map app\'s voice reaches the car. Some cars take only calls over it</string>
     <string name="settings_audio_mycar">Through myCar</string>
-    <string name="settings_audio_mycar_detail">Over the cable or Wi-Fi, as Android Auto does. Android asks to share audio once each drive</string>
+    <string name="settings_audio_mycar_detail">Over the cable or Wi-Fi, as Android Auto does. Android asks to share audio, and myCar keeps the yes as Remember my choice says</string>
 
     <!-- Settings > Apps -->
     <string name="settings_apps_title">Apps</string>
@@ -227,7 +227,7 @@
 
     <!-- Asked once, after the driver turns down Android's question about sharing the screen for the car audio (ui/AudioChoiceDialog.kt) -->
     <string name="settings_audio_choice_title">Play car audio over Bluetooth?</string>
-    <string name="settings_audio_choice_text">Android treats music sent through myCar like sharing your screen, so it asks every drive. Over Bluetooth it never asks, if your car plays the phone\'s music that way. You can change this later in Settings.</string>
+    <string name="settings_audio_choice_text">Android treats music sent through myCar like sharing your screen, so it asks first, and myCar keeps your yes as Remember my choice says. Over Bluetooth it never asks, if your car plays the phone\'s music that way. You can change this later in Settings.</string>
     <string name="settings_audio_choice_command">Or keep it and stop the question for good: plug the phone into a computer with USB debugging on, and run this once.</string>
     <string name="settings_audio_choice_never_ask">Never ask, using a computer</string>
     <string name="settings_audio_choice_bluetooth">Use Bluetooth</string>

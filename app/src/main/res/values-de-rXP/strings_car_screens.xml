@@ -14,7 +14,7 @@
     <string name="car_settings_controls_theme">Tastenanstrich</string>
     <string name="car_settings_autoplay">Beim Entern aufspielen</string>
     <string name="car_settings_car_audio">Ton an Bord</string>
-    <string name="car_settings_car_audio_note">„Über myCar“ sendet den Ton des Telefons über die eigene Verbindung von myCar, per Kabel oder WLAN, wie Android Auto. Android fragt bei jedem Törn, ob du deinen Bildschirm teilen willst, und ein paar Apps blockieren das. Bluetooth spielt so ab, wie es das Telefon sonst auch tut, und Android fragt nie, aber manche Autos nehmen darüber nur Anrufe an. „Automatisch“ nutzt Bluetooth, wenn das Auto die Musik des Telefons so annimmt, und sonst die Verbindung von myCar.</string>
+    <string name="car_settings_car_audio_note">„Über myCar“ sendet den Ton des Telefons über die eigene Verbindung von myCar, per Kabel oder WLAN, wie Android Auto. Android fragt, ob du deinen Bildschirm teilen willst, und myCar behält dein Ja, wie unter „Meine Wahl festzurren“ eingestellt. Ein paar Apps blockieren das Teilen. Bluetooth spielt so ab, wie es das Telefon sonst auch tut, und Android fragt nie, aber manche Autos nehmen darüber nur Anrufe an. „Automatisch“ nutzt Bluetooth, wenn das Auto die Musik des Telefons so annimmt, und sonst die Verbindung von myCar.</string>
     <string name="car_settings_bluetooth_warning">Alarm schlagen, wenn Bluetooth nicht verbunden ist</string>
     <string name="car_settings_location_warning">Alarm schlagen, wenn der Standort aus ist</string>
     <string name="car_settings_spoken_directions">Kursansagen</string>

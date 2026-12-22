@@ -411,6 +411,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
             CarRoutes.forgetAll(keep = CarProfiles.ownKeys())
         }
         applyRoute(route)
+        io.github.sirionero.mycar.audio.AudioCaptureService.routesChanged()
     }
 
     private fun applyRoute(route: AudioRoute) {
@@ -432,6 +433,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
     fun setCarRoute(key: String, route: AudioRoute?) {
         if (key != CarRoutes.car) {
             CarRoutes.keepFor(key, route)
+            io.github.sirionero.mycar.audio.AudioCaptureService.routesChanged()
             return
         }
         if (route != null) {
@@ -441,6 +443,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         CarRoutes.keepFor(key, null)
         carRoute = null
         applyRoute(savedRoute())
+        io.github.sirionero.mycar.audio.AudioCaptureService.routesChanged()
     }
 
     /** The route chosen for every car (the drive's car may have its own: [audioRoute]). */

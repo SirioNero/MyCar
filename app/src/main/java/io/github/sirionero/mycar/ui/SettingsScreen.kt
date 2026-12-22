@@ -454,6 +454,9 @@ private fun CarAudioSection() {
             radioFirst,
             stringResource(R.string.settings_radio_first_detail),
         ) { CarSettings.setRadioFirst(it) }
+        SettingsDivider()
+        // How long Android's yes to the audio question is kept after a drive: ui/KeepYesSettings.kt.
+        KeepYesRows(route)
     }
 }
 

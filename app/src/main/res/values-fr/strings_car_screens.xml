@@ -36,7 +36,7 @@
     <string name="car_settings_car_audio">Audio en voiture</string>
     <string name="car_settings_car_audio_auto">Automatique</string>
     <string name="car_settings_car_audio_through_mycar">Via myCar</string>
-    <string name="car_settings_car_audio_note">« Via myCar » envoie le son du téléphone par la liaison de myCar, le câble ou le Wi-Fi, comme Android Auto. Android demande de partager votre écran à chaque trajet, et quelques apps le bloquent. « Bluetooth » joue comme le téléphone le ferait normalement, et Android ne demande jamais rien, mais certaines voitures n’acceptent que les appels par ce biais. « Automatique » utilise le Bluetooth quand la voiture reçoit ainsi la musique du téléphone, et la liaison de myCar sinon.</string>
+    <string name="car_settings_car_audio_note">« Via myCar » envoie le son du téléphone par la liaison de myCar, le câble ou le Wi-Fi, comme Android Auto. Android demande de partager votre écran, et myCar garde votre accord comme l’indique « Mémoriser mon choix ». Quelques apps bloquent ce partage. « Bluetooth » joue comme le téléphone le ferait normalement, et Android ne demande jamais rien, mais certaines voitures n’acceptent que les appels par ce biais. « Automatique » utilise le Bluetooth quand la voiture reçoit ainsi la musique du téléphone, et la liaison de myCar sinon.</string>
     <string name="car_settings_bluetooth_warning">Avertir si le Bluetooth n’est pas connecté</string>
     <string name="car_settings_location_warning">Avertir si la position est désactivée</string>
     <string name="car_settings_spoken_directions">Indications vocales</string>

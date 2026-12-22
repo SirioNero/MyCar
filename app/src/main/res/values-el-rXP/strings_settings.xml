@@ -35,7 +35,7 @@
     <string name="settings_audio_auto">Αυτόματα (Προτεινόμενη ρότα)</string>
     <string name="settings_audio_auto_detail">Bluetooth όταν το καράβι παίρνει έτσι τους σκοπούς του τηλεφώνου, αλλιώς μέσω του myCar</string>
     <string name="settings_audio_bluetooth_detail">Χωρίς ερώτηση σε κάθε ταξίδι, και η φωνή της εφαρμογής χαρτών σας φτάνει στο καράβι. Μερικά καράβια δέχονται από εκεί μόνο κλήσεις</string>
-    <string name="settings_audio_mycar_detail">Με το καλώδιο ή το Wi-Fi, όπως το Android Auto. Το Android ζητά κοινή χρήση του ήχου μία φορά σε κάθε ταξίδι</string>
+    <string name="settings_audio_mycar_detail">Με το καλώδιο ή το Wi-Fi, όπως το Android Auto. Το Android ζητά κοινή χρήση του ήχου, και το myCar κρατά το «ναι» όπως ορίζει η «Φύλαξη της επιλογής μου στο σεντούκι»</string>
 
     <string name="settings_apps_title">Στόλος</string>
     <string name="settings_apps_recommended">Προτάσεις του καπετάνιου</string>
@@ -101,7 +101,7 @@
     <string name="settings_phone_typing_search">Ξετρύπωμα στην οθόνη του καραβιού</string>
 
     <string name="settings_audio_choice_title">Ήχος στο καράβι μέσω Bluetooth;</string>
-    <string name="settings_audio_choice_text">Το Android θεωρεί τη μουσική που στέλνεται μέσω του myCar κοινή χρήση της οθόνης σας, οπότε ρωτά σε κάθε ταξίδι. Μέσω Bluetooth δεν ρωτά ποτέ, αν το καράβι σας παίζει έτσι τη μουσική του τηλεφώνου. Μπορείτε να αλλάξετε ρότα αργότερα, στα Ξάρτια.</string>
+    <string name="settings_audio_choice_text">Το Android θεωρεί τη μουσική που στέλνεται μέσω του myCar κοινή χρήση της οθόνης σας, οπότε ρωτά πρώτα, και το myCar κρατά το «ναι» σας όπως ορίζει η «Φύλαξη της επιλογής μου στο σεντούκι». Μέσω Bluetooth δεν ρωτά ποτέ, αν το καράβι σας παίζει έτσι τη μουσική του τηλεφώνου. Μπορείτε να αλλάξετε ρότα αργότερα, στα Ξάρτια.</string>
     <string name="settings_audio_choice_command">Ή κρατήστε τη ρότα του myCar και σταματήστε την ερώτηση για πάντα: συνδέστε το τηλέφωνο σε έναν υπολογιστή με ενεργό τον εντοπισμό σφαλμάτων USB και εκτελέστε αυτό μία φορά.</string>
     <string name="settings_mic_blocked_title">Ο ήχος στο καράβι χρειάζεται την άδεια μικροφώνου</string>
 

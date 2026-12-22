@@ -36,6 +36,7 @@
     <string name="settings_audio_auto">Automático (Escolha do capitão)</string>
     <string name="settings_audio_auto_detail">Bluetooth quando o navio aceita as cantigas do telefone por ele; senão, pelo myCar</string>
     <string name="settings_audio_bluetooth_detail">Nenhuma pergunta a cada viagem, e a voz do seu app de mapas chega a bordo. Alguns navios só aceitam chamadas por ele</string>
+    <string name="settings_audio_mycar_detail">Pelo cabo ou Wi-Fi, como o Android Auto. O Android pede para compartilhar o áudio, e o myCar guarda o sim conforme a opção “Guardar minha escolha no baú”</string>
 
     <string name="settings_apps_recommended">Escolhas do capitão</string>
 
@@ -75,7 +76,7 @@
     <string name="settings_phone_typing_search">Buscar na tela de bordo</string>
 
     <string name="settings_audio_choice_title">Tocar o som a bordo pelo Bluetooth?</string>
-    <string name="settings_audio_choice_text">O Android trata a música enviada pelo myCar como um compartilhamento de tela, por isso pergunta a cada viagem. Pelo Bluetooth ele nunca pergunta, se o seu navio tocar a música do telefone assim. Você pode mudar isso depois no Leme.</string>
+    <string name="settings_audio_choice_text">O Android trata a música enviada pelo myCar como um compartilhamento de tela, por isso pergunta primeiro, e o myCar guarda o seu sim conforme a opção “Guardar minha escolha no baú”. Pelo Bluetooth ele nunca pergunta, se o seu navio tocar a música do telefone assim. Você pode mudar isso depois no Leme.</string>
     <string name="settings_audio_choice_command">Ou mantenha e mande a pergunta para o fundo do mar de vez: conecte o telefone a um computador com a depuração USB ativada e execute isto uma vez.</string>
     <string name="settings_mic_blocked_title">O som a bordo precisa da permissão do microfone</string>
 
