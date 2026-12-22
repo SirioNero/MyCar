@@ -30,7 +30,7 @@ myCar 0.8.3: the car's sound without a tap at every drive, a keyboard in your la
 - Web players (Spotify and the others): when Play brings no music, the log now says what the page's player reported (issue #49), with no titles, searches or addresses.
 
 ## Also
-- CARS.md: Ferrari Amalfi (issue #51) and Škoda Superb III (issue #57).
+- CARS.md: Ferrari Amalfi (issue #51), Škoda Superb III (issue #57) and Volkswagen T-Roc 2017 (from the GrapheneOS forum).
 
 ## Checked
 - Built and unit-tested in CI. The connection changes ran against a made-up head unit that starts over, hangs up and stays silent, on the real session code.
