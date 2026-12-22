@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Keyboard": the letters of the car's keyboard, those of myCar's language or one chosen by hand
+  (car/KeyboardSetting.kt, car/KeyboardLayouts.kt). The layouts' names are each language's own, not translated.
+-->
+<resources>
+    <!-- Title of the setting: on the car's Settings screen after "Units", and on the phone in Car screen. -->
+    <string name="car_keyboard_title">Tastatur</string>
+    <!-- The first choice: the letters of myCar's language. -->
+    <string name="car_keyboard_auto">Automatisch</string>
+    <!-- Under the choice in the car, and in its window on the phone. -->
+    <string name="car_keyboard_note">Die Buchstaben der Tastatur auf dem Bildschirm des Autos. Automatisch nimmt die der Sprache von myCar. Auf Chinesisch tippst du lateinische Buchstaben, ohne Schriftzeichen zur Auswahl.</string>
+</resources>

@@ -64,6 +64,7 @@ fun CarSettingsScreen() {
     val open by CarSettings.openOnConnect.collectAsState()
     val night by CarSettings.nightMode.collectAsState()
     val units by CarSettings.units.collectAsState()
+    val keyboard by KeyboardSetting.choice.also { KeyboardSetting.init(LocalContext.current) }.collectAsState()
     val whatsNew by CarSettings.whatsNewAfterUpdates.collectAsState()
     val audioRoute by CarSettings.audioRoute.collectAsState()
     val speakDirections by CarSettings.speakDirections.collectAsState()
@@ -214,6 +215,19 @@ fun CarSettingsScreen() {
             ),
             units,
         ) { CarSettings.setUnits(it) }
+
+        // The keyboard's letters: myCar's language's, or chosen here (KeyboardSetting).
+        ChoiceRow(
+            stringResource(R.string.car_keyboard_title),
+            listOf(KeyboardLayout.AUTO to stringResource(R.string.car_keyboard_auto)) +
+                KeyboardLayout.entries.map { it.id to it.shownName },
+            keyboard,
+        ) { KeyboardSetting.set(context, it) }
+        Text(
+            stringResource(R.string.car_keyboard_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         ChoiceRow(
             stringResource(R.string.car_settings_autoplay),
@@ -460,6 +474,8 @@ private fun WebPageSetting() {
                 onSubmit = { editing = false },
                 onDismiss = { editing = false },
                 modifier = Modifier.bringIntoViewRequester(keyboardInView),
+                // A web address: on a Greek or Russian keyboard, its Latin letters first.
+                latinFirst = true,
             )
         }
     }

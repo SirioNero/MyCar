@@ -4,6 +4,7 @@ import io.github.sirionero.mycar.car.theme.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,9 +61,13 @@ object CarKeyboardVisibility {
  * the same reasons, so this does too - large keys, no long-press, no prediction.
  *
  * It is a pure function of [text]: every key reports the new string and holds no state beyond
- * which layer is showing. Laid out like a PC's QWERTY keyboard rather than a phone's: shift and
+ * which layer is showing. Laid out like a PC's keyboard rather than a phone's: shift and
  * backspace flank the letter block (top-right and bottom-left of it, same as a physical board),
- * not the space bar, so a fumbled reach for space never lands on delete instead.
+ * not the space bar, so a fumbled reach for space never lands on delete instead. The letters are those
+ * of myCar's language, or of the one chosen in "Keyboard" ([KeyboardSetting], [KeyboardLayout]): QWERTZ,
+ * AZERTY, Greek, ЙЦУКЕН...; accented letters on a page of their own behind one key, beside ?123, and for
+ * Greek and Russian Latin letters behind another ("abc"). With [latinFirst] (a field for a web address)
+ * those open first.
  *
  * [onDismiss] is null wherever there's no keyboard-shown state independent of the screen itself
  * (a search template, sign-in) - there, the header's own back action is the only way out and no
@@ -81,10 +87,20 @@ fun CarKeyboard(
     onDismiss: (() -> Unit)? = null,
     clipboard: Boolean = false,
     onCopy: (() -> Unit)? = null,
+    latinFirst: Boolean = false,
 ) {
-    var symbols by remember { mutableStateOf(false) }
     var shifted by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    remember { KeyboardSetting.init(context) }
+    val choice by KeyboardSetting.choice.collectAsState()
+    // The language changed mid-drive (Settings on the phone): the letters follow.
+    val language by io.github.sirionero.mycar.AppLanguage.wantedTag.collectAsState()
+    val layout = remember(choice, language) { KeyboardSetting.layout(context, choice) }
+    // Other letters: from their first page again. [base] is the letters the symbols go back to (Latin ones or not).
+    val firstPage = if (latinFirst && !layout.latin) KeyPage.LATIN else KeyPage.LETTERS
+    var page by remember(layout) { mutableStateOf(firstPage) }
+    var base by remember(layout) { mutableStateOf(firstPage) }
+    val symbols = page == KeyPage.SYMBOLS
 
     // A Paste read on the phone arrives a moment later: not into a field that has gone meanwhile.
     val open = remember { AtomicBoolean(true) }
@@ -107,8 +123,22 @@ fun CarKeyboard(
     DisposableEffect(phoneField) { onDispose { PhoneTyping.close(phoneField) } }
     LaunchedEffect(text) { PhoneTyping.carText(phoneField, text) }
 
-    val rows = if (symbols) SYMBOL_ROWS else LETTER_ROWS
+    val accentsShown = page == KeyPage.ACCENTS && layout.hasAccents
+    val rows = when (page) {
+        KeyPage.SYMBOLS -> SYMBOL_ROWS
+        KeyPage.ACCENTS -> if (accentsShown) layout.accents else layout.letters
+        KeyPage.LATIN -> KeyboardLayout.QWERTY.letters
+        KeyPage.LETTERS -> layout.letters
+    }
+    // On the accents' page the keys are as wide as the letters': its shorter rows centred, half the room either side.
+    val pad = { row: Int -> if (accentsShown) layout.accentsPad(row) / 2f else 0f }
     val keyHeight = keyHeight(LocalConfiguration.current.screenHeightDp)
+    // A letter typed: Shift lets go, and from the accents' page the letters come back.
+    fun typed(label: String) {
+        onTextChange(text + label)
+        shifted = false
+        if (page == KeyPage.ACCENTS) page = KeyPage.LETTERS
+    }
 
     CompositionLocalProvider(LocalKeyHeight provides keyHeight) {
         Surface(
@@ -119,18 +149,22 @@ fun CarKeyboard(
                 Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                rows.dropLast(1).forEach { row ->
+                rows.dropLast(1).forEachIndexed { i, row ->
+                    // A short page of accents: its empty rows keep their height, so the keyboard doesn't jump.
+                    if (row.isEmpty()) {
+                        Spacer(Modifier.height(keyHeight))
+                        return@forEachIndexed
+                    }
                     Row(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
+                        if (pad(i) > 0f) Spacer(Modifier.weight(pad(i)))
                         row.forEach { key ->
-                            val label = if (shifted && !symbols) key.uppercase() else key
-                            Key(label, Modifier.weight(1f)) {
-                                onTextChange(text + label)
-                                shifted = false
-                            }
+                            val label = if (shifted && !symbols) KeyboardLayout.shifted(key) else key
+                            Key(label, Modifier.weight(1f)) { typed(label) }
                         }
+                        if (pad(i) > 0f) Spacer(Modifier.weight(pad(i)))
                     }
                 }
 
@@ -143,13 +177,14 @@ fun CarKeyboard(
                     if (!symbols) {
                         Key(stringResource(if (shifted) R.string.car_keyboard_shift_on else R.string.car_keyboard_shift), Modifier.weight(1.6f)) { shifted = !shifted }
                     }
+                    // A short last row of accents: Shift and Backspace stay at its ends, as wide as on the letters.
+                    val last = rows.lastIndex
+                    if (pad(last) > 0f) Spacer(Modifier.weight(pad(last)))
                     rows.last().forEach { key ->
-                        val label = if (shifted && !symbols) key.uppercase() else key
-                        Key(label, Modifier.weight(1f)) {
-                            onTextChange(text + label)
-                            shifted = false
-                        }
+                        val label = if (shifted && !symbols) KeyboardLayout.shifted(key) else key
+                        Key(label, Modifier.weight(1f)) { typed(label) }
                     }
+                    if (pad(last) > 0f) Spacer(Modifier.weight(pad(last)))
                     Key("⌫", Modifier.weight(1.6f)) {
                         if (text.isNotEmpty()) onTextChange(text.dropLast(1))
                     }
@@ -162,7 +197,31 @@ fun CarKeyboard(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Key(if (symbols) "abc" else "?123", Modifier.weight(1.4f)) { symbols = !symbols }
+                    // From the symbols back to the letters they were opened from: Latin ones, on a Greek or Russian keyboard.
+                    val backLabel = if (base == KeyPage.LATIN) KeyboardLayout.QWERTY.lettersLabel else layout.lettersLabel
+                    Key(if (symbols) backLabel else "?123", Modifier.weight(1.4f)) {
+                        if (symbols) {
+                            page = base
+                        } else {
+                            base = if (page == KeyPage.LATIN) KeyPage.LATIN else KeyPage.LETTERS
+                            page = KeyPage.SYMBOLS
+                        }
+                    }
+                    // The accented letters' page, for the languages that have one (French, Italian...).
+                    if (layout.hasAccents) {
+                        Key(if (accentsShown) layout.lettersLabel else layout.accentsLabel, Modifier.weight(KeyboardLayout.PAGE_KEY_WEIGHT)) {
+                            page = if (accentsShown) KeyPage.LETTERS else KeyPage.ACCENTS
+                        }
+                    }
+                    // Latin letters, for a keyboard whose letters aren't (Greek, Russian): addresses, e-mail, passwords.
+                    // Each key says where it goes: "abc" to the Latin letters, "αβγ" back from them.
+                    if (!layout.latin) {
+                        val onLatin = page == KeyPage.LATIN || (symbols && base == KeyPage.LATIN)
+                        Key(if (onLatin) layout.lettersLabel else KeyboardLayout.QWERTY.lettersLabel, Modifier.weight(KeyboardLayout.PAGE_KEY_WEIGHT)) {
+                            page = if (onLatin) KeyPage.LETTERS else KeyPage.LATIN
+                            base = page
+                        }
+                    }
                     if (clipboard) {
                         IconKey(painterResource(R.drawable.sym_content_paste), stringResource(R.string.car_keyboard_paste), Modifier.weight(1f)) {
                             CarClipboard.paste(context) { pasted -> if (open.get()) latestChange(latestText + pasted) }
@@ -172,7 +231,9 @@ fun CarKeyboard(
                             if (copy != null) copy() else CarClipboard.copy(context, latestText)
                         }
                     }
-                    Key(stringResource(R.string.car_keyboard_space), Modifier.weight(if (onDismiss != null) 3.2f else 4f)) { onTextChange("$text ") }
+                    // Narrower by the keys that change page, where there are some: the keys around keep their size.
+                    val spaceWeight = KeyboardLayout.spaceWeight(onDismiss != null, layout.pageKeys)
+                    Key(stringResource(R.string.car_keyboard_space), Modifier.weight(spaceWeight)) { onTextChange("$text ") }
                     if (onDismiss != null) {
                         DismissKey(onDismiss, Modifier.weight(1.4f))
                     }
@@ -272,11 +333,11 @@ private fun keyHeight(screenHeightDp: Int): Dp = (screenHeightDp * 0.09f).dp.coe
 
 private val LocalKeyHeight = compositionLocalOf { 44.dp }
 
-private val LETTER_ROWS = listOf(
-    "qwertyuiop".map { it.toString() },
-    "asdfghjkl".map { it.toString() },
-    "zxcvbnm".map { it.toString() },
-)
+/**
+ * Which of the keyboard's pages shows: its letters, its accented letters, Latin letters (on a Greek or
+ * Russian keyboard), or numbers and symbols.
+ */
+private enum class KeyPage { LETTERS, ACCENTS, LATIN, SYMBOLS }
 
 private val SYMBOL_ROWS = listOf(
     "1234567890".map { it.toString() },
