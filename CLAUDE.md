@@ -2115,12 +2115,15 @@ Tutti i token in un solo posto, `car/design/`:
   (`MAX_START_OVERS`: ogni richiesta due volte), poi la sessione si chiude col motivo; a viaggio in corso si chiude
   subito (non si riprende sul posto; prima restava appesa in "securing"). Due VersionRequest prima di ogni byte di TLS
   ricevono due risposte e non contano (Open Headunit, issue #163 di Gearslip).
-  Test: `DiscoveryRequestTest` (14), `IconDepthTest` (7), `HeadUnitStartsOverTest` (7) con `FakeHeadUnit`, una finta
+  Test: `DiscoveryRequestTest` (14), `IconDepthTest` (7), `HeadUnitStartsOverTest` (8) con `FakeHeadUnit`, una finta
   autoradio che parla per prima, fa da client TLS con un suo certificato e decifra frame per frame come aasdk: gira col
   vero `MyCarRunner` solo nella Build. Nella sessione cloud `FakeHeadUnit` si prova contro `PhoneTls` e `Framing` veri
   col progetto JVM della scratchpad (stub di `MyCarLog` e `SessionReport`, più `PhoneTls.kt` e `SelfSignedCert.kt`).
   Le auto dalla 1.2 in su che rispondono subito ricevono la stessa richiesta di prima, byte per byte. Non provato col
-  Dynavin: se cade anche sulla richiesta semplice le due si alternano, e serve il nome del suo ricevitore.
+  Dynavin: se cade anche sulla richiesta semplice le due si alternano, e serve il nome del suo ricevitore. Da guardare,
+  se parte e poi cade: un ricevitore così non regge nessun messaggio in più frame fuori dal canale video, e myCar ne
+  manda ancora due, solo sui canali che l'autoradio dichiara: la copertina dell'album (`CarMediaStatus`, PNG) e
+  l'immagine della svolta per i quadri strumenti di tipo IMAGE (`ClusterImage`).
 - **Canale Bluetooth aperto dopo il viaggio** (dopo la 0.7.8, branch `fix/channel-after-drive`; issue #40: Honda CR-V
   2025 con un adattatore senza fili, che con la telecamera della retromarcia chiude il viaggio e spegne il suo Wi-Fi ma
   tiene aperto il canale Bluetooth, zitto per minuti; nel log, dopo la fine, nessuna riga "Bluetooth: the drive is
