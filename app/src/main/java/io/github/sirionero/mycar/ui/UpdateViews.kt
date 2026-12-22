@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
@@ -42,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.sirionero.mycar.BuildConfig
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.SessionStatus
+import io.github.sirionero.mycar.update.ReleaseOrder.Channel
 import io.github.sirionero.mycar.update.UpdateChecker
 import io.github.sirionero.mycar.update.UpdateChecker.State
 
@@ -123,13 +126,13 @@ private fun statusLine(state: State): String = when (state) {
 }
 
 /**
- * The channels the dialog offers. Empty for now: every release so far goes out as GitHub's latest,
- * so Beta and Alpha would offer the same as Stable. Add them back once a pre-release ships:
- *   Triple(UpdateChecker.Channel.STABLE, "Stable", "Finished releases only"),
- *   Triple(UpdateChecker.Channel.BETA, "Beta", "Test versions that are nearly done"),
- *   Triple(UpdateChecker.Channel.ALPHA, "Alpha", "Every test version, first. Expect bugs"),
+ * The channels the dialog offers, each with its name and what it brings: the normal releases, or
+ * the experimental ones too, which come out first for whoever wants to try them (ReleaseOrder).
  */
-private val CHANNELS = emptyList<Triple<UpdateChecker.Channel, String, String>>()
+private val CHANNELS = listOf(
+    Triple(Channel.STABLE, R.string.update_channel_stable, R.string.update_channel_stable_detail),
+    Triple(Channel.BETA, R.string.update_channel_beta, R.string.update_channel_beta_detail),
+)
 
 /** The one Settings row for updates. Checking, the channel and automatic checks all sit behind it. */
 @Composable
@@ -139,7 +142,7 @@ internal fun UpdateRow() {
     SessionStatus.state.collectAsStateWithLifecycle().value
     var channel by remember { mutableStateOf(UpdateChecker.channel(context)) }
     var open by remember { mutableStateOf(false) }
-    val channelName = CHANNELS.firstOrNull { it.first == channel }?.second
+    val channelName = CHANNELS.firstOrNull { it.first == channel }?.second?.let { stringResource(it) }
     SettingsRow(
         stringResource(R.string.update_title),
         Modifier.clickable { open = true },
@@ -169,8 +172,8 @@ internal fun UpdateRow() {
 @Composable
 private fun UpdateDialog(
     state: State,
-    channel: UpdateChecker.Channel,
-    onChannel: (UpdateChecker.Channel) -> Unit,
+    channel: Channel,
+    onChannel: (Channel) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -188,7 +191,8 @@ private fun UpdateDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.update_title)) },
         text = {
-            Column {
+            // It scrolls: two channels, each with its line, are more than a small screen holds with big letters.
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(
                     stringResource(R.string.update_version_status, BuildConfig.VERSION_NAME, statusLine(state)),
                     style = MaterialTheme.typography.bodyMedium,
@@ -204,9 +208,9 @@ private fun UpdateDialog(
                     ) {
                         RadioButton(selected = channel == value, onClick = null)
                         Column(Modifier.padding(start = 16.dp)) {
-                            Text(label, style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
                             Text(
-                                description,
+                                stringResource(description),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -169,6 +169,12 @@
     <!-- A switch, and what it means under it -->
     <string name="update_check_automatically">Check automatically</string>
     <string name="update_once_a_day">Once a day</string>
+    <!-- Which versions count as updates: a channel's name, and what it brings under it. The name is
+         also shown in the Updates row, before what the check found -->
+    <string name="update_channel_stable">Stable</string>
+    <string name="update_channel_stable_detail">Finished releases only</string>
+    <string name="update_channel_beta">Beta</string>
+    <string name="update_channel_beta_detail">Test versions too, as soon as they\'re out. Expect bugs.</string>
     <!-- The phone's notification, under "myCar 0.5.22 is out" -->
     <string name="update_notification_text">Tap to update.</string>
     <!-- The same news on the car's screen, under "myCar 0.5.22 is out" -->

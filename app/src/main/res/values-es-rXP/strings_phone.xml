@@ -36,6 +36,10 @@
     <string name="update_status_checking">Oteando el horizonte…</string>
     <string name="update_status_latest">Ya navegas con la última versión</string>
     <string name="update_status_available">Ya ha zarpado la versión %1$s</string>
+    <string name="update_channel_stable">Aguas mansas</string>
+    <string name="update_channel_stable_detail">Solo las versiones terminadas, ya curtidas en la mar</string>
+    <string name="update_channel_beta">Aguas sin cartografiar</string>
+    <string name="update_channel_beta_detail">También las versiones beta, en cuanto zarpan. Espera alguna vía de agua, capitán.</string>
     <string name="update_splash_updated_to">Ya navega la</string>
     <string name="update_splash_tap">Toca en cualquier sitio y ¡avante!</string>
 

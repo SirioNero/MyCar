@@ -47,6 +47,10 @@
     <string name="update_status_ready">Η έκδοση %1$s φορτώθηκε, έτοιμη για εγκατάσταση</string>
     <string name="update_check_automatically">Αυτόματη ματιά</string>
     <string name="update_once_a_day">Μία ματιά τη μέρα</string>
+    <string name="update_channel_stable">Ήρεμα νερά</string>
+    <string name="update_channel_stable_detail">Μόνο οι ολοκληρωμένες εκδόσεις, δοκιμασμένες στη θάλασσα</string>
+    <string name="update_channel_beta">Αχαρτογράφητα νερά</string>
+    <string name="update_channel_beta_detail">Και οι εκδόσεις beta, μόλις σαλπάρουν. Να περιμένετε καμιά διαρροή, καπετάνιε.</string>
     <string name="update_error_no_github">Δεν μπορέσαμε να αράξουμε στο GitHub. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
     <string name="update_error_no_space">Η ενημέρωση δεν χωράει στο αμπάρι του τηλεφώνου. Αδειάστε λίγο χώρο και δοκιμάστε ξανά.</string>
     <string name="update_error_stopped">Η λήψη κάθισε στα ρηχά. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>

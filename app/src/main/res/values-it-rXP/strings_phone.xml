@@ -52,6 +52,10 @@
     <string name="update_status_available">In vista la versione %1$s</string>
     <string name="update_status_ready">La versione %1$s è a bordo, pronta da installare</string>
     <string name="update_check_automatically">Scruta in automatico</string>
+    <string name="update_channel_stable">Acque calme</string>
+    <string name="update_channel_stable_detail">Solo le versioni finite, già provate dal mare</string>
+    <string name="update_channel_beta">Acque inesplorate</string>
+    <string name="update_channel_beta_detail">Anche le versioni beta, appena salpano. Aspettati qualche falla, capitano.</string>
     <string name="update_notification_text">Tocca per issare le vele nuove.</string>
     <string name="update_error_no_github">Impossibile approdare su GitHub. Controlla la connessione e riprova.</string>
     <string name="update_error_no_space">Nella stiva del telefono non c\'è abbastanza spazio per l\'aggiornamento. Liberane un po\', poi riprova.</string>

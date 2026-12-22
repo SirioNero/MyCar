@@ -121,6 +121,10 @@
     <string name="update_version_status">Версия %1$s. %2$s.</string>
     <string name="update_check_automatically">Проверять автоматически</string>
     <string name="update_once_a_day">Раз в день</string>
+    <string name="update_channel_stable">Стабильный</string>
+    <string name="update_channel_stable_detail">Только готовые версии</string>
+    <string name="update_channel_beta">Бета</string>
+    <string name="update_channel_beta_detail">Тестовые версии тоже, как только выйдут. Возможны ошибки.</string>
     <string name="update_notification_text">Нажмите, чтобы обновить.</string>
     <string name="update_car_notification_text">Обновите в приложении myCar или на GitHub</string>
     <string name="update_error_no_github">Не удалось связаться с GitHub. Проверьте подключение и попробуйте ещё раз.</string>

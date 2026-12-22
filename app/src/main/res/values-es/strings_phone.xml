@@ -119,6 +119,10 @@
     <string name="update_version_status">Versión %1$s. %2$s.</string>
     <string name="update_check_automatically">Comprobar automáticamente</string>
     <string name="update_once_a_day">Una vez al día</string>
+    <string name="update_channel_stable">Estable</string>
+    <string name="update_channel_stable_detail">Solo las versiones terminadas</string>
+    <string name="update_channel_beta">Beta</string>
+    <string name="update_channel_beta_detail">También las versiones de prueba, en cuanto salen. Espera fallos.</string>
     <string name="update_notification_text">Toca para actualizar.</string>
     <string name="update_car_notification_text">Actualiza en la app myCar o desde GitHub</string>
     <string name="update_error_no_github">No se ha podido conectar con GitHub. Comprueba la conexión y vuelve a intentarlo.</string>
