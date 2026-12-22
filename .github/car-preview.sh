@@ -1745,7 +1745,8 @@ phone_app_icon
 # question, given once, kept when the drive ends and used again by the next drive with no question -
 # the phone locked by a PIN. The drives are the debug build's AudioDriveReceiver, with a bench sink
 # for the car's channel; myCar's own screen asks Android's question, and its Start is tapped here.
-# Then the yes kept for 20 s goes, and the next drive asks again. Only when named. In
+# Then the yes kept for 20 s goes, and the next drive asks again; and a yes kept goes at once when every
+# car's route becomes Bluetooth. Only when named. In
 # remember-choice/: the question, the phone while the yes is kept (status bar, shade with a message),
 # Android's media projection state at each step (projection-*.txt), the log.
 DRIVE_RX="$PKG/io.github.sirionero.mycar.debug.AudioDriveReceiver"
@@ -1815,11 +1816,22 @@ remember_choice() {
     adb shell cmd statusbar expand-notifications; sleep 2
     adb exec-out screencap -p > $d/05-after-restart.png
     adb shell cmd statusbar collapse
+    echo "remember-choice: 6. a yes kept, then every car on Bluetooth: it goes at once"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 4
+    drive route --es route auto
+    drive start; sleep 5
+    tap_start; sleep 8
+    drive end; sleep 4
+    drive state
+    drive route --es route bluetooth; sleep 3
+    drive state
+    projection_state $d/projection-5-bluetooth.txt
+    drive route --es route auto
     kill $streaming 2>/dev/null
     adb logcat -d -s myCar > $d/log.txt
     adb logcat -d -b crash > $d/crash.txt 2>&1
     echo "--- remember-choice: what the log says ---"
-    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|the phone restarted)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -80
+    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|the phone restarted|every car)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -100
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "remember-choice: no crash"
     cat $d/boot-notification.txt
 }

@@ -21,7 +21,8 @@ import io.github.sirionero.mycar.audio.PrepareCarAudio
  * op: start (the car offers its sink and wants the sound), end (the car goes), keep (--es keep
  * drive|hours|reboot, --el ms <how long DRIVE and HOURS last>), stop (the notification's Stop),
  * boot (what the phone's start does: the notification that offers the question at home), message (a
- * test message notification), state (the capture and what's kept, in the log).
+ * test message notification), state (the capture and what's kept, in the log), route (--es route
+ * auto|bluetooth|car_link: the car audio route for every car, as chosen on the phone with no car).
  */
 class AudioDriveReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -46,6 +47,12 @@ class AudioDriveReceiver : BroadcastReceiver() {
             // A message notification, to see what Android shows of it while the yes is kept.
             "message" -> io.github.sirionero.mycar.notify.TestMessage.post(context.applicationContext)
             "state" -> MyCarLog.i("debug drive: capture ${CarAudio.capture.value}, kept ${KeptYes.kept.value}")
+            "route" -> {
+                val route = io.github.sirionero.mycar.audio.AudioRoute.of(intent.getStringExtra("route").orEmpty())
+                    ?: io.github.sirionero.mycar.audio.AudioRoute.AUTO
+                io.github.sirionero.mycar.car.CarSettings.setAudioRoute(route)
+                MyCarLog.i("debug drive: route ${route.id}, a kept yes worth keeping: ${KeptYes.worthKeeping()}")
+            }
         }
     }
 
