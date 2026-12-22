@@ -159,6 +159,9 @@
     <string name="logs_empty">Пока ничего не записано. Строки появляются здесь в реальном времени, пока идёт сеанс.</string>
     <string name="logs_share_subject">Журнал myCar</string>
     <string name="logs_share_chooser">Поделиться журналом</string>
+    <string name="logs_save_file">Сохранить в файл</string>
+    <string name="logs_saved">Журнал сохранён.</string>
+    <string name="logs_save_failed">Не удалось сохранить журнал.</string>
     <string name="logs_earlier_title">Прошлые журналы</string>
     <string name="logs_earlier_empty">Прошлых журналов пока нет. При каждом запуске myCar начинает новый.</string>
     <string name="logs_crashed">Сбой</string>

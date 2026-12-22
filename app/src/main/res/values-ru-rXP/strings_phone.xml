@@ -69,6 +69,8 @@
     <string name="logs_empty">В судовом журнале пока пусто. Строки появляются здесь в реальном времени, пока идёт плавание.</string>
     <string name="logs_share_subject">Судовой журнал myCar</string>
     <string name="logs_share_chooser">Поделиться судовым журналом</string>
+    <string name="logs_saved">Судовой журнал сохранён.</string>
+    <string name="logs_save_failed">Не удалось сохранить судовой журнал.</string>
     <string name="logs_earlier_title">Старые судовые журналы</string>
     <string name="logs_earlier_empty">Старых судовых журналов пока нет. При каждом выходе в море myCar начинает новый.</string>
     <string name="logs_crashed">Крушение</string>

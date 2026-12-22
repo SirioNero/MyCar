@@ -82,6 +82,8 @@
     <string name="logs_empty">Il diario di bordo è ancora vuoto. Le righe compaiono qui in tempo reale durante una traversata.</string>
     <string name="logs_share_subject">Diario di bordo di myCar</string>
     <string name="logs_share_chooser">Spartisci il diario di bordo</string>
+    <string name="logs_saved">Diario di bordo salvato.</string>
+    <string name="logs_save_failed">Impossibile salvare il diario di bordo.</string>
     <string name="logs_earlier_title">Diari di bordo precedenti</string>
     <string name="logs_earlier_empty">Ancora nessun diario di bordo precedente. Ogni volta che myCar salpa, ne comincia uno nuovo.</string>
     <string name="logs_crashed">Naufragio</string>

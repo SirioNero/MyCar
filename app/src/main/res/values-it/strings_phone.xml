@@ -157,6 +157,9 @@
     <string name="logs_empty">Ancora nessun log. Le righe compaiono qui in tempo reale durante una sessione.</string>
     <string name="logs_share_subject">Log di myCar</string>
     <string name="logs_share_chooser">Condividi il log</string>
+    <string name="logs_save_file">Salva come file</string>
+    <string name="logs_saved">Log salvato.</string>
+    <string name="logs_save_failed">Impossibile salvare il log.</string>
     <string name="logs_earlier_title">Log precedenti</string>
     <string name="logs_earlier_empty">Ancora nessun log precedente. Ogni volta che myCar si avvia, ne comincia uno nuovo.</string>
     <string name="logs_crashed">Arresto anomalo</string>

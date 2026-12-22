@@ -54,6 +54,8 @@
     <string name="logs_empty">El diario aún está en blanco. Las líneas aparecen aquí en directo durante la travesía.</string>
     <string name="logs_share_subject">Diario de a bordo de myCar</string>
     <string name="logs_share_chooser">Compartir el diario</string>
+    <string name="logs_saved">Diario guardado.</string>
+    <string name="logs_save_failed">No se pudo guardar el diario.</string>
     <string name="logs_earlier_title">Diarios anteriores</string>
     <string name="logs_earlier_empty">Aún no hay diarios anteriores. Cada vez que myCar zarpa, empieza uno nuevo.</string>
     <string name="logs_crashed">Naufragio</string>

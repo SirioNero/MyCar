@@ -81,6 +81,8 @@
     <string name="logs_empty">Nothing in the log yet. Lines appear here live while a voyage is under way.</string>
     <string name="logs_share_subject">myCar ship\'s log</string>
     <string name="logs_share_chooser">Share the ship\'s log</string>
+    <string name="logs_saved">Ship\'s log stashed.</string>
+    <string name="logs_save_failed">Couldn\'t save the ship\'s log.</string>
     <string name="logs_earlier_title">Earlier ship\'s logs</string>
     <string name="logs_earlier_empty">No earlier ship\'s logs yet. Each time myCar sets sail, it begins a new one.</string>
     <string name="logs_crashed">Wrecked</string>
