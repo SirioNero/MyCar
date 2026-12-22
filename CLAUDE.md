@@ -2380,6 +2380,14 @@ Tutti i token in un solo posto, `car/design/`:
   In `bubbles-move` una presa a 7 s dall'avvio, con la mappa che partiva, è arrivata come scorrimento (emulatore
   occupato): parte a 12 s.
   Non provato in auto.
+- **Salva il log come file** (0.8.3, `feature/save-log-file`; issue #58: il foglio di condivisione non offriva
+  nessuna app che tiene il file): nei log (Impostazioni > Aiuto e strumenti > Log in tempo reale) «Save as file» accanto a
+  Condividi (`ui/LogSave.kt`): il selettore dei file di Android (`ActivityResultContracts.CreateDocument`, nessun permesso,
+  nessuna dipendenza) sceglie dove, e myCar ci scrive il log attuale col resoconto in cima, come Condividi, o un log
+  precedente dal tasto «Save» della sua riga (un tocco sulla riga lo condivide, come prima). Scrive dritto dal log, non
+  dalla copia di Condividi nella cache, che una copia nuova cancella mentre l'app che l'ha ricevuta può ancora leggerla.
+  Nome proposto `mycar-log-<ora>.txt` (l'attuale con l'ora del salvataggio, un precedente con quella d'inizio); un avviso
+  dice se è salvato. I tasti in due righe: Condividi e Salva come file, poi Precedenti e Cancella. Non provato sul telefono.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
   e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.
