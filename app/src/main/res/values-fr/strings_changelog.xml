@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>« Mémoriser mon choix » (Paramètres : dans la voiture après « Audio en voiture », sur le téléphone dans Connexion &gt; Audio en voiture) : avec le son de la voiture via myCar, un appui sur la demande d\'Android suffit désormais. myCar garde votre accord, et le son revient tout seul quand le Wi-Fi de la voiture tombe, après un arrêt et aux prochains trajets, même avec le téléphone verrouillé.</item>
+        <item>L\'accord est gardé jusqu\'au redémarrage du téléphone, 4 heures après le trajet ou seulement pendant le trajet, selon votre choix. Tant que myCar le garde, le téléphone indique que l\'écran est partagé et, à partir d\'Android 15, masque le contenu des notifications. Avec toutes les voitures en Bluetooth, rien n\'est gardé.</item>
+        <item>Avec l\'autorisation donnée une fois depuis un ordinateur (la commande adb dans « Comment se connecter »), la demande d\'Android pour le son de la voiture n\'attend plus que vous déverrouilliez le téléphone : le son démarre avec le téléphone dans la poche, si myCar est activée dans Accessibilité ou si la voiture se connecte toute seule.</item>
+        <item>Le clavier de la voiture a les lettres de votre langue : QWERTZ avec ü ö ä ß, AZERTY, italien, espagnol avec ñ, portugais avec ç, grec et russe (avec les lettres latines derrière « abc »), et les accents sur une page à part. « Clavier » dans les Paramètres (dans la voiture après « Unités », sur le téléphone dans Écran de la voiture) en choisit un autre.</item>
+        <item>Unités : « Royaume-Uni (mi, yd, °C) », miles et yards avec les températures en °C. Avec « Auto », les téléphones réglés sur le Royaume-Uni la reçoivent.</item>
+        <item>Journaux : « Enregistrer sous… » à côté de « Partager » (Paramètres &gt; Aide et outils &gt; Journaux en direct), pour un téléphone sans app avec laquelle partager un fichier.</item>
+        <item>Les autoradios qui redémarraient ou raccrochaient dès que myCar leur demandait ce qu\'ils proposent (un Dynavin N7 Pro, par exemple) devraient maintenant se connecter : la demande est plus petite, et un autoradio qui ne répond pas à une façon de demander est interrogé de l\'autre.</item>
+        <item>Spotify et les autres lecteurs web : quand Play n\'amène aucune musique, le journal dit maintenant pourquoi.</item>
+        <item>Les mises à jour ont deux canaux (Paramètres &gt; Général &gt; Mises à jour) : « Stable », comme avant, et « Bêta », qui apporte aussi les versions de test dès leur sortie, avant la version normale. Attendez-vous à des bugs.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>La connexion à Spotify sur le téléphone (Paramètres &gt; Musique &gt; « Se connecter sur le téléphone ») ne s\'arrête plus sur « Oops! Something went wrong » après l\'adresse e-mail : la page se présente désormais comme le navigateur du téléphone, que Spotify laisse passer. Déjà connecté ? Rien ne change.</item>

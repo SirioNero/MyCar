@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>«Ricorda la mia scelta» (Impostazioni: in auto dopo «Audio in auto», sul telefono in Connessione &gt; Audio in auto): con l\'audio dell\'auto tramite myCar ora basta un tocco sulla domanda di Android. myCar tiene il tuo sì, e l\'audio torna da solo quando cade il Wi-Fi dell\'auto, dopo una sosta e nei viaggi successivi, anche col telefono bloccato.</item>
+        <item>Il sì resta fino al riavvio del telefono, per 4 ore dopo il viaggio o solo durante il viaggio, come scegli tu. Finché myCar lo tiene, il telefono mostra che lo schermo è condiviso e, da Android 15, nasconde il testo delle notifiche. Con tutte le auto sul Bluetooth non si tiene niente.</item>
+        <item>Col permesso dato una volta dal computer (il comando adb in «Come collegarsi») la domanda di Android per l\'audio dell\'auto non aspetta più che sblocchi il telefono: l\'audio parte col telefono in tasca, se myCar è attiva in Accessibilità o l\'auto si collega da sola.</item>
+        <item>La tastiera dell\'auto ha le lettere della tua lingua: QWERTZ con ü ö ä ß, AZERTY, italiana, spagnola con ñ, portoghese con ç, greca e russa (con le lettere latine dietro «abc»), e gli accenti in una pagina loro. «Tastiera» nelle Impostazioni (in auto dopo «Unità di misura», sul telefono in Schermo dell\'auto) ne sceglie un\'altra.</item>
+        <item>Unità di misura: «Regno Unito (mi, yd, °C)», miglia e iarde con le temperature in °C. Con «Automatiche» la prendono i telefoni impostati sul Regno Unito.</item>
+        <item>Log: «Salva come file» accanto a «Condividi» (Impostazioni &gt; Aiuto e strumenti &gt; Log in tempo reale), per un telefono senza un\'app a cui condividere un file.</item>
+        <item>Le autoradio che si riavviavano o riattaccavano appena myCar chiedeva cosa offrono (una Dynavin N7 Pro, per esempio) ora dovrebbero collegarsi: la richiesta è più piccola, e a un\'autoradio che non risponde a un modo di chiedere myCar chiede nell\'altro.</item>
+        <item>Spotify e gli altri lettori web: quando Play non porta musica, il log ora dice perché.</item>
+        <item>Gli aggiornamenti hanno due canali (Impostazioni &gt; Generali &gt; Aggiornamenti): «Stabile», come prima, e «Beta», che porta anche le versioni di prova appena escono, prima del rilascio normale. Lì aspettati qualche bug.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>L\'accesso a Spotify sul telefono (Impostazioni &gt; Musica &gt; «Accedi sul telefono») non si ferma più su «Oops! Something went wrong» dopo l\'indirizzo email: la pagina ora si presenta come il browser del telefono, che Spotify lascia passare. Hai già fatto l\'accesso? Non cambia niente.</item>

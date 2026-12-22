@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>«Recordar mi elección» (Ajustes: en el coche después de «Audio en el coche», en el teléfono en Conexión &gt; Audio en el coche): con el sonido del coche a través de myCar, ahora basta un toque en la pregunta de Android. myCar conserva tu sí, y el sonido vuelve solo cuando se cae el Wi-Fi del coche, tras una parada y en los próximos viajes, también con el teléfono bloqueado.</item>
+        <item>El sí se conserva hasta que se reinicie el teléfono, 4 horas después del viaje o solo durante el viaje, como elijas. Mientras myCar lo conserva, el teléfono muestra que la pantalla se está compartiendo y, desde Android 15, oculta lo que dicen las notificaciones. Con todos los coches por Bluetooth no se conserva nada.</item>
+        <item>Con el permiso dado una vez desde un ordenador (el comando adb en «Cómo conectar»), la pregunta de Android para el sonido del coche ya no espera a que desbloquees el teléfono: el sonido empieza con el teléfono en el bolsillo, si myCar está activada en Accesibilidad o el coche se conecta solo.</item>
+        <item>El teclado del coche tiene las letras de tu idioma: QWERTZ con ü ö ä ß, AZERTY, italiano, español con ñ, portugués con ç, griego y ruso (con las letras latinas tras «abc»), y los acentos en una página propia. «Teclado» en Ajustes (en el coche después de «Unidades», en el teléfono en Pantalla del coche) elige otro.</item>
+        <item>Unidades: «Reino Unido (mi, yd, °C)», millas y yardas con las temperaturas en °C. Con «Auto», la reciben los teléfonos configurados para el Reino Unido.</item>
+        <item>Registros: «Guardar como archivo» junto a «Compartir» (Ajustes &gt; Ayuda y herramientas &gt; Registros en directo), para un teléfono sin una app con la que compartir un archivo.</item>
+        <item>Las radios que se reiniciaban o colgaban en cuanto myCar les preguntaba qué ofrecen (una Dynavin N7 Pro, por ejemplo) ahora deberían conectarse: la petición es más pequeña, y a una radio que no responde a una forma de preguntar, myCar le pregunta de la otra.</item>
+        <item>Spotify y los demás reproductores web: cuando Play no trae música, el registro ahora dice por qué.</item>
+        <item>Las actualizaciones tienen dos canales (Ajustes &gt; General &gt; Actualizaciones): «Estable», como antes, y «Beta», que trae también las versiones de prueba en cuanto salen, antes de la versión normal. Ahí espera fallos.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>El inicio de sesión de Spotify en el teléfono (Ajustes &gt; Música &gt; «Iniciar sesión en el teléfono») ya no se queda en «Oops! Something went wrong» tras el correo: la página ahora se presenta como el navegador del teléfono, que Spotify deja pasar. ¿Ya habías iniciado sesión? No cambia nada.</item>

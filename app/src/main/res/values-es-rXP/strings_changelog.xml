@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>«Recordar la elección del capitán» (Aparejos: a bordo después de «Sonido a bordo», en el teléfono en Abordaje &gt; Sonido a bordo): con el sonido del barco a través de myCar, ahora basta un toque en la pregunta de Android. myCar conserva tu sí, y el sonido vuelve solo cuando se cae el Wi-Fi del barco, tras una escala y en las próximas travesías, también con el teléfono bloqueado.</item>
+        <item>El sí se conserva hasta que se reinicie el teléfono, 4 horas después de la travesía o solo durante la travesía, como ordenes. Mientras myCar lo conserva, el teléfono muestra que la pantalla se está compartiendo y, desde Android 15, oculta lo que dicen las notificaciones. Con todos los barcos por Bluetooth no se conserva nada.</item>
+        <item>Con el permiso dado una vez desde un ordenador (el comando adb en «Cómo abordar»), la pregunta de Android para el sonido del barco ya no espera a que desbloquees el teléfono: el sonido zarpa con el teléfono en el bolsillo, si myCar está activada en Accesibilidad o el barco aborda solo.</item>
+        <item>El teclado de a bordo tiene las letras de tu idioma: QWERTZ con ü ö ä ß, AZERTY, italiano, español con ñ, portugués con ç, griego y ruso (con las letras latinas tras «abc»), y los acentos en una página propia. «Teclado» en Aparejos (a bordo después de «Unidades», en el teléfono en Timón) elige otro.</item>
+        <item>Unidades: «Reino Unido (mi, yd, °C)», millas y yardas con las temperaturas en °C. Con «Auto», la reciben los teléfonos configurados para el Reino Unido.</item>
+        <item>Diario de a bordo: «Guardar como archivo» junto a «Compartir» (Aparejos &gt; Ayuda y pertrechos &gt; Diario de a bordo), para un teléfono sin una app con la que compartir un archivo.</item>
+        <item>Las radios que se reiniciaban o cortaban el cabo en cuanto myCar les preguntaba qué ofrecen (una Dynavin N7 Pro, por ejemplo) ahora deberían dejarse abordar: la petición es más pequeña, y a una radio que no responde a una forma de preguntar, myCar le pregunta de la otra.</item>
+        <item>Spotify y los demás reproductores web: cuando Play no trae tonadas, el diario ahora dice por qué.</item>
+        <item>El astillero tiene ahora dos derrotas (Aparejos &gt; Camarote &gt; Astillero): «Aguas mansas», como antes, y «Aguas sin cartografiar», que trae también las versiones beta en cuanto zarpan, antes de la versión normal. Ahí espera alguna vía de agua.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>El abordaje a Spotify en el teléfono (Aparejos &gt; Tonadas &gt; «Iniciar sesión en el teléfono») ya no encalla en «Oops! Something went wrong» tras el correo: la página ahora iza los colores del navegador del teléfono, y Spotify la deja pasar. ¿Ya estabas a bordo? No cambia nada.</item>

@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>\"Remember me choice\" (Rigging: aboard after \"Sound aboard\", on the phone in Boarding &gt; Sound aboard): with the ship\'s sound through myCar, one tap on Android\'s question is now enough. myCar keeps your aye, so the sound comes back by itself when the ship\'s Wi-Fi drops, after a stop at anchor and at the next voyages, also with the phone locked.</item>
+        <item>She keeps the aye till the phone restarts, for 4 hours after the voyage or only during the voyage, as you choose. While the aye is kept, the phone shows that its screen is shared and, from Android 15, hides what notifications say. With every ship on Bluetooth, nothing is kept.</item>
+        <item>With the one-time leave from a computer (the adb command in \"How to board\"), Android\'s question for the ship\'s sound no longer waits for the phone to be unlocked: the sound strikes up with the phone in your pocket, if myCar is on under Accessibility or the ship boards by herself.</item>
+        <item>The ship\'s keyboard carries your tongue\'s letters: QWERTZ with ü ö ä ß, AZERTY, Italian, Spanish with ñ, Portuguese with ç, Greek and Russian (with the Latin letters behind \"abc\"), and the accents on a page of their own. \"Keyboard\" in Rigging (aboard after \"Units\", on the phone in Helm) picks another.</item>
+        <item>Units: \"UK (mi, yd, °C)\", miles and yards with temperatures in °C. With \"Auto\", phones set to the United Kingdom get it.</item>
+        <item>Ship\'s log: \"Save as file\" next to \"Share\" (Rigging &gt; Help and tackle &gt; Ship\'s log), for a phone with no app to share a file with.</item>
+        <item>Head units that reset or cut the line the moment myCar hailed them for what they offer (a Dynavin N7 Pro, for one) should now come aboard: the hail is smaller, and a head unit that doesn\'t answer one way of asking is asked the other way.</item>
+        <item>Spotify and the other web players: when Play brings no shanty, the log now says why.</item>
+        <item>Refits come by two courses now (Rigging &gt; All hands &gt; Refits): \"Calm waters\", as before, and \"Uncharted waters\", which also brings the beta versions the moment they leave port, before the normal release. Expect a leak or two there.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>Spotify\'s gangway on the phone (Rigging &gt; Shanties &gt; \"Sign on from the phone\") no longer runs aground on \"Oops! Something went wrong\" after the email: the page now flies the colours of the phone\'s own browser, and Spotify lets her pass. Already aboard? Nothing changes.</item>
