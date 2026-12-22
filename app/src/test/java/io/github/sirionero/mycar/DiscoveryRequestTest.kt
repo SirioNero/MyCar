@@ -110,7 +110,7 @@ class DiscoveryRequestTest {
     @Test fun `icons within the budget leave the request in one frame`() {
         val id = "123e4567-e89b-12d3-a456-426614174000"
         val most = listOf(ByteArray(1_000), ByteArray(3_000), ByteArray(DiscoveryRequest.ICONS_MAX_BYTES - 4_000))
-        val body = DiscoveryRequest.body("myCar", "A phone with quite a long model name, longer than any", most, id)
+        val body = DiscoveryRequest.body("myCar", "A phone with a model name longer than any: " + "x".repeat(84), most, id)
         assertTrue(DiscoveryRequest.oneFrame(body))
         assertEquals(1, frames(body))
         assertEquals(most, DiscoveryRequest.fitting("myCar", "Pixel 6a", most, id))

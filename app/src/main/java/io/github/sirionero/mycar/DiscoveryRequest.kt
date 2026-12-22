@@ -19,13 +19,14 @@ internal object DiscoveryRequest {
 
     /**
      * The most the three PNGs weigh together, so that the request goes out in one frame, as a phone
-     * with Android Auto's does: room is left for the label, the model and the id ([oneFrame]). myCar's
-     * icon at full colour came to 26 KB, the request went out in two frames, and a head unit reset
-     * when it came (issue #53). The first open-source head unit receiver, which many are made from,
-     * reads the first part of a split message on the video channel only: on the control channel it
-     * takes the length for ciphertext and stops.
+     * with Android Auto's does. A frame carries 16122 bytes of request: this leaves over a thousand
+     * for the fields' own bytes, the label, the model and the id ([oneFrame]), and nothing in the
+     * protocol asks for less. myCar's icon at full colour came to 26 KB, the request went out in two
+     * frames, and a head unit reset when it came (issue #53). The first open-source head unit receiver,
+     * which many are made from, reads the first part of a split message on the video channel only: on
+     * the control channel it takes the length for ciphertext and stops.
      */
-    const val ICONS_MAX_BYTES = 12_000
+    const val ICONS_MAX_BYTES = 15_000
 
     /** Whether a car whose VersionRequest says [major].[minor] gets the icons and the id: 1.0 and 1.1. */
     fun wantsIcons(major: Int, minor: Int): Boolean = major == 1 && minor <= 1
