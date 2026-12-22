@@ -81,7 +81,10 @@ class MyCarRunner(
     }
 
     /** Waits for the certificate only when TLS is first needed; see [run]. */
-    private val tls: PhoneTls by lazy { identityTask.get() }
+    private val firstTls: PhoneTls by lazy { identityTask.get() }
+    /** The TLS session made anew for a head unit that started over on this connection; see [startOver]. */
+    @Volatile private var laterTls: PhoneTls? = null
+    private val tls: PhoneTls get() = laterTls ?: firstTls
     private var authenticationFailed = false
     /** Ending on our own after answering the car: what's queued still goes out (see [run]). */
     private var drainWriterOnExit = false
@@ -374,6 +377,8 @@ class MyCarRunner(
         val major = ((body[0].toInt() and 0xFF) shl 8) or (body[1].toInt() and 0xFF)
         val minor = ((body[2].toInt() and 0xFF) shl 8) or (body[3].toInt() and 0xFF)
         log.i("<- VersionRequest: head unit speaks $major.$minor")
+        // Again, after TLS began: the head unit started over. Before any TLS it's only asking twice.
+        if (state != State.WAIT_VERSION && (tlsBytesSeen || state != State.TLS_HANDSHAKE) && !startOver()) return
         SessionReport.protocolVersion(major, minor)
         carMajor = major
         carMinor = minor
@@ -401,8 +406,59 @@ class MyCarRunner(
         log.i("awaiting ClientHello - the head unit is the TLS client, we are the server")
     }
 
+    /** TLS bytes came since the head unit's last VersionRequest: one after them is the head unit starting over. */
+    private var tlsBytesSeen = false
+    /** How many times the head unit started over on this connection. */
+    private var startOvers = 0
+
+    /**
+     * The head unit sent its VersionRequest again after TLS had begun: it started over, on a connection
+     * that outlived it. Behind a wireless adapter the adapter's link to the phone stays up while the
+     * head unit resets, as a Dynavin N7 Pro did on a discovery request it couldn't take (issue #53).
+     * myCar answered the VersionRequest and then met the new ClientHello with the finished TLS session
+     * of before, which has nothing to say to it: the two waited on each other until the Wi-Fi went.
+     *
+     * During the start it gets a new TLS session and the start goes on from here; what it did with the
+     * discovery request is remembered first, so the next one is the other request. A head unit that
+     * keeps starting over ([MAX_START_OVERS]) ends the session instead, and so does one that starts
+     * over in the middle of a drive, which can't be taken up again in place: the car's next call
+     * starts a clean one. Returns false when the session ends here.
+     */
+    private fun startOver(): Boolean {
+        if (state == State.WAIT_SDR) noteSdrUnanswered("started over")
+        if (state == State.DONE || startOvers >= MAX_START_OVERS) {
+            val why = if (state == State.DONE) "started over in the middle of the drive" else "started over ${startOvers + 1} times"
+            log.w("the head unit $why - ending the session")
+            val category = when (state) {
+                State.DONE -> SessionReport.Category.BYEBYE
+                State.WAIT_SDR -> SessionReport.Category.SERVICE_DISCOVERY
+                State.WAIT_AUTH -> SessionReport.Category.AUTH
+                else -> SessionReport.Category.TLS
+            }
+            SessionReport.fail(category, "the head unit $why", state.name, "started over")
+            // Not the certificate's doing, nor the cluster's: the texts and the blame of a car that gave up.
+            gaveUp = true
+            reportDisconnect()
+            running = false
+            closeTransport?.let { runCatching { it() } }
+            return false
+        }
+        // TLS bytes were answered, so the certificate is unlocked: the same one, in a session of its own.
+        val identity = presented ?: return true
+        startOvers++
+        log.w("the head unit started over on this connection (time $startOvers) - a new TLS session for it")
+        laterTls = PhoneTls(identity.keyStore, identity.password)
+        assembler.clear()
+        tlsBytesSeen = false
+        sdrSent = false
+        sdrUnansweredNoted = false
+        sdrOtherNoted = false
+        return true
+    }
+
     private fun onHandshake(body: ByteArray) {
         if (state != State.TLS_HANDSHAKE && state != State.WAIT_AUTH) return
+        tlsBytesSeen = true
         log.i("<- EncapsulatedSSL (${body.size} bytes)")
         val replies = try {
             val preparedTls = tls
@@ -567,8 +623,8 @@ class MyCarRunner(
 
     /**
      * The head unit didn't answer the discovery request: it [how] (said nothing for [SDR_SILENCE_MS],
-     * hung up). The next connection to it sends the other one ([DiscoveryRequest.afterNoAnswer]).
-     * Once a request: a head unit that goes
+     * hung up, started over). The next request to it is the other one ([DiscoveryRequest.afterNoAnswer]),
+     * on this connection if it started over, or else on the next. Once a request: a head unit that goes
      * quiet and then hangs up isn't sent back to the request it ignored.
      */
     @Synchronized private fun noteSdrUnanswered(how: String) {
@@ -1570,11 +1626,14 @@ class MyCarRunner(
         // a write: a head unit like LIVI writes its ack before it reads on, so a reader stuck
         // behind a big video frame (to answer a ping) and a head unit stuck writing that ack
         // held each other up until something timed out, about two seconds a time.
+        // The TLS session of now: one made anew for a head unit that started over (startOver) must not
+        // encrypt what was handed over before it, before its own handshake is done.
+        val session = if (encrypted) tls else null
         try {
             writer.execute {
                 try {
                     // Video keyframes for anything busier than a test card go out in several frames.
-                    val frames = Frames.writeMessage(output, channel, encrypted, messageType, payload) { tls.encrypt(it) }
+                    val frames = Frames.writeMessage(output, channel, encrypted, messageType, payload) { session!!.encrypt(it) }
                     if (frames > 1) splitMessages++
                     output.flush()
                 } catch (e: java.io.IOException) {
@@ -1741,6 +1800,8 @@ class MyCarRunner(
         const val VIDEO_RESTART_WINDOW_MS = 10 * 60_000L
         /** How long a head unit gets to answer the discovery request before the next connection tries the other one. */
         const val SDR_SILENCE_MS = 10_000L
+        /** How many times a head unit may start over on one connection before the session ends: each request twice. */
+        const val MAX_START_OVERS = 3
 
         /** A cable start-up still not on the car's screen after this long says what to do. */
         const val STUCK_HINT_MS = 45_000L
