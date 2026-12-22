@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.sirionero.mycar.car.theme.GsColors
 import io.github.sirionero.mycar.car.theme.GsIconBox
@@ -226,6 +227,7 @@ fun CarSettingsScreen() {
             listOf(KeyboardLayout.AUTO to stringResource(R.string.car_keyboard_auto)) +
                 KeyboardLayout.entries.map { it.id to it.shownName },
             keyboard,
+            roomFor = ROOMY_NAMES,
         ) { KeyboardSetting.set(context, it) }
         Text(
             stringResource(R.string.car_keyboard_note),
@@ -353,15 +355,29 @@ fun CarSettingsScreen() {
 /** The narrowest a choice gets before the row scrolls instead. */
 private val ROOMY_CHOICE = 110.dp
 
+/**
+ * The same for choices with long names, the keyboards' ("Français · AZERTY", nine of them): sharing
+ * the row at 1920x720 each had 115 dp, the names broke in two lines against the edges and
+ * "Автоматически" in the middle of the word. Narrower than this each, the row scrolls instead.
+ */
+private val ROOMY_NAMES = 180.dp
+
+/** [roomFor]: how wide each choice must be for them all to share the row; narrower, the row scrolls. */
 @Composable
-internal fun <T> ChoiceRow(title: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+internal fun <T> ChoiceRow(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    roomFor: Dp = ROOMY_CHOICE,
+    onSelect: (T) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         // Too narrow for each name whole (six choices at Extra large broke "Browse/r"): wider choices
         // that scroll, as the ones beside the map do.
         var width by remember { mutableIntStateOf(0) }
         val density = LocalDensity.current
-        val roomy = width == 0 || with(density) { (width.toDp() - 12.dp * (options.size - 1)) / options.size } >= ROOMY_CHOICE
+        val roomy = width == 0 || with(density) { (width.toDp() - 12.dp * (options.size - 1)) / options.size } >= roomFor
         val scroll = rememberScrollState()
         Row(
             Modifier.fillMaxWidth().onSizeChanged { width = it.width }.then(if (roomy) Modifier else Modifier.horizontalScroll(scroll)),
