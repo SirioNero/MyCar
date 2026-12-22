@@ -26,12 +26,23 @@ object PrepareCarAudio {
 
     private const val NOTIFICATION_ID = 44
 
-    /** Android has just started, with the phone unlocked once (BOOT_COMPLETED): offered if it's due. */
-    fun offer(context: Context) {
+    /**
+     * Android says it has just started, with the phone unlocked once (BOOT_COMPLETED): offered if it's
+     * due. [restarted]: the phone did restart, and nothing was offered for this start yet. From
+     * Android 15 the same broadcast comes when myCar leaves the stopped state (stopped by hand, then
+     * opened) with no restart, and the notification said "The phone restarted" all the same.
+     */
+    fun offer(context: Context, restarted: Boolean = KeptYes.restartedSinceCapture(context)) {
         val keep = KeptYes.current(context)
         val last = KeptYes.lastCaptureAt(context)
         if (!KeptYesRules.prepareAfterBoot(keep, last, System.currentTimeMillis())) return
         if (KeptYes.kept.value != null) return
+        if (!restarted) {
+            MyCarLog.i("audio: Android started myCar again with no restart of the phone - the question isn't offered")
+            return
+        }
+        // Once for this start of the phone, whatever comes of it.
+        KeptYes.noteOffered(context)
         val manager = context.getSystemService(NotificationManager::class.java)
         // Notifications off for myCar (Android 13 on: the permission; Android 12: the switch in its settings).
         if (!manager.areNotificationsEnabled()) {

@@ -52,6 +52,18 @@ object KeptYesRules {
         keep == KeepYes.REBOOT && lastCaptureAt > 0 && now - lastCaptureAt <= PREPARE_WITHIN_MS
 
     /**
+     * Whether Android's "boot completed" is the phone restarted, and one not offered for yet. From
+     * Android 15 an app taken out of the stopped state (stopped by hand in Android's settings, or by
+     * a phone that stops the apps swiped away, then opened) is sent the same broadcast with no
+     * restart at all, and "The phone restarted" came up at every opening. [bootNow] is Android's
+     * count of the phone's starts, [bootAtCapture] that count at the last capture, [bootOffered] at
+     * the last offer; null where it couldn't be read or was never kept, and then it's taken for a
+     * restart, as before.
+     */
+    fun restarted(bootNow: Int?, bootAtCapture: Int?, bootOffered: Int?): Boolean =
+        bootNow == null || (bootNow != bootAtCapture && bootNow != bootOffered)
+
+    /**
      * Whether a kept yes can still serve a drive. [everyCar]: the car audio route chosen for every car
      * takes the sound through myCar (Automatic or Through myCar, not Bluetooth). [cars]: the same for
      * each car myCar knows, from the route kept for it, or null where it follows every car's. With

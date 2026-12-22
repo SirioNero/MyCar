@@ -70,6 +70,21 @@ class KeptYesTest {
     }
 
     @Test
+    fun `a boot completed with no restart of the phone isn't taken for one`() {
+        // The phone restarted since the last capture: its count of starts moved on.
+        assertTrue(KeptYesRules.restarted(bootNow = 8, bootAtCapture = 7, bootOffered = null))
+        // Android 15 on: myCar stopped by hand and opened again is sent "boot completed" in the same start.
+        assertFalse(KeptYesRules.restarted(bootNow = 7, bootAtCapture = 7, bootOffered = null))
+        // Offered once for this start: not again when myCar is stopped and opened later in it.
+        assertFalse(KeptYesRules.restarted(bootNow = 8, bootAtCapture = 7, bootOffered = 8))
+        // The next restart is offered for again.
+        assertTrue(KeptYesRules.restarted(bootNow = 9, bootAtCapture = 7, bootOffered = 8))
+        // A count that can't be read, or was never kept: a restart, as before.
+        assertTrue(KeptYesRules.restarted(bootNow = null, bootAtCapture = 7, bootOffered = 7))
+        assertTrue(KeptYesRules.restarted(bootNow = 8, bootAtCapture = null, bootOffered = null))
+    }
+
+    @Test
     fun `with every car on Bluetooth the yes isn't worth keeping`() {
         // No car known yet: every car's route decides.
         assertTrue(KeptYesRules.worthKeeping(everyCar = true, cars = emptyList()))

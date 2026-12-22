@@ -898,6 +898,13 @@ Tutti i token in un solo posto, `car/design/`:
   tutte. Se nessuna è su Automatico o «Tramite myCar»: a fine viaggio il sì non si tiene (`park`), e uno già tenuto va via
   subito quando cambia una strada o si dimentica un'auto (`AudioCaptureService.routesChanged`, da `CarSettings.setAudioRoute`,
   `setCarRoute`, `CarProfiles.forget`). I testi non cambiano. Passo 6 dello scatto `remember-choice` (`drive route`).
+  Da Android 15 un'app che esce dallo stato «fermata» (fermata a mano dalle impostazioni di Android, o da un telefono che
+  ferma le app tolte dalle recenti, e poi riaperta) riceve ACTION_BOOT_COMPLETED senza nessun riavvio: `BootReceiver`
+  metteva la notifica «The phone restarted…» a ogni riapertura (visto in CI su API 37.0 nei log di `locked-audio`, mai
+  su 34). Ora `PrepareCarAudio.offer` la mette solo se il conto dei riavvii di Android (`Settings.Global.BOOT_COUNT`,
+  salvato a ogni cattura) è cambiato dall'ultima cattura, e una volta sola per riavvio (`KeptYes.restartedSinceCapture`,
+  regola pura `KeptYesRules.restarted` + test; un conto che non si legge vale come un riavvio, come prima); se no il log
+  dice «Android started myCar again with no restart of the phone». L'operazione di debug `boot` la forza.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
