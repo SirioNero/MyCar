@@ -101,7 +101,9 @@ jobs:
         run: |
           previous=$(bash .github/release-before.sh || true)
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
-          echo "changes listed since: ${previous:-GitHub's own choice}"
+          # No apostrophe in here: inside "${…}" bash takes one for the start of a quote, and the
+          # whole step stops before it runs (tools/check_workflows.py looks for slips like that).
+          echo "changes listed since: ${previous:-the release GitHub picks}"
 
       - name: Create release
         if: steps.kind.outputs.kind == 'normal'
