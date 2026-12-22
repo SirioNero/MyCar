@@ -28,6 +28,14 @@ internal object DiscoveryRequest {
      */
     const val ICONS_MAX_BYTES = 15_000
 
+    /**
+     * How many connections in a row must end on the same request, the head unit hanging up or starting
+     * over without an answer, before the other one is tried. One alone may be the cable or the car's
+     * Wi-Fi: a car that answers this request would be sent the other one for a loose plug. Ten seconds
+     * of silence aren't chance, and count the first time.
+     */
+    const val HANG_UPS = 2
+
     /** Whether a car whose VersionRequest says [major].[minor] gets the icons and the id: 1.0 and 1.1. */
     fun wantsIcons(major: Int, minor: Int): Boolean = major == 1 && minor <= 1
 
@@ -40,9 +48,13 @@ internal object DiscoveryRequest {
 
     /**
      * The request for this head unit's next connection when it hasn't answered this one (it stayed
-     * silent, hung up or started over): the other one. Neither answered, the two take turns.
+     * silent, or hung up or started over often enough, [enoughHangUps]): the other one. Neither
+     * answered, the two take turns.
      */
     fun afterNoAnswer(sentIcons: Boolean): Boolean = !sentIcons
+
+    /** Whether [inARow] connections ended on the same request are enough to try the other one. */
+    fun enoughHangUps(inARow: Int): Boolean = inARow >= HANG_UPS
 
     /**
      * The request to keep for this head unit once it has answered, when its answer settles something

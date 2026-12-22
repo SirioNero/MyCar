@@ -70,8 +70,16 @@ class DiscoveryRequestTest {
         assertNull(DiscoveryRequest.toLearn(1, 0, icons = true))
     }
 
+    @Test fun `one connection that ends on the request is not enough, two in a row are`() {
+        assertFalse(DiscoveryRequest.enoughHangUps(0))
+        // A loose cable, or the car's Wi-Fi: a car that answers this request keeps it.
+        assertFalse(DiscoveryRequest.enoughHangUps(1))
+        assertTrue(DiscoveryRequest.enoughHangUps(2))
+        assertTrue(DiscoveryRequest.enoughHangUps(3))
+    }
+
     @Test fun `a head unit on 1_1 that hangs up on the icons settles on the plain request`() {
-        // First connection: the version gives the icons, the head unit resets.
+        // The version gives the icons, the head unit resets, and again on the next connection.
         var learned: Boolean? = null
         assertTrue(DiscoveryRequest.withIcons(1, 1, learned))
         learned = DiscoveryRequest.toLearn(1, 1, DiscoveryRequest.afterNoAnswer(sentIcons = true))
@@ -83,7 +91,7 @@ class DiscoveryRequestTest {
     }
 
     @Test fun `a head unit on 1_0 that needs the icons goes back to them after one plain request`() {
-        // A cable pulled just then looked like a hang-up: plain next time, which it never answers.
+        // A cable pulled just then, two connections in a row: plain next time, which it never answers.
         var learned = DiscoveryRequest.toLearn(1, 0, DiscoveryRequest.afterNoAnswer(sentIcons = true))
         assertFalse(DiscoveryRequest.withIcons(1, 0, learned))
         learned = DiscoveryRequest.toLearn(1, 0, DiscoveryRequest.afterNoAnswer(sentIcons = false))

@@ -16,6 +16,9 @@ object SdrIconCars {
     /** Before the head unit's key, for one that gets the plain request; the key alone is one that gets the icons. */
     private const val PLAIN = "plain:"
 
+    /** Before the head unit's key: the connections in a row it ended on the request it gets now, unanswered. */
+    private const val HANG_UPS = "hangups:"
+
     /** True the icons, false the plain request, null nothing learned. */
     fun learned(context: Context, key: String): Boolean? {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -24,6 +27,17 @@ object SdrIconCars {
             prefs.getBoolean(PLAIN + key, false) -> false
             else -> null
         }
+    }
+
+    /** See [DiscoveryRequest.HANG_UPS]. */
+    fun hangUps(context: Context, key: String): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(HANG_UPS + key, 0)
+
+    fun rememberHangUps(context: Context, key: String, inARow: Int) {
+        if (hangUps(context, key) == inARow) return
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
+            if (inARow > 0) putInt(HANG_UPS + key, inARow) else remove(HANG_UPS + key)
+        }.apply()
     }
 
     /** [icons] as in [learned]; null forgets the head unit. */

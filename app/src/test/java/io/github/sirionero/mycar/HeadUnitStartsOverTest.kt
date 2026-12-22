@@ -2,6 +2,7 @@ package io.github.sirionero.mycar
 
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.security.KeyStore
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.Assert.assertEquals
@@ -18,8 +19,9 @@ import org.junit.Test
  */
 class HeadUnitStartsOverTest {
 
-    /** What [SdrIconCars] would hold: the head unit's key, and true for the icons or false for the plain request. */
+    /** What [SdrIconCars] would hold, by the head unit's key: true for the icons or false for the plain request, and the hang-ups in a row. */
     private val learned = ConcurrentHashMap<String, Boolean>()
+    private val hangUps = ConcurrentHashMap<String, Int>()
 
     /** Three PNGs' worth of bytes that keep to the budget, as [PhoneIcons] makes them. */
     private val icons = listOf(ByteArray(900) { 1 }, ByteArray(2_800) { 2 }, ByteArray(6_900) { 3 })
@@ -38,6 +40,11 @@ class HeadUnitStartsOverTest {
         )
     }
 
+    private fun certificate(): KeyStore = SelfSignedCert.generate("head unit", "tests").keyStore
+
+    /** The runner of the last [session]. */
+    private lateinit var runner: MyCarRunner
+
     /** A session on [unit]'s connection, on a thread of its own, as the app runs one. */
     private fun session(
         unit: FakeHeadUnit,
@@ -50,17 +57,34 @@ class HeadUnitStartsOverTest {
             phoneIcons = { icons },
             sdrIconsLearned = { learned[it] },
             rememberSdrIcons = { key, value -> if (value == null) learned.remove(key) else learned[key] = value },
+            sdrHangUps = { hangUps[it] ?: 0 },
+            rememberSdrHangUps = { key, inARow -> if (inARow == 0) hangUps.remove(key) else hangUps[key] = inARow },
         )
+        this.runner = runner
         return Thread { runner.run() }.apply { isDaemon = true; start() }
     }
 
     private fun ended(session: Thread) {
-        session.join(10_000)
+        session.join(30_000)
         assertFalse("the session ended", session.isAlive)
     }
 
-    @Test(timeout = 60_000)
-    fun `a head unit on 1_1 that starts over on the icons gets a new TLS session and the plain request`() {
+    /** One connection on which the head unit hangs up once the request has reached it: the request's fields. */
+    private fun hungUpOn(certificate: KeyStore, major: Int = 1, minor: Int = 1): List<Int> {
+        val unit = FakeHeadUnit(certificate)
+        val session = session(unit)
+        val (fields, frames) = unit.start(major, minor)
+        assertEquals("one frame", 1, frames)
+        unit.hangUp()
+        ended(session)
+        return fields
+    }
+
+    private val saysAnotherWay: Boolean
+        get() = SessionStatus.state.value.detail.endsWith("myCar will ask the car in another way.")
+
+    @Test(timeout = 120_000)
+    fun `a head unit on 1_1 that starts over on the icons twice gets a new TLS session each time, then the plain request`() {
         val unit = FakeHeadUnit()
         val session = session(unit)
 
@@ -68,73 +92,102 @@ class HeadUnitStartsOverTest {
         assertEquals(withIcons to 1, unit.start(1, 1))
 
         // It resets and starts over on the same connection: the handshake must go through again,
-        // which it didn't while the phone kept the finished TLS session of before.
+        // which it didn't while the phone kept the finished TLS session of before. Once may be
+        // the link between the adapter and the head unit: the same request.
+        assertEquals(withIcons to 1, unit.start(1, 1))
+        assertTrue(learned.isEmpty())
+        assertEquals(listOf(1), hangUps.values.toList())
+
+        // Twice in a row: the plain request.
         assertEquals(plain to 1, unit.start(1, 1))
         assertEquals(listOf(false), learned.values.toList())
+        assertTrue(hangUps.isEmpty())
 
-        // It answers nothing here either and hangs up: the two requests take turns.
+        // A hang-up on that one, the first: it stays.
         unit.hangUp()
         ended(session)
-        assertTrue(learned.isEmpty())
+        assertEquals(listOf(false), learned.values.toList())
+        assertEquals(listOf(1), hangUps.values.toList())
         assertEquals("The car hung up after the certificate", SessionStatus.state.value.headline)
-        assertTrue(SessionStatus.state.value.detail.endsWith("myCar will ask the car in another way."))
+        assertFalse(saysAnotherWay)
     }
 
-    @Test(timeout = 60_000)
-    fun `a head unit on 1_3 that starts over on the plain request gets the icons`() {
+    @Test(timeout = 120_000)
+    fun `a head unit on 1_3 that starts over on the plain request twice gets the icons`() {
         val unit = FakeHeadUnit()
         val session = session(unit)
+        assertEquals(plain to 1, unit.start(1, 3))
         assertEquals(plain to 1, unit.start(1, 3))
         assertEquals(withIcons to 1, unit.start(1, 3))
         assertEquals(listOf(true), learned.values.toList())
         unit.hangUp()
         ended(session)
+    }
+
+    @Test(timeout = 120_000)
+    fun `two hang-ups in a row on the icons, and the head unit's next connection gets the plain request`() {
+        // Over the cable the head unit comes back as a new connection each time.
+        val certificate = certificate()
+        assertEquals(withIcons, hungUpOn(certificate))
+        assertTrue(learned.isEmpty())
+        assertEquals(listOf(1), hangUps.values.toList())
+        assertFalse(saysAnotherWay)
+
+        assertEquals(withIcons, hungUpOn(certificate))
+        assertEquals(listOf(false), learned.values.toList())
+        assertTrue(hangUps.isEmpty())
+        assertEquals("The car hung up after the certificate", SessionStatus.state.value.headline)
+        assertTrue(saysAnotherWay)
+
+        assertEquals(plain, hungUpOn(certificate))
+    }
+
+    @Test(timeout = 120_000)
+    fun `a car on 1_3 keeps its request after one hang-up, and an answer forgets the hang-up`() {
+        // The cable, just as the request went: a car that answers the plain request must keep it.
+        val certificate = certificate()
+        assertEquals(plain, hungUpOn(certificate, 1, 3))
+        assertEquals(listOf(1), hangUps.values.toList())
+
+        // It answers the same request on the next connection (what the answer settles, without the
+        // drive that follows it).
+        val unit = FakeHeadUnit(certificate)
+        val session = session(unit)
+        assertEquals(plain to 1, unit.start(1, 3))
+        MyCarRunner::class.java.getDeclaredMethod("noteSdrAnswered").apply { isAccessible = true }.invoke(runner)
+        assertTrue("the answer forgot the hang-up", hangUps.isEmpty())
+        assertTrue(learned.isEmpty())
+        // The drive is stopped from the phone, so its end is no hang-up on the request.
+        runner.stop()
+        unit.hangUp()
+        ended(session)
+
+        // So another hang-up later is the first again, and nothing was learned.
+        assertEquals(plain, hungUpOn(certificate, 1, 3))
+        assertEquals(listOf(1), hangUps.values.toList())
         assertTrue(learned.isEmpty())
     }
 
-    @Test(timeout = 60_000)
-    fun `a hang-up on the icons is remembered for the head unit's next connection`() {
-        // Over the cable the head unit comes back as a new connection each time.
-        val certificate = SelfSignedCert.generate("head unit", "tests").keyStore
-        var unit = FakeHeadUnit(certificate)
-        var session = session(unit)
-        assertEquals(withIcons to 1, unit.start(1, 1))
-        unit.hangUp()
-        ended(session)
-        assertEquals(listOf(false), learned.values.toList())
-
-        unit = FakeHeadUnit(certificate)
-        session = session(unit)
-        assertEquals(plain to 1, unit.start(1, 1))
-        unit.hangUp()
-        ended(session)
-    }
-
-    @Test(timeout = 60_000)
+    @Test(timeout = 120_000)
     fun `another head unit is not sent what this one taught`() {
-        var unit = FakeHeadUnit()
-        var session = session(unit)
-        assertEquals(withIcons to 1, unit.start(1, 1))
-        unit.hangUp()
-        ended(session)
-        assertEquals(1, learned.size)
+        val one = certificate()
+        hungUpOn(one)
+        hungUpOn(one)
+        assertEquals(listOf(false), learned.values.toList())
+        assertEquals(plain, hungUpOn(one))
 
-        unit = FakeHeadUnit()
-        session = session(unit)
-        assertEquals(withIcons to 1, unit.start(1, 1))
-        unit.hangUp()
-        ended(session)
-        assertEquals(2, learned.size)
+        assertEquals(withIcons, hungUpOn(certificate()))
+        assertEquals(listOf(false), learned.values.toList())
     }
 
-    @Test(timeout = 60_000)
+    @Test(timeout = 120_000)
     fun `a head unit that keeps starting over ends the session, each request tried twice`() {
         val unit = FakeHeadUnit()
         val closed = AtomicBoolean()
         val session = session(unit, closed = closed)
         assertEquals(withIcons to 1, unit.start(1, 1))
-        assertEquals(plain to 1, unit.start(1, 1))
         assertEquals(withIcons to 1, unit.start(1, 1))
+        assertEquals(plain to 1, unit.start(1, 1))
         assertEquals(plain to 1, unit.start(1, 1))
 
         // Once more: no answer this time, the connection is closed and the session is over.
@@ -144,10 +197,12 @@ class HeadUnitStartsOverTest {
         assertTrue(unit.quiet(200))
         assertEquals(SessionStatus.Phase.FAILED, SessionStatus.state.value.phase)
         assertEquals("The car hung up after the certificate", SessionStatus.state.value.headline)
-        assertFalse(SessionStatus.state.value.detail.contains("another way"))
+        assertFalse(saysAnotherWay)
+        // The plain request went unanswered twice too: its next connection starts from the icons again.
+        assertTrue(learned.isEmpty())
     }
 
-    @Test(timeout = 60_000)
+    @Test(timeout = 120_000)
     fun `a VersionRequest sent twice before any TLS is answered twice and starts nothing over`() {
         // Open Headunit asks for one version, then for another when it gets a third back.
         val unit = FakeHeadUnit()
@@ -181,7 +236,7 @@ class HeadUnitStartsOverTest {
         }
     }
 
-    @Test(timeout = 60_000)
+    @Test(timeout = 120_000)
     fun `icons too large for one frame are left out rather than split`() {
         // What myCar's icon weighed at full colour: 26 KB, which went out in two frames.
         val unit = FakeHeadUnit()
