@@ -426,9 +426,9 @@ moving.
 - **Updates come from GitHub.** Once a day, myCar checks this repository's latest
   release. When a new version is out, it downloads the APK, checks it against GitHub's
   SHA-256, and installs it through Android's own installer. Turn off automatic checks in
-  Settings. The Beta channel (Settings > General > Updates) also brings the test builds, out here
-  as pre-releases before a normal release for whoever wants to try them first; the normal release
-  installs over a beta.
+  Settings. The Experimental channel (Settings > General > Updates) also brings the test builds, out
+  here as pre-releases before a normal release for whoever wants to try them first; the normal
+  release installs over a test build.
 - **No usage data.** myCar sends no usage notes or statistics.
 
 ## Verify your download

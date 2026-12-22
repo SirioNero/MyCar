@@ -10,7 +10,7 @@
         <item>Protokolle: „Als Datei speichern“ neben „Teilen“ (Einstellungen &gt; Hilfe und Werkzeuge &gt; Live-Protokoll), für ein Telefon ohne App, mit der sich eine Datei teilen lässt.</item>
         <item>Autoradios, die neu starteten oder auflegten, sobald myCar fragte, was sie anbieten (etwa ein Dynavin N7 Pro), sollten sich jetzt verbinden: Die Anfrage ist kleiner, und ein Autoradio, das auf die eine Art zu fragen nicht antwortet, wird auf die andere gefragt.</item>
         <item>Spotify und die anderen Web-Player: Bringt Play keine Musik, sagt das Protokoll jetzt, warum.</item>
-        <item>Updates gibt es auf zwei Kanälen (Einstellungen &gt; Allgemein &gt; Updates): „Stabil“, wie bisher, und „Beta“, der auch die Testversionen bringt, sobald sie erscheinen, vor der normalen Version. Rechne dort mit Fehlern.</item>
+        <item>Updates gibt es auf zwei Kanälen (Einstellungen &gt; Allgemein &gt; Updates): „Stabil“, wie bisher, und „Experimentell“, der auch die Testversionen bringt, sobald sie erscheinen, vor der normalen Version. Rechne dort mit Fehlern.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

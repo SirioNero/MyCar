@@ -10,7 +10,7 @@
         <item>Journaux : « Enregistrer sous… » à côté de « Partager » (Paramètres &gt; Aide et outils &gt; Journaux en direct), pour un téléphone sans app avec laquelle partager un fichier.</item>
         <item>Les autoradios qui redémarraient ou raccrochaient dès que myCar leur demandait ce qu\'ils proposent (un Dynavin N7 Pro, par exemple) devraient maintenant se connecter : la demande est plus petite, et un autoradio qui ne répond pas à une façon de demander est interrogé de l\'autre.</item>
         <item>Spotify et les autres lecteurs web : quand Play n\'amène aucune musique, le journal dit maintenant pourquoi.</item>
-        <item>Les mises à jour ont deux canaux (Paramètres &gt; Général &gt; Mises à jour) : « Stable », comme avant, et « Bêta », qui apporte aussi les versions de test dès leur sortie, avant la version normale. Attendez-vous à des bugs.</item>
+        <item>Les mises à jour ont deux canaux (Paramètres &gt; Général &gt; Mises à jour) : « Stable », comme avant, et « Expérimental », qui apporte aussi les versions de test dès leur sortie, avant la version normale. Attendez-vous à des bugs.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

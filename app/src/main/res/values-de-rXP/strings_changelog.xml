@@ -10,7 +10,7 @@
         <item>Logbuch: „Als Datei speichern“ neben „Teilen“ (Takelage &gt; Hilfe und Bordwerkzeug &gt; Live-Logbuch), für ein Telefon ohne App, mit der sich eine Datei teilen lässt.</item>
         <item>Autoradios, die neu starteten oder die Leine kappten, sobald myCar fragte, was sie anbieten (etwa ein Dynavin N7 Pro), sollten sich jetzt entern lassen: Die Anfrage ist kleiner, und ein Autoradio, das auf die eine Art zu fragen nicht antwortet, wird auf die andere gefragt.</item>
         <item>Spotify und die anderen Web-Player: Bringt Play keine Shantys, sagt das Logbuch jetzt, warum.</item>
-        <item>Neue Segel kommen jetzt auf zwei Kursen (Takelage &gt; Hauptdeck &gt; Neue Segel): „Ruhige See“, wie bisher, und „Unbekannte Gewässer“, die auch die Beta-Versionen bringen, sobald sie auslaufen, vor der normalen Version. Rechne dort mit dem einen oder anderen Leck.</item>
+        <item>Neue Segel kommen jetzt auf zwei Kursen (Takelage &gt; Hauptdeck &gt; Neue Segel): „Ruhige See“, wie bisher, und „Unbekannte Gewässer“, die auch die Testversionen bringen, sobald sie auslaufen, vor der normalen Version. Rechne dort mit dem einen oder anderen Leck.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

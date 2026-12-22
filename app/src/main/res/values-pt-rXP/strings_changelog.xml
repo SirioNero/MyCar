@@ -10,7 +10,7 @@
         <item>Diário de bordo: “Salvar como arquivo” ao lado de “Compartilhar” (Leme &gt; Ajuda e apetrechos &gt; Diário de bordo), para um telefone sem um app com o qual compartilhar um arquivo.</item>
         <item>As centrais que reiniciavam ou cortavam o cabo assim que o myCar perguntava o que elas oferecem (uma Dynavin N7 Pro, por exemplo) agora devem se deixar abordar: o pedido é menor, e a uma central que não responde a um jeito de perguntar o myCar pergunta do outro.</item>
         <item>Spotify e os outros players web: quando o Play não traz cantiga, o diário agora diz por quê.</item>
-        <item>As velas novas chegam por duas rotas (Leme &gt; Camarote &gt; Velas novas): “Águas calmas”, como antes, e “Águas desconhecidas”, que trazem também as versões beta assim que zarpam, antes da versão normal. Nelas, espere algum rombo no casco.</item>
+        <item>As velas novas chegam por duas rotas (Leme &gt; Camarote &gt; Velas novas): “Águas calmas”, como antes, e “Águas desconhecidas”, que trazem também as versões de teste assim que zarpam, antes da versão normal. Nelas, espere algum rombo no casco.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

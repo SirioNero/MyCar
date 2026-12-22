@@ -15,7 +15,7 @@
         <item>Logs: \"Save as file\" next to \"Share\" (Settings &gt; Help and tools &gt; Live logs), for a phone with no app to share a file with.</item>
         <item>Head units that reset or hung up the moment myCar asked what they offer (a Dynavin N7 Pro, for one) should now connect: the request is smaller, and a head unit that doesn\'t answer one way of asking is asked the other way.</item>
         <item>Spotify and the other web players: when Play brings no music, the log now says why.</item>
-        <item>Updates come on two channels (Settings &gt; General &gt; Updates): \"Stable\", as before, and \"Beta\", which also brings the test versions as soon as they\'re out, before the normal release. Expect bugs there.</item>
+        <item>Updates come on two channels (Settings &gt; General &gt; Updates): \"Stable\", as before, and \"Experimental\", which also brings the test versions as soon as they\'re out, before the normal release. Expect bugs there.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

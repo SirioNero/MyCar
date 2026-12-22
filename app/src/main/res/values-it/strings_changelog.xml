@@ -10,7 +10,7 @@
         <item>Log: «Salva come file» accanto a «Condividi» (Impostazioni &gt; Aiuto e strumenti &gt; Log in tempo reale), per un telefono senza un\'app a cui condividere un file.</item>
         <item>Le autoradio che si riavviavano o riattaccavano appena myCar chiedeva cosa offrono (una Dynavin N7 Pro, per esempio) ora dovrebbero collegarsi: la richiesta è più piccola, e a un\'autoradio che non risponde a un modo di chiedere myCar chiede nell\'altro.</item>
         <item>Spotify e gli altri lettori web: quando Play non porta musica, il log ora dice perché.</item>
-        <item>Gli aggiornamenti hanno due canali (Impostazioni &gt; Generali &gt; Aggiornamenti): «Stabile», come prima, e «Beta», che porta anche le versioni di prova appena escono, prima del rilascio normale. Lì aspettati qualche bug.</item>
+        <item>Gli aggiornamenti hanno due canali (Impostazioni &gt; Generali &gt; Aggiornamenti): «Stabile», come prima, e «Sperimentale», che porta anche le versioni di prova appena escono, prima del rilascio normale. Lì aspettati qualche bug.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

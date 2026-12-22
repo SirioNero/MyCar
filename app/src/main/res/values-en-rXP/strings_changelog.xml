@@ -10,7 +10,7 @@
         <item>Ship\'s log: \"Save as file\" next to \"Share\" (Rigging &gt; Help and tackle &gt; Ship\'s log), for a phone with no app to share a file with.</item>
         <item>Head units that reset or cut the line the moment myCar hailed them for what they offer (a Dynavin N7 Pro, for one) should now come aboard: the hail is smaller, and a head unit that doesn\'t answer one way of asking is asked the other way.</item>
         <item>Spotify and the other web players: when Play brings no shanty, the log now says why.</item>
-        <item>Refits come by two courses now (Rigging &gt; All hands &gt; Refits): \"Calm waters\", as before, and \"Uncharted waters\", which also brings the beta versions the moment they leave port, before the normal release. Expect a leak or two there.</item>
+        <item>Refits come by two courses now (Rigging &gt; All hands &gt; Refits): \"Calm waters\", as before, and \"Uncharted waters\", which also brings the test versions the moment they leave port, before the normal release. Expect a leak or two there.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

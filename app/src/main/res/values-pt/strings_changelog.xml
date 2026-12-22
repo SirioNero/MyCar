@@ -10,7 +10,7 @@
         <item>Logs: “Salvar como arquivo” ao lado de “Compartilhar” (Configurações &gt; Ajuda e ferramentas &gt; Logs ao vivo), para um telefone sem um app com o qual compartilhar um arquivo.</item>
         <item>As centrais que reiniciavam ou desligavam assim que o myCar perguntava o que elas oferecem (uma Dynavin N7 Pro, por exemplo) agora devem se conectar: o pedido é menor, e a uma central que não responde a um jeito de perguntar o myCar pergunta do outro.</item>
         <item>Spotify e os outros players web: quando o Play não traz música, o log agora diz por quê.</item>
-        <item>As atualizações têm dois canais (Configurações &gt; Geral &gt; Atualizações): “Estável”, como antes, e “Beta”, que traz também as versões de teste assim que saem, antes da versão normal. Nele, espere bugs.</item>
+        <item>As atualizações têm dois canais (Configurações &gt; Geral &gt; Atualizações): “Estável”, como antes, e “Experimental”, que traz também as versões de teste assim que saem, antes da versão normal. Nele, espere bugs.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">

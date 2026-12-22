@@ -1,4 +1,4 @@
-myCar 0.8.3-alpha: the car's sound without a tap at every drive, a keyboard in your language, UK units.
+myCar 0.8.3: the car's sound without a tap at every drive, a keyboard in your language, UK units.
 
 ## Car audio
 - "Remember my choice" (in the car's Settings after "Car audio"; on the phone in Settings > Connection > Car audio). With the car's sound through myCar, Android asked to share the screen at every drive, and again whenever the car's Wi-Fi dropped. Now one tap is enough: myCar keeps Android's yes after the drive and uses it again, also with the phone locked.
@@ -13,7 +13,7 @@ myCar 0.8.3-alpha: the car's sound without a tap at every drive, a keyboard in y
 - "Keyboard" in Settings (in the car after "Units", on the phone in Car screen) picks another layout. Chinese types Latin letters.
 
 ## Units
-- "UK (mi, yd, °C)": miles, yards under a tenth of a mile, temperatures in °C. With "Auto", phones set to the United Kingdom, the Isle of Man, Jersey and Guernsey get it. Thanks to aliicex for the idea and the first version (PR #54).
+- Units has a new choice for the United Kingdom: miles and yards, with temperatures in °C. With Auto, phones set to the UK get it by themselves. Thanks to aliicex for the idea and the first version (PR #54).
 
 ## Connection
 - Head units that reset or hung up the moment myCar asked for their services (issue #53: a Dynavin N7 Pro, by cable and through a wireless adapter) should now connect. myCar's request with the phone's icons went out in two frames; it now fits in one, as Android Auto's does.
@@ -22,8 +22,8 @@ myCar 0.8.3-alpha: the car's sound without a tap at every drive, a keyboard in y
 - Cars that answer today get the same request as before.
 
 ## Updates
-- Two channels in Settings > General > Updates: "Stable", as before, and "Beta". Beta also brings the test builds (0.8.3-beta1 and on), which come out before a normal release for whoever wants to try it first, and then the normal release, by itself. Expect bugs in a beta.
-- A beta installs over myCar like any update, and the normal release installs over the beta. A phone running a beta is on the Beta channel until the normal release is in, unless you choose Stable.
+- Two channels in Settings > General > Updates: "Stable", as before, and "Experimental". Experimental also brings the test builds, which come out before a normal release for whoever wants to try it first, and then the normal release, by itself. Expect bugs in a test build.
+- A test build installs over myCar like any update, and the normal release installs over the test build. A phone running a test build is on the Experimental channel until the normal release is in, unless you choose Stable.
 
 ## Logs
 - "Save as file" next to "Share" in Live logs, and "Save" on each earlier log (issue #58): Android's file picker chooses where, for a phone with no app to share a file with.

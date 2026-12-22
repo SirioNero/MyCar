@@ -10,7 +10,7 @@
         <item>Journal de bord : « Enregistrer sous… » à côté de « Partager » (Timonerie &gt; Aide et attirail &gt; Journal de bord), pour un téléphone sans app avec laquelle partager un fichier.</item>
         <item>Les autoradios qui redémarraient ou larguaient l\'amarre dès que myCar leur demandait ce qu\'ils proposent (un Dynavin N7 Pro, par exemple) devraient maintenant se laisser aborder : la demande est plus petite, et un autoradio qui ne répond pas à une façon de demander est interrogé de l\'autre.</item>
         <item>Spotify et les autres lecteurs web : quand Play n\'amène aucun chant, le journal dit maintenant pourquoi.</item>
-        <item>Les voiles neuves arrivent par deux routes (Timonerie &gt; Cabine &gt; Voiles neuves) : « Eaux calmes », comme avant, et « Eaux inexplorées », qui apportent aussi les versions bêta dès qu\'elles lèvent l\'ancre, avant la version normale. Attendez-vous à quelques voies d\'eau.</item>
+        <item>Les voiles neuves arrivent par deux routes (Timonerie &gt; Cabine &gt; Voiles neuves) : « Eaux calmes », comme avant, et « Eaux inexplorées », qui apportent aussi les versions de test dès qu\'elles lèvent l\'ancre, avant la version normale. Attendez-vous à quelques voies d\'eau.</item>
     </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
