@@ -1,5 +1,13 @@
 name: Release
 
+# myCar comes out in two kinds of release, each from a tag made on GitHub's "new release" page:
+#   v0.8.3-alpha   the normal release: named as app/build.gradle.kts names it, a normal release on
+#                  GitHub, so Obtainium and the app's Stable update channel find it.
+#   v0.8.3-beta1   an experimental one, out before the normal release for whoever wants to try it
+#                  first. Built from the same commit under its tag's name (-PmyCarVersionName), with
+#                  the same version code, so Android installs the normal release over it. On GitHub
+#                  it is a pre-release and never the latest: only the app's Beta channel offers it
+#                  (update/ReleaseOrder.kt).
 on:
   push:
     tags:
@@ -15,6 +23,26 @@ jobs:
         with:
           # mGBA (third-party/mgba), compiled into the app for Games.
           submodules: true
+
+      # The release made on GitHub's page with a beta's tag is there already, and may have been
+      # published without "pre-release" ticked: a pre-release now, not only when the build is done.
+      - name: A beta is a pre-release from the start
+        if: contains(github.ref_name, 'beta')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${GITHUB_REF_NAME}" --jq .id 2>/dev/null || true)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/releases/$id" -F prerelease=true -f make_latest=false \
+              --jq '"release \(.id): prerelease \(.prerelease)"' || echo "could not mark it yet: the last step does"
+          else
+            echo "no release for ${GITHUB_REF_NAME} yet: the last step makes it, as a pre-release"
+          fi
+
+      # beta=true and the name to build under for a beta; beta=false for a normal release.
+      - name: Which kind of release
+        id: kind
+        run: bash .github/release-kind.sh >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-java@v4
         with:
@@ -34,10 +62,20 @@ jobs:
           EOF
 
       - name: Build release APK
-        run: ./gradlew :app:assembleRelease
+        env:
+          VERSION_NAME: ${{ steps.kind.outputs.version }}
+        run: |
+          # A beta under its tag's name; a normal release under the one build.gradle.kts gives it.
+          if [ -n "$VERSION_NAME" ]; then
+            ./gradlew :app:assembleRelease "-PmyCarVersionName=$VERSION_NAME"
+          else
+            ./gradlew :app:assembleRelease
+          fi
 
       - name: Locate APK
         id: apk
+        env:
+          VERSION_NAME: ${{ steps.kind.outputs.version }}
         run: |
           # The build moves its APKs to <root>/build/myCar-<variant>.apk (see renameApk).
           apk=build/myCar-release.apk
@@ -49,8 +87,31 @@ jobs:
           test -n "$map" || { echo "no R8 mapping"; exit 1; }
           cp "$map" "build/myCar-${GITHUB_REF_NAME}-mapping.txt"
           echo "mapping=build/myCar-${GITHUB_REF_NAME}-mapping.txt" >> "$GITHUB_OUTPUT"
+          # What the APK says it is, in the log. A beta must carry its tag's name: the app tells
+          # which version is the newer one by the name.
+          aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1 || true)
+          badge=""
+          if [ -n "$aapt" ]; then badge=$("$aapt" dump badging "$apk" 2>/dev/null | head -1 || true); fi
+          echo "the APK: ${badge:-not read}"
+          if [ -n "$VERSION_NAME" ] && [ -n "$badge" ] && ! grep -qF "versionName='$VERSION_NAME'" <<< "$badge"; then
+            echo "the APK isn't named $VERSION_NAME"
+            exit 1
+          fi
+
+      # GitHub's own list of changes, under the notes, starts from the normal release before this
+      # one: left to GitHub, the normal release that follows a beta of the same commit could list
+      # nothing. Empty when it can't be worked out, and then GitHub chooses, as it always did.
+      - name: The release before this one
+        id: before
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(bash .github/release-before.sh || true)
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "changes listed since: ${previous:-GitHub's own choice}"
 
       - name: Create release
+        if: steps.kind.outputs.beta != 'true'
         uses: softprops/action-gh-release@v2
         with:
           files: |
@@ -59,6 +120,27 @@ jobs:
           # The hand-written notes go first; GitHub adds the full changelog link under them.
           body_path: .github/release-notes.md
           generate_release_notes: true
+          previous_tag: ${{ steps.before.outputs.previous }}
           # A normal release, so Obtainium and the app's Stable update channel find it without
-          # extra settings. Tick pre-release on GitHub by hand for a build that needs testing first.
+          # extra settings. A build that needs testing first goes out as a beta (below).
           prerelease: false
+
+      # A beta's notes: what a beta is and how to try it, then the notes of the version it leads to.
+      - name: Notes of a beta
+        if: steps.kind.outputs.beta == 'true'
+        run: bash .github/release-beta-notes.sh > build/beta-notes.md
+
+      - name: Create the beta's pre-release
+        if: steps.kind.outputs.beta == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.mapping }}
+          body_path: build/beta-notes.md
+          generate_release_notes: true
+          previous_tag: ${{ steps.before.outputs.previous }}
+          # Never a normal release and never GitHub's latest, whatever was ticked on GitHub's page:
+          # Obtainium and the app's Stable channel don't see it.
+          prerelease: true
+          make_latest: "false"
