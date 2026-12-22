@@ -10,7 +10,13 @@ import androidx.annotation.ArrayRes
  */
 object Changelog {
 
-    class Release(val versionCode: Int, val versionName: String, @ArrayRes private val notes: Int) {
+    class Release(val versionCode: Int, name: String, @ArrayRes private val notes: Int) {
+        /**
+         * The release's name; for the one this build is, the build's own. A beta has the notes of the
+         * release it leads to and its own name ("0.8.3-beta1", with the version code of 0.8.3-alpha).
+         */
+        val versionName: String = if (versionCode == BuildConfig.VERSION_CODE) BuildConfig.VERSION_NAME else name
+
         /** The changes in myCar's language. */
         val changes: List<String> get() = Words.resources.getStringArray(notes).toList()
     }
