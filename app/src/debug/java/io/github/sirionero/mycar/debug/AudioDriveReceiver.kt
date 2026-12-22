@@ -43,7 +43,8 @@ class AudioDriveReceiver : BroadcastReceiver() {
                 MyCarLog.i("debug drive: keep ${KeptYes.setting.value.id}, DRIVE and HOURS last ${KeptYes.testAfterDriveMs ?: "as set"} ms")
             }
             "stop" -> AudioCaptureService.stop()
-            "boot" -> PrepareCarAudio.offer(context.applicationContext)
+            // As after a restart of the phone: the emulator's own count of starts doesn't move.
+            "boot" -> PrepareCarAudio.offer(context.applicationContext, restarted = true)
             // A message notification, to see what Android shows of it while the yes is kept.
             "message" -> io.github.sirionero.mycar.notify.TestMessage.post(context.applicationContext)
             "state" -> MyCarLog.i("debug drive: capture ${CarAudio.capture.value}, kept ${KeptYes.kept.value}")
