@@ -13,6 +13,7 @@ object KeptYes {
     private const val KEY_LAST_CAPTURE = "audio_last_capture_at"
     private const val KEY_LAST_CAPTURE_BOOT = "audio_last_capture_boot"
     private const val KEY_OFFERED_BOOT = "audio_prepare_offered_boot"
+    private const val KEY_OFFERED_AT = "audio_prepare_offered_at"
 
     private val settingFlow = MutableStateFlow(KeepYes.DEFAULT)
 
@@ -80,13 +81,18 @@ object KeptYes {
 
     /** Whether the phone has restarted since the last capture, with nothing offered for this start yet (KeptYesRules.restarted). */
     fun restartedSinceCapture(context: Context): Boolean = KeptYesRules.restarted(
-        bootCount(context),
-        AppSettings.getString(context, KEY_LAST_CAPTURE_BOOT, "").toIntOrNull(),
-        AppSettings.getString(context, KEY_OFFERED_BOOT, "").toIntOrNull(),
+        bootNow = bootCount(context),
+        bootAtCapture = AppSettings.getString(context, KEY_LAST_CAPTURE_BOOT, "").toIntOrNull(),
+        bootOffered = AppSettings.getString(context, KEY_OFFERED_BOOT, "").toIntOrNull(),
+        // Where the count can't be read: when the phone started, by the clock.
+        startedAt = System.currentTimeMillis() - android.os.SystemClock.elapsedRealtime(),
+        lastCaptureAt = lastCaptureAt(context),
+        lastOfferAt = AppSettings.getString(context, KEY_OFFERED_AT, "0").toLongOrNull() ?: 0L,
     )
 
     /** The question has been offered for this start of the phone: not again until the next one. */
     fun noteOffered(context: Context) {
+        AppSettings.putString(context, KEY_OFFERED_AT, System.currentTimeMillis().toString())
         bootCount(context)?.let { AppSettings.putString(context, KEY_OFFERED_BOOT, it.toString()) }
     }
 
