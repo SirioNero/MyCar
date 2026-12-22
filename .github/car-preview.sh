@@ -2139,27 +2139,29 @@ charging_no_car() {
 charging_no_car
 
 # The update channel and the two kinds of release (update/ReleaseOrder.kt, the Release workflow), only
-# when named: the workflow then makes a second build for it, the same app named as a beta of the release
-# that is GitHub's latest now (third-party/mycar-beta.apk: 0.8.2-beta1 while 0.8.2-alpha is the latest),
-# with the same version code. Three parts, each with what Android said and what myCar kept:
-#  1. This build: Settings > General > Updates, the dialog with Stable and Beta, Beta picked, "Check
-#     now" on each channel (GitHub itself answers), the row with the channel's name.
-#  2. The beta installed over this build - the same version code, as a beta and the release it leads
-#     to have - with the notes of the version before (the flag's, What's new's): the flag under the
-#     beta's name, the dialog on Beta with nothing chosen, "Check now" on Beta and on Stable (GitHub's
-#     latest release has the beta's numbers: the normal release over its beta must be offered, from
-#     the list and from "latest"), Home's card, and What's new on the car screen under the beta's name.
-#  3. This build installed over the beta, the same version code again: the flag once more, under the
-#     normal name, and What's new not a second time.
+# when named: the workflow then makes a second build for it, the same app built as an experimental
+# release of the version that is GitHub's latest now (third-party/mycar-experimental.apk: 0.8.2-test1
+# while 0.8.2-alpha is the latest; "-test1" is below any normal release's name in the order), with the
+# same version code. Three parts, each with what Android said and what myCar kept:
+#  1. This build: Settings > General > Updates, the dialog with Stable and Experimental, Experimental
+#     picked, "Check now" on each channel (GitHub itself answers), the row with the channel's name.
+#  2. The experimental build installed over this one - the same version code, as an experimental
+#     release and the normal one it leads to have - with the notes of the version before (the flag's,
+#     What's new's): the flag under the experimental build's name, the dialog on Experimental with
+#     nothing chosen, "Check now" on Experimental and on Stable (GitHub's latest release has this
+#     build's numbers: the normal release over its experimental one must be offered, from the list
+#     and from "latest"), Home's card, and What's new on the car screen under this build's name.
+#  3. This build installed over the experimental one, the same version code again: the flag once
+#     more, under the normal name, and What's new not a second time.
 has_like() {
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adb shell cat /sdcard/ui.xml | grep -qF "$1"
 }
 update_channel() {
     case " ${ONLY:-} " in *" update-channel "*) ;; *) return ;; esac
-    local d=previews/update-channel beta=third-party/mycar-beta.apk code release i
+    local d=previews/update-channel other=third-party/mycar-experimental.apk code release i
     mkdir -p $d
-    if [ ! -f "$beta" ]; then echo "update-channel: no $beta (the workflow builds it when the shot is named)"; return; fi
+    if [ ! -f "$other" ]; then echo "update-channel: no $other (the workflow builds it when the shot is named)"; return; fi
     code=$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -1)
     release=$(sed -nE 's/.*versionName = .*"([0-9]+\.[0-9]+)\.[0-9]+[^"]*".*/\1/p' app/build.gradle.kts | head -1)
     installed() { adb shell dumpsys package "$PKG" | grep -m2 -E "versionCode=|versionName=" | tr -d '\r' | tr -s ' \n' ' '; }
@@ -2198,52 +2200,52 @@ update_channel() {
     echo "update-channel: 1. this build: $(installed)"
     updates "Stable"; adb exec-out screencap -p > $d/01-row.png
     tap_match 'text="Stable '; sleep 2; adb exec-out screencap -p > $d/02-dialog.png
-    tap_text "Beta"; sleep 1.5; adb exec-out screencap -p > $d/03-beta-picked.png
-    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/04-beta-checked.png
+    tap_text "Experimental"; sleep 1.5; adb exec-out screencap -p > $d/03-experimental-picked.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/04-experimental-checked.png
     tap_text "Stable"; sleep 1.5
     tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/05-stable-checked.png
-    tap_text "Beta"; sleep 1.5
-    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/06-row-beta.png
+    tap_text "Experimental"; sleep 1.5
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/06-row-experimental.png
     adb shell run-as "$PKG" cat shared_prefs/updates.xml > $d/1-updates-prefs.xml 2>/dev/null
     adb logcat -d -s myCar | grep "update:" > $d/1-log.txt
     echo "update-channel: what myCar kept: $(grep -o 'name="channel">[A-Z]*' $d/1-updates-prefs.xml || echo 'no channel')"
     cat $d/1-log.txt
 
-    # 2. The beta over this build. First the car screen once, so that What's new has something noted
-    # (a new install notes nothing), then the notes as the version before left them.
+    # 2. The experimental build over this one. First the car screen once, so that What's new has
+    # something noted (a new install notes nothing), then the notes as the version before left them.
     adb shell am force-stop "$PKG"
     adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
     adb shell "am start -n $ACT --ei w 800 --ei h 480 --ei dpi 160 --ez skipIntro true --es taps ''" >/dev/null
     sleep 10
     adb shell am force-stop "$PKG"
-    adb install -r -g "$beta" > $d/2-install-beta.txt 2>&1
-    echo "update-channel: 2. the beta over it: $(tail -1 $d/2-install-beta.txt | tr -d '\r'): $(installed)"
+    adb install -r -g "$other" > $d/2-install-experimental.txt 2>&1
+    echo "update-channel: 2. the experimental build over it: $(tail -1 $d/2-install-experimental.txt | tr -d '\r'): $(installed)"
     adb shell "run-as $PKG sh -c 'printf \"<map><string name=\\\"seen_release\\\">$release</string></map>\" > shared_prefs/intro.xml'"
     adb shell "run-as $PKG sh -c 'printf \"<map><int name=\\\"version_code\\\" value=\\\"$((code - 1))\\\" /></map>\" > shared_prefs/update_flag.xml'"
     adb shell "run-as $PKG sed -i 's#name=\"car_whats_new_seen_code\">[0-9]*<#name=\"car_whats_new_seen_code\">$((code - 1))<#' shared_prefs/mycar_settings.xml"
     echo "update-channel: What's new noted before: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
     adb logcat -c
-    flag 07-beta
-    updates "Beta"; adb exec-out screencap -p > $d/08-beta-row.png
-    tap_match 'text="Beta '; sleep 2; adb exec-out screencap -p > $d/09-beta-dialog.png
-    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/10-beta-on-beta-checked.png
+    flag 07-experimental
+    updates "Experimental"; adb exec-out screencap -p > $d/08-experimental-row.png
+    tap_match 'text="Experimental '; sleep 2; adb exec-out screencap -p > $d/09-experimental-dialog.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/10-experimental-on-experimental-checked.png
     tap_text "Stable"; sleep 1.5
-    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/11-beta-on-stable-checked.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/11-experimental-on-stable-checked.png
     tap_text "Done"; sleep 1
     adb shell am force-stop "$PKG"
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen home >/dev/null
-    sleep 5; adb exec-out screencap -p > $d/12-beta-home-card.png
+    sleep 5; adb exec-out screencap -p > $d/12-experimental-home-card.png
     adb logcat -d -s myCar | grep "update:" > $d/2-log.txt
     cat $d/2-log.txt
     adb shell am force-stop "$PKG"
     adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
-    car 2-beta "wait:6000;snap:13-beta-car-whats-new;tapText:Got it;wait:2000;snap:14-beta-car-after" 12
-    echo "update-channel: What's new noted on the beta: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
+    car 2-experimental "wait:6000;snap:13-experimental-car-whats-new;tapText:Got it;wait:2000;snap:14-experimental-car-after" 12
+    echo "update-channel: What's new noted on the experimental build: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
 
-    # 3. This build over the beta.
+    # 3. This build over the experimental one.
     adb shell am force-stop "$PKG"
     adb install -r -g build/myCar-debug.apk > $d/3-install-normal.txt 2>&1
-    echo "update-channel: 3. this build over the beta: $(tail -1 $d/3-install-normal.txt | tr -d '\r'): $(installed)"
+    echo "update-channel: 3. this build over the experimental one: $(tail -1 $d/3-install-normal.txt | tr -d '\r'): $(installed)"
     flag 15-normal
     car 3-normal "wait:6000;snap:16-normal-car-no-whats-new" 10
     {

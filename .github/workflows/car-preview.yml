@@ -59,16 +59,17 @@ jobs:
           SHOTS: ${{ inputs.shots }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # The update-channel shot installs a second build over the first: the same app named as a
-          # beta of the release that is GitHub's latest now (0.8.2-beta1 while that is 0.8.2-alpha),
-          # so that the app's own check, asking GitHub itself, finds the normal release over its beta.
+          # The update-channel shot installs a second build over the first: the same app built as an
+          # experimental release of the version that is GitHub's latest now (0.8.2-test1 while that
+          # is 0.8.2-alpha: "-test1" is below any normal release's name in the app's order), so that
+          # the app's own check, asking GitHub itself, finds the normal release over it.
           case " $SHOTS " in *" update-channel "*)
             latest=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)
             numbers=$(sed -nE 's/^v([0-9]+(\.[0-9]+)*).*/\1/p' <<< "$latest")
             [ -n "$numbers" ] || numbers=$(sed -nE 's/.*versionName = .*\?: "([0-9]+(\.[0-9]+)*)[^"]*".*/\1/p' app/build.gradle.kts | head -1)
-            ./gradlew :app:assembleDebug --no-daemon "-PmyCarVersionName=${numbers}-beta1"
-            cp build/myCar-debug.apk third-party/mycar-beta.apk
-            echo "the beta for the update-channel shot: ${numbers}-beta1 (GitHub's latest: ${latest:-not read})"
+            ./gradlew :app:assembleDebug --no-daemon "-PmyCarVersionName=${numbers}-test1" -PmyCarExperimental=true
+            cp build/myCar-debug.apk third-party/mycar-experimental.apk
+            echo "the experimental build for the update-channel shot: ${numbers}-test1 (GitHub's latest: ${latest:-not read})"
             ;;
           esac
           ./gradlew :app:assembleDebug --no-daemon
