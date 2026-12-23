@@ -152,9 +152,14 @@ def releases():
         if release.get("draft"):
             continue
         apks = [a for a in release.get("assets", []) if a["name"].endswith(".apk")]
+        # One with no APK isn't there to download: its build is under way, or failed.
+        if not apks:
+            continue
         out.append({
             "tag": release["tag_name"],
             "published": release["published_at"],
+            # GitHub's own word for the kind: an experimental release is a pre-release there.
+            "prerelease": bool(release.get("prerelease")),
             "downloads": sum(a["download_count"] for a in apks),
         })
     out.sort(key=lambda r: r["published"])
