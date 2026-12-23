@@ -629,7 +629,7 @@ class AudioCaptureService : Service() {
             .setContentTitle(Words.get(if (kept) R.string.keep_yes_notification_title else R.string.audio_notification_title))
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
-            .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off)
+            .setSmallIcon(io.github.sirionero.mycar.StatusIcon.audio)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, Words.get(R.string.service_notification_stop), stop).build())
             .build()

@@ -78,12 +78,13 @@ class SessionService : Service() {
     private fun build(s: SessionStatus.Snapshot): Notification {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MyCarActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val builder = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.sym_directions_car)
+            .setSmallIcon(StatusIcon.drive)
             .setContentIntent(open)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
         if (s.phase == SessionStatus.Phase.PROJECTING) {
             builder.setContentTitle(Words.get(R.string.session_notification_title))
+            StatusIcon.promoteDrive(builder)
         } else {
             builder.setContentTitle(s.headline).setContentText(s.detail.ifEmpty { null })
             // All of it when pulled down: some of Home's lines are advice, longer than a line (a VPN in the way).
