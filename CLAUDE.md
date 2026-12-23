@@ -287,7 +287,8 @@ Rispondi sempre in **italiano**.
   riscrive l'ultimo. Un tag scritto in nessuno dei due modi, o coi numeri diversi da `build.gradle.kts`,
   ferma la corsa. Il workflow di prima aveva `prerelease: false` fisso, e l'azione (softprops 2.6.2) lo
   scrive anche sul rilascio che c'è già: un pre-release creato dal sito sarebbe tornato normale e «latest».
-  Le note: `.github/release-notes.md` vale per tutti e due (dentro niente nomi di versione: «myCar 0.8.3»);
+  Le note: `.github/release-notes.md` vale per tutti e due (dentro la versione si chiama coi soli numeri,
+  «myCar 0.8.3»; uno sperimentale già uscito si può nominare, come nella riga di «Checked» della 0.8.3);
   allo sperimentale il workflow mette in cima cos'è e come si prova
   (`.github/release-experimental-notes.sh`); l'elenco dei cambi di GitHub parte dal rilascio normale di
   prima (`.github/release-before.sh`). Gli script si provano a mano
@@ -311,7 +312,9 @@ Rispondi sempre in **italiano**.
   (3) Dopo la pubblicazione: sulla pagina dei rilasci dev'essere «Pre-release» e «Latest» dev'essere rimasto
   il rilascio di prima; poi Release check su quel tag. (4) Correzioni: un altro sperimentale (`-alpha2`,
   stesso versionCode); anche quando la corsa Release cade: il tag non si riusa, si corregge e si pubblica il
-  nome dopo. (5) Quando va bene, il normale dallo stesso commit, senza `prerelease`:
+  nome dopo. (5) Quando va bene, il normale dallo stesso codice, senza `prerelease`: dallo stesso commit, o
+  da `main` dopo l'unione del ramo, se in mezzo non cambia niente dell'app (per la 0.8.3: solo le note,
+  questo file e la pagina delle statistiche):
   `…/releases/new?tag=v0.8.3-beta&target=<ramo>&title=myCar%200.8.3-beta`.
   Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
   app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
@@ -337,8 +340,9 @@ Rispondi sempre in **italiano**.
   firma dell'APK scaricato). Release check sul tag (corsa 51126964419, API 37.0, `lan`): si installa, si apre
   («v0.8.3-alpha2» sulla Home), le due righe «At home:», nessun crash, e nel log dell'app «update: nothing
   newer than 0.8.3-alpha2 (on experimental, the newest there is 0.8.3-alpha2)»: la build pubblicata sta da
-  sola su Experimental e legge GitHub vero. Non provato: il passo «Create release» del rilascio normale (gira
-  solo col suo tag), l'aggiornamento scaricato dall'app stessa.
+  sola su Experimental e legge GitHub vero. L'utente ha provato la alpha2 in auto il 23 dicembre: «Prova
+  auto riuscita» (non ha detto quale auto né che cosa ha provato). Non provato: il passo «Create release»
+  del rilascio normale (gira solo col suo tag), l'aggiornamento scaricato dall'app stessa.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
