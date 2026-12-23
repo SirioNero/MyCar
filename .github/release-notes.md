@@ -16,7 +16,7 @@ myCar 0.8.3: the car's sound without a tap at every drive, a keyboard in your la
 - Units has a new choice for the United Kingdom: miles and yards, with temperatures in °C. With Auto, phones set to the UK get it by themselves. Thanks to aliicex for the idea and the first version (PR #54).
 
 ## Connection
-- Head units that reset or hung up the moment myCar asked for their services (issue #53: a Dynavin N7 Pro, by cable and through a wireless adapter) should now connect. myCar's request with the phone's icons went out in two frames; it now fits in one, as Android Auto's does.
+- Head units that reset or hung up the moment myCar asked for their services (issue #53: a Dynavin N7 Pro, by cable and through a wireless adapter) should now connect. The owner of that Dynavin reports that with 0.8.3-alpha2 it connects through the wireless adapter, with the phone's VPN off; by cable it isn't tried yet. myCar's request with the phone's icons went out in two frames; it now fits in one, as Android Auto's does.
 - A head unit that doesn't answer one request (with the icons or without) gets the other one the next time: after ten seconds of silence, or after two hang-ups in a row.
 - A head unit that starts over on a connection that stayed up (behind a wireless adapter) gets a new TLS session instead of waiting for good.
 - Cars that answer today get the same request as before.
@@ -39,5 +39,5 @@ myCar 0.8.3: the car's sound without a tap at every drive, a keyboard in your la
 - The keyboards (letters, accents, Latin letters, symbols) at 800x480 and 1920x720, Cinema's search, and the new rows of the car's Settings (Units, Keyboard, Remember my choice) at both sizes and in Russian.
 - Spotify's web player, the map by day, the app grid, the car's Settings and the phone's screens in German.
 - The update channels: the Updates window with Stable and Experimental, "Check now" on both against GitHub, a test build installed over a normal one with the same version code and the normal one over it (the flag each time, What's new on the car screen once).
-- myCar 0.8.3 came out first as an experimental release, 0.8.3-alpha2, built from the same code: that one has been tried in a car.
-- Not tried: with real sound (the emulator plays none); what Android 15 hides of notifications while the yes is kept (CI's build holds the permission that keeps them visible); on GrapheneOS; with the Dynavin; a Spotify account (for the Play diagnosis); an update that myCar downloads by itself from a test build to the normal release (CI installs the builds from a computer).
+- myCar 0.8.3 came out first as an experimental release, 0.8.3-alpha2, built from the same code: that one has been tried in a car, and the owner of the Dynavin of issue #53 reports that it connects with it through the wireless adapter.
+- Not tried: with real sound (the emulator plays none); what Android 15 hides of notifications while the yes is kept (CI's build holds the permission that keeps them visible); on GrapheneOS; with the Dynavin by cable; a Spotify account (for the Play diagnosis); an update that myCar downloads by itself from a test build to the normal release (CI installs the builds from a computer).
