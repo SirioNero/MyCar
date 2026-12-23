@@ -5,10 +5,12 @@
 # apps' notifications from Android 15: SystemUI protects them during a share of the whole screen and
 # spares a share of a single app (SensitiveNotificationProtectionControllerImpl: the launch cookie). Here
 # myCar's WRITE_SECURE_SETTINGS is taken away (the CI's install grants it, and with it myCar lifts the
-# protection, ScreenShareGuard), as on a driver's phone. Then the yes for the whole screen, as myCar asks
-# today, and the yes for one app (Android's own choice, AudioQuestion.testChoice), each with a tone playing
-# from another app (.github/tone-app) so the bench sink says whether its sound is taken. For each, in
-# kept-previews/<case>/: the question and what was tapped (with the count of taps), the shade with a
+# protection, ScreenShareGuard), as on a driver's phone. The question as the rule asks it (KeptYesRules.oneApp):
+# kept "During the drive", the whole screen; kept "Until the phone restarts", from Android 16 myCar's own note
+# first (OneAppQuestionDialog), then Android's choice with one app put first. On Android 15 also one app forced
+# (--es question app), for the capture's service started without the microphone, which Android refuses there.
+# A tone plays from another app (.github/tone-app) so the bench sink says whether its sound is taken. For each,
+# in kept-previews/<case>/: the question and what was tapped (with the count of taps), the shade with a
 # message from another app while the yes is kept, Android's projection state at each step, the app picked
 # closed from the recents (one app), and the next drive with the phone locked by a PIN.
 KP=previews/kept-previews
@@ -36,6 +38,7 @@ kp_shade() {
 # Next, then Settings in Android's list of apps.
 kp_one_app() {
     local d=$1
+    kp_app=1
     # One app is the choice Android shows first ("Share one app", "A single app" up to Android 15), unless
     # the list shows the whole screen.
     if ! has_text "Share one app" && ! has_text "A single app"; then
@@ -51,25 +54,32 @@ kp_one_app() {
     kp_tap_text "Settings" || kp_tap_match 'content-desc="Settings"'
     sleep 2
 }
-kp_case() {   # kp_case <name> <screen|app>
+kp_case() {   # kp_case <name> <keep: drive|hours|reboot> <question: rule|app|screen>
     local d=$KP/$1 since task
     mkdir -p $d
     kp_taps=0
-    echo "=== kept-previews [$1]: the question offers: $2"
+    kp_app=0
+    echo "=== kept-previews [$1]: the yes kept: $2, the question: $3"
     adb shell am force-stop "$PKG"
     # Settings in the recents, for Android's list of apps to share.
     adb shell am start -n com.android.settings/.Settings >/dev/null; sleep 3
     adb shell input keyevent KEYCODE_HOME; sleep 1
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 8
-    drive keep --es keep reboot
-    drive question --es question "$2"
+    drive keep --es keep "$2"
+    drive question --es question "$3"
     since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
     drive start; sleep 5
     kp_shot $d/01-question
-    if [ "$2" = screen ]; then
-        tap_start && kp_taps=$((kp_taps + 1))
-    else
+    # myCar's own note before Android's question offers one app.
+    if has_text "Android will ask what to share"; then
+        echo "kept-previews [$1]: myCar's note before Android's question"
+        kp_tap_text "Next"; sleep 3
+        kp_shot $d/01a-android
+    fi
+    if has_text "Share one app" || has_text "A single app"; then
         kp_one_app $d
+    else
+        tap_start && kp_taps=$((kp_taps + 1))
     fi
     sleep 10
     kp_shot $d/03-after
@@ -90,7 +100,7 @@ kp_case() {   # kp_case <name> <screen|app>
     sleep 2
     kp_shot $d/04-home
     kp_shade $d/05-shade
-    if [ "$2" = app ]; then
+    if [ "$kp_app" = 1 ]; then
         echo "kept-previews [$1]: the app picked (Settings) closed from the recents"
         adb shell am stack list > $d/tasks-before.txt 2>&1
         task=$(awk '/RootTask id=/{match($0,/RootTask id=[0-9]+/); id=substr($0,RSTART+12,RLENGTH-12)} /com\.android\.settings/{print id; exit}' $d/tasks-before.txt)
@@ -143,8 +153,10 @@ kept_previews() {
     adb logcat -c
     timeout 1500 "$ADB_BIN" logcat -v time -s myCar Tone > $KP/stream.txt 2>&1 &
     local streaming=$!
-    kp_case 1-screen screen
-    kp_case 2-app app
+    kp_case 1-drive drive rule
+    kp_case 2-reboot reboot rule
+    if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35 ]; then kp_case 3-app-on-15 reboot app; fi
+    drive question --es question rule
     kill $streaming 2>/dev/null
     adb shell am stopservice -n "$TONE_PKG/.Tone\$Player" >/dev/null 2>&1 || true
     adb shell pm grant "$PKG" android.permission.WRITE_SECURE_SETTINGS || true

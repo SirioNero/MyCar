@@ -1061,6 +1061,18 @@ Tutti i token in un solo posto, `car/design/`:
   tocchi né sblocco: il sì tenuto vale come «Durante il viaggio» (`KeptYesRules.inEffect` + `KeptYesTest`, `KeptYes.inEffect`
   in `AudioCaptureService` e `PrepareCarAudio`), e sotto «Ricorda la mia scelta» una riga lo dice (`keep_yes_no_window`).
   Senza la domanda sopra il blocco il sì tenuto è quello che fa partire il suono in tasca: resta come scelto.
+  **La domanda per una sola app**: da Android 16, col sì tenuto oltre il viaggio («4 ore», «Fino al riavvio», com'è in
+  effetto), la domanda offre la scelta di Android con una sola app già proposta (`KeptYesRules.oneApp` + `KeptYesTest`,
+  `AudioQuestion`, `createConfigForUserChoice`). Prima myCar dice che cosa vuol dire (`ui/OneAppQuestion.kt`,
+  `audio_one_app_*`, solo «Next»: la domanda di Android parla di una sola app, all'auto va il suono di tutte, le notifiche
+  restano leggibili): 3 tocchi, una volta per riavvio. «Durante il viaggio», Android 15 e prima e il permesso fisso: tutto
+  lo schermo, un tocco come prima. I testi che promettevano un tocco o le notifiche nascoste dicono come va
+  (`keep_yes_car_note`, `keep_yes_phone_note`, `setup_audio_mycar_effect`, `help_step_audio_prompt_detail`, che dice anche
+  che cosa fare se l'auto non riceve suono: Stop nella notifica e la volta dopo tutto lo schermo); le loro versioni in
+  piratesco sono tolte (si vede la lingua). Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
+  muta, `SilentCapture`): nessun meccanismo automatico (decisione del coordinatore). Se Android rifiuta al servizio della
+  cattura il tipo microfono (com'è su Android 15 con una sola app), il servizio parte senza, con una riga nel log, e myCar
+  non si chiude. La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
