@@ -2547,7 +2547,8 @@ Tutti i token in un solo posto, `car/design/`:
   Android finché c'è la proiezione (`ShareToAppChipViewModel`): nessuna app lo toglie o lo cambia. `drawable/ic_stat_roger.xml`
   (24dp, un colore, le forme di `ic_launcher_fg_roger` un po' più grosse; l'anello fra lucchetto e ossa è un vuoto, una
   clip sulle ossa; generatore `docs/icon/make_status_icon.py`) è l'icona piccola della notifica del viaggio, di quella
-  della cattura (anche col sì tenuto) e di quella dopo un riavvio (`StatusIcon`). Da Android 16 la notifica del viaggio,
+  della posizione durante il viaggio (`LocationKeepAlive`), di quella della cattura (anche col sì tenuto), di quella dopo
+  un riavvio e di quella della condivisione dello schermo (`MirrorService`): `StatusIcon`. Da Android 16 la notifica del viaggio,
   mentre l'auto mostra myCar, chiede di essere promossa (`StatusIcon.promoteDrive`: gli extra
   `android.requestPromotedOngoing` e, solo nella build di prova, `android.shortCriticalText`, per nome perché i metodi del
   builder dipendono da un flag; `POST_PROMOTED_NOTIFICATIONS` nel manifest, permesso normale che esiste solo col flag
