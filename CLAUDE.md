@@ -2322,9 +2322,12 @@ Tutti i token in un solo posto, `car/design/`:
   autoradio che parla per prima, fa da client TLS con un suo certificato e decifra frame per frame come aasdk: gira col
   vero `MyCarRunner` solo nella Build. Nella sessione cloud `FakeHeadUnit` si prova contro `PhoneTls` e `Framing` veri
   col progetto JVM della scratchpad (stub di `MyCarLog` e `SessionReport`, più `PhoneTls.kt` e `SelfSignedCert.kt`).
-  Le auto dalla 1.2 in su che rispondono subito ricevono la stessa richiesta di prima, byte per byte. Non provato col
-  Dynavin: se cade anche sulla richiesta semplice le due si alternano, e serve il nome del suo ricevitore. Da guardare,
-  se parte e poi cade: un ricevitore così non regge nessun messaggio in più frame fuori dal canale video, e myCar ne
+  Le auto dalla 1.2 in su che rispondono subito ricevono la stessa richiesta di prima, byte per byte. Il proprietario
+  del Dynavin, con la 0.8.3-alpha2 (issue #53, 23 dicembre): con l'adattatore senza fili si collega («everything
+  worked»; con la VPN del telefono accesa no), col cavo non ha ancora provato; l'app Android Auto del Dynavin si chiama
+  «iLink Pro». Il suo log non è stato letto (gli allegati delle issue dalla sessione non si scaricano): quale delle tre
+  cose l'abbia fatto partire non si sa. Se col cavo cadesse anche sulla richiesta semplice, le due si alternano. Da
+  guardare, se parte e poi cade: un ricevitore così non regge nessun messaggio in più frame fuori dal canale video, e myCar ne
   manda ancora due, solo sui canali che l'autoradio dichiara: la copertina dell'album (`CarMediaStatus`, PNG) e
   l'immagine della svolta per i quadri strumenti di tipo IMAGE (`ClusterImage`).
 - **Canale Bluetooth aperto dopo il viaggio** (dopo la 0.7.8, branch `fix/channel-after-drive`; issue #40: Honda CR-V
