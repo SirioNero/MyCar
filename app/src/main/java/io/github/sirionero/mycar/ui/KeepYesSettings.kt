@@ -43,10 +43,16 @@ internal fun KeepYesRows(route: AudioRoute) {
         Pick(KeepYes.HOURS, stringResource(R.string.keep_yes_hours)),
         Pick(KeepYes.REBOOT, stringResource(R.string.keep_yes_reboot)),
     )
+    // Android answers with no window and myCar asks over the lock: kept only around the drive (KeptYesRules.inEffect).
+    val inEffect = remember(keep, kept) { KeptYes.inEffect(context) }
     SettingsRow(
         stringResource(R.string.keep_yes_title),
         Modifier.clickable { open = true },
-        subtitle = options.firstOrNull { it.value == keep }?.label,
+        subtitle = if (inEffect != keep) {
+            stringResource(R.string.keep_yes_no_window)
+        } else {
+            options.firstOrNull { it.value == keep }?.label
+        },
     )
     if (open) {
         PickDialog(

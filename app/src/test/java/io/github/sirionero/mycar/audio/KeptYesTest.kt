@@ -130,4 +130,22 @@ class KeptYesTest {
         assertEquals(KeepYes.HOURS, KeepYes.of("hours"))
         assertEquals(KeepYes.DRIVE, KeepYes.of("drive"))
     }
+
+    @Test
+    fun `with the permission from a computer and the screen over the lock, the yes lasts the drive`() {
+        for (keep in KeepYes.entries) {
+            assertEquals(KeepYes.DRIVE, KeptYesRules.inEffect(keep, answeredWithoutWindow = true, opensOverLock = true))
+        }
+    }
+
+    @Test
+    fun `without one of the two, the yes is kept as set`() {
+        for (keep in KeepYes.entries) {
+            // No permission: Android asks, and the kept yes spares the question.
+            assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = false, opensOverLock = true))
+            assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = false, opensOverLock = false))
+            // The permission, but no screen over the lock: the kept yes is what starts the sound in a pocket.
+            assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = true, opensOverLock = false))
+        }
+    }
 }

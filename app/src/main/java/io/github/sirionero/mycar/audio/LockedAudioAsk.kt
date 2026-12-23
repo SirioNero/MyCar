@@ -38,6 +38,13 @@ object LockedAudioAsk {
     }.getOrDefault(false)
 
     /**
+     * Whether Android lets myCar open its screen over the lock from the background: myCar's
+     * accessibility service on, or a car allowed to connect by itself (a companion device).
+     */
+    fun mayOpenOverLock(context: Context): Boolean =
+        io.github.sirionero.mycar.mirror.TouchRelayService.enabled || io.github.sirionero.mycar.wireless.WirelessAuto.anyCar(context)
+
+    /**
      * myCar's screen isn't in front, and Android would answer with no window: the question is asked
      * from over the lock screen now. True when tried; the caller keeps waiting for the unlock anyway,
      * in case Android doesn't let the screen open.

@@ -15,6 +15,7 @@
     <string name="keep_yes_car_note">Dopo un tocco sulla domanda di Android, myCar tiene il tuo sì, così il suono torna da solo dopo una caduta del Wi-Fi e nei viaggi successivi. Finché lo tiene, il telefono mostra che il suo schermo è condiviso, e da Android 15 nasconde il testo delle notifiche.</string>
     <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
     <string name="keep_yes_phone_note">Dopo un tocco sulla domanda di Android, myCar tiene il tuo sì e lo riusa: quando cade il Wi-Fi dell\'auto, dopo una sosta e nei viaggi successivi, anche col telefono bloccato. Tra un viaggio e l\'altro non si registra niente. Finché myCar tiene il sì, Android mostra che lo schermo è condiviso e, da Android 15, nasconde il testo delle notifiche, come durante ogni condivisione dello schermo. Il sì si perde col riavvio del telefono, se un\'altra app condivide lo schermo o con «Interrompi» nella notifica di myCar: al viaggio dopo la domanda torna, una volta.</string>
+    <string name="keep_yes_no_window">Su questo telefono Android risponde senza domanda (il permesso dato dal computer) e myCar chiede sopra la schermata di blocco: così il tuo sì resta solo attorno al viaggio, e le notifiche continuano a mostrare il loro testo.</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
     <string name="keep_yes_kept_now">myCar tiene il sì di Android</string>
     <!-- Under it. %1$s: a time of day, as the phone writes it -->

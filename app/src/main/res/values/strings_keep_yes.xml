@@ -15,6 +15,8 @@
     <string name="keep_yes_car_note">After one tap on Android\'s question, myCar keeps your yes, so the sound comes back by itself when the Wi-Fi drops and at the next drives. While it\'s kept, the phone shows that its screen is shared, and from Android 15 it hides what notifications say.</string>
     <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
     <string name="keep_yes_phone_note">After one tap on Android\'s question, myCar keeps your yes and uses it again: when the car\'s Wi-Fi drops, after a stop, and at the next drives, also with the phone locked. Nothing is recorded between drives. While the yes is kept, Android shows that the screen is shared, and from Android 15 it hides what notifications say, as during any screen sharing. Restarting the phone, another app sharing the screen, or Stop in myCar\'s notification ends it, and the next drive asks once.</string>
+    <!-- Under "Remember my choice" when Android answers with no window (PROJECT_MEDIA) and myCar asks over the lock: kept only around the drive -->
+    <string name="keep_yes_no_window">On this phone Android answers with no question (the permission from a computer), and myCar asks over the lock screen: so your yes is kept only around the drive, and notifications keep showing what they say.</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
     <string name="keep_yes_kept_now">Android\'s yes is kept</string>
     <!-- Under it. %1$s: a time of day, as the phone writes it -->
