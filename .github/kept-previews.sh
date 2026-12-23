@@ -36,14 +36,17 @@ kp_shade() {
 # Next, then Settings in Android's list of apps.
 kp_one_app() {
     local d=$1
-    if ! has_text "Next"; then
-        kp_tap_match 'resource-id="com.android.systemui:id/screen_share_mode_options"' ||
-            kp_tap_match 'class="android.widget.Spinner"'
+    # One app is the choice Android shows first ("Share one app", "A single app" up to Android 15), unless
+    # the list shows the whole screen.
+    if ! has_text "Share one app" && ! has_text "A single app"; then
+        kp_tap_match 'class="android.widget.Spinner"'
         sleep 2; kp_shot $d/01b-choices
-        kp_tap_text "Share one app" || kp_tap_text "A single app" || kp_tap_text "Single app" || kp_tap_text "One app"
+        kp_tap_text "Share one app" || kp_tap_text "A single app"
         sleep 2; kp_shot $d/01c-one-app
     fi
-    kp_tap_text "Next"; sleep 4
+    # "Next" from Android 16, "Start" before.
+    kp_tap_text "Next" || kp_tap_match 'resource-id="android:id/button1"'
+    sleep 4
     kp_shot $d/02-apps
     kp_tap_text "Settings" || kp_tap_match 'content-desc="Settings"'
     sleep 2
@@ -81,7 +84,9 @@ kp_case() {   # kp_case <name> <screen|app>
     drive state; sleep 1
     projection_state $d/projection-2-kept.txt
     adb shell input keyevent KEYCODE_HOME; sleep 2
-    adb shell cmd notification post -t "Kept yes test" kept-previews "Private preview text 4711" >/dev/null
+    # A message from another app, as an app's own notification that alerts (the shell's are never hidden: a
+    # core uid, and Android 17 folds the silent ones away).
+    adb shell am start -n "$TONE_PKG/.Tone" --es title "'Kept yes test'" --es message "'Private preview text 4711'" >/dev/null
     sleep 2
     kp_shot $d/04-home
     kp_shade $d/05-shade

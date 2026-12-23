@@ -14,12 +14,30 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.util.Log;
 
-/** Opened from adb: starts the player, a foreground service, so the tone goes on behind other apps. */
+/**
+ * Opened from adb: starts the player, a foreground service, so the tone goes on behind other apps. With
+ * --es message <text> (and --es title <title>) it posts a message instead, as an app's own notification
+ * that alerts: one Android shows in full, not folded away with the silent ones.
+ */
 public class Tone extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        startForegroundService(new Intent(this, Player.class));
+        String message = getIntent().getStringExtra("message");
+        if (message != null) {
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            NotificationChannel channel = new NotificationChannel("message", "Messages", NotificationManager.IMPORTANCE_DEFAULT);
+            channel.setSound(null, null);
+            manager.createNotificationChannel(channel);
+            String title = getIntent().getStringExtra("title");
+            manager.notify(2, new Notification.Builder(this, "message")
+                    .setContentTitle(title != null ? title : "Message")
+                    .setContentText(message)
+                    .setSmallIcon(android.R.drawable.sym_action_chat)
+                    .build());
+        } else {
+            startForegroundService(new Intent(this, Player.class));
+        }
         finish();
     }
 
