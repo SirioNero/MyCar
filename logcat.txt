@@ -1,0 +1,400 @@
+12-23 14:30:31.752   443  4453 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-23 14:30:32.502   443  4457 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10106 0}
+12-23 14:30:32.503   443  4458 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:32.503   443  4458 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642a50
+12-23 14:30:32.503   443  4458 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-23 14:30:32.503   443  4459 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:32.503   443  4459 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed8e63f2d0
+12-23 14:30:32.503   443  4459 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-23 14:30:32.801  3853  3997 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:33.243  3853  4013 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:33.367  3853  4054 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:33.453  3853  4054 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:33.662   443  4508 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:33.663   443  4509 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:33.663   443  4509 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642a50
+12-23 14:30:33.663   443  4509 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-23 14:30:33.663   443  4510 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:33.663   443  4510 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed8e63f2d0
+12-23 14:30:33.663   443  4510 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-23 14:30:33.793  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.messaging
+12-23 14:30:33.793  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.apps.messaging, users=[UserHandle{0}]
+12-23 14:30:33.797  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.apps.messaging, users=[UserHandle{0}]
+12-23 14:30:33.994  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.providers.media.module
+12-23 14:30:33.994  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.providers.media.module, users=[UserHandle{0}]
+12-23 14:30:33.999  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.providers.media.module, users=[UserHandle{0}]
+12-23 14:30:34.113  1269  1269 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: X with appInfoTitle: Xonos
+12-23 14:30:34.113  1269  1269 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: X with appInfoTitle: Xonos
+12-23 14:30:34.118  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.as
+12-23 14:30:34.118  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.as, users=[UserHandle{0}]
+12-23 14:30:34.118  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.as, users=[UserHandle{0}]
+12-23 14:30:34.207  3853  3853 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:34.257  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-23 14:30:34.257  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.gms, users=[UserHandle{0}]
+12-23 14:30:34.257  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.gms, users=[UserHandle{0}]
+12-23 14:30:34.323  3853  4009 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:34.335  3853  4009 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:34.347  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.photopicker
+12-23 14:30:34.347  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.photopicker, users=[UserHandle{0}]
+12-23 14:30:34.347  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.photopicker, users=[UserHandle{0}]
+12-23 14:30:34.470  3853  4488 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:34.528   443  4538 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:34.528   443  4540 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:34.531   443  4539 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:34.548  3853  4010 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:34.549   443  4539 I resolv  : res_nsend: used send_dg 279 terrno: 0
+12-23 14:30:34.549   443  4539 I resolv  : doQuery: rcode=0, ancount=8, return value=279
+12-23 14:30:34.553   443  4540 I resolv  : res_nsend: used send_dg 183 terrno: 0
+12-23 14:30:34.553   443  4540 I resolv  : doQuery: rcode=0, ancount=8, return value=183
+12-23 14:30:34.839   443  4543 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10144 0}
+12-23 14:30:34.840   443  4544 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:34.840   443  4544 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642a50
+12-23 14:30:34.840   443  4544 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-23 14:30:34.840   443  4545 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:34.840   443  4545 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed8e63f2d0
+12-23 14:30:34.840   443  4545 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-23 14:30:35.037  3853  4012 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:35.081  3853  4053 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:35.100  3853  4006 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:35.103  3853  4053 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:35.118  3853  4053 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-23 14:30:35.148   443  4550 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10106 0}
+12-23 14:30:35.148   443  4551 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:35.148   443  4551 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642a50
+12-23 14:30:35.148   443  4551 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-23 14:30:35.148   443  4552 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:35.148   443  4552 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed8e63f2d0
+12-23 14:30:35.148   443  4552 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-23 14:30:35.686   443  4554 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10144 0}
+12-23 14:30:36.240   443  4557 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:36.240   443  4559 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:36.240   443  4558 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:36.268   443  4559 I resolv  : res_nsend: used send_dg 180 terrno: 0
+12-23 14:30:36.268   443  4559 I resolv  : doQuery: rcode=0, ancount=8, return value=180
+12-23 14:30:36.268   443  4558 I resolv  : res_nsend: used send_dg 276 terrno: 0
+12-23 14:30:36.269   443  4558 I resolv  : doQuery: rcode=0, ancount=8, return value=276
+12-23 14:30:37.551  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-23 14:30:37.551  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.gms, users=[UserHandle{0}]
+12-23 14:30:37.551  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.gms, users=[UserHandle{0}]
+12-23 14:30:39.029   443  4576 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10144 0}
+12-23 14:30:39.288  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-23 14:30:39.288  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.gms, users=[UserHandle{0}]
+12-23 14:30:39.288  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.gms, users=[UserHandle{0}]
+12-23 14:30:39.290   443  4577 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10144 0}
+12-23 14:30:39.291   443  4579 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:39.291   443  4578 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:39.322   443  4579 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-23 14:30:39.322   443  4579 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-23 14:30:39.326   443  4578 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-23 14:30:39.326   443  4578 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-23 14:30:42.101  4595  4595 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:30:42.112  4595  4595 I AndroidRuntime: Using default boot image
+12-23 14:30:42.112  4595  4595 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:30:42.274  4595  4595 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:30:42.280  4595  4595 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:30:43.352  4595  4595 D AndroidRuntime: Shutting down VM
+12-23 14:30:44.009   443  4609 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:44.009   443  4610 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:44.010   443  4611 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:44.059   443  4610 I resolv  : res_nsend: used send_dg 104 terrno: 0
+12-23 14:30:44.059   443  4610 I resolv  : doQuery: rcode=0, ancount=2, return value=104
+12-23 14:30:44.067   443  4612 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:44.068   443  4613 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:44.068   443  4613 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7beeae644cd0
+12-23 14:30:44.068   443  4613 I resolv  : doQuery: rcode=0, ancount=2, return value=104
+12-23 14:30:44.068   443  4614 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:44.068   443  4614 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-23 14:30:44.070   443  4611 I resolv  : res_nsend: used send_dg 92 terrno: 0
+12-23 14:30:44.070   443  4614 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e641cf0
+12-23 14:30:44.070   443  4614 I resolv  : doQuery: rcode=0, ancount=2, return value=92
+12-23 14:30:44.071   443  4611 I resolv  : doQuery: rcode=0, ancount=2, return value=92
+12-23 14:30:44.250   654   734 I ActivityManager: Force stopping it.plancia.ha appid=10217 user=0: from pid 4618
+12-23 14:30:44.253   654   734 I ActivityManager: Killing 3704:it.plancia.ha/u0a217 (adj 0): stop it.plancia.ha due to from pid 4618
+12-23 14:30:44.256   654   734 W ActivityTaskManager: Force removing ActivityRecord{22734740 u0 it.plancia.ha/.phone.SettingsActivity t11 f}}: app died, no saved state
+12-23 14:30:44.262  1009  1078 V WindowManagerShell: Transition requested (#16): android.os.BinderProxy@7d01d9b TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=it.plancia.ha/.phone.SettingsActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.plancia.ha/it.plancia.ha.phone.SettingsActivity} numActivities=0 lastActiveTime=66528 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d840538} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 16 }
+12-23 14:30:44.269   654   769 W InputDispatcher: channel '221e62d it.plancia.ha/it.plancia.ha.phone.SettingsActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 14:30:44.269   654   769 E InputDispatcher: channel '221e62d it.plancia.ha/it.plancia.ha.phone.SettingsActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-23 14:30:44.274   654  1820 I ImeTracker: it.plancia.ha:6d9dcc6: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-23 14:30:44.275   654  1820 I ImeTracker: it.plancia.ha:6d9dcc6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 14:30:44.279   654   769 I WindowManager: WINDOW DIED Window{221e62d u0 it.plancia.ha/it.plancia.ha.phone.SettingsActivity}
+12-23 14:30:44.283   654  1203 I WindowManager: WIN DEATH: Window{221e62d u0 it.plancia.ha/it.plancia.ha.phone.SettingsActivity EXITING}
+12-23 14:30:44.286   654   734 I AppsFilter: interaction: PackageSetting{3ba346d com.android.microdroid.empty_payload/10190} -> PackageSetting{7a6c876 it.plancia.ha/10217} BLOCKED
+12-23 14:30:44.290   654  1413 V ActivityManager: Got obituary of 3704:it.plancia.ha
+12-23 14:30:44.300  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.plancia.ha]
+12-23 14:30:44.311   654   955 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10217 package it.plancia.ha isStopped true
+12-23 14:30:44.332   654   678 W ActivityTaskManager: Unable to send transaction to client proc it.plancia.ha: no app thread
+12-23 14:30:44.352   654   734 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=io.github.sirionero.mycar/.MyCarActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-23 14:30:44.357   654  1820 I AppsFilter: interaction: PackageSetting{3ba346d com.android.microdroid.empty_payload/10190} -> PackageSetting{3e0e85f io.github.sirionero.mycar/10216} BLOCKED
+12-23 14:30:44.361   654   955 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package io.github.sirionero.mycar isStopped false
+12-23 14:30:44.377   654   684 I ActivityManager: Start proc 4627:io.github.sirionero.mycar/u0a216 for next-top-activity {io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}
+12-23 14:30:44.383  4627  4627 I sirionero.mycar: Using CollectorTypeCMC GC.
+12-23 14:30:44.384  4627  4627 W sirionero.mycar: Unexpected CPU variant for x86: x86_64.
+12-23 14:30:44.384  4627  4627 W sirionero.mycar: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-23 14:30:44.406   654   678 W ActivityTaskManager: Unable to send transaction to client proc it.plancia.ha: no app thread
+12-23 14:30:44.455  4627  4627 E sirionero.mycar: Not starting debugger since process cannot load the jdwp agent.
+12-23 14:30:44.478  4627  4627 D nativeloader: Configuring clns-9 for other apk /data/app/~~J14XCHM2iMeC0vFqJ_RNag==/io.github.sirionero.mycar-PcLI43y1pW57NFT06ovY9Q==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~J14XCHM2iMeC0vFqJ_RNag==/io.github.sirionero.mycar-PcLI43y1pW57NFT06ovY9Q==/lib/arm64:/data/app/~~J14XCHM2iMeC0vFqJ_RNag==/io.github.sirionero.mycar-PcLI43y1pW57NFT06ovY9Q==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/io.github.sirionero.mycar
+12-23 14:30:44.492  4627  4627 I sirionero.mycar: AssetManager2(0x7eb9e400f998) locale list changing from [] to [en-US]
+12-23 14:30:44.493  4627  4627 V GraphicsEnvironment: io.github.sirionero.mycar is not listed in per-application setting
+12-23 14:30:44.493  4627  4627 V GraphicsEnvironment: io.github.sirionero.mycar is not listed in ANGLE allowlist or settings, returning default
+12-23 14:30:44.513   654   674 V WindowManager: Sent Transition (#16) createdAt=12-23 14:30:44.257 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=it.plancia.ha/.phone.SettingsActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.plancia.ha/it.plancia.ha.phone.SettingsActivity} numActivities=0 lastActiveTime=66528 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5709dcb Task{51c1a32 #11 type=standard A=10217:it.plancia.ha}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 16 }
+12-23 14:30:44.514   654   674 V WindowManager:         {WCT{RemoteToken{4029ae3 Task{74a8e80 #12 type=standard A=10216:io.github.sirionero.mycar}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=12)/@0xd48cd74 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) epz=Point(1080, 1920) d=0 taskParent=-1},
+12-23 14:30:44.514   654   674 V WindowManager:         {WCT{RemoteToken{5709dcb Task{51c1a32 #11 type=standard A=10217:it.plancia.ha}}} m=CLOSE f=NONE leash=Surface(name=Task=11)/@0xdca55af sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) epz=Point(1080, 1920) d=0 taskParent=-1}
+12-23 14:30:44.518  4627  4627 I sirionero.mycar: AssetManager2(0x7eb9e4013818) locale list changing from [] to [en-US]
+12-23 14:30:44.540  4627  4627 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261223-143044.log (process 4627)
+12-23 14:30:44.542  4627  4627 I myCar   : myCar ready
+12-23 14:30:44.544  4627  4627 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-23 14:30:44.560  4627  4644 I myCar   : last exit: stopped on request at 2026-12-23 14:30:10 (io.github.sirionero.mycar, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 3560
+12-23 14:30:44.564   654   734 I AppsFilter: interaction: PackageSetting{3ba346d com.android.microdroid.empty_payload/10190} -> PackageSetting{93dd7f8 it.plancia.ha/10217} BLOCKED
+12-23 14:30:44.566   654  1203 W WindowManager: Exception thrown during dispatchAppVisibility Window{221e62d u0 it.plancia.ha/it.plancia.ha.phone.SettingsActivity EXITING}
+12-23 14:30:44.585   654   955 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10217 package it.plancia.ha isStopped false
+12-23 14:30:44.587  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e401aed8) locale list changing from [] to [en-US]
+12-23 14:30:44.604   654   684 I ActivityManager: Start proc 4652:it.plancia.ha/u0a217 for content provider {it.plancia.ha/it.plancia.ha.data.AccountProvider}
+12-23 14:30:44.622  4652  4652 I it.plancia.ha: Using CollectorTypeCMC GC.
+12-23 14:30:44.622  4652  4652 W it.plancia.ha: Unexpected CPU variant for x86: x86_64.
+12-23 14:30:44.622  4652  4652 W it.plancia.ha: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-23 14:30:44.627  4652  4652 E it.plancia.ha: Not starting debugger since process cannot load the jdwp agent.
+12-23 14:30:44.639  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e401be78) locale list changing from [] to [en-US]
+12-23 14:30:44.652   654  1189 D CoreBackPreview: Window{e60cb3b u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2822c96, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 14:30:44.653   654  2255 D CoreBackPreview: Window{e60cb3b u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d06e017, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-23 14:30:44.680  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4019c18) locale list changing from [] to [en-US]
+12-23 14:30:44.682  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4017ff8) locale list changing from [] to [en-US]
+12-23 14:30:44.693  4652  4652 D nativeloader: Configuring clns-9 for other apk /data/app/~~pqhO-0Dn1WySy7SCNVTcZQ==/it.plancia.ha-DIbAyCjqjgAXnqQ9J8OJ3w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~pqhO-0Dn1WySy7SCNVTcZQ==/it.plancia.ha-DIbAyCjqjgAXnqQ9J8OJ3w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.plancia.ha
+12-23 14:30:44.711  4652  4652 I it.plancia.ha: AssetManager2(0x7eb9e400f998) locale list changing from [] to [en-US]
+12-23 14:30:44.717  4652  4652 V GraphicsEnvironment: it.plancia.ha is not listed in per-application setting
+12-23 14:30:44.717  4652  4652 V GraphicsEnvironment: it.plancia.ha is not listed in ANGLE allowlist or settings, returning default
+12-23 14:30:44.746  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4017698) locale list changing from [] to [en-US]
+12-23 14:30:44.757  4652  4664 I Plancia : Account passato a io.github.sirionero.mycar
+12-23 14:30:44.759  4627  4649 I myCar   : plancia: took the Plancia app's Home Assistant account
+12-23 14:30:44.796  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e401da98) locale list changing from [] to [en-US]
+12-23 14:30:44.800  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e40192b8) locale list changing from [] to [en-US]
+12-23 14:30:44.818  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4020018) locale list changing from [] to [en-US]
+12-23 14:30:44.859  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4020c98) locale list changing from [] to [en-US]
+12-23 14:30:44.923  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4020338) locale list changing from [] to [en-US]
+12-23 14:30:44.936  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4023b78) locale list changing from [] to [en-US]
+12-23 14:30:44.968  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e402c1d8) locale list changing from [] to [en-US]
+12-23 14:30:45.181  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e402bb98) locale list changing from [] to [en-US]
+12-23 14:30:45.186  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4028fd8) locale list changing from [] to [en-US]
+12-23 14:30:45.202  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e402b238) locale list changing from [] to [en-US]
+12-23 14:30:45.230  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e40276d8) locale list changing from [] to [en-US]
+12-23 14:30:45.239  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4027098) locale list changing from [] to [en-US]
+12-23 14:30:45.244  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4028678) locale list changing from [] to [en-US]
+12-23 14:30:45.255  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e40279f8) locale list changing from [] to [en-US]
+12-23 14:30:45.276  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e402b878) locale list changing from [] to [en-US]
+12-23 14:30:45.361   654  2259 I AppsFilter: interaction: PackageSetting{3ba346d com.android.microdroid.empty_payload/10190} -> PackageSetting{83cb8 it.xonos.ma/10218} BLOCKED
+12-23 14:30:45.367   654   674 W system_server: Failed to determine oat file name for dex location /data/app/~~J14XCHM2iMeC0vFqJ_RNag==/io.github.sirionero.mycar-PcLI43y1pW57NFT06ovY9Q==/base.apk: Dalvik cache directory does not exist
+12-23 14:30:45.376   654   674 I ActivityTaskManager: Displayed io.github.sirionero.mycar/.MyCarActivity for user 0: +1s19ms
+12-23 14:30:45.376   654   955 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10218 package it.xonos.ma isStopped false
+12-23 14:30:45.387   654   684 I ActivityManager: Start proc 4671:it.xonos.ma/u0a218 for content provider {it.xonos.ma/it.xonos.ma.data.AccountProvider}
+12-23 14:30:45.405   654   776 I ImeTracker: io.github.sirionero.mycar:47c8e8dd: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-23 14:30:45.410  4671  4671 I it.xonos.ma: Using CollectorTypeCMC GC.
+12-23 14:30:45.415  4671  4671 W it.xonos.ma: Unexpected CPU variant for x86: x86_64.
+12-23 14:30:45.415  4671  4671 W it.xonos.ma: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-23 14:30:45.427  4627  4627 I ImeTracker: io.github.sirionero.mycar:47c8e8dd: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-23 14:30:45.430  4671  4671 E it.xonos.ma: Not starting debugger since process cannot load the jdwp agent.
+12-23 14:30:45.435  1343  1865 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-23 14:30:45.437  4627  4651 I sirionero.mycar: AssetManager2(0x7eb9e4026a58) locale list changing from [] to [en-US]
+12-23 14:30:45.447  1571  1571 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=io.github.sirionero.mycar, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-23 14:30:45.458   654  1413 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.sirionero.mycar and userId: 0
+12-23 14:30:45.522   654  1413 W ProcessStats: Tracking association SourceState{afdb7ad io.github.sirionero.mycar/10216 BTop #5003} whose proc state 2 is better than process ProcessState{dc9db47 com.android.providers.calendar/10098 pkg=com.android.providers.calendar} proc state 14 (8 skipped)
+12-23 14:30:45.546  4627  4651 I myCar   : prefetch done in 981ms
+12-23 14:30:45.548  1571  1571 W StyleResolver: StyleResolver.createParsedStyleRule():233 Only one descendant combinator is supported: .keytop.pill-variant-colored  .label:pressed
+12-23 14:30:45.561  4671  4671 D nativeloader: Configuring clns-9 for other apk /data/app/~~UjLhYJROgNm2M7LHdP-h0w==/it.xonos.ma-cMnyU1um2wvrMpBcyyIP1Q==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~UjLhYJROgNm2M7LHdP-h0w==/it.xonos.ma-cMnyU1um2wvrMpBcyyIP1Q==/lib/x86_64:/data/app/~~UjLhYJROgNm2M7LHdP-h0w==/it.xonos.ma-cMnyU1um2wvrMpBcyyIP1Q==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.xonos.ma
+12-23 14:30:45.584  4671  4671 I it.xonos.ma: AssetManager2(0x7eb9e4016a18) locale list changing from [] to [en-US]
+12-23 14:30:45.588  4671  4671 V GraphicsEnvironment: it.xonos.ma is not listed in per-application setting
+12-23 14:30:45.588  4671  4671 V GraphicsEnvironment: it.xonos.ma is not listed in ANGLE allowlist or settings, returning default
+12-23 14:30:45.619  4671  4683 I Xonos   : Account passato a io.github.sirionero.mycar
+12-23 14:30:45.619  4627  4647 I myCar   : xonos: took the Xonos app's Music Assistant account
+12-23 14:30:50.382  4627  4696 D ProfileInstaller: Skipping profile installation for io.github.sirionero.mycar
+12-23 14:30:50.702  4652  4697 D ProfileInstaller: Installing profile for it.plancia.ha
+12-23 14:30:50.771  4671  4698 D ProfileInstaller: Skipping profile installation for it.xonos.ma
+12-23 14:30:51.044   443  4699 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:51.044   443  4700 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:51.044   443  4701 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:51.052   443  4702 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:51.053   443  4703 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:51.053   443  4704 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:51.053   443  4704 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-23 14:30:51.053   443  4703 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-23 14:30:51.100   443  4700 I resolv  : res_nsend: used send_dg 288 terrno: 0
+12-23 14:30:51.101   443  4700 I resolv  : doQuery: rcode=0, ancount=9, return value=288
+12-23 14:30:51.101   443  4703 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e644f10
+12-23 14:30:51.101   443  4703 I resolv  : doQuery: rcode=0, ancount=9, return value=288
+12-23 14:30:51.112   443  4701 I resolv  : res_nsend: used send_dg 192 terrno: 0
+12-23 14:30:51.112   443  4701 I resolv  : doQuery: rcode=0, ancount=9, return value=192
+12-23 14:30:51.112   443  4704 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed8e641270
+12-23 14:30:51.112   443  4704 I resolv  : doQuery: rcode=0, ancount=9, return value=192
+12-23 14:30:54.597   443  4804 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10165 0}
+12-23 14:30:54.600   443  4805 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:54.600   443  4806 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:54.610   443  4805 I resolv  : res_nsend: used send_dg 159 terrno: 0
+12-23 14:30:54.610   443  4805 I resolv  : doQuery: rcode=0, ancount=4, return value=159
+12-23 14:30:54.614   443  4806 I resolv  : res_nsend: used send_dg 143 terrno: 0
+12-23 14:30:54.614   443  4806 I resolv  : doQuery: rcode=0, ancount=6, return value=143
+12-23 14:30:54.711   443  4826 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10165 0}
+12-23 14:30:54.712   443  4828 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:54.712   443  4829 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:54.720   443  4829 I resolv  : res_nsend: used send_dg 135 terrno: 0
+12-23 14:30:54.720   443  4829 I resolv  : doQuery: rcode=0, ancount=6, return value=135
+12-23 14:30:54.731  1343  1356 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-23 14:30:54.735   443  4828 I resolv  : res_nsend: used send_dg 151 terrno: 0
+12-23 14:30:54.735   443  4828 I resolv  : doQuery: rcode=0, ancount=4, return value=151
+12-23 14:30:54.736  1343  2741 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-23 14:30:54.742  1343  1356 I FontLog : Query [name=Google Sans Flex&weight=400&besteffort=false] resolved to {Google Sans Flex, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-23 14:30:54.776  1343  1356 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-23 14:30:54.781  1343  1849 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-23 14:30:54.860  4795  4813 W cr_AWNetworkFetcherTask: java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-23 14:30:54.860  4795  4813 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-23 14:30:54.860  4795  4813 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-23 14:30:54.860  4795  4813 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-23 14:30:54.860  4795  4813 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-23 14:30:54.862   443  4838 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10165 0}
+12-23 14:30:54.863   443  4839 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:54.863   443  4839 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e640710
+12-23 14:30:54.863   443  4839 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-23 14:30:54.863   443  4840 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:54.863   443  4840 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed6e645810
+12-23 14:30:54.864   443  4840 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-23 14:30:55.010   443  4849 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10147 0}
+12-23 14:30:55.011   443  4850 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:55.011   443  4850 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642510
+12-23 14:30:55.011   443  4850 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-23 14:30:55.011   443  4851 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:55.011   443  4851 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7beeae6443d0
+12-23 14:30:55.011   443  4851 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-23 14:30:55.194   443  4854 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10144 0}
+12-23 14:30:55.194   443  4855 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:55.194   443  4856 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:55.202   443  4856 I resolv  : res_nsend: used send_dg 165 terrno: 0
+12-23 14:30:55.202   443  4856 I resolv  : doQuery: rcode=0, ancount=8, return value=165
+12-23 14:30:55.230   443  4855 I resolv  : res_nsend: used send_dg 261 terrno: 0
+12-23 14:30:55.231   443  4855 I resolv  : doQuery: rcode=0, ancount=8, return value=261
+12-23 14:30:55.789   443  4857 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:55.790   443  4858 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:55.790   443  4858 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e640710
+12-23 14:30:55.790   443  4858 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-23 14:30:55.790   443  4859 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:55.790   443  4859 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bed6e645810
+12-23 14:30:55.790   443  4859 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-23 14:30:56.112   443  4860 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-23 14:30:56.112   443  4861 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:30:56.112   443  4862 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:30:56.112   443  4861 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e640550
+12-23 14:30:56.112   443  4861 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-23 14:30:56.125   443  4862 I resolv  : res_nsend: used send_dg 51 terrno: 0
+12-23 14:30:56.126   443  4862 I resolv  : doQuery: rcode=0, ancount=1, return value=51
+12-23 14:30:56.670  4868  4868 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:30:56.673  4868  4868 I AndroidRuntime: Using default boot image
+12-23 14:30:56.673  4868  4868 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:30:56.761  4868  4868 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:30:56.765  4868  4868 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:30:57.811  4868  4868 D AndroidRuntime: Shutting down VM
+12-23 14:30:58.768  4889  4889 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~J14XCHM2iMeC0vFqJ_RNag==/io.github.sirionero.mycar-PcLI43y1pW57NFT06ovY9Q==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-23 14:30:58.829  4893  4893 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:30:58.831  4893  4893 I AndroidRuntime: Using default boot image
+12-23 14:30:58.831  4893  4893 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:30:58.910  4893  4893 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:30:58.913  4893  4893 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:30:59.946  4627  4633 W sirionero.mycar: Cleared Reference was only reachable from finalizer (only reported once)
+12-23 14:30:59.950  4893  4893 D AndroidRuntime: Shutting down VM
+12-23 14:31:04.072  4929  4929 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:04.075  4929  4929 I AndroidRuntime: Using default boot image
+12-23 14:31:04.075  4929  4929 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:04.162  4929  4929 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:04.167  4929  4929 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:05.210  4929  4929 D AndroidRuntime: Shutting down VM
+12-23 14:31:06.118  4944  4944 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:06.120  4944  4944 I AndroidRuntime: Using default boot image
+12-23 14:31:06.120  4944  4944 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:06.204  4944  4944 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:06.207  4944  4944 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:07.228  4944  4944 D AndroidRuntime: Shutting down VM
+12-23 14:31:08.644   443  2175 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-23 14:31:08.644   443  2175 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-23 14:31:08.646   443  2175 W resolv  : TLS Handshake failed
+12-23 14:31:08.647   443  2175 W resolv  : query failed
+12-23 14:31:08.647   443  2175 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-23 14:31:08.648   443  2175 W resolv  : Validation failed
+12-23 14:31:11.146  4964  4964 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:11.149  4964  4964 I AndroidRuntime: Using default boot image
+12-23 14:31:11.149  4964  4964 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:11.215  4964  4964 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:11.218  4964  4964 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:12.235  4964  4964 D AndroidRuntime: Shutting down VM
+12-23 14:31:14.669  4985  4985 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:14.672  4985  4985 I AndroidRuntime: Using default boot image
+12-23 14:31:14.672  4985  4985 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:14.735  4985  4985 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:14.738  4985  4985 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:15.762  4985  4985 D AndroidRuntime: Shutting down VM
+12-23 14:31:16.960   443  5029 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-23 14:31:16.960   443  5030 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-23 14:31:16.960   443  5030 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e6423f0
+12-23 14:31:16.961   443  5029 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642510
+12-23 14:31:16.963   443  5031 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-23 14:31:16.963   443  5032 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-23 14:31:16.963   443  5032 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7beeae6443d0
+12-23 14:31:16.967   443  5033 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-23 14:31:16.967   443  5034 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:31:16.967   443  5034 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef3e642510
+12-23 14:31:16.967   443  5034 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-23 14:31:16.967   443  5035 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:31:16.967   443  5035 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7beeae6443d0
+12-23 14:31:16.967   443  5035 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-23 14:31:16.974   443  5031 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-23 14:31:16.978   443  5036 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-23 14:31:16.978   443  5037 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:31:16.978   443  5037 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e6423f0
+12-23 14:31:16.978   443  5037 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-23 14:31:16.979   443  5038 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-23 14:31:16.979   443  5038 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bef1e641890
+12-23 14:31:16.979   443  5038 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-23 14:31:20.770   654   758 D ActivityManager: freezing 4652 it.plancia.ha
+12-23 14:31:21.771   654   758 D ActivityManager: freezing 4671 it.xonos.ma
+12-23 14:31:25.648  1140  1417 D ImsResolver: maybeAddedImsService, packageName: com.google.android.settings.intelligence
+12-23 14:31:25.648  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.settings.intelligence, users=[UserHandle{0}]
+12-23 14:31:25.659  1140  1417 V ImsResolver: searchForImsServices: package=com.google.android.settings.intelligence, users=[UserHandle{0}]
+12-23 14:31:36.853  5364  5364 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:36.858  5364  5364 I AndroidRuntime: Using default boot image
+12-23 14:31:36.858  5364  5364 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:36.931  5364  5364 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:36.934  5364  5364 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:37.967  5364  5364 D AndroidRuntime: Shutting down VM
+12-23 14:31:40.896  5386  5386 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:40.898  5386  5386 I AndroidRuntime: Using default boot image
+12-23 14:31:40.898  5386  5386 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:40.964  5386  5386 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:40.967  5386  5386 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:41.991  5386  5386 D AndroidRuntime: Shutting down VM
+12-23 14:31:42.879  5402  5402 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:42.882  5402  5402 I AndroidRuntime: Using default boot image
+12-23 14:31:42.882  5402  5402 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:42.943  5402  5402 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:42.946  5402  5402 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:43.969  5402  5402 D AndroidRuntime: Shutting down VM
+12-23 14:31:44.861  5416  5416 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:44.863  5416  5416 I AndroidRuntime: Using default boot image
+12-23 14:31:44.863  5416  5416 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:44.925  5416  5416 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:44.928  5416  5416 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:45.949  5416  5416 D AndroidRuntime: Shutting down VM
+12-23 14:31:49.869  5436  5436 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:31:49.871  5436  5436 I AndroidRuntime: Using default boot image
+12-23 14:31:49.871  5436  5436 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:31:49.935  5436  5436 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:31:49.938  5436  5436 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:31:50.959  5436  5436 D AndroidRuntime: Shutting down VM
+12-23 14:31:51.811   654  1413 D ActivityManager: sync unfroze 4671 it.xonos.ma for 7
+12-23 14:31:51.818  4671  4683 I Xonos   : Account passato a io.github.sirionero.mycar
+12-23 14:31:51.818  4627  4647 I myCar   : xonos: took the Xonos app's Music Assistant account
+12-23 14:32:12.037  5465  5465 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:32:12.040  5465  5465 I AndroidRuntime: Using default boot image
+12-23 14:32:12.040  5465  5465 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:32:12.112  5465  5465 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:32:12.114  5465  5465 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:32:13.146  5465  5465 D AndroidRuntime: Shutting down VM
+12-23 14:32:16.730  5490  5490 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 14:32:16.733  5490  5490 I AndroidRuntime: Using default boot image
+12-23 14:32:16.733  5490  5490 I AndroidRuntime: Leaving lock profiling enabled
+12-23 14:32:16.808  5490  5490 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 14:32:16.811  5490  5490 I AconfigPackage: com.android.intentresolver is mapped to system
+12-23 14:32:17.844  5490  5490 D AndroidRuntime: Shutting down VM

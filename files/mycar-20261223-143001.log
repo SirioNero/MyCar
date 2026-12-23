@@ -1,0 +1,5 @@
+14:30:01.019 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261223-143001.log (process 3001)
+14:30:01.039 I APP   myCar ready
+14:30:01.102 I AAW   auto-connect: 0 car(s) allowed to connect by themselves
+14:30:02.441 I APP   prefetch done in 953ms
+14:30:02.446 I APP   update: 0.8.3-beta is out (this is 0.8.2-alpha)

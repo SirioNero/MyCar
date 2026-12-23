@@ -1,0 +1,12 @@
+--------- beginning of main
+12-23 14:30:44.540  4627  4627 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261223-143044.log (process 4627)
+12-23 14:30:44.542  4627  4627 I myCar   : myCar ready
+12-23 14:30:44.544  4627  4627 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-23 14:30:44.560  4627  4644 I myCar   : last exit: stopped on request at 2026-12-23 14:30:10 (io.github.sirionero.mycar, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 3560
+12-23 14:30:44.757  4652  4664 I Plancia : Account passato a io.github.sirionero.mycar
+12-23 14:30:44.759  4627  4649 I myCar   : plancia: took the Plancia app's Home Assistant account
+12-23 14:30:45.546  4627  4651 I myCar   : prefetch done in 981ms
+12-23 14:30:45.619  4671  4683 I Xonos   : Account passato a io.github.sirionero.mycar
+12-23 14:30:45.619  4627  4647 I myCar   : xonos: took the Xonos app's Music Assistant account
+12-23 14:31:51.818  4671  4683 I Xonos   : Account passato a io.github.sirionero.mycar
+12-23 14:31:51.818  4627  4647 I myCar   : xonos: took the Xonos app's Music Assistant account
