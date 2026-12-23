@@ -1,0 +1,152 @@
+# Sourced by car-preview.sh, after locked-audio (its helpers: drive, tap_start, tap_text, tap_match,
+# has_text, projection_state, PIN). Only when named: "kept-previews".
+#
+# Android's yes to the audio question, kept after a drive ("Remember my choice"), hides the text of other
+# apps' notifications from Android 15: SystemUI protects them during a share of the whole screen and
+# spares a share of a single app (SensitiveNotificationProtectionControllerImpl: the launch cookie). Here
+# myCar's WRITE_SECURE_SETTINGS is taken away (the CI's install grants it, and with it myCar lifts the
+# protection, ScreenShareGuard), as on a driver's phone. Then the yes for the whole screen, as myCar asks
+# today, and the yes for one app (Android's own choice, AudioQuestion.testChoice), each with a tone playing
+# from another app (.github/tone-app) so the bench sink says whether its sound is taken. For each, in
+# kept-previews/<case>/: the question and what was tapped (with the count of taps), the shade with a
+# message from another app while the yes is kept, Android's projection state at each step, the app picked
+# closed from the recents (one app), and the next drive with the phone locked by a PIN.
+KP=previews/kept-previews
+TONE_PKG=io.github.sirionero.tone
+kp_taps=0
+kp_tap_text() { tap_text "$1" && kp_taps=$((kp_taps + 1)); }
+kp_tap_match() { tap_match "$1" && kp_taps=$((kp_taps + 1)); }
+kp_shot() {   # the screen and what's on it
+    adb exec-out screencap -p > "$1.png"
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb shell cat /sdcard/ui.xml > "$1.xml"
+}
+# The shade with the other app's message: whether its title and its text are drawn.
+kp_shade() {
+    adb shell cmd statusbar expand-notifications; sleep 2
+    kp_shot "$1"
+    local title=no text=no
+    grep -qF "Kept yes test" "$1.xml" && title=yes
+    grep -qF "Private preview text 4711" "$1.xml" && text=yes
+    echo "kept-previews: $(basename "$(dirname "$1")") $(basename "$1"): the other app's message - title drawn: $title, text drawn: $text"
+    echo "kept-previews: on the shade: $(grep -oE 'text="[^"]+"' "$1.xml" | sed 's/^text=//' | tr '\n' ' ' | cut -c1-600)"
+    adb shell cmd statusbar collapse; sleep 1
+}
+# Android's own choice: one app (if the whole screen is the one picked first, the list of choices),
+# Next, then Settings in Android's list of apps.
+kp_one_app() {
+    local d=$1
+    if ! has_text "Next"; then
+        kp_tap_match 'resource-id="com.android.systemui:id/screen_share_mode_options"' ||
+            kp_tap_match 'class="android.widget.Spinner"'
+        sleep 2; kp_shot $d/01b-choices
+        kp_tap_text "Share one app" || kp_tap_text "A single app" || kp_tap_text "Single app" || kp_tap_text "One app"
+        sleep 2; kp_shot $d/01c-one-app
+    fi
+    kp_tap_text "Next"; sleep 4
+    kp_shot $d/02-apps
+    kp_tap_text "Settings" || kp_tap_match 'content-desc="Settings"'
+    sleep 2
+}
+kp_case() {   # kp_case <name> <screen|app>
+    local d=$KP/$1 since task
+    mkdir -p $d
+    kp_taps=0
+    echo "=== kept-previews [$1]: the question offers: $2"
+    adb shell am force-stop "$PKG"
+    # Settings in the recents, for Android's list of apps to share.
+    adb shell am start -n com.android.settings/.Settings >/dev/null; sleep 3
+    adb shell input keyevent KEYCODE_HOME; sleep 1
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 8
+    drive keep --es keep reboot
+    drive question --es question "$2"
+    since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+    drive start; sleep 5
+    kp_shot $d/01-question
+    if [ "$2" = screen ]; then
+        tap_start && kp_taps=$((kp_taps + 1))
+    else
+        kp_one_app $d
+    fi
+    sleep 10
+    kp_shot $d/03-after
+    echo "kept-previews [$1]: taps on Android's question: $kp_taps"
+    drive state; sleep 1
+    projection_state $d/projection-1-drive.txt
+    adb logcat -d -t "$since" -s myCar > $d/log-drive.txt
+    echo "kept-previews [$1]: the drive: $(grep -hE 'audio: (capturing|Android)' $d/log-drive.txt | cut -c1-140 | tr '\n' '|')"
+    echo "kept-previews [$1]: the sound taken: $(grep -hE 'bench sink: [0-9]+ chunks' $d/log-drive.txt | tail -2 | cut -c1-170 | tr '\n' '|')"
+    echo "kept-previews [$1]: the drive ends, the yes kept"
+    drive end; sleep 4
+    drive state; sleep 1
+    projection_state $d/projection-2-kept.txt
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    adb shell cmd notification post -t "Kept yes test" kept-previews "Private preview text 4711" >/dev/null
+    sleep 2
+    kp_shot $d/04-home
+    kp_shade $d/05-shade
+    if [ "$2" = app ]; then
+        echo "kept-previews [$1]: the app picked (Settings) closed from the recents"
+        adb shell am stack list > $d/tasks-before.txt 2>&1
+        task=$(awk '/RootTask id=/{match($0,/RootTask id=[0-9]+/); id=substr($0,RSTART+12,RLENGTH-12)} /com\.android\.settings/{print id; exit}' $d/tasks-before.txt)
+        if [ -n "$task" ]; then
+            adb shell am stack remove "$task"; sleep 4
+            adb shell am stack list > $d/tasks-after.txt 2>&1
+            echo "kept-previews [$1]: Settings in the tasks after: $(grep -c 'com.android.settings' $d/tasks-after.txt)"
+        else
+            echo "kept-previews [$1]: no task of Settings to close (tasks-before.txt)"
+        fi
+        drive state; sleep 1
+        projection_state $d/projection-3-closed.txt
+        kp_shade $d/05b-shade-closed
+    fi
+    echo "kept-previews [$1]: the phone locked by a PIN, then the next drive"
+    adb shell locksettings set-pin $PIN
+    adb shell input keyevent KEYCODE_SLEEP; sleep 30
+    since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+    drive start; sleep 14
+    drive state; sleep 1
+    projection_state $d/projection-4-locked-drive.txt
+    adb logcat -d -t "$since" -s myCar > $d/log-next-drive.txt
+    echo "kept-previews [$1]: the next drive: $(grep -c "Android's question asked" $d/log-next-drive.txt) questions; $(grep -hE 'audio: (capturing|a drive|the kept)' $d/log-next-drive.txt | cut -c1-170 | tr '\n' '|')"
+    echo "kept-previews [$1]: the sound taken: $(grep -hE 'bench sink: [0-9]+ chunks' $d/log-next-drive.txt | tail -1 | cut -c1-170)"
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+    kp_shot $d/06-locked-drive
+    drive end; sleep 3
+    adb shell input text $PIN; adb shell input keyevent KEYCODE_ENTER; sleep 3
+    adb shell locksettings clear --old $PIN || true
+    adb shell wm dismiss-keyguard || true
+    drive stop; sleep 3
+    drive state
+    projection_state $d/projection-5-stopped.txt
+}
+kept_previews() {
+    case " ${ONLY:-} " in *" kept-previews "*) ;; *) return ;; esac
+    rm -rf $KP; mkdir -p $KP
+    if bash .github/tone-app/build.sh "$KP/tone.apk" > $KP/tone-build.txt 2>&1 && adb install -r -g "$KP/tone.apk" >/dev/null; then
+        adb shell am start -n "$TONE_PKG/.Tone" >/dev/null; sleep 3
+        echo "kept-previews: the tone app: $(tail -1 $KP/tone-build.txt); $(adb logcat -d -s Tone | grep -c playing) playing"
+    else
+        echo "kept-previews: no tone app (tone-build.txt):"; tail -5 $KP/tone-build.txt
+    fi
+    rm -f "$KP/tone.apk"
+    adb shell pm revoke "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
+    adb shell settings put global disable_screen_share_protections_for_apps_and_notifications 0
+    echo "kept-previews: myCar's WRITE_SECURE_SETTINGS: $(adb shell dumpsys package "$PKG" | grep -m1 'WRITE_SECURE_SETTINGS' | tr -d '\r' | sed 's/^ *//'); protections off: $(adb shell settings get global disable_screen_share_protections_for_apps_and_notifications | tr -d '\r')"
+    adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
+    adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+    adb logcat -c
+    timeout 1500 "$ADB_BIN" logcat -v time -s myCar Tone > $KP/stream.txt 2>&1 &
+    local streaming=$!
+    kp_case 1-screen screen
+    kp_case 2-app app
+    kill $streaming 2>/dev/null
+    adb shell am stopservice -n "$TONE_PKG/.Tone\$Player" >/dev/null 2>&1 || true
+    adb shell pm grant "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
+    adb logcat -d -s myCar > $KP/log.txt
+    adb logcat -d -b crash > $KP/crash.txt 2>&1
+    echo "--- kept-previews: what the log says ---"
+    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|notifications|screen share)|bench sink: (started|stopped)" $KP/log.txt | cut -c1-220 | head -120
+    grep -h "FATAL\|AndroidRuntime" $KP/crash.txt || echo "kept-previews: no crash"
+}
+kept_previews
