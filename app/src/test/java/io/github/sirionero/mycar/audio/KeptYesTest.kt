@@ -148,4 +148,23 @@ class KeptYesTest {
             assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = true, opensOverLock = false))
         }
     }
+
+    @Test
+    fun `from Android 16, a yes kept after the drive is asked for one app`() {
+        for (sdk in listOf(36, 37)) {
+            assertTrue(KeptYesRules.oneApp(sdk, KeepYes.HOURS, answeredWithoutWindow = false))
+            assertTrue(KeptYesRules.oneApp(sdk, KeepYes.REBOOT, answeredWithoutWindow = false))
+            // Kept for the drive only: the whole screen, one tap as before.
+            assertFalse(KeptYesRules.oneApp(sdk, KeepYes.DRIVE, answeredWithoutWindow = false))
+            // Android answers with no window: no question shows.
+            assertFalse(KeptYesRules.oneApp(sdk, KeepYes.REBOOT, answeredWithoutWindow = true))
+        }
+    }
+
+    @Test
+    fun `up to Android 15 the question is for the whole screen`() {
+        for (sdk in 31..35) {
+            for (keep in KeepYes.entries) assertFalse(KeptYesRules.oneApp(sdk, keep, answeredWithoutWindow = false))
+        }
+    }
 }

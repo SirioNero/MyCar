@@ -353,6 +353,13 @@ class MyCarActivity : ComponentActivity(), Projection {
                         onDismiss = { micBlockedNotice.value = false },
                     )
                 }
+                val oneAppQuestion by oneAppNotice.collectAsState()
+                oneAppQuestion?.let { question ->
+                    io.github.sirionero.mycar.ui.OneAppQuestionDialog(onNext = {
+                        oneAppNotice.value = null
+                        launchAudioQuestion(question)
+                    })
+                }
             }
         }
 
@@ -577,10 +584,24 @@ class MyCarActivity : ComponentActivity(), Projection {
     /** [prepareCarAudio] asked for by the notification, waiting for myCar to be on the screen (onResume). */
     private var preparePending = false
 
+    /** Android's question offering one app, waiting while myCar says what that means (OneAppQuestionDialog). */
+    private val oneAppNotice = kotlinx.coroutines.flow.MutableStateFlow<Intent?>(null)
+
     private fun askAudioCapture() {
         val manager = getSystemService(MediaProjectionManager::class.java)
-        val intent = io.github.sirionero.mycar.audio.AudioQuestion.intent(manager)
+        val oneApp = io.github.sirionero.mycar.audio.AudioQuestion.oneApp(this)
+        val intent = io.github.sirionero.mycar.audio.AudioQuestion.intent(manager, oneApp)
         questionUp = true
+        if (oneApp) {
+            // First what it means: Android's question speaks of one app, and the car gets the sound of every app.
+            MyCarLog.i("audio: Android's question will offer one app - myCar says what that means first")
+            oneAppNotice.value = intent
+            return
+        }
+        launchAudioQuestion(intent)
+    }
+
+    private fun launchAudioQuestion(intent: Intent) {
         audioAskedAt = SystemClock.elapsedRealtime()
         MyCarLog.i("audio: Android's question asked")
         runCatching { audioConsent.launch(intent) }

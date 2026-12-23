@@ -23,7 +23,7 @@ import io.github.sirionero.mycar.audio.PrepareCarAudio
  * boot (what the phone's start does: the notification that offers the question at home), message (a
  * test message notification), state (the capture and what's kept, in the log), route (--es route
  * auto|bluetooth|car_link: the car audio route for every car, as chosen on the phone with no car),
- * question (--es question app|screen: what Android's question offers, see AudioQuestion.testChoice).
+ * question (--es question app|screen|rule: what Android's question offers, see AudioQuestion.testChoice).
  */
 class AudioDriveReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -49,10 +49,15 @@ class AudioDriveReceiver : BroadcastReceiver() {
             // A message notification, to see what Android shows of it while the yes is kept.
             "message" -> io.github.sirionero.mycar.notify.TestMessage.post(context.applicationContext)
             "state" -> MyCarLog.i("debug drive: capture ${CarAudio.capture.value}, kept ${KeptYes.kept.value}")
-            // --es question app|screen: Android's own choice of one app or the whole screen, or the screen alone.
+            // --es question app|screen|rule: Android's own choice of one app or the whole screen, the screen
+            // alone, or as the rule says (KeptYesRules.oneApp).
             "question" -> {
-                io.github.sirionero.mycar.audio.AudioQuestion.testChoice = intent.getStringExtra("question") == "app"
-                MyCarLog.i("debug drive: the question offers ${if (io.github.sirionero.mycar.audio.AudioQuestion.testChoice) "one app or the screen" else "the screen alone"}")
+                io.github.sirionero.mycar.audio.AudioQuestion.testChoice = when (intent.getStringExtra("question")) {
+                    "app" -> true
+                    "screen" -> false
+                    else -> null
+                }
+                MyCarLog.i("debug drive: the question offers ${io.github.sirionero.mycar.audio.AudioQuestion.testChoice ?: "what the rule says"}")
             }
             "route" -> {
                 val route = io.github.sirionero.mycar.audio.AudioRoute.of(intent.getStringExtra("route").orEmpty())

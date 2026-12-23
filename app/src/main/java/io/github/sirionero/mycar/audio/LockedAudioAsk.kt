@@ -107,7 +107,8 @@ class AudioAskActivity : Activity() {
     private fun ask() {
         if (asked) return
         asked = true
-        val intent = AudioQuestion.intent(getSystemService(MediaProjectionManager::class.java))
+        // Answered with no window (PROJECT_MEDIA): no choice shows, the whole screen as before.
+        val intent = AudioQuestion.intent(getSystemService(MediaProjectionManager::class.java), oneApp = false)
         MyCarLog.i("audio: Android's question asked from over the lock screen")
         runCatching {
             @Suppress("DEPRECATION")
