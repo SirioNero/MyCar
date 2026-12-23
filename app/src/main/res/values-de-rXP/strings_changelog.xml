@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>„Meine Wahl festzurren“ (Takelage: an Bord nach „Ton an Bord“, auf dem Telefon unter Entern &gt; Ton an Bord): Läuft der Ton des Schiffs über myCar, reicht jetzt ein Tippen auf die Frage von Android. myCar zurrt dein Ja fest, und der Ton kommt von selbst zurück, wenn das WLAN des Schiffs abbricht, nach einem Halt und bei den nächsten Törns, auch bei gesperrtem Telefon.</item>
+        <item>Dein Ja bleibt festgezurrt, bis das Telefon neu startet, 4 Stunden nach dem Törn oder nur während des Törns, wie du befiehlst. Solange es festgezurrt ist, zeigt das Telefon an, dass der Bildschirm geteilt wird, und ab Android 15 blendet es den Inhalt von Benachrichtigungen aus. Sind alle Schiffe auf Bluetooth, wird nichts festgezurrt.</item>
+        <item>Mit der einmaligen Erlaubnis vom Computer (der adb-Befehl in der „Hilfe zum Entern“) wartet die Frage von Android für den Ton des Schiffs nicht mehr darauf, dass du das Telefon entsperrst: Der Ton legt mit dem Telefon in der Tasche ab, wenn myCar in den Bedienungshilfen eingeschaltet ist oder das Schiff von selbst entert.</item>
+        <item>Die Tastatur an Bord hat die Buchstaben deiner Sprache: QWERTZ mit ü ö ä ß, AZERTY, Italienisch, Spanisch mit ñ, Portugiesisch mit ç, Griechisch und Russisch (mit den lateinischen Buchstaben hinter „abc“), und die Akzente auf einer eigenen Seite. „Tastatur“ in der Takelage (an Bord nach „Einheiten“, auf dem Telefon unter Bordbildschirm) wählt eine andere.</item>
+        <item>Einheiten: „UK (mi, yd, °C)“, Meilen und Yards mit Temperaturen in °C. Mit „Automatisch“ bekommen sie Telefone, die auf das Vereinigte Königreich eingestellt sind.</item>
+        <item>Logbuch: „Als Datei speichern“ neben „Teilen“ (Takelage &gt; Hilfe und Bordwerkzeug &gt; Live-Logbuch), für ein Telefon ohne App, mit der sich eine Datei teilen lässt.</item>
+        <item>Autoradios, die neu starteten oder die Leine kappten, sobald myCar fragte, was sie anbieten (etwa ein Dynavin N7 Pro), sollten sich jetzt entern lassen: Die Anfrage ist kleiner, und ein Autoradio, das auf die eine Art zu fragen nicht antwortet, wird auf die andere gefragt.</item>
+        <item>Spotify und die anderen Web-Player: Bringt Play keine Shantys, sagt das Logbuch jetzt, warum.</item>
+        <item>Neue Segel kommen jetzt auf zwei Kursen (Takelage &gt; Hauptdeck &gt; Neue Segel): „Ruhige See“, wie bisher, und „Unbekannte Gewässer“, die auch die Testversionen bringen, sobald sie auslaufen, vor der normalen Version. Rechne dort mit dem einen oder anderen Leck.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>Das Anheuern bei Spotify auf dem Telefon (Takelage &gt; Shantys &gt; „Auf dem Telefon anheuern“) läuft nach der E-Mail-Adresse nicht mehr bei „Oops! Something went wrong“ auf Grund: Die Seite hisst jetzt die Flagge des Telefon-Browsers, und Spotify lässt sie passieren. Schon an Bord? Dann ändert sich nichts.</item>

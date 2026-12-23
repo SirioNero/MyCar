@@ -29,10 +29,10 @@ Rispondi sempre in **italiano**.
   testo pronto da incollare, senza piè di pagina. Mai "Reviewed by" su un testo che l'utente non ha
   approvato: i commenti già pubblicati senza quella riga la ricevono solo dopo che li ha riletti. Le
   risposte del forum di GrapheneOS le pubblica sempre l'utente.
-- **Modello**: l'utente ha scelto **Opus 5.5** (`claude-opus-5-5`) per questo progetto. Se la
-  sessione gira su un modello diverso o inferiore (cambio o ripiego automatico: controllare con
-  `get_session`, `session_context.model` e `last_served_model`), non fare modifiche, commit né
-  push: fermarsi subito e chiedere all'utente di riselezionare Opus 5.5.
+- **Modello**: dal 22 dicembre 2026 l'utente ha scelto **Fable 5.2** per questo progetto (prima
+  Opus 5.5). Se la sessione gira su un modello diverso o inferiore (cambio o ripiego automatico:
+  controllare con `get_session`, `session_context.model` e `last_served_model`), non fare
+  modifiche, commit né push: fermarsi subito e chiedere all'utente di riselezionare Fable 5.2.
 - **Ripresa automatica**: quando la sessione si sblocca (limiti di utilizzo, crediti finiti,
   riavvii), riprendere da soli il lavoro in sospeso dalla lista delle attività, senza aspettare
   che l'utente lo richieda.
@@ -182,7 +182,11 @@ Rispondi sempre in **italiano**.
   inoltrato con adb, altezze di html/body/main e se un tocco al centro del primo campo lo raggiunge:
   "sign-in field: reachable"; quella di Deezer ha sopra il banner dei cookie, "NOT reachable" finché non si sceglie).
   `spotify-signin` (solo se nominato) prova il primo passo dell'accesso a Spotify (vedi "Musica: i servizi web",
-  0.8.2). `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
+  0.8.2). `vela-day` / `vela-night` (solo se nominati; `--es nightMode day|night`, solo debug; forum #69, "le mappe sono
+  sempre scure"): Vela dalla griglia con "Map day/night" su Day e su Night. myCar passa all'app UI_MODE_NIGHT_NO con Day,
+  UI_MODE_NIGHT_YES con Night, e con Auto il sensore notte dell'auto o, se l'auto non lo manda, l'ora (notte dalle 20 alle
+  6) (`CarAppConnection.carConfiguration`, `CarEnvironment.refresh`): se la mappa resta scura con Day, i colori li sceglie
+  l'app. Verificato in CI (22 dicembre, API 34): con Day la mappa di Vela è chiara, con Night scura. `vela-offline` / `vela-offline-fresh` (solo se nominati): Vela dalla griglia con l'emulatore in modalità aereo,
   dopo lo scatto `vela` o coi dati di Vela cancellati, poi sul telefono, col log di Vela (issue #36). Verificato (0.8.2):
   la mappa di Vela per l'auto scarica lo stile da `https://tiles.openfreemap.org/styles/liberty` ("loading style
   failed: Unable to resolve host" nel log di Vela, riprovato con attese crescenti): senza rete e senza averlo in cache
@@ -256,13 +260,95 @@ Rispondi sempre in **italiano**.
   dell'utente: col piratesco scelto, anche le descrizioni dei prossimi aggiornamenti sono pirata, più
   colorite, ogni termine un emblema della libertà): lo stesso `changelog_<versionCode>` in ognuna delle
   cartelle `values-<lingua>-rXP` (vedi "Il piratesco").
-- Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio
-  (non pre-release, così Obtainium lo trova).
+- Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio.
+- **Due rilasci per versione** (dalla 0.8.3; richiesta dell'utente: «l'idea è avere due release, una
+  sperimentale, dove proviamo tutte le cose prima di metterle in live»). Prima uno **sperimentale**, per chi
+  vuole provare: su GitHub un pre-release, mai «latest», lo offre solo il canale Experimental dell'app. Poi
+  quello **normale**, per tutti: rilascio normale, «latest», per Obtainium e il canale Stable. Escono dallo
+  stesso commit: la build prende il nome dal tag (`-PmyCarVersionName`) e sa se è sperimentale
+  (`-PmyCarExperimental` → `BuildConfig.EXPERIMENTAL`), con lo **stesso versionCode**. Perché lo stesso:
+  Android rifiuta solo un codice più basso, quindi l'uno si installa sopra l'altro; le Novità vanno per
+  versionCode ed escono una volta sola, alla prima delle due; la bandiera va anche per nome
+  (`update/UpdateSeen.kt`).
+  **Nomi** (22 dicembre: da confermare dall'utente): sperimentale `v0.8.3-alpha`, poi `-alpha2`, `-alpha3`;
+  normale `v0.8.3-beta`. L'altra possibilità: normale `-alpha` e sperimentale `-test1`. Stanno in **un posto
+  solo**: i due pattern in cima a `.github/release-kind.sh` (e i due esempi nel messaggio lì sotto). Per
+  cambiarli: quel file, questo paragrafo, il nome scritto nei link. Il `versionName` predefinito in
+  `build.gradle.kts` resta `<numeri>-alpha` in tutti e due i casi; in `Changelog.kt` la riga della versione
+  ha solo i numeri (`"0.8.3"`). L'app non guarda i nomi per sapere di che tipo è un rilascio: glielo dice
+  GitHub (pre-release o no). Serve solo che lo sperimentale si chiami **più in basso** del normale a cui
+  porta, nell'ordine di `update/ReleaseOrder.kt`: senza suffisso > «beta» > «alpha» > altro, poi il numero in
+  coda («alpha2» sopra «alpha»). È l'ordine di sempre, quello della 0.8.2 che i telefoni hanno installata:
+  **non invertirlo** (un primo tentativo metteva «beta» sotto «alpha», e una 0.8.2 col vecchio interruttore
+  avrebbe preso lo sperimentale al posto del normale). `ReleaseOrderTest` rifà tutti i passaggi coi due modi
+  di chiamarli, anche col codice della 0.8.2 copiato com'era.
+  **Workflow**: è normale solo il tag scritto come normale. Tutto il resto è un pre-release con
+  `make_latest: false`: lo segna il primo passo (`.github/release-prerelease.sh`, prima della build) e lo
+  riscrive l'ultimo. Un tag scritto in nessuno dei due modi, o coi numeri diversi da `build.gradle.kts`,
+  ferma la corsa. Il workflow di prima aveva `prerelease: false` fisso, e l'azione (softprops 2.6.2) lo
+  scrive anche sul rilascio che c'è già: un pre-release creato dal sito sarebbe tornato normale e «latest».
+  Le note: `.github/release-notes.md` vale per tutti e due (dentro la versione si chiama coi soli numeri,
+  «myCar 0.8.3»; uno sperimentale già uscito si può nominare, come nella riga di «Checked» della 0.8.3);
+  allo sperimentale il workflow mette in cima cos'è e come si prova
+  (`.github/release-experimental-notes.sh`); l'elenco dei cambi di GitHub parte dal rilascio normale di
+  prima (`.github/release-before.sh`). Gli script si provano a mano
+  (`bash .github/release-kind.sh v0.8.3-alpha`). Il workflow intero no: parte solo da un tag. Gli script
+  scritti dentro i workflow (`run:`) li controlla `tools/check_workflows.py`, anche nella Build (passo
+  «Workflow scripts»): ognuno passa da `bash -n`.
+  **Nell'app**: Impostazioni > Generali > Aggiornamenti, canali Stable (chiede `/releases/latest`) ed
+  Experimental (tutti i rilasci, pre-release compresi). Le vecchie scelte «BETA» e «ALPHA» e il vecchio
+  interruttore valgono Experimental; una build sperimentale senza una scelta sta su Experimental finché non
+  arriva la normale. Nella 0.8.2 la scelta non c'era: chi è su Stable il primo sperimentale lo installa a
+  mano dalla pagina del pre-release, poi ci pensa l'app.
+  **Obtainium** di suo salta i pre-release: chi vuole le sperimentali accende «Includi prerelease» nelle
+  opzioni dell'app. Con l'ordinamento predefinito (per data di pubblicazione) prende l'ultimo rilascio
+  pubblicato che ha un APK: sperimentali e normale arrivano nell'ordine in cui escono. Con l'ordinamento
+  «smartname» confronta solo la parte standard del nome, e due rilasci della stessa versione («alpha» e
+  «alpha2», o «alpha2» e «beta») possono risultare pari: lì l'ordine non è garantito. Letto nel sorgente di
+  Obtainium (`lib/app_sources/github.dart`, ramo main, 22/12/2026); non provato su un telefono.
+  **Procedura**: (1) ramo `release/v<versione>` verde. (2) Link dello sperimentale all'utente, col
+  pre-release già segnato (`&prerelease=1`):
+  `…/releases/new?tag=v0.8.3-alpha&target=release/v0.8.3-alpha&title=myCar%200.8.3-alpha&prerelease=1`.
+  (3) Dopo la pubblicazione: sulla pagina dei rilasci dev'essere «Pre-release» e «Latest» dev'essere rimasto
+  il rilascio di prima; poi Release check su quel tag. (4) Correzioni: un altro sperimentale (`-alpha2`,
+  stesso versionCode); anche quando la corsa Release cade: il tag non si riusa, si corregge e si pubblica il
+  nome dopo. (5) Quando va bene, il normale dallo stesso codice, senza `prerelease`: dallo stesso commit, o
+  da `main` dopo l'unione del ramo, se in mezzo non cambia niente dell'app (per la 0.8.3: solo le note,
+  questo file e la pagina delle statistiche):
+  `…/releases/new?tag=v0.8.3-beta&target=<ramo>&title=myCar%200.8.3-beta`.
+  Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
+  app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
+  finestra coi due canali e «Check now» su GitHub vero, la sperimentale installata sopra la build normale
+  (bandiera, Novità sull'auto) e la normale di nuovo sopra (bandiera, Novità non una seconda volta). La
+  seconda build sta in `third-party/update-channel/`: in `third-party/` lo script la installava all'inizio,
+  con le altre app, sopra la build normale, e la prima parte dello scatto non apriva la finestra.
+  Verificato (22 dicembre, corse 51058393889 e 51060974812, API 34; i due installi anche su API 37.0, corsa
+  51055847357): su una build normale Stable è la scelta di partenza e la scelta fatta resta (`channel` =
+  `EXPERIMENTAL`); «Check now» chiede a GitHub sui due canali; la build sperimentale si installa sopra la
+  normale e la normale sopra di lei con lo stesso versionCode («Success»); senza una scelta la sperimentale
+  sta su Experimental e trova il rilascio normale sopra di sé, dall'elenco e da «latest»; la bandiera a ogni
+  passaggio, le Novità sull'auto una volta sola.
+  **Le prime due corse vere** (22 dicembre). `v0.8.3-alpha` (cc3873e6, corsa 51083558298): caduta al passo
+  «The release before this one», per un apostrofo dentro `"${previous:-…}"` nello script scritto nel
+  workflow (bash: «unexpected EOF»); gli script di `.github/` erano provati a mano, quello no. Il rilascio è
+  rimasto un pre-release senza APK: il primo passo l'aveva già segnato, e l'app non offre un rilascio senza
+  APK. Da lì `tools/check_workflows.py`. `v0.8.3-alpha2` (46487188, corsa 51124867413): verde, tutti i passi
+  (pre-release dal primo passo, tipo, build col nome del tag e `EXPERIMENTAL` true, nome dell'APK, «changes
+  listed since: v0.8.2-alpha», note, APK e mappa caricati sul rilascio che c'era già). Il link con
+  `&prerelease=1` segna davvero «Set as a pre-release» (i due rilasci sono nati pre-release), e «Latest» è
+  rimasto v0.8.2-alpha. L'APK allegato è firmato con la chiave di myCar (certificato letto dal blocco di
+  firma dell'APK scaricato). Release check sul tag (corsa 51126964419, API 37.0, `lan`): si installa, si apre
+  («v0.8.3-alpha2» sulla Home), le due righe «At home:», nessun crash, e nel log dell'app «update: nothing
+  newer than 0.8.3-alpha2 (on experimental, the newest there is 0.8.3-alpha2)»: la build pubblicata sta da
+  sola su Experimental e legge GitHub vero. L'utente ha provato la alpha2 in auto il 23 dicembre: «Prova
+  auto riuscita» (non ha detto quale auto né che cosa ha provato). Non provato: il passo «Create release»
+  del rilascio normale (gira solo col suo tag), l'aggiornamento scaricato dall'app stessa.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
   scritti: `https://github.com/SirioNero/MyCar/releases/new?tag=v<versionName>&target=<branch>&title=myCar%20<versionName>`
-  (es. `…?tag=v0.5.14-alpha&target=main&title=myCar%200.5.14-alpha`): gli resta solo Publish.
+  (es. `…?tag=v0.5.14-alpha&target=main&title=myCar%200.5.14-alpha`): gli resta solo Publish. Per un
+  rilascio sperimentale in più `&prerelease=1`, che segna «Set as a pre-release» (vedi "Due rilasci").
   Insieme ai link, **sempre** quante volte sono state scaricate le ultime 4 versioni (richiesta dell'utente,
   "anche in futuro"): `gh api repos/SirioNero/MyCar/releases?per_page=4`, somma dei `download_count` degli
   APK (`assets`) di ogni rilascio.
@@ -748,6 +834,26 @@ Tutti i token in un solo posto, `car/design/`:
   tentativo fallito prima (`app+keep`); quella da computer sempre "Oops" (3 su 3). "Continue with Google": la pagina di
   Google si apre dentro myCar e passa l'indirizzo ("Couldn't find this account", non "This browser or app may not be
   secure"); il passo della password non provato. "Continue with Facebook": la pagina d'accesso si apre.
+- **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
+  Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
+  again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):
+  il codice d'errore di ogni elemento audio seguito e la sua sorgente (`media-error`: 1 aborted, 2 network, 3 decode, 4
+  source not supported; nessuna, blob, indirizzo; non l'errore 4 di un elemento svuotato, di routine), il nome del rifiuto
+  di `play()` del motore web (`play-refused`: NotAllowedError, NotSupportedError; non AbortError, di routine) e, quando
+  un Play non porta musica (preso dalla pagina dopo i 45 s dei tentativi e fermo ancora `PLAY_CHECK_MS` dopo, quando lo
+  stato della pagina è arrivato; o un tocco vero sul Play della pagina senza musica 6 s dopo, qui o su un altro
+  dispositivo), un'istantanea (`diag`, al massimo una al minuto): elementi audio (pausa, readyState, networkState,
+  errore, sorgente blob/indirizzo), lo stato della Media Session, i gestori, `remote` (Spotify Connect: la barra suona
+  altrove), gli avvisi della pagina (role alert/status, aria-live) per data-testid e lunghezza, `visibilityState` e
+  Widevine (`requestMediaKeySystemAccess`). Dalla pagina solo lettere, cifre e trattini, tagliati (`plain`). Il catch
+  sulla promessa di `play()` la segna come gestita: i suoi rifiuti non arrivano più all'`unhandledrejection` della
+  pagina (la promessa resta la stessa). La sonda della prima pagina già scriveva Widevine. Una revisione indipendente
+  ha trovato la diagnosi partita troppo presto, prima dello stato della pagina, e i casi di routine: corretti. Il WebView dei servizi ha `mediaPlaybackRequiresUserGesture = false`: la regola
+  dell'autoplay del motore web non dovrebbe c'entrare (il log lo dirà, NotAllowedError). Ipotesi da guardare nel log del
+  tester: Spotify Connect con l'app del telefono come dispositivo attivo (backlog "Spotify Web e Nascondi l'app del
+  telefono"), Widevine nel WebView di Vanadium. JS controllato con `node --check`. In CI (22 dicembre, API 34, senza account: `music-spotify`,
+  `music-spotify-search`, `music-soundcloud-play`, `music-youtube-music-play`) nessun crash, la diagnosi non scrive righe
+  e le sequenze del log sono quelle di `main`. Non provato: con un account Spotify (la diagnosi che scatta davvero).
 - **Schermo condiviso**: con la musica accesa il player sta da solo accanto alla mappa
   (`CarNavigator.sidePanel` parte da `CONTROLS`), come nella vecchia barra in basso; la X lo
   chiude per il viaggio, un tocco sul brano nel dock lo riporta o lo toglie, tenerlo premuto apre
@@ -845,7 +951,95 @@ Tutti i token in un solo posto, `car/design/`:
   (accessibilità o altro): è una protezione di sicurezza, ed è il trucco delle app spia; il
   tentativo (`fix/audio-consent`) è abbandonato e non va unito. Per non avere la domanda: il
   comando adb una tantum (PROJECT_MEDIA) già spiegato nell'aiuto, il Bluetooth, o la musica
-  suonata da myCar stesso (Xonos integrato, 0.5.11: nessuna domanda finché si ascolta lui).
+  suonata da myCar stesso (Xonos integrato, 0.5.11: nessuna domanda finché si ascolta lui). Dalla
+  0.8.3 il sì dato col tocco del guidatore resta per i viaggi dopo: vedi "Ricorda la mia scelta".
+- **Ricorda la mia scelta** (dopo la 0.8.2, branch `feature/remember-choice`; richiesta dell'utente: chi usa
+  "Tramite myCar" non deve premere "Condividi schermo" a ogni viaggio; `audio/KeptYes.kt`, regola pura
+  `audio/KeptYesRules.kt` + `KeptYesTest`, `audio/PrepareCarAudio.kt`, `ui/KeepYesSettings.kt`, testi
+  `strings_keep_yes.xml`; chiave `audio_keep_yes`, di tutto il telefono, non per auto: il sì è del telefono).
+  Il sì di Android è un gettone del sistema (MediaProjection), non un file: vive finché il processo di myCar tiene
+  un servizio in primo piano di tipo mediaProjection, e il riavvio lo chiude. A fine viaggio
+  (`CarAudio.release` → `AudioCaptureService.driveEnded` → `park`) il servizio della cattura non si chiude:
+  smette di leggere, ridà l'altoparlante al telefono, la sua notifica dice che il sì è tenuto (con Stop) e tiene
+  la proiezione. Il viaggio dopo (`CarAudio.ask` → `AudioCaptureService.resumeKept` → `resume`) cattura su di
+  lei senza domanda, anche a telefono bloccato; se intanto è andata, `CarAudio.keptGone` fa la domanda come prima.
+  Scelte (in auto dopo "Keep the car's radio", sul telefono in Connessione > Audio in auto): "During the drive"
+  (10 minuti dopo la fine della sessione: cadute del Wi-Fi, soste brevi), "4 hours after the drive", "Until the
+  phone restarts" (predefinito, come chiesto il 14/12). La scadenza è un allarme
+  (`AlarmManager.setAndAllowWhileIdle`, `ACTION_EXPIRE`, inesatto: qualche minuto di ritardo al massimo) e si
+  ricontrolla quando cambia la scelta. Un sì arrivato senza viaggio (l'auto già andata, o chiesto a casa) si tiene
+  (`AudioCaptureService.prepare`). Dopo un riavvio, al primo sblocco (`BOOT_COMPLETED`, `audio.BootReceiver`), con
+  "Until the phone restarts" e una cattura negli ultimi 30 giorni (`audio_last_capture_at`), la notifica "Prepare
+  the audio for the car" apre myCar, che fa la domanda (`MyCarActivity.prepareCarAudio`); sul telefono c'è anche
+  "Answer Android's question now". Il sì si perde col riavvio, se Android chiude myCar, se un'altra app avvia una
+  proiezione (Android ne tiene una), con un cast a uno schermo (MediaRouter REMOTE_DISPLAY), cambiando utente, con
+  lo Stop della barra di stato o della notifica: il viaggio dopo chiede una volta. La condivisione dello schermo
+  durante un viaggio va come prima (la cattura la segue, `SharingHandOver`; segue solo una cattura che gira, mai
+  un sì tenuto), e alla sua fine la domanda torna una volta. **Verificato in AOSP** (14, 15, 16, 16 QPR1; il mirror
+  `aosp-mirror` non ha Android 17): `AudioService.canProjectAudio` guarda solo che la proiezione sia la corrente
+  (niente `isValid`, i 5 minuti valgono per gli schermi virtuali); `MediaProjectionStopController` (16) chiude al
+  blocco e a fine chiamata solo le proiezioni con un VirtualDisplay; `handleForegroundServicesChanged` la chiude solo
+  senza un servizio di tipo mediaProjection; per l'FGS di tipo mediaProjection basta un gettone vivo
+  (`isAllowedMediaProjectionNoOpCheck`); nessun limite di tempo per quel tipo. **Costi**: finché il sì è tenuto la
+  barra di stato mostra la condivisione dello schermo, e da Android 15 SystemUI nasconde il contenuto delle notifiche
+  private, come in ogni condivisione a schermo intero (`SensitiveNotificationProtectionControllerImpl`; esenti solo con
+  WRITE_SECURE_SETTINGS dato via adb, `ScreenShareGuard`, che resta alzato finché c'è la proiezione); il servizio tiene
+  anche il tipo microphone, come durante il viaggio. I testi lo dicono. I testi che dicevano "a ogni viaggio"
+  rimandano ora alla scelta. Scatto CI `remember-choice` (solo se nominato; `debug/AudioDriveReceiver`, solo debug:
+  viaggi finti con la sink di banco, `--es op start|end|keep|stop|boot|message|state`): domanda e Avvia toccato,
+  fine, PIN e un minuto, nuovo viaggio senza domanda, sì tenuto 20 s che scade, notifica dopo un riavvio simulato.
+  Una revisione indipendente (sola lettura, prima della CI) ha trovato nove punti, corretti: la protezione delle notifiche
+  (ScreenShareGuard) rimessa a `park` (5 s dopo per un sì chiesto a casa: SystemUI la legge solo quando una proiezione
+  parte), così la condivisione di un'altra app iniziata mentre il sì è tenuto è protetta; "Answer Android's question now"
+  guarda se c'è un viaggio (`SessionStatus`) e non `CarAudio.stillWanted`, che "Through myCar" scelto a casa lascia acceso;
+  telefono smutato prima di ogni `stopSelf` e `restorePhoneIfLeftMuted` che salta solo una cattura che legge; `end()`
+  (`ending`) toglie il sì prima di `stopSelf`, così un viaggio che chiede in quel momento chiede ad Android; un `park` ripetuto
+  non fa ripartire il tempo; `resume` guarda se il tempo è scaduto, e oltre all'allarme inesatto un `Handler` lo fa
+  scadere in orario col telefono sveglio; ogni cattura ha il suo giro (`run == captureRun`); gli errori della domanda fatta
+  a casa non valgono come un "no" del viaggio, e un viaggio che chiede mentre è su la domanda fatta a casa prende quel sì;
+  la notifica dopo il riavvio guarda `areNotificationsEnabled` (Android 12). **Con tutte le auto sul Bluetooth il sì non si tiene** (deciso dall'utente
+  il 22 dicembre; `KeptYesRules.worthKeeping` + test, `KeptYes.worthKeeping`): nessun viaggio lo userebbe, e il segno della
+  condivisione resterebbe acceso per niente. Contano le auto che myCar conosce (`CarProfiles`, più quelle con una strada in
+  `CarRoutes`), ognuna con la sua strada o, se non ne ha, con quella di tutte; senza auto conosciute decide la strada di
+  tutte. Se nessuna è su Automatico o «Tramite myCar»: a fine viaggio il sì non si tiene (`park`), e uno già tenuto va via
+  subito quando cambia una strada o si dimentica un'auto (`AudioCaptureService.routesChanged`, da `CarSettings.setAudioRoute`,
+  `setCarRoute`, `CarProfiles.forget`). I testi non cambiano. Passo 6 dello scatto `remember-choice` (`drive route`).
+  Da Android 15 un'app che esce dallo stato «fermata» (fermata a mano dalle impostazioni di Android, o da un telefono che
+  ferma le app tolte dalle recenti, e poi riaperta) riceve ACTION_BOOT_COMPLETED senza nessun riavvio: `BootReceiver`
+  metteva la notifica «The phone restarted…» a ogni riapertura (visto in CI su API 37.0 nei log di `locked-audio`, mai
+  su 34). Ora `PrepareCarAudio.offer` la mette solo se il conto dei riavvii di Android (`Settings.Global.BOOT_COUNT`,
+  salvato a ogni cattura) è cambiato dall'ultima cattura, e una volta sola per riavvio (`KeptYes.restartedSinceCapture`,
+  regola pura `KeptYesRules.restarted` + test). Dove il conto non si legge decide l'orologio: il telefono si è avviato
+  (ora meno il tempo dall'avvio) dopo l'ultima cattura e dopo l'ultima offerta; senza niente dei due vale come un
+  riavvio, come prima. Se no il log dice «Android started myCar again with no restart of the phone». L'operazione di
+  debug `boot` la forza. Passo 7 dello scatto `remember-choice` (da root): col processo di myCar ucciso (non fermato:
+  un'app fermata non riceve niente), il BOOT_COMPLETED vero al `BootReceiver`, prima senza riavvio
+  (`boot-same-start.txt`), poi col conto dei riavvii avanti di uno (`boot-new-start.txt`, la notifica).
+  Verificato in CI (22 dicembre, API 34 e 37.0, sul ramo e sul ramo della release): domanda con un tocco (su Android 17
+  «Share your screen with myCar?» / «Share screen»), sì tenuto con la sua notifica, viaggio dopo senza domanda col PIN,
+  scadenza, notifica dopo il riavvio simulato, e col Bluetooth «worth keeping: false» e il sì che va via. Su API 37.0 il
+  passo 7: senza riavvio «Android started myCar again with no restart of the phone - the question isn't offered» (anche
+  a ogni avvio dei tre casi di `locked-audio`, dove prima usciva la notifica), col conto avanti di uno «the phone
+  restarted - offered…» e la notifica, in un processo nuovo avviato da Android per il solo ricevitore. Non provato:
+  audio vero (l'emulatore non suona), le notifiche nascoste da Android 15 (l'app della CI ha il permesso che le tiene
+  visibili), più auto con strade diverse (solo test JVM), un riavvio vero del telefono, un telefono vero, GrapheneOS, in auto.
+- **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
+  `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
+  (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
+  (`hasProjectionPermission` prima di ogni dialogo e di ogni richiesta di sblocco, verificato in AOSP 16 QPR1), ma il
+  risultato arriva solo a una schermata in primo piano: `MyCarActivity` dietro il blocco aspettava lo sblocco e la
+  musica partiva solo allora. Ora, se myCar non è sullo schermo e PROJECT_MEDIA è concesso
+  (`unsafeCheckOpNoThrow("android:project_media")`), `AudioAskActivity` (trasparente, `showWhenLocked`,
+  `turnScreenOn`: lo schermo si accende un momento, il blocco resta) fa la domanda, prende la risposta, avvia la
+  cattura e si chiude; un sì arrivato quando l'auto non c'è più resta per il viaggio dopo. Android la lascia aprire
+  dallo sfondo solo con un motivo (`BackgroundActivityStartController`): l'accessibilità di myCar accesa o un'auto
+  associata per il collegamento da solo ("Companion App"); senza, dopo 3 s il log lo dice e la domanda aspetta lo
+  sblocco come prima (l'auto dice di aprire myCar). `MyCarActivity.onResume` non rifà la domanda se intanto la cattura
+  è partita. `MediaProjectionStopController.isStartForbidden` non tocca le proiezioni senza VirtualDisplay. Con
+  "Ricorda la mia scelta" serve solo la prima volta dopo un riavvio. Scatto CI `locked-audio` (solo se nominato): con
+  PIN e accessibilità, senza accessibilità, senza PROJECT_MEDIA. Verificato in CI (22 dicembre, API 34 e 37.0): con
+  l'accessibilità il sì arriva sopra il blocco e la cattura parte; senza, dopo 3 s il log lo dice e la domanda aspetta lo
+  sblocco; senza PROJECT_MEDIA aspetta. Non provato: l'auto che si collega da sola (Companion), GrapheneOS, in auto.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
@@ -2079,6 +2273,63 @@ Tutti i token in un solo posto, `car/design/`:
   risponde resta; una lenta che risponde senza dopo i 10 s torna senza) + `DiscoveryRequestTest`. Col cavo l'aiuto di
   45 s dice già di staccarlo e riattaccarlo; senza fili l'avvio ricomincia da solo dopo 30 s. Le auto che rispondono
   subito non cambiano. Non provato con la Telluride (manca la riga della versione nel pezzo di log).
+- **Autoradio che cade sulla richiesta dei servizi con le icone** (dopo la 0.8.2, branch `fix/dynavin-restart`; issue
+  #53: Dynavin N7 Pro, autoradio Android su una Škoda Octavia, protocollo 1.1, certificato JVC Kenwood n. 27, col cavo e
+  con un adattatore senza fili; con Android Auto di Google funziona). Coi tre certificati accettati, l'autoradio si
+  riavviava appena riceveva la richiesta: col cavo EIO 77-80 ms dopo, a ogni tentativo (uno ogni 2 s); con
+  l'adattatore un nuovo VersionRequest 0,1-0,3 s dopo, sulla stessa connessione TCP. Tre cose, tutte in `MyCarRunner` e
+  nelle regole pure di `DiscoveryRequest`.
+  **Un frame solo**: l'icona di myCar è un'immagine con la grana, i tre PNG pesavano 26 KB e la richiesta partiva in
+  due frame (Gearslip ha un'icona piatta, pochi KB: un frame). Il primo ricevitore open source (`mikereidis/headunit`,
+  da cui derivano molte autoradio Android: parla 1.1 e ha quel certificato) legge il primo pezzo di un messaggio
+  spezzato solo sul canale video (`chan == AA_CH_VID && flags == 9` in `hu_aap.c`); sul canale di controllo passa i 4
+  byte della lunghezza alla decifratura e si ferma. Funzionava coi telefoni veri: la richiesta di Android Auto sta
+  quindi in un frame. Che il Dynavin abbia quel codice non è dimostrato. Ora `PhoneIcons` tiene i tre PNG entro
+  `DiscoveryRequest.ICONS_MAX_BYTES` (15 000 byte: un frame porta 16 122 byte di richiesta, il resto è per i campi,
+  l'etichetta, il modello e l'id; il protocollo non chiede meno) togliendo colori (`IconDepth` + `IconDepthTest`: 8, 6,
+  5, 4, 3, 2 bit per colore, al livello più vicino e non a quello sotto, se no il fondo scuro si riempie di puntini).
+  Stime con PIL sull'icona vera, secondo il filtro e la densità: 8 bit 26-30 KB, 6 bit 16-19, 5 bit 11-13, 4 bit 9-11;
+  quindi 5 bit, con margine. A 5 bit l'icona da 128 px è buona (bande leggere sul lucchetto, visibili solo ingrandita),
+  a 4 bit le righe si vedono. Il log scrive "phone icons: N bytes at B bits a colour". `DiscoveryRequest.fitting`
+  lascia fuori le icone più grandi se la richiesta non sta comunque in un frame (`oneFrame`).
+  **L'altra richiesta a chi non risponde** (come Gearslip dopo la 0.3.40, commit 5f87840 dell'8 novembre, per una Fiat
+  500 del 2019 che riattacca sulla richiesta con le icone, la loro issue #91): un'autoradio che dopo la richiesta tace
+  10 s, riattacca o ricomincia riceve l'altra, a qualunque versione (`afterNoAnswer`, al posto di `afterSilence`;
+  prima per le 1.0/1.1 decideva solo la versione). Il silenzio conta subito, come dalla 0.7.7; un riaggancio o un nuovo
+  inizio solo la seconda volta di fila sulla stessa richiesta (`DiscoveryRequest.HANG_UPS`, `SdrIconCars.hangUps`,
+  chiave `hangups:` + impronta): uno solo può essere il cavo o il Wi-Fi, e un'auto che a quella richiesta risponde
+  (una Hyundai con le icone, la Golf senza) non deve riceverne un'altra per uno spinotto lento. Una risposta azzera il
+  conto (`noteSdrAnswered`). `SdrIconCars` ricorda tre stati per impronta del
+  certificato dell'autoradio: icone (la chiave, come dalla 0.7.7), semplice (`plain:` + chiave), niente; si scrive solo
+  ciò che la versione non dà già (`toLearn`), e una risposta tiene la richiesta a cui è arrivata (`afterAnswer`). Una
+  volta per richiesta (`noteSdrUnanswered`): un'autoradio che tace e poi riattacca non torna alla richiesta ignorata.
+  Col cavo il Dynavin si riattacca da solo ogni 2 s: se cade anche sulle icone in un frame, il terzo tentativo parte
+  con la richiesta semplice. Sul telefono,
+  quando l'altra richiesta è annotata, "L'auto ha chiuso dopo il certificato" dice di ricollegarsi perché myCar chiederà
+  in un altro modo (`connection_hung_up_after_cert_again_detail`, 9 lingue). Un'autoradio senza certificato non ha
+  chiave: niente si ricorda, come prima.
+  **Autoradio che ricomincia sulla stessa connessione** (`startOver`): dietro un adattatore la connessione col telefono
+  resta su mentre l'autoradio riparte; myCar rispondeva al nuovo VersionRequest ma al nuovo ClientHello dava la sessione
+  TLS finita di prima, che non dice niente, e le due aspettavano per sempre ("awaiting AuthComplete" ogni 4 s nel log).
+  Ora un VersionRequest dopo i primi byte di TLS (`tlsBytesSeen`) fa una sessione TLS nuova (`laterTls`, stesso
+  certificato) e l'avvio riparte lì; prima si annota la richiesta rimasta senza risposta, così dalla seconda volta di
+  fila la seguente è l'altra.
+  Ogni messaggio si cifra con la sessione TLS del momento in cui è stato consegnato (`send`). Al massimo 3 volte
+  (`MAX_START_OVERS`: ogni richiesta due volte), poi la sessione si chiude col motivo; a viaggio in corso si chiude
+  subito (non si riprende sul posto; prima restava appesa in "securing"). Due VersionRequest prima di ogni byte di TLS
+  ricevono due risposte e non contano (Open Headunit, issue #163 di Gearslip).
+  Test: `DiscoveryRequestTest` (15), `IconDepthTest` (7), `HeadUnitStartsOverTest` (9) con `FakeHeadUnit`, una finta
+  autoradio che parla per prima, fa da client TLS con un suo certificato e decifra frame per frame come aasdk: gira col
+  vero `MyCarRunner` solo nella Build. Nella sessione cloud `FakeHeadUnit` si prova contro `PhoneTls` e `Framing` veri
+  col progetto JVM della scratchpad (stub di `MyCarLog` e `SessionReport`, più `PhoneTls.kt` e `SelfSignedCert.kt`).
+  Le auto dalla 1.2 in su che rispondono subito ricevono la stessa richiesta di prima, byte per byte. Il proprietario
+  del Dynavin, con la 0.8.3-alpha2 (issue #53, 23 dicembre): con l'adattatore senza fili si collega («everything
+  worked»; con la VPN del telefono accesa no), col cavo non ha ancora provato; l'app Android Auto del Dynavin si chiama
+  «iLink Pro». Il suo log non è stato letto (gli allegati delle issue dalla sessione non si scaricano): quale delle tre
+  cose l'abbia fatto partire non si sa. Se col cavo cadesse anche sulla richiesta semplice, le due si alternano. Da
+  guardare, se parte e poi cade: un ricevitore così non regge nessun messaggio in più frame fuori dal canale video, e myCar ne
+  manda ancora due, solo sui canali che l'autoradio dichiara: la copertina dell'album (`CarMediaStatus`, PNG) e
+  l'immagine della svolta per i quadri strumenti di tipo IMAGE (`ClusterImage`).
 - **Canale Bluetooth aperto dopo il viaggio** (dopo la 0.7.8, branch `fix/channel-after-drive`; issue #40: Honda CR-V
   2025 con un adattatore senza fili, che con la telecamera della retromarcia chiude il viaggio e spegne il suo Wi-Fi ma
   tiene aperto il canale Bluetooth, zitto per minuti; nel log, dopo la fine, nessuna riga "Bluetooth: the drive is
@@ -2291,6 +2542,31 @@ Tutti i token in un solo posto, `car/design/`:
   del pacchetto, quindi una vecchia icona sulla home può restare col disegno vecchio: la finestra dice di
   toglierla e rimetterla dall'elenco delle app. Non si cambia durante un viaggio (`SessionService.running`: il
   launcher si ridisegnerebbe a metà viaggio). Scatto `app-icon`.
+- **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
+  GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
+  `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del
+  guidatore e non per auto). `CarKeyboard` prende le lettere della lingua di myCar o di quella scelta in "Keyboard" (in
+  auto dopo "Units", sul telefono in Schermo dell'auto): QWERTY (inglese; cinese con lettere latine, senza caratteri da
+  scegliere: lo dice la nota), QWERTZ con ü ö ä ß, AZERTY, italiana, spagnola con ñ, portoghese (ABNT2) con ç, greca
+  (ς ε ρ τ…), russa ЙЦУКЕН con ъ e ё. Gli accenti (é è ê à ç ù, à è é ì ò ù, á é í ó ú ¿ ¡, ã õ â ê ô, ά έ ή ί ό ύ ώ ϊ ϋ ΐ
+  ΰ) stanno in una pagina loro dietro un tasto accanto a ?123 (niente pressione lunga, come prima): dopo una lettera si
+  torna alle lettere; le righe vuote della pagina tengono l'altezza, e i tasti degli accenti sono larghi come le
+  lettere (righe centrate, `accentsPad`: Shift e ⌫ non si allargano). La greca e la russa hanno anche le lettere
+  latine (QWERTY) dietro un tasto «abc» accanto a ?123 (`KeyboardLayout.latin`): senza, non si potevano scrivere
+  indirizzi, email e password (trovato da una revisione). Sulle latine si resta scrivendo; ogni tasto di pagina dice
+  dove porta («abc», «αβγ», «абв») e ?123 torna alle lettere da cui si è partiti. Il campo della pagina iniziale del
+  browser si apre sulle latine (`latinFirst`). Shift dà la maiuscola, ma ß resta ß. Al massimo 12 tasti per riga:
+  `KeyboardLayoutsTest` controlla che a 800x480 (Normale) ogni tasto resti di almeno 44 dp, anche nella riga in basso
+  più piena (quella del browser): lo spazio si stringe quanto i tasti di pagina (`spaceWeight`), mai sotto 1,6 tasti.
+  I nomi delle disposizioni sono quelli delle lingue, non tradotti. Scatti, solo se nominati: `keyboard-<id>` e
+  `keyboard-<id>-800x480` (`shots: keyboard` per tutti, 17 scatti, circa 13 minuti; lettere, accenti, latine, simboli;
+  `--es keyboard <id>`, solo debug; pagina con un campo dal runner) e `cinema-keyboard` (ricerca dei canali di Cinema,
+  lista di 30 canali, greco). Verificato in CI (22 dicembre, API 34): le 8 disposizioni a 800x480 e una scelta a
+  1920x720, tasti interi e leggibili, accenti centrati, pagina latina per greco e russo, simboli, ricerca di Cinema.
+  La riga «Keyboard» delle impostazioni dell'auto ha nove scelte dai nomi lunghi: a 1920x720 (115 dp l'una) andavano a
+  capo contro i bordi e in russo «Автоматически» si spezzava; ora la riga scorre finché ogni scelta non ha 180 dp
+  (`ChoiceRow(roomFor = ROOMY_NAMES)`), come già a 800x480: visto in CI su API 37.0 (scatti `settings-rows`), nomi interi
+  su una riga, «Автоматически» intero, l'ultima scelta tagliata sul bordo a dire che la riga scorre. Non provato: in auto.
 - **Profili auto** (dopo la 0.7.9, `feature/car-profiles`; richiesta dell'utente: "con un'auto l'audio sul Bluetooth e
   con l'altra Automatico", "uno può configurare le sue auto in modi diversi", poi "non ci possono essere impostazioni
   generali che vanno a cambiare un settaggio personalizzato di una macchina"). myCar ricorda ogni auto in cui è stata
@@ -2318,10 +2594,22 @@ Tutti i token in un solo posto, `car/design/`:
   tutte le auto, tranne quelle con impostazioni proprie: …". In auto, in cima alle Impostazioni, "Impostazioni di
   quest'auto" (`car/ThisCarSettings.kt`). Anteprima `--es fakeCars "Golf 2019,Tayron 2025"` (solo debug, auto come se
   guidate una volta), scatto `phone-cars`. **Il sì di Android** alla condivisione dello schermo e all'audio tramite
-  myCar non si può ricordare per auto: la proiezione dura una sessione, e far premere Avvia a myCar resta escluso
-  (vedi "Domanda di Android per l'audio"). Restano il comando adb una tantum (PROJECT_MEDIA), il Bluetooth, la musica
-  suonata da myCar stessa, e l'idea del backlog di tenere la proiezione fra due sessioni dello stesso viaggio.
+  myCar non si può ricordare per auto: è del telefono. Dalla 0.8.3 resta per i viaggi dopo, qualunque auto (vedi
+  "Ricorda la mia scelta"); restano anche il comando adb una tantum (PROJECT_MEDIA), il Bluetooth, la musica suonata
+  da myCar stessa.
   Non provato in auto.
+- **Unità del Regno Unito** (dopo la 0.8.2, branch `feature/uk-units`; dalla PR #54 di aliicex, rifatta qui con lui come
+  coautore: la PR riformattava decine di righe e rovinava l'indirizzo del meteo; `car/UnitSystem.kt` + `UnitSystemTest`):
+  «Units» ha una scelta in più, **UK (mi, yd, °C)**: distanze in miglia e, sotto un decimo di miglio, in iarde (a passi di
+  10, di 50 da 100), vento in mph, temperature in °C. Con Auto la prendono i telefoni del Regno Unito, di Man, Jersey e
+  Guernsey (`UnitSystem.resolve`; prima avevano le metriche). `CarSettings.resolvedUnits()` al posto di `imperial()`;
+  l'enum `Units` sta ora in `UnitSystem.kt`, senza Android. Una distanza che l'app di mappe dà in piedi diventa iarde con
+  le unità UK (`Distance.display`); le iarde dell'app restano come arrivano, anche con «Imperial», come prima. I numeri
+  convertiti seguono la lingua come prima (1,5 km in italiano). Testo nuovo `car_settings_units_uk` in 9 lingue. Resta
+  del guidatore, non per auto, come le unità. Scatti `settings-rows`, `settings-rows-800x480`, `settings-rows-ru` (solo
+  se nominati): le impostazioni dell'auto da cima a fondo, una foto a ogni trascinamento, per vedere le righe nuove della
+  0.8.3 (unità, tastiera, sì di Android tenuto). Verificato in CI (22 dicembre): la riga «Units» con le quattro scelte
+  intere a 1920x720, a 800x480 e in russo. Lo stesso su API 37.0. Non provato: in auto, con un'app di mappe che manda piedi.
 - **Posizione del dock e nuvolette** (dopo la 0.7.9, `feature/dock-place` e `feature/dock-bubbles`; richiesta
   dell'utente: "personalizzare tutto, anche la barra delle app, da sinistra a in basso a destra a in alto", poi
   "sostituire la barra creando delle nuvolette movibili ... ogni cosa è spostabile dove si vuole"). "Posizione del
@@ -2380,6 +2668,14 @@ Tutti i token in un solo posto, `car/design/`:
   In `bubbles-move` una presa a 7 s dall'avvio, con la mappa che partiva, è arrivata come scorrimento (emulatore
   occupato): parte a 12 s.
   Non provato in auto.
+- **Salva il log come file** (0.8.3, `feature/save-log-file`; issue #58: il foglio di condivisione non offriva
+  nessuna app che tiene il file): nei log (Impostazioni > Aiuto e strumenti > Log in tempo reale) «Save as file» accanto a
+  Condividi (`ui/LogSave.kt`): il selettore dei file di Android (`ActivityResultContracts.CreateDocument`, nessun permesso,
+  nessuna dipendenza) sceglie dove, e myCar ci scrive il log attuale col resoconto in cima, come Condividi, o un log
+  precedente dal tasto «Save» della sua riga (un tocco sulla riga lo condivide, come prima). Scrive dritto dal log, non
+  dalla copia di Condividi nella cache, che una copia nuova cancella mentre l'app che l'ha ricevuta può ancora leggerla.
+  Nome proposto `mycar-log-<ora>.txt` (l'attuale con l'ora del salvataggio, un precedente con quella d'inizio); un avviso
+  dice se è salvato. I tasti in due righe: Condividi e Salva come file, poi Precedenti e Cancella. Non provato sul telefono.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
   e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.
@@ -2410,10 +2706,6 @@ Tutti i token in un solo posto, `car/design/`:
   un'auto che lo perde e non ripete PROJECTED (che rimanda CodecConfig, `pictureAgain`) resta nera.
   Rimedi possibili, da provare col log: rimandare il CodecConfig prima dei fotogrammi chiave nei primi
   30 s, o `KEY_PREPEND_HEADER_TO_SYNC_FRAMES` nell'encoder; toccano il video di tutte le auto.
-- **Audio tramite myCar a ogni ricollegamento**: la domanda di Android si rifà a ogni sessione nuova dello
-  stesso viaggio (Wi-Fi che cade, l'auto che riavvia Android Auto). Idea della revisione: a fine sessione
-  "parcheggiare" la proiezione (servizio in primo piano tenuto ~2 minuti, lettura ferma, telefono non più
-  muto) e riprenderla se un'auto torna, invece di chiederla di nuovo.
 - **Dal secondo giro della notte 0.6.7, non fatti** (trovati e confermati da uno scettico, lasciati per
   tempo o rischio): chiamate dall'auto ferme sulla scelta della SIM (doppia SIM con "Chiedi ogni volta":
   un tasto Chiama per SIM); "Leggi"/"Rispondi" del popup che legge solo l'ultimo messaggio

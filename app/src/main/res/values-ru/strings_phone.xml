@@ -36,8 +36,8 @@
     <string name="help_step_screening">Отклоняйте неизвестные звонки до того, как они зазвонят.</string>
     <string name="help_step_screening_detail">Сделайте myCar приложением для определения номера и защиты от спама. Без этого автомобиль всё равно показывает каждый звонок, и вы отвечаете или отклоняете его там.</string>
     <string name="help_set_up">Настроить</string>
-    <string name="help_step_audio_prompt">Уберите вопрос о звуке в каждой поездке.</string>
-    <string name="help_step_audio_prompt_detail">Подключите телефон к компьютеру с включённой отладкой по USB и один раз выполните эту команду. Если пропустить этот шаг, в начале каждой поездки нужно одним нажатием принимать запрос Android.</string>
+    <string name="help_step_audio_prompt">Уберите вопрос о звуке навсегда.</string>
+    <string name="help_step_audio_prompt_detail">Подключите телефон к компьютеру с включённой отладкой по USB и один раз выполните эту команду. Если пропустить этот шаг, запрос Android нужно принять одним нажатием, и myCar сохранит ваше разрешение, как задано в настройке «Запомнить мой выбор».</string>
     <string name="help_step_notifications">Оставьте уведомления читаемыми.</string>
     <string name="help_step_notifications_detail">Пока идёт трансляция звука, Android скрывает текст уведомлений. Выполните и эту команду, и myCar будет снимать это ограничение только на то время, пока музыка идёт в автомобиль.</string>
     <string name="help_tap_to_copy">Нажмите, чтобы скопировать</string>
@@ -121,6 +121,10 @@
     <string name="update_version_status">Версия %1$s. %2$s.</string>
     <string name="update_check_automatically">Проверять автоматически</string>
     <string name="update_once_a_day">Раз в день</string>
+    <string name="update_channel_stable">Стабильный</string>
+    <string name="update_channel_stable_detail">Только готовые версии</string>
+    <string name="update_channel_experimental">Экспериментальный</string>
+    <string name="update_channel_experimental_detail">Тестовые версии тоже, как только выйдут. Возможны ошибки.</string>
     <string name="update_notification_text">Нажмите, чтобы обновить.</string>
     <string name="update_car_notification_text">Обновите в приложении myCar или на GitHub</string>
     <string name="update_error_no_github">Не удалось связаться с GitHub. Проверьте подключение и попробуйте ещё раз.</string>
@@ -159,6 +163,9 @@
     <string name="logs_empty">Пока ничего не записано. Строки появляются здесь в реальном времени, пока идёт сеанс.</string>
     <string name="logs_share_subject">Журнал myCar</string>
     <string name="logs_share_chooser">Поделиться журналом</string>
+    <string name="logs_save_file">Сохранить в файл</string>
+    <string name="logs_saved">Журнал сохранён.</string>
+    <string name="logs_save_failed">Не удалось сохранить журнал.</string>
     <string name="logs_earlier_title">Прошлые журналы</string>
     <string name="logs_earlier_empty">Прошлых журналов пока нет. При каждом запуске myCar начинает новый.</string>
     <string name="logs_crashed">Сбой</string>

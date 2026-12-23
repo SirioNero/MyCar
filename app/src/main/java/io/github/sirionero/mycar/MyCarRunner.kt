@@ -61,10 +61,13 @@ class MyCarRunner(
     private val certAcceptedBefore: (CertProvider.Identity) -> Boolean = { false },
     /** myCar's icon as 32, 64 and 128 px PNGs, for a car on protocol 1.0 or 1.1 ([DiscoveryRequest], [PhoneIcons]). */
     private val phoneIcons: () -> List<ByteArray> = { emptyList() },
-    /** Whether this head unit (its certificate's fingerprint) answered the discovery request only with the icons; see [SdrIconCars]. */
-    private val sdrIconsLearned: (String) -> Boolean = { false },
-    /** Remembers which discovery request this head unit answers: true with the icons, false without. */
-    private val rememberSdrIcons: (String, Boolean) -> Unit = { _, _ -> },
+    /** The discovery request this head unit (its certificate's fingerprint) gets for what it did before: true with the icons, false without, null as its version gives; see [SdrIconCars]. */
+    private val sdrIconsLearned: (String) -> Boolean? = { null },
+    /** Remembers which discovery request this head unit gets: true with the icons, false without, null as its version gives. */
+    private val rememberSdrIcons: (String, Boolean?) -> Unit = { _, _ -> },
+    /** The connections in a row this head unit ended on the discovery request it gets now, unanswered; see [DiscoveryRequest.HANG_UPS]. */
+    private val sdrHangUps: (String) -> Int = { 0 },
+    private val rememberSdrHangUps: (String, Int) -> Unit = { _, _ -> },
 ) {
     private val log = MyCarLog.tagged("PROTO")
 
@@ -81,7 +84,10 @@ class MyCarRunner(
     }
 
     /** Waits for the certificate only when TLS is first needed; see [run]. */
-    private val tls: PhoneTls by lazy { identityTask.get() }
+    private val firstTls: PhoneTls by lazy { identityTask.get() }
+    /** The TLS session made anew for a head unit that started over on this connection; see [startOver]. */
+    @Volatile private var laterTls: PhoneTls? = null
+    private val tls: PhoneTls get() = laterTls ?: firstTls
     private var authenticationFailed = false
     /** Ending on our own after answering the car: what's queued still goes out (see [run]). */
     private var drainWriterOnExit = false
@@ -374,6 +380,8 @@ class MyCarRunner(
         val major = ((body[0].toInt() and 0xFF) shl 8) or (body[1].toInt() and 0xFF)
         val minor = ((body[2].toInt() and 0xFF) shl 8) or (body[3].toInt() and 0xFF)
         log.i("<- VersionRequest: head unit speaks $major.$minor")
+        // Again, after TLS began: the head unit started over. Before any TLS it's only asking twice.
+        if (state != State.WAIT_VERSION && (tlsBytesSeen || state != State.TLS_HANDSHAKE) && !startOver()) return
         SessionReport.protocolVersion(major, minor)
         carMajor = major
         carMinor = minor
@@ -401,8 +409,62 @@ class MyCarRunner(
         log.i("awaiting ClientHello - the head unit is the TLS client, we are the server")
     }
 
+    /** TLS bytes came since the head unit's last VersionRequest: one after them is the head unit starting over. */
+    private var tlsBytesSeen = false
+    /** How many times the head unit started over on this connection. */
+    private var startOvers = 0
+
+    /**
+     * The head unit sent its VersionRequest again after TLS had begun: it started over, on a connection
+     * that outlived it. Behind a wireless adapter the adapter's link to the phone stays up while the
+     * head unit resets, as a Dynavin N7 Pro did on a discovery request it couldn't take (issue #53).
+     * myCar answered the VersionRequest and then met the new ClientHello with the finished TLS session
+     * of before, which has nothing to say to it: the two waited on each other until the Wi-Fi went.
+     *
+     * During the start it gets a new TLS session and the start goes on from here; what it did with the
+     * discovery request is noted first, so the second time in a row the next one is the other request
+     * ([noteSdrUnanswered]). A head unit that
+     * keeps starting over ([MAX_START_OVERS]) ends the session instead, and so does one that starts
+     * over in the middle of a drive, which can't be taken up again in place: the car's next call
+     * starts a clean one. Returns false when the session ends here.
+     */
+    private fun startOver(): Boolean {
+        if (state == State.WAIT_SDR) noteSdrUnanswered("started over")
+        if (state == State.DONE || startOvers >= MAX_START_OVERS) {
+            val why = if (state == State.DONE) "started over in the middle of the drive" else "started over ${startOvers + 1} times"
+            log.w("the head unit $why - ending the session")
+            val category = when (state) {
+                State.DONE -> SessionReport.Category.BYEBYE
+                State.WAIT_SDR -> SessionReport.Category.SERVICE_DISCOVERY
+                State.WAIT_AUTH -> SessionReport.Category.AUTH
+                else -> SessionReport.Category.TLS
+            }
+            SessionReport.fail(category, "the head unit $why", state.name, "started over")
+            // A drive the car ended, as when it closes the connection (the cluster's rule looks at those).
+            carEnded(null)
+            // During the start it's not the certificate's doing: the texts of a start that was given up.
+            gaveUp = true
+            reportDisconnect()
+            running = false
+            closeTransport?.let { runCatching { it() } }
+            return false
+        }
+        // TLS bytes were answered, so the certificate is unlocked: the same one, in a session of its own.
+        val identity = presented ?: return true
+        startOvers++
+        log.w("the head unit started over on this connection (time $startOvers) - a new TLS session for it")
+        laterTls = PhoneTls(identity.keyStore, identity.password)
+        assembler.clear()
+        tlsBytesSeen = false
+        sdrSent = false
+        sdrUnansweredNoted = false
+        sdrOtherNoted = false
+        return true
+    }
+
     private fun onHandshake(body: ByteArray) {
         if (state != State.TLS_HANDSHAKE && state != State.WAIT_AUTH) return
+        tlsBytesSeen = true
         log.i("<- EncapsulatedSSL (${body.size} bytes)")
         val replies = try {
             val preparedTls = tls
@@ -530,56 +592,94 @@ class MyCarRunner(
     private var carMajor = 0
     private var carMinor = 0
 
-    /** When the discovery request went, whether it had the icons, and whether this head unit was sent them for an earlier silence. */
-    private var sdrSentAt = 0L
+    /** Whether the discovery request went and when, whether it had the icons, and what this head unit was sent it for (see [SdrIconCars.learned]). */
+    @Volatile private var sdrSent = false
+    @Volatile private var sdrSentAt = 0L
     private var sdrSentIcons = false
-    private var sdrLearned = false
-    @Volatile private var sdrSilenceNoted = false
+    private var sdrLearned: Boolean? = null
+    /** This head unit didn't answer the request it was last sent; and the other one is noted for its next. */
+    @Volatile private var sdrUnansweredNoted = false
+    @Volatile private var sdrOtherNoted = false
 
     private fun sendServiceDiscoveryRequest() {
         // A car on 1.0 or 1.1 also gets myCar's icon and an id for this connection, as a phone with
-        // Android Auto sends them: without, it never answered. So does a head unit that stayed silent
-        // without them before (SdrIconCars). Every other car, the same as ever.
+        // Android Auto sends them: without, it never answered. A head unit that didn't answer one
+        // request gets the other (SdrIconCars). Every other car, the same as ever.
         val key = tls.headUnitKey
-        sdrLearned = key != null && runCatching { sdrIconsLearned(key) }.getOrDefault(false)
+        sdrLearned = key?.let { runCatching { sdrIconsLearned(it) }.getOrNull() }
         val old = DiscoveryRequest.withIcons(carMajor, carMinor, sdrLearned)
-        val icons = if (old) runCatching(phoneIcons).getOrDefault(emptyList()) else emptyList()
         val id = if (old) java.util.UUID.randomUUID().toString() else null
-        val body = DiscoveryRequest.body("myCar", Build.MODEL, icons, id)
+        val model = Build.MODEL.orEmpty()
+        // In one frame, as a phone with Android Auto's goes: a head unit reset on the request in two (issue #53).
+        val icons = if (old) DiscoveryRequest.fitting("myCar", model, runCatching(phoneIcons).getOrDefault(emptyList()), id) else emptyList()
+        val body = DiscoveryRequest.body("myCar", model, icons, id)
         sdrSentIcons = old
         sdrSentAt = SystemClock.elapsedRealtime()
+        sdrSent = true
         send(MSG_SERVICE_DISCOVERY_REQUEST, body, encrypted = true)
-        val why = if (DiscoveryRequest.wantsIcons(carMajor, carMinor)) "for a car on $carMajor.$carMinor" else "for this head unit, which didn't answer without them"
+        val why = if (sdrLearned == true) "for this head unit, which didn't answer without them" else "for a car on $carMajor.$carMinor"
         log.i(
-            "-> ServiceDiscoveryRequest (encrypted)" +
-                if (old) ", with ${icons.size} icons and an id for this connection, $why (${body.size} bytes)" else "",
+            "-> ServiceDiscoveryRequest (encrypted)" + when {
+                old -> ", with ${icons.size} icons and an id for this connection, $why (${body.size} bytes)"
+                sdrLearned == false -> ", without the icons, for this head unit, which didn't answer with them"
+                else -> ""
+            },
         )
     }
 
     /**
-     * The head unit has said nothing [SDR_SILENCE_MS] after the discovery request: the next connection
-     * to it tries the other request ([DiscoveryRequest.afterSilence]). Once a connection, from the watchdog.
+     * The head unit didn't answer the discovery request: it [how] (said nothing for [SDR_SILENCE_MS],
+     * hung up, started over). The next request to it is the other one ([DiscoveryRequest.afterNoAnswer]),
+     * on this connection if it started over, or else on the next: at once after [silence], and after a
+     * hang-up or a start over only the second time in a row ([DiscoveryRequest.HANG_UPS]), since one
+     * alone may be the cable's doing. Once a request: a head unit that goes quiet and then hangs up
+     * isn't sent back to the request it ignored.
      */
-    private fun noteSdrSilence() {
-        if (sdrSilenceNoted || sdrSentAt == 0L || SystemClock.elapsedRealtime() - sdrSentAt < SDR_SILENCE_MS) return
-        sdrSilenceNoted = true
+    @Synchronized private fun noteSdrUnanswered(how: String, silence: Boolean = false) {
+        if (sdrUnansweredNoted || !sdrSent) return
+        sdrUnansweredNoted = true
         val key = tls.headUnitKey ?: return
-        val next = DiscoveryRequest.afterSilence(carMajor, carMinor, sdrSentIcons) ?: return
-        runCatching { rememberSdrIcons(key, next) }
+        if (!silence) {
+            val inARow = runCatching { sdrHangUps(key) }.getOrDefault(0) + 1
+            if (!DiscoveryRequest.enoughHangUps(inARow)) {
+                runCatching { rememberSdrHangUps(key, inARow) }
+                log.w(
+                    "the car $how without answering the ServiceDiscoveryRequest - it may have been the link: " +
+                        "this head unit gets the same request once more, and the other one if it does so again",
+                )
+                return
+            }
+        }
+        val next = DiscoveryRequest.afterNoAnswer(sdrSentIcons)
+        runCatching { rememberSdrIcons(key, DiscoveryRequest.toLearn(carMajor, carMinor, next)) }
+        runCatching { rememberSdrHangUps(key, 0) }
+        sdrOtherNoted = true
         log.w(
-            "the car hasn't answered the ServiceDiscoveryRequest in ${SDR_SILENCE_MS / 1000}s - the next " +
-                "connection to this head unit sends it " + if (next) "with myCar's icons and an id" else "without the icons again",
+            "the car $how without answering the ServiceDiscoveryRequest - the next one to this head unit " +
+                "goes " + if (next) "with myCar's icons and an id" else "without the icons",
         )
+    }
+
+    /** From the watchdog: silence since the discovery request counts once it has lasted [SDR_SILENCE_MS]. */
+    private fun noteSdrSilence() {
+        if (!sdrSent || SystemClock.elapsedRealtime() - sdrSentAt < SDR_SILENCE_MS) return
+        noteSdrUnanswered("has said nothing for ${SDR_SILENCE_MS / 1000}s", silence = true)
+    }
+
+    /** The head unit answered the discovery request: what that settles for its next connections. */
+    private fun noteSdrAnswered() {
+        val key = tls.headUnitKey ?: return
+        // It answers this request: a connection that ended on it before was the link's doing.
+        runCatching { if (sdrHangUps(key) > 0) rememberSdrHangUps(key, 0) }
+        // Late, or after the request it was sent for what it did before: the one it answers is the one to keep.
+        DiscoveryRequest.afterAnswer(sdrSentIcons, sdrLearned, sdrUnansweredNoted)?.let { icons ->
+            runCatching { rememberSdrIcons(key, DiscoveryRequest.toLearn(carMajor, carMinor, icons)) }
+        }
     }
 
     private fun onServiceDiscoveryResponse(body: ByteArray) {
         log.i("<- ServiceDiscoveryResponse (${body.size} bytes, decrypted successfully)")
-        // Late, or after the icons it was sent for an earlier silence: the request it answers is the one to keep.
-        tls.headUnitKey?.let { key ->
-            DiscoveryRequest.afterAnswer(carMajor, carMinor, sdrSentIcons, sdrLearned, sdrSilenceNoted)?.let { icons ->
-                runCatching { rememberSdrIcons(key, icons) }
-            }
-        }
+        noteSdrAnswered()
         // Field 5 is the car's serial number, and the Bluetooth service carries the car's
         // Bluetooth address. Either one identifies the car, and logs get shared, so both stay out.
         val described = Protobuf.describe(body)
@@ -1552,11 +1652,14 @@ class MyCarRunner(
         // a write: a head unit like LIVI writes its ack before it reads on, so a reader stuck
         // behind a big video frame (to answer a ping) and a head unit stuck writing that ack
         // held each other up until something timed out, about two seconds a time.
+        // The TLS session of now: one made anew for a head unit that started over (startOver) must not
+        // encrypt what was handed over before it, before its own handshake is done.
+        val session = if (encrypted) tls else null
         try {
             writer.execute {
                 try {
                     // Video keyframes for anything busier than a test card go out in several frames.
-                    val frames = Frames.writeMessage(output, channel, encrypted, messageType, payload) { tls.encrypt(it) }
+                    val frames = Frames.writeMessage(output, channel, encrypted, messageType, payload) { session!!.encrypt(it) }
                     if (frames > 1) splitMessages++
                     output.flush()
                 } catch (e: java.io.IOException) {
@@ -1571,6 +1674,8 @@ class MyCarRunner(
     }
 
     private fun reportDisconnect() {
+        // Hung up on the discovery request: twice in a row, and this head unit gets the other one.
+        if (state == State.WAIT_SDR) noteSdrUnanswered("hung up")
         // Hung up while checking the certificate: likely a refusal, but a loose cable does it too.
         when (state) {
             State.TLS_HANDSHAKE -> verdict(CertVerdict.Refused(hard = false, why = "dropped during TLS"))
@@ -1604,7 +1709,9 @@ class MyCarRunner(
             }
             State.WAIT_SDR -> SessionStatus.failed(
                 R.string.connection_hung_up_after_cert,
-                R.string.connection_hung_up_after_cert_detail,
+                // The other request is noted for this head unit: connecting again isn't the same try.
+                if (sdrOtherNoted && !gaveUp) R.string.connection_hung_up_after_cert_again_detail
+                else R.string.connection_hung_up_after_cert_detail,
             )
         }
         when (state) {
@@ -1631,8 +1738,9 @@ class MyCarRunner(
             State.WAIT_SDR -> log.verdict(
                 "INCONCLUSIVE (accepted, then dropped before service discovery)",
                 "AuthComplete said success, so the certificate was accepted - but our " +
-                    "ServiceDiscoveryRequest drew no reply. Suspect our own encryption or " +
-                    "framing rather than the head unit.",
+                    "ServiceDiscoveryRequest drew no reply. Some head units answer only the request " +
+                    "with the phone's icons, others only the one without: a head unit that does this " +
+                    "twice in a row is sent the other one.",
             )
             State.DONE -> log.i("connection closed after the run completed")
         }
@@ -1718,6 +1826,8 @@ class MyCarRunner(
         const val VIDEO_RESTART_WINDOW_MS = 10 * 60_000L
         /** How long a head unit gets to answer the discovery request before the next connection tries the other one. */
         const val SDR_SILENCE_MS = 10_000L
+        /** How many times a head unit may start over on one connection before the session ends: each request twice, as [DiscoveryRequest.HANG_UPS] asks. */
+        const val MAX_START_OVERS = 3
 
         /** A cable start-up still not on the car's screen after this long says what to do. */
         const val STUCK_HINT_MS = 45_000L

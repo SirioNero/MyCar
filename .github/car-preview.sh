@@ -147,6 +147,13 @@ shoot 1920x720 1920 720 240 "$GRID_BUTTON;72,66"
 
 # Each car app, opened from the grid and given a few seconds to draw.
 installed $VELA && shoot vela 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT"
+# The map in the car's Day and Night (forum #69: "the maps are always dark"): myCar hands the map app
+# UI_MODE_NIGHT_NO with Day and _YES with Night (CarAppConnection.carConfiguration). Vela from the grid with each;
+# if it stays dark with Day, it's Vela's own choice. Only when named.
+case " ${ONLY:-} " in *" vela-day "*|*" vela-night "*)
+    installed $VELA && EXTRA="--es nightMode day" shoot vela-day 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
+    installed $VELA && EXTRA="--es nightMode night" shoot vela-night 1920 720 240 "$GRID_BUTTON;$(at vela);$WAIT;$WAIT;$WAIT;$WAIT;$WAIT" ;;
+esac
 # Vela without a network (issue #36: on the car black with mobile data off, where on the phone the
 # offline map draws): the emulator in airplane mode, Vela from the grid, then Vela on the phone's own
 # screen. Vela's own log beside myCar's. vela-offline after the shot above (which caches Milan and
@@ -670,6 +677,8 @@ http://10.0.2.2:8001/tv/live.m3u8
 #EXTINF:-1 group-title="Films",Test film
 http://10.0.2.2:8001/test-video.mp4
 M3U
+# A list long enough for its channel search (more than 24 channels: the cinema-keyboard shot).
+{ echo "#EXTM3U"; for i in $(seq 1 30); do echo "#EXTINF:-1 group-title=\"Test\",Channel $i"; echo "http://10.0.2.2:8001/tv/live.m3u8"; done; } > "$CINEMA_MEDIA/tv-many.m3u"
 python3 -m http.server 8001 --bind 127.0.0.1 --directory "$CINEMA_MEDIA" > /tmp/cinema-media.txt 2>&1 &
 adb push "$CINEMA_MEDIA/test-video.mp4" /sdcard/Movies/test-video.mp4
 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/test-video.mp4 > /dev/null
@@ -914,6 +923,20 @@ SETTINGS_SCROLL="$SETTINGS_SCROLL;drag:1500,620,1500,170,900;wait:2500;snap:2-sc
 SETTINGS_SCROLL="$SETTINGS_SCROLL;tap:72,66;wait:2500;snap:4-dashboard;key:4;wait:2500;snap:5-back"
 SETTINGS_SCROLL="$SETTINGS_SCROLL;knob:1;wait:1500;snap:6-knob;knob:1;wait:1500;snap:7-knob-2"
 EXTRA="--es script '$SETTINGS_SCROLL'" shoot settings-scroll 1920 720 240 "" "sleep 25"
+# The car's settings from top to bottom, a picture after each drag: the rows 0.8.3 adds are further down (the
+# units with the UK's, "Keyboard", how long Android's yes is kept). Only when named: settings-rows (1920x720),
+# settings-rows-800x480, settings-rows-ru (Russian, where the units' names are the longest).
+case " ${ONLY:-} " in *" settings-rows "*|*" settings-rows-800x480 "*|*" settings-rows-ru "*)
+    ROWS_BIG="wait:7000;tap:$GRID_BUTTON;wait:2500;tap:$(at settings);wait:3000;snap:0-top"
+    ROWS_BIG="$ROWS_BIG;rep:12;drag:1500,620,1500,170,900;wait:1500;snap:;end"
+    ROWS_SMALL="wait:6000;tap:48,436;wait:2500;drag:650,250,150,250,250;wait:2500;tap:$SETTINGS_800;wait:3000;snap:0-top"
+    ROWS_SMALL="$ROWS_SMALL;rep:12;drag:500,430,500,80,700;wait:1500;snap:;end"
+    EXTRA="--es script '$ROWS_BIG'" shoot settings-rows 1920 720 240 "" "sleep 65"
+    EXTRA="--es script '$ROWS_SMALL'" shoot settings-rows-800x480 800 480 160 "" "sleep 65"
+    BEFORE="adb shell cmd locale set-app-locales $PKG --locales ru" EXTRA="--es script '$ROWS_BIG'" \
+        shoot settings-rows-ru 1920 720 240 "" "sleep 65"
+    adb shell cmd locale set-app-locales "$PKG" --locales en-US ;;
+esac
 
 # The car's browser on a page that is one big dropdown (<select>): a tap opens myCar's own list over
 # the car's screen (car/WebSelect.kt; Android's dialog can't show there, and before 0.5.19 it closed
@@ -930,6 +953,48 @@ EXTRA="--es startUrl http://10.0.2.2:8002/select.html" LOGTAGS="chromium cr_Sele
 echo "--- a dropdown in the car's browser ---"
 if [ -s previews/browser-select/crash.txt ]; then head -20 previews/browser-select/crash.txt; else echo "browser-select: no crash"; fi
 grep -h "change " previews/browser-select/log.txt previews/browser-select/stream.txt 2>/dev/null | head -3 || true
+
+# The car keyboard in each layout (car/KeyboardLayouts.kt, "Keyboard"): the car's browser on a page that is one
+# big text field (from the runner, as browser-select's), a tap in it for the keyboard, then its accents' page
+# where it has one, its Latin letters' page (Greek, Russian: "abc") and its symbols, at 1920x720 and 800x480.
+# --es keyboard <id> sets the layout for the shot. Only when named: "keyboard" in shots takes them all, one
+# by name keyboard-<id> or keyboard-<id>-800x480 (17 shots, some 13 minutes). Then Cinema's search keyboard.
+cat > /tmp/select-page/keyboard.html <<'HTML'
+<html><body style="margin:0;background:#202830"><textarea placeholder="Type here" style="position:fixed;left:0;top:0;width:100%;height:100%;font-size:40px;color:#fff;background:#202830;border:0"></textarea></body></html>
+HTML
+keyboard_shots() {   # keyboard_shots <id> <accents' key label, or ""> <Latin letters' key label, or "">
+    local id=$1 accents=$2 latin=$3
+    case " ${ONLY:-} " in
+        *" keyboard "*) ONLY="$ONLY keyboard-$id keyboard-$id-800x480" ;;
+        *" keyboard-$id "*|*" keyboard-$id-800x480 "*) ;;
+        *) return ;;
+    esac
+    local more=""
+    [ -n "$accents" ] && more="$more;tapText:$accents;wait:1500;snap:2-accents"
+    [ -n "$latin" ] && more="$more;tapText:$latin;wait:1500;snap:3-latin"
+    more="$more;tapText:?123;wait:1500;snap:4-symbols"
+    local big="wait:3000;tap:72,654;wait:2500;tapText:Browser;wait:7000;tap:1000,250;wait:2500;snap:1-letters$more"
+    local small="wait:3000;tap:48,436;wait:2500;tapText:Browser;wait:7000;tap:450,150;wait:2500;snap:1-letters$more"
+    EXTRA="--es startUrl http://10.0.2.2:8002/keyboard.html --es keyboard $id --es script '$big'" \
+        shoot "keyboard-$id" 1920 720 240 "" "sleep 25"
+    EXTRA="--es startUrl http://10.0.2.2:8002/keyboard.html --es keyboard $id --es script '$small'" \
+        shoot "keyboard-$id-800x480" 800 480 160 "" "sleep 25"
+}
+keyboard_shots qwerty "" ""
+keyboard_shots qwertz "" ""
+keyboard_shots azerty "éè" ""
+keyboard_shots it "àè" ""
+keyboard_shots es "áé" ""
+keyboard_shots pt "áà" ""
+keyboard_shots el "άέ" "abc"
+keyboard_shots ru "" "abc"
+# Cinema's search: its TV list's channel search (a list of 30 channels, more than SEARCH_FROM), here with the
+# Greek letters. Only when named, cinema-keyboard.
+case " ${ONLY:-} " in *" cinema-keyboard "*)
+    CINEMA_KEYS="wait:3000;tap:72,654;wait:2500;tapText:Cinema;wait:3000;tapText:TV;wait:5000;tapText:Find a channel;wait:2500;snap:1-search"
+    EXTRA="--es tvList http://10.0.2.2:8001/tv-many.m3u --es keyboard el --es script '$CINEMA_KEYS'" \
+        shoot cinema-keyboard 1920 720 240 "" "sleep 22" ;;
+esac
 
 # A page in the car's browser asking for the phone's location (car/WebLocation.kt, issue #26): the card on
 # the car's screen, "Allow", and the page writes the position it got (the emulator's geo fix, above) in its
@@ -1741,6 +1806,181 @@ phone_app_icon() {
 }
 phone_app_icon
 
+# "Remember my choice" (audio/KeptYes.kt, AudioCaptureService.park): Android's yes to the audio
+# question, given once, kept when the drive ends and used again by the next drive with no question -
+# the phone locked by a PIN. The drives are the debug build's AudioDriveReceiver, with a bench sink
+# for the car's channel; myCar's own screen asks Android's question, and its Start is tapped here.
+# Then the yes kept for 20 s goes, and the next drive asks again; and a yes kept goes at once when every
+# car's route becomes Bluetooth. Only when named. In
+# remember-choice/: the question, the phone while the yes is kept (status bar, shade with a message),
+# Android's media projection state at each step (projection-*.txt), the log.
+DRIVE_RX="$PKG/io.github.sirionero.mycar.debug.AudioDriveReceiver"
+drive() { adb shell am broadcast -n "$DRIVE_RX" --es op "$@" >/dev/null; }
+# Android's question: its Start (Share screen from Android 15) by id where Android has one, else by text.
+tap_start() {
+    tap_match 'resource-id="android:id/button1"' >/dev/null 2>&1 ||
+        tap_match 'resource-id="com.android.systemui:id/button_start"' >/dev/null 2>&1 ||
+        tap_text "Share screen" || tap_text "Start now" || tap_text "Start"
+}
+projection_state() { adb shell dumpsys media_projection > "$1" 2>&1; grep -iE "projection|mycar" "$1" | head -8; }
+remember_choice() {
+    case " ${ONLY:-} " in *" remember-choice "*) ;; *) return ;; esac
+    local d=previews/remember-choice
+    rm -rf $d; mkdir -p $d
+    adb shell am force-stop "$PKG"
+    adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
+    adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+    adb logcat -c
+    timeout 900 "$ADB_BIN" logcat -v time -s myCar > $d/stream.txt 2>&1 &
+    local streaming=$!
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 8
+    drive keep --es keep reboot
+    echo "remember-choice: 1. a drive starts, myCar asks, Start tapped"
+    drive start; sleep 5
+    adb exec-out screencap -p > $d/01-question.png
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > $d/01-question.xml
+    tap_start; sleep 8
+    drive state
+    projection_state $d/projection-1-drive.txt
+    echo "remember-choice: 2. the drive ends: the yes is kept"
+    drive end; sleep 4
+    drive state
+    projection_state $d/projection-2-kept.txt
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    drive message; sleep 2
+    adb exec-out screencap -p > $d/02-kept-home.png
+    adb shell cmd statusbar expand-notifications; sleep 2
+    adb exec-out screencap -p > $d/03-kept-shade.png
+    adb shell cmd statusbar collapse; sleep 1
+    echo "remember-choice: 3. the phone locked by a PIN, a minute, then the next drive"
+    adb shell locksettings set-pin $PIN
+    adb shell input keyevent KEYCODE_SLEEP; sleep 60
+    drive start; sleep 12
+    drive state
+    projection_state $d/projection-3-locked-drive.txt
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+    adb exec-out screencap -p > $d/04-locked-drive.png
+    adb shell input keyevent KEYCODE_SLEEP
+    echo "remember-choice: 4. kept for 20 s after the drive: it goes, and the next drive asks again"
+    drive keep --es keep drive --el ms 20000
+    drive end; sleep 45
+    drive state
+    projection_state $d/projection-4-expired.txt
+    drive start; sleep 6
+    drive state
+    drive end; sleep 2
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 1
+    adb shell input text $PIN; adb shell input keyevent KEYCODE_ENTER; sleep 3
+    adb shell locksettings clear --old $PIN || true
+    adb shell wm dismiss-keyguard || true
+    echo "remember-choice: 5. the notification after a restart (as the phone's start sends it)"
+    drive keep --es keep reboot
+    drive boot; sleep 2
+    adb shell dumpsys notification --noredact 2>/dev/null | grep -A3 -iE "prepare the audio|PREPARE_CAR_AUDIO" | head -12 > $d/boot-notification.txt
+    adb shell cmd statusbar expand-notifications; sleep 2
+    adb exec-out screencap -p > $d/05-after-restart.png
+    adb shell cmd statusbar collapse
+    echo "remember-choice: 6. a yes kept, then every car on Bluetooth: it goes at once"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 4
+    drive route --es route auto
+    drive start; sleep 5
+    tap_start; sleep 8
+    drive end; sleep 4
+    drive state
+    drive route --es route bluetooth; sleep 3
+    drive state
+    projection_state $d/projection-5-bluetooth.txt
+    drive route --es route auto
+    echo "remember-choice: 7. Android's boot completed, as the system sends it, with myCar's process gone"
+    # First with the phone not restarted: from Android 15 an app that was stopped and is opened again is sent
+    # it too, and "The phone restarted" came up with no restart. Then with the phone's count of starts moved
+    # on by one, as after a restart. As root: only the system may send this broadcast. The process is killed,
+    # not force-stopped (a stopped app gets no broadcast), so Android starts it for the receiver alone.
+    if adb root >/dev/null 2>&1; then
+        sleep 3; adb wait-for-device
+        local boots since receiver="$PKG/io.github.sirionero.mycar.audio.BootReceiver"
+        boots=$(adb shell settings get global boot_count | tr -d '\r')
+        case "$boots" in ''|*[!0-9]*) echo "remember-choice: no count of the phone's starts to read ($boots), taken for 1"; boots=1 ;; esac
+        adb shell input keyevent KEYCODE_HOME; sleep 2
+        since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+        adb shell "kill -9 \$(pidof $PKG)" 2>/dev/null; sleep 2
+        adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -n "$receiver" >/dev/null; sleep 4
+        adb logcat -d -t "$since" -s myCar > $d/boot-same-start.txt 2>&1
+        adb shell settings put global boot_count $((boots + 1))
+        since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+        adb shell "kill -9 \$(pidof $PKG)" 2>/dev/null; sleep 2
+        adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -n "$receiver" >/dev/null; sleep 4
+        adb logcat -d -t "$since" -s myCar > $d/boot-new-start.txt 2>&1
+        adb shell dumpsys notification --noredact 2>/dev/null | grep -A3 -iE "prepare the audio|PREPARE_CAR_AUDIO" | head -12 > $d/boot-new-start-notification.txt
+        adb shell settings put global boot_count "$boots"
+        adb unroot >/dev/null 2>&1; sleep 3; adb wait-for-device
+    else
+        echo "remember-choice: no root on this image, step 7 left out"
+    fi
+    kill $streaming 2>/dev/null
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- remember-choice: what the log says ---"
+    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|the phone restarted|every car)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -100
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "remember-choice: no crash"
+    cat $d/boot-notification.txt
+    echo "--- remember-choice: boot completed with no restart, then after one ---"
+    grep -h "audio:" $d/boot-same-start.txt $d/boot-new-start.txt 2>/dev/null | cut -c1-200
+}
+remember_choice
+
+# Android's audio question with the phone locked by a PIN, for a phone that answers it with no window
+# (PROJECT_MEDIA allowed with adb, as How to connect says): myCar asks from a see-through screen over
+# the lock (audio/LockedAudioAsk.kt, issue #50) and the capture starts without unlocking. Android lets
+# myCar open that screen from behind the lock only with a reason: here myCar's accessibility service.
+# Then the two controls: the same without the accessibility service (the question waits for the
+# unlock), and without PROJECT_MEDIA (as before: it waits). Only when named. In locked-audio/: the
+# phone's screen during each run, the log of each (log-*.txt).
+locked_audio_run() {   # locked_audio_run <name> <accessibility on|off> <PROJECT_MEDIA allow|default>
+    local d=previews/locked-audio
+    adb shell am force-stop "$PKG"
+    adb shell appops set "$PKG" PROJECT_MEDIA "$3"
+    if [ "$2" = on ]; then
+        adb shell settings put secure enabled_accessibility_services $A11Y_SERVICE
+        adb shell settings put secure accessibility_enabled 1
+    else
+        adb shell settings delete secure enabled_accessibility_services
+        adb shell settings put secure accessibility_enabled 0
+    fi
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 8
+    adb shell input keyevent KEYCODE_HOME; sleep 2
+    adb shell locksettings set-pin $PIN
+    adb shell input keyevent KEYCODE_SLEEP; sleep 8
+    echo "locked-audio [$1]: the drive asks for the car's audio, the phone locked"
+    drive start; sleep 12
+    adb exec-out screencap -p > $d/$1-phone.png
+    drive state; sleep 1
+    drive end; sleep 2
+    adb logcat -d -s myCar > $d/log-$1.txt
+    grep -hE "audio: (Android|myCar isn't|asking|capturing|nothing to ask|could not)|bench sink: [0-9]+ chunks|debug drive: (start|state)" $d/log-$1.txt | cut -c1-200 | head -14
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 1
+    adb shell input text $PIN; adb shell input keyevent KEYCODE_ENTER; sleep 3
+    adb shell locksettings clear --old $PIN || true
+    adb shell wm dismiss-keyguard || true
+}
+locked_audio() {
+    case " ${ONLY:-} " in *" locked-audio "*) ;; *) return ;; esac
+    rm -rf previews/locked-audio; mkdir -p previews/locked-audio
+    adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
+    locked_audio_run 1-allowed-a11y on allow
+    locked_audio_run 2-allowed-no-a11y off allow
+    locked_audio_run 3-not-allowed on default
+    adb shell appops set "$PKG" PROJECT_MEDIA default
+    adb shell settings delete secure enabled_accessibility_services
+    adb shell settings put secure accessibility_enabled 0
+    adb logcat -d -b crash > previews/locked-audio/crash.txt 2>&1
+    grep -h "FATAL\|AndroidRuntime" previews/locked-audio/crash.txt || echo "locked-audio: no crash"
+}
+locked_audio
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
@@ -1897,6 +2137,130 @@ charging_no_car() {
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "charging-no-car: no crash"
 }
 charging_no_car
+
+# The update channel and the two kinds of release (update/ReleaseOrder.kt, the Release workflow), only
+# when named: the workflow then makes a second build for it, the same app built as an experimental
+# release of the version that is GitHub's latest now (third-party/update-channel/mycar-experimental.apk:
+# 0.8.2-test1 while 0.8.2-alpha is the latest; "-test1" is below any normal release's name in the order),
+# with the same version code. It sits in a folder of its own: the start of this script installs every
+# third-party/*.apk, and there it went over this build before the first part. Three parts, each with
+# what Android said and what myCar kept:
+#  1. This build: Settings > General > Updates, the dialog with Stable and Experimental, Experimental
+#     picked, "Check now" on each channel (GitHub itself answers), the row with the channel's name.
+#  2. The experimental build installed over this one - the same version code, as an experimental
+#     release and the normal one it leads to have - with the notes of the version before (the flag's,
+#     What's new's): the flag under the experimental build's name, the dialog on Experimental with
+#     nothing chosen, "Check now" on Experimental and on Stable (GitHub's latest release has this
+#     build's numbers: the normal release over its experimental one must be offered, from the list
+#     and from "latest"), Home's card, and What's new on the car screen under this build's name.
+#  3. This build installed over the experimental one, the same version code again: the flag once
+#     more, under the normal name, and What's new not a second time.
+has_like() {
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb shell cat /sdcard/ui.xml | grep -qF "$1"
+}
+update_channel() {
+    case " ${ONLY:-} " in *" update-channel "*) ;; *) return ;; esac
+    local d=previews/update-channel other=third-party/update-channel/mycar-experimental.apk code release i
+    mkdir -p $d
+    if [ ! -f "$other" ]; then echo "update-channel: no $other (the workflow builds it when the shot is named)"; return; fi
+    code=$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -1)
+    release=$(sed -nE 's/.*versionName = .*"([0-9]+\.[0-9]+)\.[0-9]+[^"]*".*/\1/p' app/build.gradle.kts | head -1)
+    installed() { adb shell dumpsys package "$PKG" | grep -m2 -E "versionCode=|versionName=" | tr -d '\r' | tr -s ' \n' ' '; }
+    # Settings > General, scrolled until the Updates row is in sight: its second line starts with the
+    # channel's name ($1), and a tap on it opens the dialog.
+    updates() {
+        adb shell am force-stop "$PKG"
+        adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen settings >/dev/null
+        sleep 4
+        tap_text "General"; sleep 3
+        for i in 1 2 3 4 5 6 7 8; do
+            has_like "text=\"$1 " && break
+            adb shell input swipe 160 380 160 260 400; sleep 1
+        done
+        sleep 1
+    }
+    # Opens myCar as after an update: the flag (animations on for it), then a tap to go on.
+    flag() {
+        adb shell am force-stop "$PKG"
+        adb shell settings put global animator_duration_scale 1
+        adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+        sleep 3; adb exec-out screencap -p > "$d/$1-flag.png"
+        adb shell input tap 160 320; sleep 2.5; adb exec-out screencap -p > "$d/$1-after-flag.png"
+        adb shell settings put global animator_duration_scale 0
+    }
+    # The car screen with nothing skipped (What's new shows if it's due), and the steps given.
+    car() {
+        EXTRA="--ez skipIntro false --es script '$2'" shoot update-channel 800 480 160 "" "sleep ${3:-10}"
+        mv -f $d/log.txt "$d/$1-car-log.txt" 2>/dev/null
+    }
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    adb logcat -c
+
+    # 1. This build.
+    echo "update-channel: 1. this build: $(installed)"
+    updates "Stable"; adb exec-out screencap -p > $d/01-row.png
+    tap_match 'text="Stable '; sleep 2; adb exec-out screencap -p > $d/02-dialog.png
+    tap_text "Experimental"; sleep 1.5; adb exec-out screencap -p > $d/03-experimental-picked.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/04-experimental-checked.png
+    tap_text "Stable"; sleep 1.5
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/05-stable-checked.png
+    tap_text "Experimental"; sleep 1.5
+    tap_text "Done"; sleep 1.5; adb exec-out screencap -p > $d/06-row-experimental.png
+    adb shell run-as "$PKG" cat shared_prefs/updates.xml > $d/1-updates-prefs.xml 2>/dev/null
+    adb logcat -d -s myCar | grep "update:" > $d/1-log.txt
+    echo "update-channel: what myCar kept: $(grep -o 'name="channel">[A-Z]*' $d/1-updates-prefs.xml || echo 'no channel')"
+    cat $d/1-log.txt
+
+    # 2. The experimental build over this one. First the car screen once, so that What's new has
+    # something noted (a new install notes nothing), then the notes as the version before left them.
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    adb shell "am start -n $ACT --ei w 800 --ei h 480 --ei dpi 160 --ez skipIntro true --es taps ''" >/dev/null
+    sleep 10
+    adb shell am force-stop "$PKG"
+    adb install -r -g "$other" > $d/2-install-experimental.txt 2>&1
+    echo "update-channel: 2. the experimental build over it: $(tail -1 $d/2-install-experimental.txt | tr -d '\r'): $(installed)"
+    adb shell "run-as $PKG sh -c 'printf \"<map><string name=\\\"seen_release\\\">$release</string></map>\" > shared_prefs/intro.xml'"
+    adb shell "run-as $PKG sh -c 'printf \"<map><int name=\\\"version_code\\\" value=\\\"$((code - 1))\\\" /></map>\" > shared_prefs/update_flag.xml'"
+    adb shell "run-as $PKG sed -i 's#name=\"car_whats_new_seen_code\">[0-9]*<#name=\"car_whats_new_seen_code\">$((code - 1))<#' shared_prefs/mycar_settings.xml"
+    echo "update-channel: What's new noted before: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
+    adb logcat -c
+    flag 07-experimental
+    updates "Experimental"; adb exec-out screencap -p > $d/08-experimental-row.png
+    tap_match 'text="Experimental '; sleep 2; adb exec-out screencap -p > $d/09-experimental-dialog.png
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/10-experimental-on-experimental-checked.png
+    tap_text "Stable"; sleep 1.5
+    tap_text "Check now"; sleep 8; adb exec-out screencap -p > $d/11-experimental-on-stable-checked.png
+    tap_text "Done"; sleep 1
+    adb shell am force-stop "$PKG"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen home >/dev/null
+    sleep 5; adb exec-out screencap -p > $d/12-experimental-home-card.png
+    adb logcat -d -s myCar | grep "update:" > $d/2-log.txt
+    cat $d/2-log.txt
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    car 2-experimental "wait:6000;snap:13-experimental-car-whats-new;tapText:Got it;wait:2000;snap:14-experimental-car-after" 12
+    echo "update-channel: What's new noted on the experimental build: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r')"
+
+    # 3. This build over the experimental one.
+    adb shell am force-stop "$PKG"
+    adb install -r -g build/myCar-debug.apk > $d/3-install-normal.txt 2>&1
+    echo "update-channel: 3. this build over the experimental one: $(tail -1 $d/3-install-normal.txt | tr -d '\r'): $(installed)"
+    flag 15-normal
+    car 3-normal "wait:6000;snap:16-normal-car-no-whats-new" 10
+    {
+        adb shell run-as "$PKG" cat shared_prefs/update_flag.xml
+        adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*'
+    } > $d/3-prefs.txt 2>&1
+    echo "update-channel: at the end: $(tr -d '\r' < $d/3-prefs.txt | grep -o 'version_name">[^<]*\|version_code" value="[0-9]*\|car_whats_new_seen_code">[0-9]*' | tr '\n' ' ')"
+    adb shell am force-stop "$PKG"
+    adb shell run-as "$PKG" rm -f shared_prefs/updates.xml
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "update-channel: no crash"
+}
+update_channel
 
 setup_phone() {
     case " ${ONLY:-setup-phone} " in *" setup-phone "*) ;; *) return ;; esac

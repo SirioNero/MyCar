@@ -1,5 +1,14 @@
 name: Release
 
+# myCar comes out in two kinds of release, each from a tag made on GitHub's "new release" page, both
+# built from the same commit under the tag's name (-PmyCarVersionName) with the same version code, so
+# Android installs either over the other:
+#   an experimental one first, for whoever wants to try it. On GitHub it is a pre-release and never
+#     the latest: only the app's Experimental update channel offers it (update/ReleaseOrder.kt).
+#   the normal one after it, for everyone. On GitHub it is a normal release, the latest, so Obtainium
+#     and the app's Stable update channel find it.
+# How the two are named is written in one place, .github/release-kind.sh. Only a tag written as a
+# normal release makes one: anything else is a pre-release from the first step on.
 on:
   push:
     tags:
@@ -15,6 +24,19 @@ jobs:
         with:
           # mGBA (third-party/mgba), compiled into the app for Games.
           submodules: true
+
+      # The release made on GitHub's page is there already, and may have been published without
+      # "pre-release" ticked: a pre-release now, not only when the build is done.
+      - name: Anything but a normal release is a pre-release from the start
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/release-prerelease.sh
+
+      # kind=normal or kind=experimental, and the name to build under. Stops the run for a tag
+      # written like neither, or on a commit of another version.
+      - name: Which kind of release
+        id: kind
+        run: bash .github/release-kind.sh >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-java@v4
         with:
@@ -34,10 +56,19 @@ jobs:
           EOF
 
       - name: Build release APK
-        run: ./gradlew :app:assembleRelease
+        env:
+          VERSION_NAME: ${{ steps.kind.outputs.version }}
+          EXPERIMENTAL: ${{ steps.kind.outputs.kind != 'normal' }}
+        run: |
+          # Under the tag's name, and told whether it is an experimental release: with no update
+          # channel chosen, an experimental build follows the experimental releases.
+          test -n "$VERSION_NAME" || { echo "no name to build under"; exit 1; }
+          ./gradlew :app:assembleRelease "-PmyCarVersionName=$VERSION_NAME" "-PmyCarExperimental=$EXPERIMENTAL"
 
       - name: Locate APK
         id: apk
+        env:
+          VERSION_NAME: ${{ steps.kind.outputs.version }}
         run: |
           # The build moves its APKs to <root>/build/myCar-<variant>.apk (see renameApk).
           apk=build/myCar-release.apk
@@ -49,8 +80,33 @@ jobs:
           test -n "$map" || { echo "no R8 mapping"; exit 1; }
           cp "$map" "build/myCar-${GITHUB_REF_NAME}-mapping.txt"
           echo "mapping=build/myCar-${GITHUB_REF_NAME}-mapping.txt" >> "$GITHUB_OUTPUT"
+          # What the APK says it is, in the log. It must carry its tag's name: the app tells which
+          # version is the newer one by the name.
+          aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1 || true)
+          badge=""
+          if [ -n "$aapt" ]; then badge=$("$aapt" dump badging "$apk" 2>/dev/null | head -1 || true); fi
+          echo "the APK: ${badge:-not read}"
+          if [ -n "$badge" ] && ! grep -qF "versionName='$VERSION_NAME'" <<< "$badge"; then
+            echo "the APK isn't named $VERSION_NAME"
+            exit 1
+          fi
+
+      # GitHub's own list of changes, under the notes, starts from the normal release before this
+      # one: left to GitHub, the normal release that follows an experimental one of the same commit
+      # could list nothing. Empty when it can't be worked out, and then GitHub chooses, as it always did.
+      - name: The release before this one
+        id: before
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(bash .github/release-before.sh || true)
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          # No apostrophe in here: inside "${…}" bash takes one for the start of a quote, and the
+          # whole step stops before it runs (tools/check_workflows.py looks for slips like that).
+          echo "changes listed since: ${previous:-the release GitHub picks}"
 
       - name: Create release
+        if: steps.kind.outputs.kind == 'normal'
         uses: softprops/action-gh-release@v2
         with:
           files: |
@@ -59,6 +115,29 @@ jobs:
           # The hand-written notes go first; GitHub adds the full changelog link under them.
           body_path: .github/release-notes.md
           generate_release_notes: true
+          previous_tag: ${{ steps.before.outputs.previous }}
           # A normal release, so Obtainium and the app's Stable update channel find it without
-          # extra settings. Tick pre-release on GitHub by hand for a build that needs testing first.
+          # extra settings. A build that needs testing first goes out as an experimental one (below).
           prerelease: false
+
+      # An experimental release's notes: what it is and how to try it, then the notes of the version
+      # it leads to.
+      - name: Notes of an experimental release
+        if: steps.kind.outputs.kind != 'normal'
+        run: bash .github/release-experimental-notes.sh > build/experimental-notes.md
+
+      - name: Create the experimental pre-release
+        if: steps.kind.outputs.kind != 'normal'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.mapping }}
+          body_path: build/experimental-notes.md
+          generate_release_notes: true
+          previous_tag: ${{ steps.before.outputs.previous }}
+          # Never a normal release and never GitHub's latest, whatever was ticked on GitHub's page:
+          # the action writes these over the release that is there. Obtainium and the app's Stable
+          # channel don't see it.
+          prerelease: true
+          make_latest: "false"

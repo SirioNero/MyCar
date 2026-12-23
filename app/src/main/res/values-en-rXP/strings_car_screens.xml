@@ -26,7 +26,7 @@
     <string name="car_settings_map_night">Night watch</string>
     <string name="car_settings_autoplay">Autoplay on boarding</string>
     <string name="car_settings_car_audio">Sound aboard</string>
-    <string name="car_settings_car_audio_note">Through myCar sends the phone\'s sound over myCar\'s own link, the cable or Wi-Fi, as Android Auto does. Android asks to share your screen each drive, and a few apps block it. Bluetooth plays as the phone normally would, and Android never asks, but some cars only take calls over it. Automatic uses Bluetooth when the car takes the phone\'s shanties that way, and myCar\'s link when it doesn\'t.</string>
+    <string name="car_settings_car_audio_note">Through myCar sends the phone\'s sound over myCar\'s own link, the cable or Wi-Fi, as Android Auto does. Android asks to share your screen, and myCar keeps your aye as Remember me choice says. A few apps block it. Bluetooth plays as the phone normally would, and Android never asks, but some cars only take calls over it. Automatic uses Bluetooth when the car takes the phone\'s shanties that way, and myCar\'s link when it doesn\'t.</string>
     <string name="car_settings_bluetooth_warning">Raise a flag when Bluetooth isn\'t connected</string>
     <string name="car_settings_location_warning">Raise a flag when location is off</string>
     <string name="car_settings_spoken_directions_note">myCar calls out each turn through the ship\'s speakers, and the shanties dip while it speaks. Turn it off if your chart app\'s own voice already plays aboard.</string>

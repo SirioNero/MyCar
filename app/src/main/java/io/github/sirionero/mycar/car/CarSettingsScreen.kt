@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.sirionero.mycar.car.theme.GsColors
 import io.github.sirionero.mycar.car.theme.GsIconBox
@@ -48,6 +49,8 @@ import io.github.sirionero.mycar.car.theme.GsThemes
 import io.github.sirionero.mycar.AppSettings
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.audio.AudioRoute
+import io.github.sirionero.mycar.audio.KeepYes
+import io.github.sirionero.mycar.audio.KeptYes
 import io.github.sirionero.mycar.ui.CertSummary
 import io.github.sirionero.mycar.webmusic.WebMusic
 import kotlinx.coroutines.Dispatchers
@@ -64,6 +67,7 @@ fun CarSettingsScreen() {
     val open by CarSettings.openOnConnect.collectAsState()
     val night by CarSettings.nightMode.collectAsState()
     val units by CarSettings.units.collectAsState()
+    val keyboard by KeyboardSetting.choice.also { KeyboardSetting.init(LocalContext.current) }.collectAsState()
     val whatsNew by CarSettings.whatsNewAfterUpdates.collectAsState()
     val audioRoute by CarSettings.audioRoute.collectAsState()
     val speakDirections by CarSettings.speakDirections.collectAsState()
@@ -71,6 +75,7 @@ fun CarSettingsScreen() {
     val locationWarning by CarSettings.locationWarning.collectAsState()
     val autoplay by CarSettings.autoplay.collectAsState()
     val radioFirst by CarSettings.radioFirst.collectAsState()
+    val keepYes by KeptYes.setting.also { KeptYes.init(LocalContext.current) }.collectAsState()
     val playerSize by CarSettings.playerSize.collectAsState()
     val appGrid by CarSettings.appGrid.collectAsState()
     val miniPlayer by MiniPlayerSetting.on.collectAsState()
@@ -211,9 +216,24 @@ fun CarSettingsScreen() {
                 Units.AUTO to stringResource(R.string.car_settings_units_auto),
                 Units.IMPERIAL to stringResource(R.string.car_settings_units_imperial),
                 Units.METRIC to stringResource(R.string.car_settings_units_metric),
+                Units.UK to stringResource(R.string.car_settings_units_uk),
             ),
             units,
         ) { CarSettings.setUnits(it) }
+
+        // The keyboard's letters: myCar's language's, or chosen here (KeyboardSetting).
+        ChoiceRow(
+            stringResource(R.string.car_keyboard_title),
+            listOf(KeyboardLayout.AUTO to stringResource(R.string.car_keyboard_auto)) +
+                KeyboardLayout.entries.map { it.id to it.shownName },
+            keyboard,
+            roomFor = ROOMY_NAMES,
+        ) { KeyboardSetting.set(context, it) }
+        Text(
+            stringResource(R.string.car_keyboard_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         ChoiceRow(
             stringResource(R.string.car_settings_autoplay),
@@ -242,6 +262,21 @@ fun CarSettingsScreen() {
         ) { CarSettings.setRadioFirst(it) }
         Text(
             stringResource(R.string.car_settings_radio_first_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        // How long Android's yes to the audio question is kept after a drive (audio/KeptYes.kt).
+        ChoiceRow(
+            stringResource(R.string.keep_yes_title),
+            listOf(
+                KeepYes.DRIVE to stringResource(R.string.keep_yes_drive),
+                KeepYes.HOURS to stringResource(R.string.keep_yes_hours),
+                KeepYes.REBOOT to stringResource(R.string.keep_yes_reboot),
+            ),
+            keepYes,
+        ) { KeptYes.set(context, it) }
+        Text(
+            stringResource(R.string.keep_yes_car_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -320,15 +355,29 @@ fun CarSettingsScreen() {
 /** The narrowest a choice gets before the row scrolls instead. */
 private val ROOMY_CHOICE = 110.dp
 
+/**
+ * The same for choices with long names, the keyboards' ("Français · AZERTY", nine of them): sharing
+ * the row at 1920x720 each had 115 dp, the names broke in two lines against the edges and
+ * "Автоматически" in the middle of the word. Narrower than this each, the row scrolls instead.
+ */
+private val ROOMY_NAMES = 180.dp
+
+/** [roomFor]: how wide each choice must be for them all to share the row; narrower, the row scrolls. */
 @Composable
-internal fun <T> ChoiceRow(title: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+internal fun <T> ChoiceRow(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    roomFor: Dp = ROOMY_CHOICE,
+    onSelect: (T) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         // Too narrow for each name whole (six choices at Extra large broke "Browse/r"): wider choices
         // that scroll, as the ones beside the map do.
         var width by remember { mutableIntStateOf(0) }
         val density = LocalDensity.current
-        val roomy = width == 0 || with(density) { (width.toDp() - 12.dp * (options.size - 1)) / options.size } >= ROOMY_CHOICE
+        val roomy = width == 0 || with(density) { (width.toDp() - 12.dp * (options.size - 1)) / options.size } >= roomFor
         val scroll = rememberScrollState()
         Row(
             Modifier.fillMaxWidth().onSizeChanged { width = it.width }.then(if (roomy) Modifier else Modifier.horizontalScroll(scroll)),
@@ -460,6 +509,8 @@ private fun WebPageSetting() {
                 onSubmit = { editing = false },
                 onDismiss = { editing = false },
                 modifier = Modifier.bringIntoViewRequester(keyboardInView),
+                // A web address: on a Greek or Russian keyboard, its Latin letters first.
+                latinFirst = true,
             )
         }
     }

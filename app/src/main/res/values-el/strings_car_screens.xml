@@ -31,11 +31,12 @@
     <string name="car_settings_units_auto">Αυτόματα</string>
     <string name="car_settings_units_imperial">Αγγλοσαξονικές (mi, ft, °F)</string>
     <string name="car_settings_units_metric">Μετρικές (χλμ., μ., °C)</string>
+    <string name="car_settings_units_uk">Ηνωμένο Βασίλειο (mi, yd, °C)</string>
     <string name="car_settings_autoplay">Αυτόματη αναπαραγωγή στη σύνδεση</string>
     <string name="car_settings_car_audio">Ήχος στο αυτοκίνητο</string>
     <string name="car_settings_car_audio_auto">Αυτόματα</string>
     <string name="car_settings_car_audio_through_mycar">Μέσω του myCar</string>
-    <string name="car_settings_car_audio_note">Το «Μέσω του myCar» στέλνει τον ήχο του τηλεφώνου από τη σύνδεση του ίδιου του myCar, το καλώδιο ή το Wi-Fi, όπως το Android Auto. Το Android ζητά κοινή χρήση της οθόνης σας σε κάθε διαδρομή, και λίγες εφαρμογές το εμποδίζουν. Το Bluetooth παίζει όπως θα έπαιζε κανονικά το τηλέφωνο και το Android δεν ρωτά ποτέ, αλλά μερικά αυτοκίνητα δέχονται από εκεί μόνο κλήσεις. Το «Αυτόματα» χρησιμοποιεί το Bluetooth όταν το αυτοκίνητο παίρνει έτσι τη μουσική του τηλεφώνου, και τη σύνδεση του myCar όταν δεν την παίρνει.</string>
+    <string name="car_settings_car_audio_note">Το «Μέσω του myCar» στέλνει τον ήχο του τηλεφώνου από τη σύνδεση του ίδιου του myCar, το καλώδιο ή το Wi-Fi, όπως το Android Auto. Το Android ζητά κοινή χρήση της οθόνης σας, και το myCar κρατά το «ναι» σας όπως ορίζει η «Απομνημόνευση της επιλογής μου». Λίγες εφαρμογές δεν αφήνουν το myCar να μεταφέρει τον ήχο τους. Το Bluetooth παίζει όπως θα έπαιζε κανονικά το τηλέφωνο και το Android δεν ρωτά ποτέ, αλλά μερικά αυτοκίνητα δέχονται από εκεί μόνο κλήσεις. Το «Αυτόματα» χρησιμοποιεί το Bluetooth όταν το αυτοκίνητο παίρνει έτσι τη μουσική του τηλεφώνου, και τη σύνδεση του myCar όταν δεν την παίρνει.</string>
     <string name="car_settings_bluetooth_warning">Προειδοποίηση χωρίς Bluetooth</string>
     <string name="car_settings_location_warning">Προειδοποίηση χωρίς τοποθεσία</string>
     <string name="car_settings_spoken_directions">Φωνητικές οδηγίες</string>

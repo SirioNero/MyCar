@@ -23,7 +23,6 @@ import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.Words
 import java.util.concurrent.TimeUnit
-import kotlin.math.roundToInt
 
 /**
  * Turns the Car App Library's model objects into things Compose can draw.
@@ -174,8 +173,11 @@ fun Distance?.display(): String {
     val distance = this ?: return ""
     val appImperial = displayUnit in setOf(Distance.UNIT_MILES, Distance.UNIT_MILES_P1, Distance.UNIT_FEET, Distance.UNIT_YARDS)
     val appMetric = displayUnit in setOf(Distance.UNIT_METERS, Distance.UNIT_KILOMETERS, Distance.UNIT_KILOMETERS_P1)
-    val imperial = io.github.sirionero.mycar.car.CarSettings.imperial()
-    if ((imperial && appMetric) || (!imperial && appImperial)) return convertDistance(distance.meters(), imperial)
+    val units = io.github.sirionero.mycar.car.CarSettings.resolvedUnits()
+    // Where the short distances are read in yards (the UK's units), an app's feet are converted too.
+    // Yards from the app stay as they come, as before.
+    val feetForYards = units.yards && displayUnit == Distance.UNIT_FEET
+    if ((units.miles && appMetric) || (!units.miles && appImperial) || feetForYards) return convertDistance(distance.meters(), units)
     val unit = when (displayUnit) {
         Distance.UNIT_METERS -> R.string.car_nav_meters
         Distance.UNIT_KILOMETERS, Distance.UNIT_KILOMETERS_P1 -> R.string.car_nav_kilometers
@@ -201,22 +203,17 @@ internal fun Distance.meters(): Double = displayDistance * when (displayUnit) {
     else -> 1.0
 }
 
-/**
- * Rounded the way a nav app would: feet in steps of 50 under a tenth of a mile, metres in steps
- * of 10 (50 past 300) under a kilometre, one decimal under 10 miles or km, whole numbers above.
- */
-private fun convertDistance(meters: Double, imperial: Boolean): String {
-    if (imperial) {
-        val miles = meters / 1609.344
-        if (miles < 0.1) return Words.get(R.string.car_nav_feet, "${(meters / 0.3048 / 50).roundToInt() * 50}")
-        return Words.get(R.string.car_nav_miles, if (miles < 10) "%.1f".format(miles) else "%.0f".format(miles))
+/** [meters] in the units chosen in myCar, rounded the way a nav app would (see UnitSystem.distance). */
+private fun convertDistance(meters: Double, units: io.github.sirionero.mycar.car.ResolvedUnits): String {
+    val (number, unit) = io.github.sirionero.mycar.car.UnitSystem.distance(meters, units)
+    val words = when (unit) {
+        io.github.sirionero.mycar.car.DistanceUnit.FEET -> R.string.car_nav_feet
+        io.github.sirionero.mycar.car.DistanceUnit.YARDS -> R.string.car_nav_yards
+        io.github.sirionero.mycar.car.DistanceUnit.MILES -> R.string.car_nav_miles
+        io.github.sirionero.mycar.car.DistanceUnit.METERS -> R.string.car_nav_meters
+        io.github.sirionero.mycar.car.DistanceUnit.KILOMETERS -> R.string.car_nav_kilometers
     }
-    if (meters < 1000) {
-        val step = if (meters < 300) 10 else 50
-        return Words.get(R.string.car_nav_meters, "${(meters / step).roundToInt() * step}")
-    }
-    val km = meters / 1000
-    return Words.get(R.string.car_nav_kilometers, if (km < 10) "%.1f".format(km) else "%.0f".format(km))
+    return Words.get(words, number)
 }
 
 /**

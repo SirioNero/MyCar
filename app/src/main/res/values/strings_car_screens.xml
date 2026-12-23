@@ -46,6 +46,8 @@
     <string name="car_settings_units_auto">Auto</string>
     <string name="car_settings_units_imperial">Imperial (mi, ft, °F)</string>
     <string name="car_settings_units_metric">Metric (km, m, °C)</string>
+    <!-- A choice under "Units": the United Kingdom's, miles and yards with °C -->
+    <string name="car_settings_units_uk">UK (mi, yd, °C)</string>
     <!-- Whether the music starts by itself when the car connects -->
     <string name="car_settings_autoplay">Autoplay on connect</string>
     <!-- How the phone's sound reaches the car. The choices: Automatic, Bluetooth (a name), Through myCar -->
@@ -54,7 +56,7 @@
     <!-- The sound is sent over myCar's own link to the car (cable or Wi-Fi) -->
     <string name="car_settings_car_audio_through_mycar">Through myCar</string>
     <!-- Under "Car audio". "Through myCar" and "Automatic" are the choices above: the same words as there -->
-    <string name="car_settings_car_audio_note">Through myCar sends the phone\'s sound over myCar\'s own link, the cable or Wi-Fi, as Android Auto does. Android asks to share your screen each drive, and a few apps block it. Bluetooth plays as the phone normally would, and Android never asks, but some cars only take calls over it. Automatic uses Bluetooth when the car takes the phone\'s music that way, and myCar\'s link when it doesn\'t.</string>
+    <string name="car_settings_car_audio_note">Through myCar sends the phone\'s sound over myCar\'s own link, the cable or Wi-Fi, as Android Auto does. Android asks to share your screen, and myCar keeps your yes as Remember my choice says. A few apps block it. Bluetooth plays as the phone normally would, and Android never asks, but some cars only take calls over it. Automatic uses Bluetooth when the car takes the phone\'s music that way, and myCar\'s link when it doesn\'t.</string>
     <string name="car_settings_bluetooth_warning">Warn when Bluetooth isn\'t connected</string>
     <string name="car_settings_location_warning">Warn when location is off</string>
     <!-- myCar reads the map app's turns aloud -->

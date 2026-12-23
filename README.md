@@ -121,6 +121,11 @@ Settings > Language.
   over the map: the cover, back, play or pause, and next. Hold it, then drag it anywhere; its X
   hides it for the drive.
 - **The player beside the map in four sizes,** from Small to Extra large.
+- **A keyboard in your language.** The car's keyboard has the letters of myCar's language: QWERTZ,
+  AZERTY, Italian, Spanish, Portuguese, Greek or Russian, with the accents on a page of their own.
+  "Keyboard" in Settings picks another.
+- **UK units.** Miles and yards with temperatures in °C, by themselves on a phone set to the
+  United Kingdom.
 - **Hide apps from the app grid:** hold one and choose "Hide from the app grid". The car's
   Settings > Hidden apps, or the phone's Settings > Car screen, brings it back.
 - During a call the screens move below the call's bar, so Back, the tabs and Stop stay within
@@ -380,7 +385,8 @@ moving.
   setup", in How to connect, opens the same list later, with nothing deleted or reset. A help
   screen inside the car answers anything setup didn't cover.
 - **Templated apps work.** myCar renders all 16 template types that the Car App
-  Library defines, and it draws its own keyboard for search, sign-in, and text fields.
+  Library defines, and it draws its own keyboard for search, sign-in, and text fields, with the
+  letters of your language.
 - **It works with [LIVI](https://github.com/f-io/LIVI),** the open-source head unit
   used in homemade car dashboards, as Gearslip does.
 - **Some apps refuse myCar.** Spotify, Waze, and Google Messages use a version of
@@ -405,8 +411,11 @@ moving.
   myCar's own link to the car, over the cable or Wi-Fi, as Android Auto does: many cars take
   only calls over Bluetooth while Android Auto runs. Bluetooth never needs a permission, and
   your map app's voice reaches the car too. Through myCar, Android shows a screen-share
-  consent dialog once per drive, one tap with no app to pick, which a one-time adb command
-  removes; not while you listen to Xonos, which myCar plays itself. When the car takes its speakers for a call or a prompt, the music comes back after.
+  consent dialog, one tap with no app to pick. "Remember my choice" keeps that yes after the
+  drive, until the phone restarts unless you choose less, so the next drives start the sound by
+  themselves, also with the phone locked; while it's kept, Android shows that the screen is shared
+  and, from Android 15, hides what notifications say. A one-time adb command removes the dialog
+  for good, and there is none while you listen to Xonos, which myCar plays itself. When the car takes its speakers for a call or a prompt, the music comes back after.
   After a "no" to that dialog, the player says the music isn't reaching the car and offers "Ask
   again". myCar never reads the screen; capturing playback is the only way an ordinary app can
   pass another app's audio along.
@@ -417,7 +426,9 @@ moving.
 - **Updates come from GitHub.** Once a day, myCar checks this repository's latest
   release. When a new version is out, it downloads the APK, checks it against GitHub's
   SHA-256, and installs it through Android's own installer. Turn off automatic checks in
-  Settings.
+  Settings. The Experimental channel (Settings > General > Updates) also brings the test builds, out
+  here as pre-releases before a normal release for whoever wants to try them first; the normal
+  release installs over a test build.
 - **No usage data.** myCar sends no usage notes or statistics.
 
 ## Verify your download
@@ -550,7 +561,8 @@ Changes since October 26, 2026, when myCar forked Gearslip 0.3.01-alpha:
 - Car audio finds its way each drive: Bluetooth when the car takes the phone's music that way,
   otherwise through myCar's own link to the car, over the cable or Wi-Fi. The music comes back
   after a call or the assistant, where it used to stay off until the next drive. A button in the
-  player switches the way, remembered for each car.
+  player switches the way, remembered for each car. Through myCar, one tap on Android's question
+  lasts: "Remember my choice" keeps the yes for the next drives.
 - Screen sharing turns the phone landscape while it shows in the car, so apps fill the wide
   screen instead of standing upright between two bars.
 - Car apps show their own icons again, instead of another app's.

@@ -38,13 +38,17 @@ android {
         applicationId = "io.github.sirionero.mycar"
         minSdk = 31
         targetSdk = 37
-        versionCode = 58
+        versionCode = 59
         // -PmyCarVersionName=0.1.99-test makes a build that thinks it's older, to try the updater.
-        versionName = project.findProperty("myCarVersionName")?.toString() ?: "0.8.2-alpha"
+        versionName = project.findProperty("myCarVersionName")?.toString() ?: "0.8.3-alpha"
         manifestPlaceholders["appLabel"] = "myCar"
         // Where opted-in phones send their daily usage note: the stats-worker/ Worker's address,
         // set as myCarStatsUrl in gradle.properties. Left empty, nothing is ever sent.
         buildConfigField("String", "STATS_URL", "\"${project.findProperty("myCarStatsUrl") ?: ""}\"")
+        // -PmyCarExperimental=true marks the build of an experimental release (the Release workflow
+        // says which tags are one, .github/release-kind.sh): with no update channel chosen it follows
+        // the experimental releases (update/ReleaseOrder.kt).
+        buildConfigField("boolean", "EXPERIMENTAL", (project.findProperty("myCarExperimental")?.toString() == "true").toString())
     }
 
     signingConfigs {

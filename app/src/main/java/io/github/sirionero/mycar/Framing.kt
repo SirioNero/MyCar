@@ -180,5 +180,8 @@ object Frames {
             TYPE_LAST -> partial.remove(frame.channel)?.apply { write(payload) }?.toByteArray()
             else -> null
         }
+
+        /** Drops what was half joined: a head unit that started over won't send the rest. */
+        fun clear() = partial.clear()
     }
 }

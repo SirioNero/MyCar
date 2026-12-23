@@ -174,6 +174,8 @@ object CarProfiles {
         key?.let(CarRoutes::forget)
         if (editingFlow.value == id) editingFlow.value = null
         settle()
+        // One car fewer: the others may all be on Bluetooth (a kept yes then goes).
+        io.github.sirionero.mycar.audio.AudioCaptureService.routesChanged()
     }
 
     /** Starts the car [id] again from every car's settings: its own become a fresh copy of them. */

@@ -38,7 +38,7 @@
     <string name="settings_audio_auto_detail">Bluetooth quando o carro aceita a música do telefone por ele; senão, pelo myCar</string>
     <string name="settings_audio_bluetooth_detail">Nenhuma pergunta a cada viagem, e a voz do seu app de mapas chega ao carro. Alguns carros só aceitam chamadas por ele</string>
     <string name="settings_audio_mycar">Pelo myCar</string>
-    <string name="settings_audio_mycar_detail">Pelo cabo ou Wi-Fi, como o Android Auto. O Android pede para compartilhar o áudio uma vez a cada viagem</string>
+    <string name="settings_audio_mycar_detail">Pelo cabo ou Wi-Fi, como o Android Auto. O Android pede para compartilhar o áudio, e o myCar guarda o sim conforme a opção “Lembrar minha escolha”</string>
 
     <string name="settings_apps_title">Apps</string>
     <string name="settings_apps_recommended">Apps recomendados</string>
@@ -168,7 +168,7 @@
     <string name="settings_phone_typing_search">Buscar na tela do carro</string>
 
     <string name="settings_audio_choice_title">Tocar o áudio no carro pelo Bluetooth?</string>
-    <string name="settings_audio_choice_text">O Android trata a música enviada pelo myCar como um compartilhamento de tela, por isso pergunta a cada viagem. Pelo Bluetooth ele nunca pergunta, se o seu carro tocar a música do telefone assim. Você pode mudar isso depois em Configurações.</string>
+    <string name="settings_audio_choice_text">O Android trata a música enviada pelo myCar como um compartilhamento de tela, por isso pergunta primeiro, e o myCar guarda o seu sim conforme a opção “Lembrar minha escolha”. Pelo Bluetooth ele nunca pergunta, se o seu carro tocar a música do telefone assim. Você pode mudar isso depois em Configurações.</string>
     <string name="settings_audio_choice_command">Ou mantenha e acabe com a pergunta de vez: conecte o telefone a um computador com a depuração USB ativada e execute isto uma vez.</string>
     <string name="settings_audio_choice_never_ask">Nunca perguntar, com um computador</string>
     <string name="settings_audio_choice_bluetooth">Usar Bluetooth</string>

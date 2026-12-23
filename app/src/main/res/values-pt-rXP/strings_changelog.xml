@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>“Guardar minha escolha no baú” (Leme: a bordo depois de “Som a bordo”, no telefone em Abordagem &gt; Som a bordo): com o som do navio pelo myCar, agora basta um toque na pergunta do Android. O myCar guarda o seu sim no baú, e o som volta sozinho quando o Wi-Fi do navio cai, depois de lançar âncora e nas próximas travessias, também com o telefone bloqueado.</item>
+        <item>O sim fica no baú até o telefone reiniciar, 4 horas após a travessia ou só durante a travessia, como você mandar. Enquanto estiver guardado, o telefone mostra que a tela está sendo compartilhada e, a partir do Android 15, esconde o conteúdo das notificações. Com todos os navios no Bluetooth, nada é guardado.</item>
+        <item>Com a permissão dada uma vez pelo computador (o comando adb em “Como abordar”), a pergunta do Android para o som do navio não espera mais você desbloquear o telefone: o som zarpa com o telefone no bolso, se o myCar estiver ativado em Acessibilidade ou o navio abordar sozinho.</item>
+        <item>O teclado de bordo tem as letras do seu idioma: QWERTZ com ü ö ä ß, AZERTY, italiano, espanhol com ñ, português com ç, grego e russo (com as letras latinas atrás de “abc”), e os acentos em uma página própria. “Teclado” no Leme (a bordo depois de “Unidades”, no telefone em Tela de bordo) escolhe outro.</item>
+        <item>Unidades: “Reino Unido (mi, yd, °C)”, milhas e jardas com as temperaturas em °C. Com “Auto”, os telefones configurados para o Reino Unido a recebem.</item>
+        <item>Diário de bordo: “Salvar como arquivo” ao lado de “Compartilhar” (Leme &gt; Ajuda e apetrechos &gt; Diário de bordo), para um telefone sem um app com o qual compartilhar um arquivo.</item>
+        <item>As centrais que reiniciavam ou cortavam o cabo assim que o myCar perguntava o que elas oferecem (uma Dynavin N7 Pro, por exemplo) agora devem se deixar abordar: o pedido é menor, e a uma central que não responde a um jeito de perguntar o myCar pergunta do outro.</item>
+        <item>Spotify e os outros players web: quando o Play não traz cantiga, o diário agora diz por quê.</item>
+        <item>As velas novas chegam por duas rotas (Leme &gt; Camarote &gt; Velas novas): “Águas calmas”, como antes, e “Águas desconhecidas”, que trazem também as versões de teste assim que zarpam, antes da versão normal. Nelas, espere algum rombo no casco.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>O embarque no Spotify pelo telefone (Leme &gt; Cantigas &gt; “Embarcar no telefone”) não encalha mais em “Oops! Something went wrong” depois do e-mail: a página agora iça as cores do navegador do telefone, e o Spotify a deixa passar. Já está a bordo? Nada muda.</item>

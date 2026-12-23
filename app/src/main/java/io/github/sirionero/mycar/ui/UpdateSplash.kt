@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import io.github.sirionero.mycar.BuildConfig
+import io.github.sirionero.mycar.update.UpdateSeen
 import kotlinx.coroutines.delay
 
 /**
@@ -19,21 +20,27 @@ import kotlinx.coroutines.delay
 object UpdateFlag {
     private const val PREFS = "update_flag"
     private const val KEY = "version_code"
+    /** The build's name too: an experimental release and the normal one it leads to share a version code (ReleaseOrder). */
+    private const val KEY_NAME = "version_name"
 
     /**
      * True once after each update. A new install only notes its version, and so does a big
      * release whose intro is showing ([introDue]). Before 0.5.21 nothing was noted: then it's an
-     * update if myCar had been used.
+     * update if myCar had been used. The rule itself is UpdateSeen's.
      */
     fun due(context: Context, introDue: Boolean): Boolean {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val seen = prefs.getInt(KEY, -1)
+        val seen = prefs.getInt(KEY, UpdateSeen.NOTHING)
+        val seenName = prefs.getString(KEY_NAME, null)
         val now = BuildConfig.VERSION_CODE
-        if (seen == now) return false
-        prefs.edit().putInt(KEY, now).apply()
-        if (introDue) return false
-        if (seen == -1) return Intro.usedBefore(context)
-        return seen < now
+        val nowName = BuildConfig.VERSION_NAME
+        if (UpdateSeen.same(seen, seenName, now, nowName)) {
+            // 0.8.2 and before noted the code alone: the name with it, for the next update.
+            if (seenName == null) prefs.edit().putString(KEY_NAME, nowName).apply()
+            return false
+        }
+        prefs.edit().putInt(KEY, now).putString(KEY_NAME, nowName).apply()
+        return UpdateSeen.firstAfterUpdate(seen, seenName, now, nowName, introDue) { Intro.usedBefore(context) }
     }
 }
 

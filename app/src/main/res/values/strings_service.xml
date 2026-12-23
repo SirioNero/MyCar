@@ -52,6 +52,8 @@
     <string name="connection_hung_up_setup_link_detail">The connection ended while it was being secured, most likely because of the cable or the car\'s Wi-Fi rather than the certificate. Connect again.</string>
     <string name="connection_hung_up_after_cert">The car hung up after the certificate</string>
     <string name="connection_hung_up_after_cert_detail">The car accepted the certificate but ended the connection before setup was done.</string>
+    <!-- The same, when the car didn't answer one of the two ways myCar asks for its services: the next connection uses the other -->
+    <string name="connection_hung_up_after_cert_again_detail">The car accepted the certificate but ended the connection before setup was done. Connect again: myCar will ask the car in another way.</string>
 
     <!-- Home on the phone, connecting wirelessly: the stages under "Connecting". %1$s: the car's Bluetooth name -->
     <string name="wireless_link_bt_reaching">Bluetooth: reaching %1$s</string>

@@ -38,7 +38,7 @@
     <string name="settings_audio_auto_detail">Bluetooth cuando el coche recibe así la música del teléfono; si no, a través de myCar</string>
     <string name="settings_audio_bluetooth_detail">Sin preguntas en cada viaje, y la voz de tu app de mapas llega al coche. Algunos coches solo admiten llamadas por Bluetooth</string>
     <string name="settings_audio_mycar">A través de myCar</string>
-    <string name="settings_audio_mycar_detail">Por cable o Wi-Fi, como Android Auto. Android pide compartir el audio una vez en cada viaje</string>
+    <string name="settings_audio_mycar_detail">Por cable o Wi-Fi, como Android Auto. Android pide compartir el audio, y myCar conserva el sí durante el tiempo que elijas en «Recordar mi elección»</string>
 
     <string name="settings_apps_title">Apps</string>
     <string name="settings_apps_recommended">Apps recomendadas</string>
@@ -168,7 +168,7 @@
     <string name="settings_phone_typing_search">Buscar en la pantalla del coche</string>
 
     <string name="settings_audio_choice_title">¿Enviar el audio al coche por Bluetooth?</string>
-    <string name="settings_audio_choice_text">Android trata la música enviada a través de myCar como si compartieras la pantalla, así que lo pregunta en cada viaje. Por Bluetooth no pregunta nunca, si tu coche recibe así la música del teléfono. Puedes cambiarlo más tarde en Ajustes.</string>
+    <string name="settings_audio_choice_text">Android trata la música enviada a través de myCar como si compartieras la pantalla, así que lo pregunta primero, y myCar conserva tu sí durante el tiempo que elijas en «Recordar mi elección». Por Bluetooth no pregunta nunca, si tu coche recibe así la música del teléfono. Puedes cambiarlo más tarde en Ajustes.</string>
     <string name="settings_audio_choice_command">O mantenlo y quita la pregunta para siempre: conecta el teléfono a un ordenador con la depuración por USB activada y ejecuta esto una vez.</string>
     <string name="settings_audio_choice_never_ask">No preguntar nunca, con un ordenador</string>
     <string name="settings_audio_choice_bluetooth">Usar Bluetooth</string>

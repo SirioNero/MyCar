@@ -35,7 +35,7 @@
     <string name="settings_audio_auto">Automatico (rotta consigliata)</string>
     <string name="settings_audio_auto_detail">Bluetooth se la nave riceve così le ballate del telefono, altrimenti tramite myCar</string>
     <string name="settings_audio_bluetooth_detail">Nessuna domanda a ogni traversata, e la voce della tua app di navigazione arriva a bordo. Alcune navi lo usano solo per le chiamate</string>
-    <string name="settings_audio_mycar_detail">Col cavo o in Wi-Fi, come fa Android Auto. Android chiede di condividere l\'audio una volta a ogni traversata</string>
+    <string name="settings_audio_mycar_detail">Col cavo o in Wi-Fi, come fa Android Auto. Android chiede di condividere l\'audio, e myCar tiene il sì per il tempo che scegli in «Ricorda la scelta del capitano»</string>
 
     <string name="settings_apps_recommended">Consigli del capitano</string>
 
@@ -107,7 +107,7 @@
     <string name="settings_phone_typing_search">Scova sullo schermo di bordo</string>
 
     <string name="settings_audio_choice_title">Usare il Bluetooth per l\'audio a bordo?</string>
-    <string name="settings_audio_choice_text">Android tratta la musica mandata tramite myCar come una condivisione dello schermo, quindi lo chiede a ogni traversata. Col Bluetooth non lo chiede mai, se la tua nave riceve così la musica del telefono. Puoi cambiare rotta dopo, dal Timone.</string>
+    <string name="settings_audio_choice_text">Android tratta la musica mandata tramite myCar come una condivisione dello schermo, quindi lo chiede prima, e myCar tiene il tuo sì per il tempo che scegli in «Ricorda la scelta del capitano». Col Bluetooth non lo chiede mai, se la tua nave riceve così la musica del telefono. Puoi cambiare rotta dopo, dal Timone.</string>
     <string name="settings_audio_choice_command">Oppure resta sulla rotta di myCar e togli la domanda per sempre: collega il telefono a un computer con il debug USB attivo ed esegui questo comando una volta.</string>
     <string name="settings_mic_blocked_title">L\'audio a bordo ha bisogno del permesso del microfono</string>
 

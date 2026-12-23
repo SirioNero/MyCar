@@ -35,7 +35,7 @@
     <string name="settings_audio_auto">Automatic (Captain\'s pick)</string>
     <string name="settings_audio_auto_detail">Bluetooth when the ship takes the phone\'s shanties that way, otherwise through myCar</string>
     <string name="settings_audio_bluetooth_detail">No prompt each voyage, and your chart app\'s voice reaches the ship. Some ships take only calls over it</string>
-    <string name="settings_audio_mycar_detail">Over the cable or Wi-Fi, as Android Auto does. Android asks to share audio once each voyage</string>
+    <string name="settings_audio_mycar_detail">Over the cable or Wi-Fi, as Android Auto does. Android asks to share audio, and myCar keeps the aye as Remember me choice says</string>
 
     <string name="settings_apps_recommended">Captain\'s picks</string>
 
@@ -109,7 +109,7 @@
     <string name="settings_phone_typing_search">Scour at the helm</string>
 
     <string name="settings_audio_choice_title">Play the sound aboard over Bluetooth?</string>
-    <string name="settings_audio_choice_text">Android treats shanties sent through myCar like sharing your screen, so it asks every voyage. Over Bluetooth it never asks, if your ship plays the phone\'s shanties that way. You can change this later in Rigging.</string>
+    <string name="settings_audio_choice_text">Android treats shanties sent through myCar like sharing your screen, so it asks first, and myCar keeps your aye as Remember me choice says. Over Bluetooth it never asks, if your ship plays the phone\'s shanties that way. You can change this later in Rigging.</string>
     <string name="settings_audio_choice_command">Or keep it and sink the question for good: plug the phone into a computer with USB debugging on, and run this once.</string>
     <string name="settings_mic_blocked_title">Sound aboard needs the microphone permission</string>
     <string name="settings_mic_blocked_text">Android lets an app send other apps\' sound to the car only if it has the microphone permission. It\'s turned off for myCar, so the shanties play on the phone. Turn it on under Permissions, then Microphone.</string>

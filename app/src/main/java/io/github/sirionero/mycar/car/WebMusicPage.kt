@@ -386,6 +386,19 @@ internal class WebMusicPage(
                         triesOver(gen)
                     }
                 }, PLAY_CHECK_MS)
+                // A Play the page's player took once the page's first moments were over: no more tries, and
+                // if a moment later nothing plays (the page's state comes after its answer), a look at why,
+                // in the log (issue #49).
+                patient && action == "play" && how == "\"page\"" -> {
+                    triesOver(gen)
+                    MyCarLog.i("music: ${service.id} $action ($how)")
+                    main.postDelayed({
+                        if (current() && !WebMusicPlayer.state(service.id).value.playing) {
+                            MyCarLog.i("music: ${service.id} play: taken by the page, still not playing")
+                            w.evaluateJavascript("window.__mycarMusicDiag && window.__mycarMusicDiag('the Play was taken, nothing plays')", null)
+                        }
+                    }, PLAY_CHECK_MS)
+                }
                 else -> {
                     triesOver(gen)
                     MyCarLog.i("music: ${service.id} $action ($how)")
@@ -562,6 +575,16 @@ internal class WebMusicPage(
             "state" -> report(o)
             "probe" -> MyCarLog.i("music: ${service.id} in the car's web engine: " + o.toString().take(MAX_LOG))
             "layout" -> MyCarLog.i("music: ${service.id} page: " + o.toString().take(MAX_LOG))
+            // Why a Play doesn't play (issue #49), with no words or addresses of the page: an element's
+            // error code, a play() the web engine refused by name, a look at the page.
+            "media-error" -> MyCarLog.w(
+                "music: ${service.id} the page's ${o.optString("tag").take(8)} failed: " +
+                    MEDIA_ERRORS.getOrElse(o.optInt("code")) { "code ${o.optInt("code")}" } +
+                    ", source ${o.optString("src").take(8)}" +
+                    (if (o.optBoolean("muted") || o.optBoolean("loop")) " (a muted or looping one)" else ""),
+            )
+            "play-refused" -> MyCarLog.w("music: ${service.id} the web engine refused to play: ${o.optString("name").take(40)}")
+            "diag" -> MyCarLog.i("music: ${service.id} why it doesn't play: " + o.toString().take(MAX_LOG))
         }
     }
 
@@ -760,6 +783,14 @@ internal class WebMusicPage(
         const val MAX_URL = 2_000
 
         const val CLEAR_STORAGE_JS = "try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}"
+
+        /** A media element's error codes (MediaError), as the log says them. */
+        val MEDIA_ERRORS = mapOf(
+            1 to "aborted (1)",
+            2 to "network (2)",
+            3 to "can't decode it (3)",
+            4 to "source not supported (4)",
+        )
 
         const val PREVIEW_PLAY_MS = 8_000L
 

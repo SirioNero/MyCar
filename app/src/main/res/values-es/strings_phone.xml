@@ -36,8 +36,8 @@
     <string name="help_step_screening">Rechaza las llamadas desconocidas antes de que suenen.</string>
     <string name="help_step_screening_detail">Configura myCar como tu app de identificación de llamadas y spam. Sin esto, el coche sigue mostrando todas las llamadas, y las contestas o rechazas desde allí.</string>
     <string name="help_set_up">Configurar</string>
-    <string name="help_step_audio_prompt">Evita la pregunta del audio en cada viaje.</string>
-    <string name="help_step_audio_prompt_detail">Conecta el teléfono a un ordenador con la depuración por USB activada y ejecuta esto una vez. Si no lo haces, aceptarás la pregunta de Android con un toque cada vez que salgas.</string>
+    <string name="help_step_audio_prompt">Evita la pregunta del audio para siempre.</string>
+    <string name="help_step_audio_prompt_detail">Conecta el teléfono a un ordenador con la depuración por USB activada y ejecuta esto una vez. Si no lo haces, aceptarás la pregunta de Android con un toque, y myCar conservará tu sí durante el tiempo que elijas en «Recordar mi elección».</string>
     <string name="help_step_notifications">Mantén las notificaciones legibles.</string>
     <string name="help_step_notifications_detail">Android oculta lo que dicen las notificaciones mientras comparte el audio. Ejecuta también esto, y myCar lo quita solo mientras la música va al coche.</string>
     <string name="help_tap_to_copy">Toca para copiar</string>
@@ -119,6 +119,10 @@
     <string name="update_version_status">Versión %1$s. %2$s.</string>
     <string name="update_check_automatically">Comprobar automáticamente</string>
     <string name="update_once_a_day">Una vez al día</string>
+    <string name="update_channel_stable">Estable</string>
+    <string name="update_channel_stable_detail">Solo las versiones terminadas</string>
+    <string name="update_channel_experimental">Experimental</string>
+    <string name="update_channel_experimental_detail">También las versiones de prueba, en cuanto salen. Espera fallos.</string>
     <string name="update_notification_text">Toca para actualizar.</string>
     <string name="update_car_notification_text">Actualiza en la app myCar o desde GitHub</string>
     <string name="update_error_no_github">No se ha podido conectar con GitHub. Comprueba la conexión y vuelve a intentarlo.</string>
@@ -157,6 +161,9 @@
     <string name="logs_empty">Aún no hay nada registrado. Las líneas aparecen aquí en directo mientras hay una sesión.</string>
     <string name="logs_share_subject">Registro de myCar</string>
     <string name="logs_share_chooser">Compartir registro</string>
+    <string name="logs_save_file">Guardar como archivo</string>
+    <string name="logs_saved">Registro guardado.</string>
+    <string name="logs_save_failed">No se pudo guardar el registro.</string>
     <string name="logs_earlier_title">Registros anteriores</string>
     <string name="logs_earlier_empty">Aún no hay registros anteriores. Cada vez que myCar se inicia, empieza uno nuevo.</string>
     <string name="logs_crashed">Cierre inesperado</string>

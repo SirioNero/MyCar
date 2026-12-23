@@ -22,8 +22,8 @@
     <string name="help_step_vpn">Con una VPN, deja fuera a myCar para abordar sin cable.</string>
     <string name="help_step_vpn_detail">Dentro de una VPN, Android no deja a myCar usar el Wi-Fi del barco. Deja fuera a myCar en la app de la VPN (en Tailscale: Settings, App split tunneling), desactiva la VPN durante la travesía o usa el cable. Con «Bloquear conexiones sin VPN» activado, Android también bloquea myCar cuando está fuera de la VPN: desactívalo en los ajustes de VPN de Android.</string>
     <string name="help_set_up">Aparejar</string>
-    <string name="help_step_audio_prompt">Evita la pregunta del audio en cada travesía.</string>
-    <string name="help_step_audio_prompt_detail">Conecta el teléfono a un ordenador con la depuración por USB activada y ejecuta esto una vez. Si no lo haces, aceptarás la pregunta de Android con un toque cada vez que zarpes.</string>
+    <string name="help_step_audio_prompt">Echa por la borda la pregunta del audio para siempre.</string>
+    <string name="help_step_audio_prompt_detail">Conecta el teléfono a un ordenador con la depuración por USB activada y ejecuta esto una vez. Si no lo haces, aceptarás la pregunta de Android con un toque, y myCar conservará tu sí durante el tiempo que elijas en «Recordar la elección del capitán».</string>
     <string name="help_step_notifications_detail">Android oculta lo que dicen las notificaciones mientras comparte el audio. Ejecuta también esto, y myCar lo quita solo mientras la música va a bordo.</string>
 
     <string name="cert_setup_continue">Avante</string>
@@ -36,6 +36,10 @@
     <string name="update_status_checking">Oteando el horizonte…</string>
     <string name="update_status_latest">Ya navegas con la última versión</string>
     <string name="update_status_available">Ya ha zarpado la versión %1$s</string>
+    <string name="update_channel_stable">Aguas mansas</string>
+    <string name="update_channel_stable_detail">Solo las versiones terminadas, ya curtidas en la mar</string>
+    <string name="update_channel_experimental">Aguas sin cartografiar</string>
+    <string name="update_channel_experimental_detail">También las versiones de prueba, en cuanto zarpan. Espera alguna vía de agua, capitán.</string>
     <string name="update_splash_updated_to">Ya navega la</string>
     <string name="update_splash_tap">Toca en cualquier sitio y ¡avante!</string>
 
@@ -54,6 +58,8 @@
     <string name="logs_empty">El diario aún está en blanco. Las líneas aparecen aquí en directo durante la travesía.</string>
     <string name="logs_share_subject">Diario de a bordo de myCar</string>
     <string name="logs_share_chooser">Compartir el diario</string>
+    <string name="logs_saved">Diario guardado.</string>
+    <string name="logs_save_failed">No se pudo guardar el diario.</string>
     <string name="logs_earlier_title">Diarios anteriores</string>
     <string name="logs_earlier_empty">Aún no hay diarios anteriores. Cada vez que myCar zarpa, empieza uno nuevo.</string>
     <string name="logs_crashed">Naufragio</string>

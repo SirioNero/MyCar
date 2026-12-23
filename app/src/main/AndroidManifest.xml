@@ -58,6 +58,8 @@
 
     <!-- Capturing a media app's playback (to send to the car) is gated on this by the platform. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- After the phone restarts: offers to answer Android's audio question at home (audio/PrepareCarAudio.kt). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!--
         Playback capture copies a stream rather than moving it, so the phone keeps playing the
@@ -312,6 +314,19 @@
         </activity-alias>
 
         <!--
+          Android's audio question asked from over the lock screen, for a phone that answers it with no
+          window (PROJECT_MEDIA allowed from a computer): gone once answered (audio/LockedAudioAsk.kt).
+          Not noHistory: Android's answer comes back to it after its own screen.
+        -->
+        <activity
+            android:name=".audio.AudioAskActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!--
           Opens a locked phone for the assistant chosen in the car, then starts it: see-through,
           over the lock screen, gone once that's done (car/AssistantUnlock.kt).
         -->
@@ -370,6 +385,18 @@
         <activity
             android:name=".ui.GamesCatalogActivity"
             android:exported="false" />
+
+        <!--
+          The phone has started and been unlocked once: with "Remember my choice" until a restart, a
+          notification offers to answer Android's audio question at home (audio/PrepareCarAudio.kt).
+        -->
+        <receiver
+            android:name=".audio.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Dev builds' test message: its Reply and Mark as read actions land here. -->
         <receiver

@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>« Arrimer mon choix » (Timonerie : à bord après « Son à bord », sur le téléphone dans Abordage &gt; Son à bord) : avec le son du navire via myCar, un appui sur la demande d\'Android suffit désormais. myCar arrime votre accord, et le son revient tout seul quand le Wi-Fi du navire tombe, après une escale et aux prochaines traversées, même avec le téléphone verrouillé.</item>
+        <item>L\'accord reste arrimé jusqu\'au redémarrage du téléphone, 4 heures après la traversée ou seulement pendant la traversée, selon vos ordres. Tant qu\'il est arrimé, le téléphone indique que l\'écran est partagé et, à partir d\'Android 15, masque le contenu des notifications. Avec tous les navires en Bluetooth, rien n\'est arrimé.</item>
+        <item>Avec l\'autorisation donnée une fois depuis un ordinateur (la commande adb dans « Comment monter à bord »), la demande d\'Android pour le son du navire n\'attend plus que vous déverrouilliez le téléphone : le son appareille avec le téléphone dans la poche, si myCar est activée dans Accessibilité ou si le navire aborde tout seul.</item>
+        <item>Le clavier de bord a les lettres de votre langue : QWERTZ avec ü ö ä ß, AZERTY, italien, espagnol avec ñ, portugais avec ç, grec et russe (avec les lettres latines derrière « abc »), et les accents sur une page à part. « Clavier » dans la Timonerie (à bord après « Unités », sur le téléphone dans Écran de bord) en choisit un autre.</item>
+        <item>Unités : « Royaume-Uni (mi, yd, °C) », miles et yards avec les températures en °C. Avec « Auto », les téléphones réglés sur le Royaume-Uni la reçoivent.</item>
+        <item>Journal de bord : « Enregistrer sous… » à côté de « Partager » (Timonerie &gt; Aide et attirail &gt; Journal de bord), pour un téléphone sans app avec laquelle partager un fichier.</item>
+        <item>Les autoradios qui redémarraient ou larguaient l\'amarre dès que myCar leur demandait ce qu\'ils proposent (un Dynavin N7 Pro, par exemple) devraient maintenant se laisser aborder : la demande est plus petite, et un autoradio qui ne répond pas à une façon de demander est interrogé de l\'autre.</item>
+        <item>Spotify et les autres lecteurs web : quand Play n\'amène aucun chant, le journal dit maintenant pourquoi.</item>
+        <item>Les voiles neuves arrivent par deux routes (Timonerie &gt; Cabine &gt; Voiles neuves) : « Eaux calmes », comme avant, et « Eaux inexplorées », qui apportent aussi les versions de test dès qu\'elles lèvent l\'ancre, avant la version normale. Attendez-vous à quelques voies d\'eau.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>L\'abordage de Spotify sur le téléphone (Timonerie &gt; Chants &gt; « S’enrôler sur le téléphone ») ne s\'échoue plus sur « Oops! Something went wrong » après l\'adresse e-mail : la page hisse désormais les couleurs du navigateur du téléphone, et Spotify la laisse passer. Déjà à bord ? Rien ne change.</item>

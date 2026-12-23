@@ -36,8 +36,8 @@
     <string name="help_step_screening">Απορρίψτε τις άγνωστες κλήσεις πριν χτυπήσουν.</string>
     <string name="help_step_screening_detail">Ορίστε το myCar ως εφαρμογή αναγνώρισης κλήσεων και ανεπιθύμητων κλήσεων. Χωρίς αυτό, το αυτοκίνητο δείχνει πάλι κάθε κλήση, και την απαντάτε ή την απορρίπτετε από εκεί.</string>
     <string name="help_set_up">Ρύθμιση</string>
-    <string name="help_step_audio_prompt">Σταματήστε την ερώτηση για τον ήχο σε κάθε διαδρομή.</string>
-    <string name="help_step_audio_prompt_detail">Συνδέστε το τηλέφωνο σε έναν υπολογιστή με ενεργό τον εντοπισμό σφαλμάτων USB και εκτελέστε αυτό μία φορά. Αν το παραλείψετε, αποδέχεστε με ένα πάτημα την ερώτηση του Android κάθε φορά που ξεκινάτε.</string>
+    <string name="help_step_audio_prompt">Σταματήστε για πάντα την ερώτηση για τον ήχο.</string>
+    <string name="help_step_audio_prompt_detail">Συνδέστε το τηλέφωνο σε έναν υπολογιστή με ενεργό τον εντοπισμό σφαλμάτων USB και εκτελέστε αυτό μία φορά. Αν το παραλείψετε, αποδέχεστε με ένα πάτημα την ερώτηση του Android, και το myCar κρατά το «ναι» σας όπως ορίζει η «Απομνημόνευση της επιλογής μου».</string>
     <string name="help_step_notifications">Κρατήστε τις ειδοποιήσεις ευανάγνωστες.</string>
     <string name="help_step_notifications_detail">Το Android κρύβει το περιεχόμενο των ειδοποιήσεων όσο κάνει κοινή χρήση του ήχου. Εκτελέστε και αυτό, και το myCar το αίρει μόνο όσο η μουσική πηγαίνει στο αυτοκίνητο.</string>
     <string name="help_tap_to_copy">Πατήστε για αντιγραφή</string>
@@ -119,6 +119,10 @@
     <string name="update_version_status">Έκδοση %1$s. %2$s.</string>
     <string name="update_check_automatically">Αυτόματος έλεγχος</string>
     <string name="update_once_a_day">Μία φορά την ημέρα</string>
+    <string name="update_channel_stable">Σταθερό</string>
+    <string name="update_channel_stable_detail">Μόνο οι ολοκληρωμένες εκδόσεις</string>
+    <string name="update_channel_experimental">Πειραματικό</string>
+    <string name="update_channel_experimental_detail">Και οι δοκιμαστικές εκδόσεις, μόλις βγουν. Να περιμένετε σφάλματα.</string>
     <string name="update_notification_text">Πατήστε για ενημέρωση.</string>
     <string name="update_car_notification_text">Ενημερώστε από την εφαρμογή myCar ή από το GitHub</string>
     <string name="update_error_no_github">Δεν ήταν δυνατή η πρόσβαση στο GitHub. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
@@ -157,6 +161,9 @@
     <string name="logs_empty">Δεν έχει καταγραφεί τίποτα ακόμη. Οι γραμμές εμφανίζονται εδώ ζωντανά όσο διαρκεί μια σύνδεση.</string>
     <string name="logs_share_subject">Αρχείο καταγραφής του myCar</string>
     <string name="logs_share_chooser">Κοινοποίηση αρχείου καταγραφής</string>
+    <string name="logs_save_file">Αποθήκευση ως αρχείο</string>
+    <string name="logs_saved">Το αρχείο καταγραφής αποθηκεύτηκε.</string>
+    <string name="logs_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου καταγραφής.</string>
     <string name="logs_earlier_title">Παλαιότερα αρχεία καταγραφής</string>
     <string name="logs_earlier_empty">Δεν υπάρχουν ακόμη παλαιότερα αρχεία καταγραφής. Κάθε φορά που ξεκινά το myCar, αρχίζει ένα νέο.</string>
     <string name="logs_crashed">Κατέρρευσε</string>

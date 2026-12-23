@@ -36,7 +36,7 @@
     <string name="settings_audio_auto">Automatique (cap conseillé)</string>
     <string name="settings_audio_auto_detail">Le Bluetooth si le navire reçoit ainsi les chants du téléphone, sinon via myCar</string>
     <string name="settings_audio_bluetooth_detail">Pas de demande à chaque traversée, et la voix de votre app de navigation arrive à bord. Certains navires n’acceptent que les appels par ce biais</string>
-    <string name="settings_audio_mycar_detail">Par le câble ou le Wi-Fi, comme Android Auto. Android demande de partager l’audio une fois par traversée</string>
+    <string name="settings_audio_mycar_detail">Par le câble ou le Wi-Fi, comme Android Auto. Android demande de partager l’audio, et myCar garde votre accord comme l’indique « Arrimer mon choix »</string>
 
     <string name="settings_apps_recommended">Choix du capitaine</string>
 
@@ -80,7 +80,7 @@
     <string name="settings_phone_typing_search">Fouiller sur l’écran de bord</string>
 
     <string name="settings_audio_choice_title">Passer le son à bord par le Bluetooth ?</string>
-    <string name="settings_audio_choice_text">Android traite les chants envoyés via myCar comme un partage d’écran, il demande donc à chaque traversée. Par le Bluetooth, il ne demande jamais, si votre navire joue ainsi les chants du téléphone. Vous pourrez changer de cap plus tard dans la Timonerie.</string>
+    <string name="settings_audio_choice_text">Android traite les chants envoyés via myCar comme un partage d’écran, il demande donc d’abord, et myCar garde votre accord comme l’indique « Arrimer mon choix ». Par le Bluetooth, Android ne demande jamais, si votre navire joue ainsi les chants du téléphone. Vous pourrez changer de cap plus tard dans la Timonerie.</string>
     <string name="settings_audio_choice_command">Ou gardez ce cap et jetez la question par-dessus bord pour de bon : branchez le téléphone à un ordinateur avec le débogage USB activé, et lancez ceci une fois.</string>
     <string name="settings_mic_blocked_title">Le son à bord a besoin de l’autorisation Micro</string>
 

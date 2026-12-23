@@ -61,9 +61,9 @@
     <!-- Button -->
     <string name="help_set_up">Set up</string>
     <!-- A command to run from a computer follows these two steps -->
-    <string name="help_step_audio_prompt">Stop the audio prompt each drive.</string>
+    <string name="help_step_audio_prompt">Stop the audio prompt for good.</string>
     <!-- Android's question before audio is shared: its button is "Share screen" from Android 15, "Start" before, so no name -->
-    <string name="help_step_audio_prompt_detail">Connect the phone to a computer with USB debugging on, and run this once. Skip it and you accept Android\'s question with one tap each time you set off.</string>
+    <string name="help_step_audio_prompt_detail">Connect the phone to a computer with USB debugging on, and run this once. Skip it and you accept Android\'s question with one tap, and myCar keeps your yes as Remember my choice says.</string>
     <string name="help_step_notifications">Keep notifications readable.</string>
     <string name="help_step_notifications_detail">Android hides what notifications say while it shares audio. Run this too, and myCar lifts that only while music goes to the car.</string>
     <!-- Under a command to copy, and the toast once it's copied -->
@@ -169,6 +169,12 @@
     <!-- A switch, and what it means under it -->
     <string name="update_check_automatically">Check automatically</string>
     <string name="update_once_a_day">Once a day</string>
+    <!-- Which versions count as updates: a channel's name, and what it brings under it. The name is
+         also shown in the Updates row, before what the check found -->
+    <string name="update_channel_stable">Stable</string>
+    <string name="update_channel_stable_detail">Finished releases only</string>
+    <string name="update_channel_experimental">Experimental</string>
+    <string name="update_channel_experimental_detail">Test versions too, as soon as they\'re out. Expect bugs.</string>
     <!-- The phone's notification, under "myCar 0.5.22 is out" -->
     <string name="update_notification_text">Tap to update.</string>
     <!-- The same news on the car's screen, under "myCar 0.5.22 is out" -->
@@ -216,7 +222,7 @@
 
     <!-- Live logs (Settings) -->
     <string name="logs_title">Live logs</string>
-    <!-- Three buttons side by side: keep them short -->
+    <!-- Two buttons side by side: keep them short -->
     <string name="logs_share">Share</string>
     <string name="logs_earlier">Earlier</string>
     <string name="logs_clear">Clear</string>
@@ -226,6 +232,11 @@
     <string name="logs_share_subject">myCar log</string>
     <!-- Title of Android's list of apps to share with -->
     <string name="logs_share_chooser">Share log</string>
+    <!-- Next to Share: Android's file picker keeps a copy of the log where you choose -->
+    <string name="logs_save_file">Save as file</string>
+    <!-- After Save as file -->
+    <string name="logs_saved">Log saved.</string>
+    <string name="logs_save_failed">Couldn\'t save the log.</string>
     <string name="logs_earlier_title">Earlier logs</string>
     <string name="logs_earlier_empty">No earlier logs yet. Each time myCar starts, it begins a new one.</string>
     <!-- Next to an earlier log: myCar crashed during it -->

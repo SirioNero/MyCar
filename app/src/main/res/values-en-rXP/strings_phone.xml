@@ -27,8 +27,8 @@
     <string name="help_step_vpn_detail">Inside a VPN, Android keeps myCar off the ship\'s Wi-Fi. Leave myCar out in the VPN app (in Tailscale: Settings, App split tunneling), turn the VPN off for the voyage, or use the cable. With \"Block connections without VPN\" on, Android blocks myCar outside the VPN too: turn that off in Android\'s VPN settings.</string>
     <string name="help_step_screening">Repel unknown callers before they ring.</string>
     <string name="help_set_up">Fit out</string>
-    <string name="help_step_audio_prompt">Stop the audio prompt each voyage.</string>
-    <string name="help_step_audio_prompt_detail">Connect the phone to a computer with USB debugging on, and run this once. Skip it and you accept Android\'s question with one tap each time you set sail.</string>
+    <string name="help_step_audio_prompt">Sink the audio prompt for good.</string>
+    <string name="help_step_audio_prompt_detail">Connect the phone to a computer with USB debugging on, and run this once. Skip it and you accept Android\'s question with one tap, and myCar keeps your aye as Remember me choice says.</string>
     <string name="help_step_notifications_detail">Android hides what notifications say while it shares audio. Run this too, and myCar lifts that only while shanties go to the car.</string>
 
     <string name="cert_notice_switched_text">myCar uses %1$s from now on. Connect to the car again: plug the cable back in, or board wirelessly.</string>
@@ -53,6 +53,10 @@
     <string name="update_status_available">Version %1$s has set sail</string>
     <string name="update_status_ready">Version %1$s is in the hold, ready to install</string>
     <string name="update_check_automatically">Keep a lookout</string>
+    <string name="update_channel_stable">Calm waters</string>
+    <string name="update_channel_stable_detail">Only the finished versions, tried by the sea</string>
+    <string name="update_channel_experimental">Uncharted waters</string>
+    <string name="update_channel_experimental_detail">The test versions too, the moment they leave port. Expect a leak or two, captain.</string>
     <string name="update_notification_text">Tap to refit.</string>
     <string name="update_car_notification_text">Refit in the myCar app or from GitHub</string>
     <string name="update_error_no_space">Not enough room in the phone\'s hold for the refit. Free some, then try again.</string>
@@ -81,6 +85,8 @@
     <string name="logs_empty">Nothing in the log yet. Lines appear here live while a voyage is under way.</string>
     <string name="logs_share_subject">myCar ship\'s log</string>
     <string name="logs_share_chooser">Share the ship\'s log</string>
+    <string name="logs_saved">Ship\'s log stashed.</string>
+    <string name="logs_save_failed">Couldn\'t save the ship\'s log.</string>
     <string name="logs_earlier_title">Earlier ship\'s logs</string>
     <string name="logs_earlier_empty">No earlier ship\'s logs yet. Each time myCar sets sail, it begins a new one.</string>
     <string name="logs_crashed">Wrecked</string>

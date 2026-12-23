@@ -26,8 +26,8 @@
     <string name="help_step_screening">Repoussez les appels inconnus avant qu’ils sonnent.</string>
     <string name="help_step_screening_detail">Choisissez myCar comme appli d’identification de l’appelant et de spam. Sans cela, l’écran de bord affiche quand même chaque appel, et vous pouvez y répondre ou le refuser.</string>
     <string name="help_set_up">Gréer</string>
-    <string name="help_step_audio_prompt">Évitez la demande audio à chaque traversée.</string>
-    <string name="help_step_audio_prompt_detail">Branchez le téléphone à un ordinateur avec le débogage USB activé, et lancez ceci une fois. Sinon, vous acceptez la demande d\'Android d\'un toucher chaque fois que vous appareillez.</string>
+    <string name="help_step_audio_prompt">Jetez la demande audio par-dessus bord pour de bon.</string>
+    <string name="help_step_audio_prompt_detail">Branchez le téléphone à un ordinateur avec le débogage USB activé, et lancez ceci une fois. Sinon, vous acceptez la demande d\'Android d\'un toucher, et myCar garde votre accord comme l\'indique « Arrimer mon choix ».</string>
     <string name="help_step_notifications">Gardez les notifications lisibles à bord.</string>
     <string name="help_step_notifications_detail">Android masque le contenu des notifications pendant qu’il partage l’audio. Lancez aussi ceci, et myCar ne lève ce masquage que pendant que la musique passe à bord.</string>
 
@@ -42,6 +42,10 @@
     <string name="update_status_latest">Vous voguez sous la dernière version</string>
     <string name="update_status_available">La version %1$s a accosté</string>
     <string name="update_status_ready">La version %1$s est parée à être installée</string>
+    <string name="update_channel_stable">Eaux calmes</string>
+    <string name="update_channel_stable_detail">Uniquement les versions finalisées, éprouvées en mer</string>
+    <string name="update_channel_experimental">Eaux inexplorées</string>
+    <string name="update_channel_experimental_detail">Les versions de test aussi, dès qu\'elles lèvent l\'ancre. Attendez-vous à quelques voies d\'eau, capitaine.</string>
     <string name="update_notification_text">Appuyez pour hisser les voiles neuves.</string>
     <string name="update_car_notification_text">Hissez les voiles neuves dans l’app myCar ou depuis GitHub</string>
     <string name="update_error_damaged">Le téléchargement est arrivé avarié. Réessayez.</string>
@@ -65,6 +69,8 @@
     <string name="logs_empty">Rien dans le journal de bord pour l’instant. Les lignes apparaissent ici en direct pendant une traversée.</string>
     <string name="logs_share_subject">Journal de bord myCar</string>
     <string name="logs_share_chooser">Partager le journal de bord</string>
+    <string name="logs_saved">Journal de bord enregistré.</string>
+    <string name="logs_save_failed">Impossible d\'enregistrer le journal de bord.</string>
     <string name="logs_earlier_title">Anciens journaux de bord</string>
     <string name="logs_earlier_empty">Pas encore d’anciens journaux de bord. myCar en commence un nouveau à chaque démarrage.</string>
     <string name="logs_crashed">Naufrage</string>

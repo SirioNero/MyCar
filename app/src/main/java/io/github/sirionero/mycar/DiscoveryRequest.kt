@@ -9,35 +9,66 @@ package io.github.sirionero.mycar
  * 2017-2018) never answered that and waited until the cable dropped; with the phone's icon at three
  * sizes and an id new at each connection, as a phone with Android Auto sends them, it went on
  * (Gearslip 0.3.40, issue #47). So those two versions get them, and no other.
+ *
+ * A head unit that doesn't answer one request gets the other the next time, whatever its version
+ * ([afterNoAnswer]): one that stays silent (a Kia Telluride 2021, issue #37), and one that hangs up
+ * or starts over when the request reaches it (a Dynavin N7 Pro on 1.1, issue #53; a 2019 Fiat 500 on
+ * Gearslip, its issue #91).
  */
 internal object DiscoveryRequest {
+
+    /**
+     * The most the three PNGs weigh together, so that the request goes out in one frame, as a phone
+     * with Android Auto's does. A frame carries 16122 bytes of request: this leaves over a thousand
+     * for the fields' own bytes, the label, the model and the id ([oneFrame]), and nothing in the
+     * protocol asks for less. myCar's icon at full colour came to 26 KB, the request went out in two
+     * frames, and a head unit reset when it came (issue #53). The first open-source head unit receiver,
+     * which many are made from, reads the first part of a split message on the video channel only: on
+     * the control channel it takes the length for ciphertext and stops.
+     */
+    const val ICONS_MAX_BYTES = 15_000
+
+    /**
+     * How many connections in a row must end on the same request, the head unit hanging up or starting
+     * over without an answer, before the other one is tried. One alone may be the cable or the car's
+     * Wi-Fi: a car that answers this request would be sent the other one for a loose plug. Ten seconds
+     * of silence aren't chance, and count the first time.
+     */
+    const val HANG_UPS = 2
 
     /** Whether a car whose VersionRequest says [major].[minor] gets the icons and the id: 1.0 and 1.1. */
     fun wantsIcons(major: Int, minor: Int): Boolean = major == 1 && minor <= 1
 
     /**
-     * Whether this connection's request carries the icons and the id: the car's version asks for them,
-     * or this head unit didn't answer the request without them last time ([learned], see [afterSilence]).
-     * A Kia Telluride 2021 (Hyundai Motor Group, issue #37) stopped there like the 2017-2018 Hyundais,
-     * on a version myCar doesn't know it for.
+     * Whether this connection's request carries the icons and the id: what this head unit answered or
+     * didn't answer before ([learned]: true the icons, false the plain request), or else what the
+     * car's version asks for.
      */
-    fun withIcons(major: Int, minor: Int, learned: Boolean): Boolean = wantsIcons(major, minor) || learned
+    fun withIcons(major: Int, minor: Int, learned: Boolean?): Boolean = learned ?: wantsIcons(major, minor)
 
     /**
-     * What to remember for this head unit when it hasn't answered the request: true, the icons and the
-     * id next time; false, the plain request next time (with them it didn't answer either, so the two
-     * take turns); null, nothing, for a car whose version decides.
+     * The request for this head unit's next connection when it hasn't answered this one (it stayed
+     * silent, or hung up or started over often enough, [enoughHangUps]): the other one. Neither
+     * answered, the two take turns.
      */
-    fun afterSilence(major: Int, minor: Int, sentIcons: Boolean): Boolean? =
-        if (wantsIcons(major, minor)) null else !sentIcons
+    fun afterNoAnswer(sentIcons: Boolean): Boolean = !sentIcons
+
+    /** Whether [inARow] connections ended on the same request are enough to try the other one. */
+    fun enoughHangUps(inARow: Int): Boolean = inARow >= HANG_UPS
 
     /**
-     * What to remember once the head unit has answered, when its answer settles something ([noted]: it
-     * had been silent once this connection; [learned]: it was sent the icons for its silence before):
-     * the request it answered. Null when there's nothing to write.
+     * The request to keep for this head unit once it has answered, when its answer settles something
+     * ([noted]: it hadn't answered earlier in this connection; [learned]: it was sent this request for
+     * what it did before): the one it answered. Null when there's nothing to write.
      */
-    fun afterAnswer(major: Int, minor: Int, sentIcons: Boolean, learned: Boolean, noted: Boolean): Boolean? =
-        if (wantsIcons(major, minor) || !(learned || noted)) null else sentIcons
+    fun afterAnswer(sentIcons: Boolean, learned: Boolean?, noted: Boolean): Boolean? =
+        if (learned != null || noted) sentIcons else null
+
+    /**
+     * What to remember for a head unit that is to get [icons] or not: nothing (null) when the car's
+     * version gives that by itself, so a head unit that goes back to it is like one never seen.
+     */
+    fun toLearn(major: Int, minor: Int, icons: Boolean): Boolean? = icons.takeUnless { it == wantsIcons(major, minor) }
 
     /**
      * The request's body: [icons] (PNGs, smallest first, at most three) and [sessionId] only when
@@ -49,5 +80,18 @@ internal object DiscoveryRequest {
         body += Protobuf.stringField(4, label) + Protobuf.stringField(5, model)
         if (sessionId != null) body += Protobuf.bytesField(6, Protobuf.stringField(1, sessionId))
         return body
+    }
+
+    /** Whether a request with this [body] goes out in one frame, its two-byte message id included. */
+    fun oneFrame(body: ByteArray): Boolean = body.size + 2 <= Frames.MAX_FRAME_PAYLOAD
+
+    /**
+     * The [icons] that leave the request in one frame: all of them when they keep to [ICONS_MAX_BYTES],
+     * as [PhoneIcons] makes them; otherwise the largest are left out until it fits.
+     */
+    fun fitting(label: String, model: String, icons: List<ByteArray>, sessionId: String?): List<ByteArray> {
+        var kept = icons.take(3)
+        while (kept.isNotEmpty() && !oneFrame(body(label, model, kept, sessionId))) kept = kept.dropLast(1)
+        return kept
     }
 }

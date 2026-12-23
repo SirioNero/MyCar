@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Remember my choice": Android's yes to the audio question kept after a drive (audio/KeptYes.kt,
+  AudioCaptureService.park), so the next drives start the sound through myCar with no question.
+  The yes lives in Android, not in myCar: a restart of the phone ends it.
+-->
+<resources>
+    <!-- Title of the setting: on the car's Settings screen after "Car audio", and on the phone in Settings > Connection > Car audio. -->
+    <string name="keep_yes_title">Απομνημόνευση της επιλογής μου</string>
+    <!-- Its three choices: how long myCar keeps Android's yes after a drive. Short, they sit side by side on the car's screen. -->
+    <string name="keep_yes_drive">Κατά τη διαδρομή</string>
+    <string name="keep_yes_hours">4 ώρες μετά τη διαδρομή</string>
+    <string name="keep_yes_reboot">Μέχρι την επανεκκίνηση του τηλεφώνου</string>
+    <!-- On the car's Settings screen, under that choice. -->
+    <string name="keep_yes_car_note">Αφού αποδεχτείτε με ένα πάτημα την ερώτηση του Android, το myCar κρατά το «ναι» σας, οπότε ο ήχος επιστρέφει μόνος του μετά από μια πτώση του Wi-Fi και στις επόμενες διαδρομές. Όσο το «ναι» διατηρείται, το τηλέφωνο δείχνει ότι γίνεται κοινή χρήση της οθόνης του και, από το Android 15, κρύβει το περιεχόμενο των ειδοποιήσεων.</string>
+    <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
+    <string name="keep_yes_phone_note">Αφού αποδεχτείτε με ένα πάτημα την ερώτηση του Android, το myCar κρατά το «ναι» σας και το χρησιμοποιεί ξανά: όταν πέφτει το Wi-Fi του αυτοκινήτου, μετά από μια στάση και στις επόμενες διαδρομές, ακόμη και με το τηλέφωνο κλειδωμένο. Ανάμεσα στις διαδρομές δεν γίνεται καμία εγγραφή. Όσο το «ναι» διατηρείται, το Android δείχνει ότι γίνεται κοινή χρήση της οθόνης και, από το Android 15, κρύβει το περιεχόμενο των ειδοποιήσεων, όπως σε κάθε κοινή χρήση οθόνης. Το «ναι» τελειώνει με την επανεκκίνηση του τηλεφώνου, με μια άλλη εφαρμογή που κάνει κοινή χρήση της οθόνης ή με τη Διακοπή στην ειδοποίηση του myCar, και στην επόμενη διαδρομή το Android ρωτά μία φορά.</string>
+    <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
+    <string name="keep_yes_kept_now">Το «ναι» σας στο Android διατηρείται</string>
+    <!-- Under it. %1$s: a time of day, as the phone writes it -->
+    <string name="keep_yes_kept_until">Μέχρι τις %1$s</string>
+    <!-- Under it, with "Until the phone restarts". -->
+    <string name="keep_yes_kept_reboot">Μέχρι την επανεκκίνηση του τηλεφώνου</string>
+    <!-- Phone, Settings > Connection > Car audio: a row while nothing is kept; a tap asks Android's question now. -->
+    <string name="keep_yes_ask_now">Απάντηση στην ερώτηση του Android τώρα</string>
+    <string name="keep_yes_ask_now_detail">Στο σπίτι, ώστε στην επόμενη διαδρομή ο ήχος να ξεκινήσει χωρίς ερώτηση</string>
+
+    <!-- Notification while the yes is kept between drives (the capture's own notification, with Stop). -->
+    <string name="keep_yes_notification_title">Το myCar κρατά το «ναι» σας για τον ήχο στο αυτοκίνητο</string>
+    <!-- Its text, with "During the drive". -->
+    <string name="keep_yes_notification_drive">Για 10 λεπτά μετά τη διαδρομή, ένα αυτοκίνητο που επιστρέφει παίρνει τον ήχο χωρίς ερώτηση. Στο μεταξύ δεν γίνεται καμία εγγραφή, αλλά το Android δείχνει ότι γίνεται κοινή χρήση της οθόνης. Πατήστε Διακοπή για να τελειώσει τώρα.</string>
+    <!-- Its text, with "4 hours after the drive". -->
+    <string name="keep_yes_notification_hours">Για 4 ώρες μετά τη διαδρομή, η επόμενη διαδρομή παίρνει τον ήχο χωρίς ερώτηση. Στο μεταξύ δεν γίνεται καμία εγγραφή, αλλά το Android δείχνει ότι γίνεται κοινή χρήση της οθόνης. Πατήστε Διακοπή για να τελειώσει τώρα.</string>
+    <!-- Its text, with "Until the phone restarts". -->
+    <string name="keep_yes_notification_reboot">Μέχρι την επανεκκίνηση του τηλεφώνου, οι επόμενες διαδρομές παίρνουν τον ήχο χωρίς ερώτηση. Στο μεταξύ δεν γίνεται καμία εγγραφή, αλλά το Android δείχνει ότι γίνεται κοινή χρήση της οθόνης. Πατήστε Διακοπή για να τελειώσει τώρα.</string>
+    <!-- Notification after the phone restarts: a tap opens myCar, which asks Android's question. -->
+    <string name="keep_yes_prepare_title">Ετοιμάστε τον ήχο για το αυτοκίνητο</string>
+    <string name="keep_yes_prepare_text">Το τηλέφωνο επανεκκινήθηκε, οπότε το Android θα ρωτήσει ξανά πριν μπορέσει το myCar να στείλει τον ήχο στο αυτοκίνητο. Πατήστε για να απαντήσετε τώρα, στο σπίτι, και όχι στο αυτοκίνητο.</string>
+</resources>

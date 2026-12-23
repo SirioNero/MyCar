@@ -208,9 +208,13 @@ private fun CarLookSection() {
                 Pick(Units.AUTO, stringResource(R.string.car_settings_units_auto)),
                 Pick(Units.IMPERIAL, stringResource(R.string.car_settings_units_imperial)),
                 Pick(Units.METRIC, stringResource(R.string.car_settings_units_metric)),
+                Pick(Units.UK, stringResource(R.string.car_settings_units_uk)),
             ),
             units,
         ) { CarSettings.setUnits(it) }
+        SettingsDivider()
+        // The letters of the car's keyboard: ui/KeyboardSettings.kt.
+        KeyboardRow()
     }
 }
 

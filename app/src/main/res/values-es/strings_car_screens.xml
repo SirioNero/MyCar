@@ -31,11 +31,12 @@
     <string name="car_settings_units_auto">Auto</string>
     <string name="car_settings_units_imperial">Imperial (mi, ft, °F)</string>
     <string name="car_settings_units_metric">Métrico (km, m, °C)</string>
+    <string name="car_settings_units_uk">Reino Unido (mi, yd, °C)</string>
     <string name="car_settings_autoplay">Reproducir al conectar</string>
     <string name="car_settings_car_audio">Audio en el coche</string>
     <string name="car_settings_car_audio_auto">Automático</string>
     <string name="car_settings_car_audio_through_mycar">A través de myCar</string>
-    <string name="car_settings_car_audio_note">«A través de myCar» envía el sonido del teléfono por la conexión propia de myCar, el cable o el Wi-Fi, como Android Auto. Android pide compartir la pantalla en cada viaje, y algunas apps lo bloquean. Bluetooth suena como lo haría normalmente el teléfono, y Android no pregunta nunca, pero algunos coches solo admiten llamadas por Bluetooth. «Automático» usa Bluetooth cuando el coche recibe así la música del teléfono, y la conexión de myCar cuando no.</string>
+    <string name="car_settings_car_audio_note">«A través de myCar» envía el sonido del teléfono por la conexión propia de myCar, el cable o el Wi-Fi, como Android Auto. Android pide compartir la pantalla, y myCar conserva tu sí durante el tiempo que elijas en «Recordar mi elección». Algunas apps no dejan compartir su sonido. Bluetooth suena como lo haría normalmente el teléfono, y Android no pregunta nunca, pero algunos coches solo admiten llamadas por Bluetooth. «Automático» usa Bluetooth cuando el coche recibe así la música del teléfono, y la conexión de myCar cuando no.</string>
     <string name="car_settings_bluetooth_warning">Avisar si el Bluetooth no está conectado</string>
     <string name="car_settings_location_warning">Avisar si la ubicación está desactivada</string>
     <string name="car_settings_spoken_directions">Indicaciones por voz</string>

@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>“Lembrar minha escolha” (Configurações: no carro depois de “Áudio no carro”, no telefone em Conexão &gt; Áudio no carro): com o som do carro pelo myCar, agora basta um toque na pergunta do Android. O myCar guarda o seu sim, e o som volta sozinho quando o Wi-Fi do carro cai, depois de uma parada e nas próximas viagens, também com o telefone bloqueado.</item>
+        <item>O sim fica guardado até o telefone reiniciar, 4 horas após a viagem ou só durante a viagem, como você escolher. Enquanto o myCar o guarda, o telefone mostra que a tela está sendo compartilhada e, a partir do Android 15, esconde o conteúdo das notificações. Com todos os carros no Bluetooth, nada é guardado.</item>
+        <item>Com a permissão dada uma vez pelo computador (o comando adb em “Como conectar”), a pergunta do Android para o som do carro não espera mais você desbloquear o telefone: o som começa com o telefone no bolso, se o myCar estiver ativado em Acessibilidade ou o carro se conectar sozinho.</item>
+        <item>O teclado do carro tem as letras do seu idioma: QWERTZ com ü ö ä ß, AZERTY, italiano, espanhol com ñ, português com ç, grego e russo (com as letras latinas atrás de “abc”), e os acentos em uma página própria. “Teclado” nas Configurações (no carro depois de “Unidades”, no telefone em Tela do carro) escolhe outro.</item>
+        <item>Unidades: “Reino Unido (mi, yd, °C)”, milhas e jardas com as temperaturas em °C. Com “Auto”, os telefones configurados para o Reino Unido a recebem.</item>
+        <item>Logs: “Salvar como arquivo” ao lado de “Compartilhar” (Configurações &gt; Ajuda e ferramentas &gt; Logs ao vivo), para um telefone sem um app com o qual compartilhar um arquivo.</item>
+        <item>As centrais que reiniciavam ou desligavam assim que o myCar perguntava o que elas oferecem (uma Dynavin N7 Pro, por exemplo) agora devem se conectar: o pedido é menor, e a uma central que não responde a um jeito de perguntar o myCar pergunta do outro.</item>
+        <item>Spotify e os outros players web: quando o Play não traz música, o log agora diz por quê.</item>
+        <item>As atualizações têm dois canais (Configurações &gt; Geral &gt; Atualizações): “Estável”, como antes, e “Experimental”, que traz também as versões de teste assim que saem, antes da versão normal. Nele, espere bugs.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>O login do Spotify no telefone (Configurações &gt; Música &gt; “Entrar no telefone”) não para mais em “Oops! Something went wrong” depois do e-mail: a página agora se apresenta como o navegador do telefone, que o Spotify deixa passar. Já entrou? Nada muda.</item>

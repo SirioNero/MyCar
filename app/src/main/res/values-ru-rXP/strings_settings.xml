@@ -35,6 +35,7 @@
     <string name="settings_audio_auto">Автоматически (выбор капитана)</string>
     <string name="settings_audio_auto_detail">Bluetooth, если корабль принимает так песни с телефона, иначе через myCar</string>
     <string name="settings_audio_bluetooth_detail">Без вопроса в каждой поездке, и голос навигатора звучит на борту. Некоторые корабли принимают по нему только звонки</string>
+    <string name="settings_audio_mycar_detail">По кабелю или Wi-Fi, как Android Auto. Android просит разрешить трансляцию звука, и myCar сохраняет разрешение, как задано в настройке «Запомнить мой приказ»</string>
 
     <string name="settings_apps_recommended">Выбор капитана</string>
 
@@ -71,7 +72,7 @@
     <string name="settings_phone_typing_search">Поиск на бортовом экране</string>
 
     <string name="settings_audio_choice_title">Передавать звук на борт по Bluetooth?</string>
-    <string name="settings_audio_choice_text">Android считает песни, которые передаёт myCar, трансляцией экрана, поэтому спрашивает в каждой поездке. По Bluetooth он не спрашивает никогда, если ваш корабль так воспроизводит песни с телефона. Это можно изменить позже в такелаже.</string>
+    <string name="settings_audio_choice_text">Android считает песни, которые передаёт myCar, трансляцией экрана, поэтому сначала спрашивает, а myCar сохраняет ваше разрешение, как задано в настройке «Запомнить мой приказ». По Bluetooth Android не спрашивает никогда, если ваш корабль так воспроизводит песни с телефона. Это можно изменить позже в такелаже.</string>
 
     <string name="about_give_once">Разовый взнос в казну</string>
     <string name="about_bitcoin_title">Саке для Бинкса, в Bitcoin</string>

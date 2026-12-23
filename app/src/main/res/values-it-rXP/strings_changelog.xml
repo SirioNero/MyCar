@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.3-alpha -->
+    <string-array name="changelog_59">
+        <item>«Ricorda la scelta del capitano» (Timone: a bordo dopo «Audio a bordo», sul telefono in Abbordaggio &gt; Audio a bordo): col suono della nave tramite myCar ora basta un tocco sulla domanda di Android. myCar tiene il tuo sì, e il suono torna a bordo da solo quando cade il Wi-Fi della nave, dopo uno scalo e nelle traversate successive, anche col telefono bloccato.</item>
+        <item>Il sì resta fino al riavvio del telefono, per 4 ore dopo la traversata o solo durante la traversata, come comandi tu. Finché myCar lo tiene, il telefono mostra che lo schermo è condiviso e, da Android 15, nasconde il testo delle notifiche. Con tutte le navi sul Bluetooth non si tiene niente.</item>
+        <item>Col permesso dato una volta dal computer (il comando adb in «Come abbordare») la domanda di Android per il suono della nave non aspetta più che sblocchi il telefono: il suono parte col telefono in tasca, se myCar è attiva in Accessibilità o la nave abborda da sola.</item>
+        <item>La tastiera di bordo ha le lettere della tua lingua: QWERTZ con ü ö ä ß, AZERTY, italiana, spagnola con ñ, portoghese con ç, greca e russa (con le lettere latine dietro «abc»), e gli accenti in una pagina loro. «Tastiera» nel Timone (a bordo dopo «Unità di misura», sul telefono in Schermo di bordo) ne sceglie un\'altra.</item>
+        <item>Unità di misura: «Regno Unito (mi, yd, °C)», miglia e iarde con le temperature in °C. Con «Automatiche» la prendono i telefoni impostati sul Regno Unito.</item>
+        <item>Diario di bordo: «Salva come file» accanto a «Spartisci» (Timone &gt; Soccorso e attrezzi &gt; Diario di bordo), per un telefono senza un\'app con cui spartire un file.</item>
+        <item>Le autoradio che si riavviavano o tagliavano la cima appena myCar chiedeva cosa offrono (una Dynavin N7 Pro, per dire) ora dovrebbero farsi abbordare: la richiesta è più piccola, e a un\'autoradio che non risponde a un modo di chiedere myCar chiede nell\'altro.</item>
+        <item>Spotify e gli altri lettori web: quando Play non porta ballate, il diario ora dice perché.</item>
+        <item>Le vele nuove arrivano per due rotte (Timone &gt; In coperta &gt; Vele nuove): «Acque calme», come prima, e «Acque inesplorate», che porta anche le versioni di prova appena salpano, prima del rilascio normale. Lì aspettati qualche falla.</item>
+    </string-array>
     <!-- 0.8.2-alpha -->
     <string-array name="changelog_58">
         <item>L\'arrembaggio a Spotify sul telefono (Timone &gt; Ballate &gt; «Arruolati sul telefono») non si arena più su «Oops! Something went wrong» dopo l\'indirizzo email: la pagina ora issa i colori del browser del telefono, e Spotify la lascia passare. Sei già a bordo? Non cambia niente.</item>

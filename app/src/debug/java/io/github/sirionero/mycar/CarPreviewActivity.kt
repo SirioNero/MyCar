@@ -162,6 +162,10 @@ class CarPreviewActivity : ComponentActivity() {
         // --es startUrl http://10.0.2.2:8002/select.html: the car's browser starts on that page. Set
         // every run, so other shots start on the usual one.
         io.github.sirionero.mycar.AppSettings.setStartupUrl(this, intent.getStringExtra("startUrl").orEmpty())
+        // --es keyboard azerty: the car keyboard's letters (a KeyboardLayout id). Automatic every other run.
+        io.github.sirionero.mycar.car.KeyboardSetting.set(
+            this, intent.getStringExtra("keyboard") ?: io.github.sirionero.mycar.car.KeyboardLayout.AUTO,
+        )
         // Xonos on in the car every run (Music, on the phone): the shots tap it where it is on the grid.
         io.github.sirionero.mycar.xonos.Xonos.setEnabled(this, true)
         // --es playerSize 1.2: the player beside the map at that size (Medium 1.1, Large 1.2); Small
@@ -182,6 +186,14 @@ class CarPreviewActivity : ComponentActivity() {
         )
         // --ez mapSuggestions false: "Map suggestions at start" off (the map app's first list folded). Set every run.
         io.github.sirionero.mycar.car.MapSuggestionsSetting.setOn(intent.getBooleanExtra("mapSuggestions", true))
+        // --es nightMode day|night: the map's day or night, as chosen in the car's Settings. Auto every other run.
+        io.github.sirionero.mycar.car.CarSettings.setNightMode(
+            when (intent.getStringExtra("nightMode")) {
+                "day" -> io.github.sirionero.mycar.car.NightMode.DAY
+                "night" -> io.github.sirionero.mycar.car.NightMode.NIGHT
+                else -> io.github.sirionero.mycar.car.NightMode.AUTO
+            },
+        )
         // --es pillAt 0.5,0: a call's pill starts there (0,0 top left, 1,1 bottom right); where it starts
         // unmoved every other run, as a shot that dragged it leaves it where it was let go.
         io.github.sirionero.mycar.car.CallPillSetting.moveTo(

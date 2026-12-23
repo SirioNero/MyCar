@@ -38,7 +38,7 @@
     <string name="settings_audio_auto_detail">Bluetooth se l\'auto riceve così la musica del telefono, altrimenti tramite myCar</string>
     <string name="settings_audio_bluetooth_detail">Nessuna domanda a ogni viaggio, e la voce della tua app di navigazione arriva in auto. Alcune auto lo usano solo per le chiamate</string>
     <string name="settings_audio_mycar">Tramite myCar</string>
-    <string name="settings_audio_mycar_detail">Col cavo o in Wi-Fi, come fa Android Auto. Android chiede di condividere l\'audio una volta a ogni viaggio</string>
+    <string name="settings_audio_mycar_detail">Col cavo o in Wi-Fi, come fa Android Auto. Android chiede di condividere l\'audio, e myCar tiene il sì per il tempo che scegli in «Ricorda la mia scelta»</string>
 
     <string name="settings_apps_title">App</string>
     <string name="settings_apps_recommended">App consigliate</string>
@@ -168,7 +168,7 @@
     <string name="settings_phone_typing_search">Cerca sullo schermo dell\'auto</string>
 
     <string name="settings_audio_choice_title">Usare il Bluetooth per l\'audio in auto?</string>
-    <string name="settings_audio_choice_text">Android tratta la musica mandata tramite myCar come una condivisione dello schermo, quindi lo chiede a ogni viaggio. Col Bluetooth non lo chiede mai, se la tua auto riceve così la musica del telefono. Puoi cambiare idea dopo in Impostazioni.</string>
+    <string name="settings_audio_choice_text">Android tratta la musica mandata tramite myCar come una condivisione dello schermo, quindi lo chiede prima, e myCar tiene il tuo sì per il tempo che scegli in «Ricorda la mia scelta». Col Bluetooth non lo chiede mai, se la tua auto riceve così la musica del telefono. Puoi cambiare idea dopo in Impostazioni.</string>
     <string name="settings_audio_choice_command">Oppure continua tramite myCar e togli la domanda per sempre: collega il telefono a un computer con il debug USB attivo ed esegui questo comando una volta.</string>
     <string name="settings_audio_choice_never_ask">Non chiedere più, con un computer</string>
     <string name="settings_audio_choice_bluetooth">Usa il Bluetooth</string>
