@@ -1072,7 +1072,14 @@ Tutti i token in un solo posto, `car/design/`:
   piratesco sono tolte (si vede la lingua). Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
   muta, `SilentCapture`): nessun meccanismo automatico (decisione del coordinatore). Se Android rifiuta al servizio della
   cattura il tipo microfono (com'è su Android 15 con una sola app), il servizio parte senza, con una riga nel log, e myCar
-  non si chiude. La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente.
+  non si chiude. La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
+  scatto `kept-previews` sulla regola vera; API 37.0, corsa 51463658159): «Durante il viaggio» tutto lo schermo, un tocco,
+  testo delle altre app nascosto finché il sì resta; «Fino al riavvio» la nota di myCar, poi una sola app (3 tocchi), suono
+  del tono, testo leggibile anche dopo aver chiuso l'app scelta, viaggio dopo col PIN senza domanda. API 35 (corsa
+  51463669614): con la regola tutto lo schermo nei due casi (un tocco, testo nascosto); con una sola app forzata «Android
+  refused the capture's service the microphone (SecurityException) - started without it», suono e testo leggibile,
+  nessuna chiusura. Non provato: su un telefono vero, GrapheneOS, in auto, il suono vero, l'assistente col telefono
+  bloccato quando il servizio è partito senza microfono.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
