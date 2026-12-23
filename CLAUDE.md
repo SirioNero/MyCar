@@ -1021,8 +1021,7 @@ Tutti i token in un solo posto, `car/design/`:
   passo 7: senza riavvio «Android started myCar again with no restart of the phone - the question isn't offered» (anche
   a ogni avvio dei tre casi di `locked-audio`, dove prima usciva la notifica), col conto avanti di uno «the phone
   restarted - offered…» e la notifica, in un processo nuovo avviato da Android per il solo ricevitore. Non provato:
-  audio vero (l'emulatore non suona), le notifiche nascoste da Android 15 (l'app della CI ha il permesso che le tiene
-  visibili), più auto con strade diverse (solo test JVM), un riavvio vero del telefono, un telefono vero, GrapheneOS, in auto.
+  audio vero (l'emulatore non suona), più auto con strade diverse (solo test JVM), un riavvio vero del telefono, un telefono vero, GrapheneOS, in auto.
 - **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
   `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
   (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
@@ -1040,6 +1039,28 @@ Tutti i token in un solo posto, `car/design/`:
   PIN e accessibilità, senza accessibilità, senza PROJECT_MEDIA. Verificato in CI (22 dicembre, API 34 e 37.0): con
   l'accessibilità il sì arriva sopra il blocco e la cattura parte; senza, dopo 3 s il log lo dice e la domanda aspetta lo
   sblocco; senza PROJECT_MEDIA aspetta. Non provato: l'auto che si collega da sola (Companion), GrapheneOS, in auto.
+- **Le anteprime delle notifiche col sì tenuto** (dopo la 0.8.3, branch `fix/kept-yes-previews`; richiesta dell'utente,
+  con la 0.8.3 sul telefono: "con il permesso di myCar aperto le notifiche non mi mostrano più l'anteprima"). Il sì tenuto
+  è una proiezione a schermo intero, e da Android 15 SystemUI nasconde il testo delle notifiche private delle altre app
+  finché c'è (`SensitiveNotificationProtectionControllerImpl`): restano fuori la notifica del servizio di myCar, quelle
+  degli uid di sistema (la shell compresa: `UserHandle.isCore`) e tutto, se si condivide una sola app (il launch cookie
+  della proiezione). Il suono no: `AudioService.canProjectAudio` guarda solo che la proiezione sia la corrente e il suo
+  tipo. **Prova** (scatto `kept-previews`, solo se nominato, `.github/kept-previews.sh`: myCar senza WRITE_SECURE_SETTINGS,
+  che la CI dà con `install -g`; `.github/tone-app/`, un'app costruita con gli strumenti dell'SDK che suona un tono da un
+  servizio in primo piano e, con `--es message`, scrive un messaggio che avvisa; `AudioQuestion.testChoice`, solo debug:
+  la domanda con la scelta di Android, `--es op question --es question app`). Verificato in CI (23 dicembre, API 35, 36,
+  37.0): col sì per tutto lo schermo il testo del messaggio dell'altra app sparisce; col sì per una sola app (Impostazioni)
+  resta, anche dopo averla chiusa dalle recenti, e su 36 e 37 la cattura prende lo stesso il suono del tono (picco 0,244),
+  il sì resta dopo il viaggio e il viaggio dopo, col PIN, riparte senza domanda. Il segno rosso c'è nei due casi. Tocchi:
+  tutto lo schermo 1; una sola app 2 («Next», già su «Share one app»; su Android 15 «Start», già su «A single app»; poi
+  un'app dell'elenco, che Android apre). **Su Android 15 una sola app chiude myCar**: col risultato arriva davanti l'app
+  scelta, e Android rifiuta il servizio della cattura col tipo microfono (SecurityException in `startForeground`). Android
+  17 piega le notifiche silenziose in una riga di icone, e nella tendina mostra l'icona dell'app, non quella piccola.
+  **Col permesso fisso** (PROJECT_MEDIA) e la domanda sopra il blocco possibile (`LockedAudioAsk.mayOpenOverLock`:
+  l'accessibilità di myCar o un'auto che si collega da sola, `WirelessAuto.anyCar`) ogni viaggio ha un sì nuovo senza
+  tocchi né sblocco: il sì tenuto vale come «Durante il viaggio» (`KeptYesRules.inEffect` + `KeptYesTest`, `KeptYes.inEffect`
+  in `AudioCaptureService` e `PrepareCarAudio`), e sotto «Ricorda la mia scelta» una riga lo dice (`keep_yes_no_window`).
+  Senza la domanda sopra il blocco il sì tenuto è quello che fa partire il suono in tasca: resta come scelto.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
