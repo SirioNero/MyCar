@@ -270,7 +270,8 @@ Rispondi sempre in **italiano**.
   Android rifiuta solo un codice più basso, quindi l'uno si installa sopra l'altro; le Novità vanno per
   versionCode ed escono una volta sola, alla prima delle due; la bandiera va anche per nome
   (`update/UpdateSeen.kt`).
-  **Nomi** (22 dicembre: da confermare dall'utente): sperimentale `v0.8.3-alpha`, poi `-alpha2`, `-alpha3`;
+  **Nomi** (22 dicembre; il 23 l'utente ha pubblicato il normale della 0.8.3 come `v0.8.3-beta`): sperimentale
+  `v0.8.3-alpha`, poi `-alpha2`, `-alpha3`;
   normale `v0.8.3-beta`. L'altra possibilità: normale `-alpha` e sperimentale `-test1`. Stanno in **un posto
   solo**: i due pattern in cima a `.github/release-kind.sh` (e i due esempi nel messaggio lì sotto). Per
   cambiarli: quel file, questo paragrafo, il nome scritto nei link. Il `versionName` predefinito in
@@ -316,6 +317,10 @@ Rispondi sempre in **italiano**.
   da `main` dopo l'unione del ramo, se in mezzo non cambia niente dell'app (per la 0.8.3: solo le note,
   questo file e la pagina delle statistiche):
   `…/releases/new?tag=v0.8.3-beta&target=<ramo>&title=myCar%200.8.3-beta`.
+  (6) Dopo la pubblicazione del normale: dev'essere «Latest»; poi Release check sul suo tag e, per vedere
+  l'aggiornamento offerto, sul tag dello sperimentale e su quello del rilascio di prima (un livello API
+  l'uno: i risultati vanno su `ci/release-check-<api>-<net>`): nel log dell'app, `files/mycar-*.log`, la
+  riga «update: … is out».
   Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
   app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
   finestra coi due canali e «Check now» su GitHub vero, la sperimentale installata sopra la build normale
@@ -341,8 +346,22 @@ Rispondi sempre in **italiano**.
   («v0.8.3-alpha2» sulla Home), le due righe «At home:», nessun crash, e nel log dell'app «update: nothing
   newer than 0.8.3-alpha2 (on experimental, the newest there is 0.8.3-alpha2)»: la build pubblicata sta da
   sola su Experimental e legge GitHub vero. L'utente ha provato la alpha2 in auto il 23 dicembre: «Prova
-  auto riuscita» (non ha detto quale auto né che cosa ha provato). Non provato: il passo «Create release»
-  del rilascio normale (gira solo col suo tag), l'aggiornamento scaricato dall'app stessa.
+  auto riuscita» (non ha detto quale auto né che cosa ha provato).
+  **La prima corsa del normale** (23 dicembre). `v0.8.3-beta` su 54fec93f, cioè `main` dopo l'unione della PR
+  60 (stesso contenuto del ramo; rispetto al tag della alpha2 cambiano solo le note, questo file e la pagina
+  delle statistiche), pubblicato dal sito senza «Set as a pre-release»: normale e «Latest» dal primo secondo.
+  Corsa 51352109371: verde in 7 minuti e mezzo. Il primo passo lo lascia com'è («written as a normal release:
+  left as GitHub has it»), build col nome del tag e `EXPERIMENTAL` false, e il passo «Create release» gira per
+  la prima volta: «Found release myCar 0.8.3-beta», APK e mappa caricati. Il testo uscito sono le note, senza
+  l'avviso degli sperimentali, più l'elenco di GitHub da v0.8.2-alpha (le PR 48, 59 e 60). Per quei minuti il
+  rilascio è «Latest» senza APK: l'app non offre un rilascio senza APK (e Obtainium, dal suo sorgente,
+  nemmeno). APK firmato con la chiave di myCar. Tre Release check, `lan`, tutti con le due righe «At home:» e
+  nessun crash; nel log dell'app: la
+  0.8.3-beta (corsa 51353817755, API 37.0) «update: nothing newer than 0.8.3-beta (on stable, the newest there
+  is 0.8.3-beta)»; la alpha2 pubblicata (51354071985, API 36) «update: 0.8.3-beta is out (this is
+  0.8.3-alpha2, on experimental)»; la 0.8.2 pubblicata (51355736166, API 36) «update: 0.8.3-beta is out (this
+  is 0.8.2-alpha)». Non provato: l'aggiornamento scaricato e installato dall'app stessa (le corse leggono solo
+  che cosa l'app trova).
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
