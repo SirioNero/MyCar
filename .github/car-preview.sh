@@ -1981,6 +1981,9 @@ locked_audio() {
 }
 locked_audio
 
+# Roger in the status bar: myCar's own notifications, before and after (.github/roger-status.sh).
+source .github/roger-status.sh
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
