@@ -5,8 +5,9 @@ import android.os.Build
 
 /**
  * Roger in the status bar: the small icon of myCar's own notifications (the drive's, the car map's
- * position during it, the car's audio, the yes kept, the phone's screen shared), ic_stat_roger. From Android 16 the drive's notification also asks to be promoted while
- * the car shows myCar: Android then puts Roger in a chip of its own beside the clock (a promoted ongoing
+ * position during it, the car's audio, the yes kept, the phone's screen shared), ic_stat_roger. From
+ * Android 16 the drive's notification also asks to be promoted while the car shows myCar: Android
+ * then puts Roger in a chip of its own beside the clock (a promoted ongoing
  * notification: ongoing, a title, no custom view, not colorized, a channel above IMPORTANCE_MIN and
  * POST_PROMOTED_NOTIFICATIONS, which the driver can turn off for myCar). Android hides the chip while
  * myCar is on the phone's screen and with the phone locked.
