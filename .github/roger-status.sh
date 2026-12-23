@@ -7,7 +7,7 @@
 # clock), chip-text (the chip with "myCar"). Each: the drive's notification alone (1), beside the red chip
 # of the audio's screen share (3: the drive with the car's audio through myCar), and the yes kept after the
 # drive (5); 2, 4 and 6 are the shade. In roger-status/<look>/, with Android's flags for myCar's
-# notifications (notifications.txt: 0x40000 is FLAG_PROMOTED_ONGOING).
+# notifications (notifications-*.txt: PROMOTED_ONGOING among the flags). At a phone's size, 1080x2400.
 RS=previews/roger-status
 SI_RX="$PKG/io.github.sirionero.mycar.debug.StatusIconReceiver"
 si() { adb shell am broadcast -n "$SI_RX" --es op "$@" >/dev/null; }
@@ -54,9 +54,12 @@ roger_status() {
     adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
     echo "roger-status: Android has POST_PROMOTED_NOTIFICATIONS: $(adb shell pm list permissions 2>/dev/null | grep -c POST_PROMOTED_NOTIFICATIONS)"
     echo "roger-status: myCar's: $(adb shell dumpsys package "$PKG" | grep -m1 POST_PROMOTED | tr -d '\r' | sed 's/^ *//')"
+    # A phone's size: on the emulator's own small screen the status bar has room for one chip only.
+    adb shell wm size 1080x2400; adb shell wm density 420; sleep 4
     adb logcat -c
     local look
     for look in before roger chip chip-text; do rs_look $look; done
+    adb shell wm size reset; adb shell wm density reset; sleep 2
     adb logcat -d -s myCar > $RS/log.txt
     adb logcat -d -b crash > $RS/crash.txt 2>&1
     grep -hE "debug status icon|session: |audio: (Android|capturing|the kept)" $RS/log.txt | cut -c1-200 | head -60
