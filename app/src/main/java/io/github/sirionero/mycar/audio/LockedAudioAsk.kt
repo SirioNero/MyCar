@@ -4,9 +4,7 @@ import android.app.Activity
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
-import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -102,12 +100,7 @@ class AudioAskActivity : Activity() {
     private fun ask() {
         if (asked) return
         asked = true
-        val manager = getSystemService(MediaProjectionManager::class.java)
-        val intent = if (Build.VERSION.SDK_INT >= 34) {
-            manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
-        } else {
-            manager.createScreenCaptureIntent()
-        }
+        val intent = AudioQuestion.intent(getSystemService(MediaProjectionManager::class.java))
         MyCarLog.i("audio: Android's question asked from over the lock screen")
         runCatching {
             @Suppress("DEPRECATION")

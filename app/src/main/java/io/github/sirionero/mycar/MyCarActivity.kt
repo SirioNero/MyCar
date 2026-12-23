@@ -579,13 +579,7 @@ class MyCarActivity : ComponentActivity(), Projection {
 
     private fun askAudioCapture() {
         val manager = getSystemService(MediaProjectionManager::class.java)
-        // The whole screen as the only choice: one tap on Start, with no list of apps to pick
-        // from first - and the sound of every app reaches the car, not just the one picked.
-        val intent = if (Build.VERSION.SDK_INT >= 34) {
-            manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
-        } else {
-            manager.createScreenCaptureIntent()
-        }
+        val intent = io.github.sirionero.mycar.audio.AudioQuestion.intent(manager)
         questionUp = true
         audioAskedAt = SystemClock.elapsedRealtime()
         MyCarLog.i("audio: Android's question asked")
