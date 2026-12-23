@@ -24,7 +24,6 @@
     <string name="help_step_vpn">Με VPN, αφήστε το myCar έξω από αυτό για ρεσάλτο ασύρματα.</string>
     <string name="help_step_vpn_detail">Μέσα σε ένα VPN, το Android κρατά το myCar έξω από το Wi-Fi του καραβιού. Αφήστε το myCar έξω στην εφαρμογή του VPN (στο Tailscale: Settings, App split tunneling), απενεργοποιήστε το VPN για το ταξίδι ή χρησιμοποιήστε το καλώδιο. Με ενεργό το «Αποκλεισμός συνδέσεων χωρίς VPN», το Android αποκλείει το myCar και έξω από το VPN: απενεργοποιήστε το στις ρυθμίσεις VPN του Android.</string>
     <string name="help_step_audio_prompt">Ξεφορτωθείτε για πάντα την ερώτηση για τον ήχο.</string>
-    <string name="help_step_audio_prompt_detail">Συνδέστε το τηλέφωνο σε έναν υπολογιστή με ενεργό τον εντοπισμό σφαλμάτων USB και εκτελέστε αυτό μία φορά. Αν το παραλείψετε, αποδέχεστε με ένα πάτημα την ερώτηση του Android, και το myCar κρατά το «ναι» σας όπως ορίζει η «Φύλαξη της επιλογής μου στο σεντούκι».</string>
     <string name="help_step_notifications_detail">Το Android κρύβει το περιεχόμενο των ειδοποιήσεων όσο κάνει κοινή χρήση του ήχου. Εκτελέστε και αυτό, και το myCar το αίρει μόνο όσο η μουσική πηγαίνει στο καράβι.</string>
 
     <string name="cert_notice_own_refused_text">Για να χρησιμοποιήσετε στη θέση του τα δημόσια, αφαιρέστε το δικό σας στα Ξάρτια, στο Πιστοποιητικό.</string>

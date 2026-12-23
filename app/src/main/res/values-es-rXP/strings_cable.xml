@@ -6,5 +6,4 @@
 
     <string name="setup_audio_auto_effect">En cada travesía myCar elige una de las dos opciones de abajo: Bluetooth cuando tu barco recibe así las tonadas del teléfono; si no, a través de myCar.</string>
     <string name="setup_audio_bluetooth_effect">Android no pregunta nada en cada travesía, y la radio de a bordo sigue sonando. Las tonadas del teléfono solo llegan a bordo si el barco las recibe por Bluetooth: algunos barcos solo admiten llamadas así.</string>
-    <string name="setup_audio_mycar_effect">El barco reproduce el sonido del teléfono, por cable o Wi-Fi. Android pide compartir la pantalla: basta un toque para aceptar, y myCar conserva tu sí durante el tiempo que elijas en «Recordar la elección del capitán» (Aparejos, Abordaje). Ese permiso es lo que permite a myCar pasar el sonido de tus otras apps.</string>
 </resources>

@@ -23,7 +23,6 @@
     <string name="help_step_vpn_detail">Dentro de una VPN, Android no deja a myCar usar el Wi-Fi del barco. Deja fuera a myCar en la app de la VPN (en Tailscale: Settings, App split tunneling), desactiva la VPN durante la travesía o usa el cable. Con «Bloquear conexiones sin VPN» activado, Android también bloquea myCar cuando está fuera de la VPN: desactívalo en los ajustes de VPN de Android.</string>
     <string name="help_set_up">Aparejar</string>
     <string name="help_step_audio_prompt">Echa por la borda la pregunta del audio para siempre.</string>
-    <string name="help_step_audio_prompt_detail">Conecta el teléfono a un ordenador con la depuración por USB activada y ejecuta esto una vez. Si no lo haces, aceptarás la pregunta de Android con un toque, y myCar conservará tu sí durante el tiempo que elijas en «Recordar la elección del capitán».</string>
     <string name="help_step_notifications_detail">Android oculta lo que dicen las notificaciones mientras comparte el audio. Ejecuta también esto, y myCar lo quita solo mientras la música va a bordo.</string>
 
     <string name="cert_setup_continue">Avante</string>
