@@ -155,7 +155,17 @@ class AudioCaptureService : Service() {
         val micGranted = checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or
             (if (micGranted) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0)
-        startForeground(NOTIFICATION_ID, notification(kept = prepare), type)
+        try {
+            startForeground(NOTIFICATION_ID, notification(kept = prepare), type)
+        } catch (refused: RuntimeException) {
+            // The microphone's type wants myCar in front, and an answer can come with another app there (one app
+            // shared, Android 15: the app picked is opened first). Refused it, the capture runs without it.
+            if (type == ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION ||
+                (refused !is SecurityException && refused !is IllegalStateException)
+            ) throw refused
+            MyCarLog.w("audio: Android refused the capture's service the microphone (${refused.javaClass.simpleName}) - started without it")
+            startForeground(NOTIFICATION_ID, notification(kept = prepare), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+        }
         ScreenShareGuard.lift(this)
         // Asked again while a capture was still here (the last one's reading had ended): let it go
         // first. Android stops it anyway for the new one, and its end used to stop this service,
