@@ -2701,8 +2701,8 @@ Tutti i token in un solo posto, `car/design/`:
   `SetupLeftCard`), salvo con l'auto collegata. Passo e scheda hanno lo stesso blocco (`MapsGetBlock`). La scheda
   scorre in vista da sola (`BringIntoViewRequester`; su un telefono piccolo sta sotto il bordo) quando ce la manda lo
   schermo dell'auto, uscendo dalla configurazione col passo ancora da fare, la prima volta che porta il promemoria
-  (`MapsCardSight`: `want`/`take`, `takeReminder`), e quando passa a un errore o al file pronto mentre è sullo schermo
-  (le righe in più spingevano «Riprova» sotto il bordo); non a ogni apertura della Home.
+  (`MapsCardSight`: `want`/`take`, `takeReminder`), e quando smette di lavorare mentre è sullo schermo (errore, file
+  pronto, offerta dopo Annulla: le righe in più spingevano i tasti sotto il bordo); non a ogni apertura della Home.
   **Installazione** (`setup/MapInstall.kt`, regole pure `setup/MapAsset.kt` + `MapAssetTest`): niente si chiede a
   GitHub prima del tocco. Poi `api.github.com/repos/PimpinPumpkin/Vela/releases/latest`, il file per l'ABI del
   telefono (`vela-maps-arm64.apk`, `-armv7`, `-x86_64`, `-x86`, se no `-all`); se l'elenco non si legge (GitHub limita
@@ -2752,7 +2752,13 @@ Tutti i token in un solo posto, `car/design/`:
   il collegamento da solo, o se myCar era l'ultima app davanti (il caso solito: l'ha aperta il cavo o «Connetti»). Se
   no non compare niente e nessun errore lo dice: la Home mostra la scheda appena myCar viene aperta; «App per auto» solo se qualcosa da scegliere c'è. La pagina si
   adatta al riquadro (`BoxWithConstraints`): sotto 340 dp di altezza niente segno rotondo, sotto 280 niente «App per
-  auto», sotto 320 di larghezza il titolo più piccolo, e se ancora non ci sta scorre. Quando la pagina della mappa
+  auto» e parole una misura più piccole e più vicine (`ROOM_FOR_LARGE_WORDS`), sotto 320 di larghezza il titolo più
+  piccolo, e se ancora non ci sta scorre. Le soglie vengono da una misura col carattere dell'app (Inter da `res/font`,
+  con PIL: righe e altezze nelle nove lingue, normali e in piratesco; script `measure/fit.py` nella scratchpad di quella
+  sessione): nel riquadro più stretto, accanto alla musica a Molto grande su 800x480, le parole hanno 229×253 dp, e alla
+  misura grande greco, russo e francese ne chiedevano fino a 288 (il tasto usciva tagliato); alla misura piccola la più
+  lunga ne chiede 236. **Un testo nuovo o allungato di questa pagina va rimisurato così**: gli scatti inglesi non lo
+  mostrano. Quando la pagina della mappa
   non ha un riquadro suo (niente accanto: la mappa andrebbe da bordo a bordo) il messaggio sta in un **riquadro
   rialzato sopra lo sfondo** (`noMapToStart` → `HomePager(mapSplit = splitScreen || noMap)`, `NoMapYet(raised)`,
   `raisedPanel`; l'aria dentro il riquadro secondo l'altezza: 32, 24 o 16 dp, tolta dallo spazio delle soglie): prima
@@ -2767,7 +2773,8 @@ Tutti i token in un solo posto, `car/design/`:
   senza mappa, poi Vela arriva a scatto iniziato e la mappa parte), `maps-none-800x480`, `maps-none-split-800x480`,
   `maps-none-large-800x480`, `maps-none-xl-800x480` (con la musica accanto, a Large e Molto grande),
   `maps-none-alone-large-800x480`, `maps-none-alone-xl-800x480` (da sola: il riquadro rialzato col meno posto),
-  `maps-none-fr-xl-800x480`, `maps-none-fr-split-xl-800x480` (francese, il testo più lungo dei nove, a Molto grande),
+  `maps-none-fr-split-xl-800x480`, `maps-none-ru-split-xl-800x480`, `maps-none-el-xl-800x480` (i testi più lunghi
+  dove la pagina è più bassa, a Molto grande: francese e russo in piratesco accanto alla musica, greco in piratesco da sola),
   `maps-none-moving-800x480` (in marcia: niente tasto), `maps-show`, `maps-get` (il telefono da zero: passo, scaricamento
   vero dal rilascio di Vela, installatore di Android, «Apri Vela Maps» nel tasto grande, promemoria in vista sulla
   Home, poi la scheda sulla Home uscendo dalla configurazione, senza rete, rete tolta a metà, Annulla, Non ora). myCar
