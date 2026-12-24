@@ -51,6 +51,21 @@ maps_none_small maps-none-moving-800x480 "--ez moving true"
 
 # In front on the phone, as Android names it.
 in_front() { focus | head -1 | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ }]+).*/\1/'; }
+# Android's installer, or the page it sends to, is over myCar. Not by its name: on Android 17 its
+# windows are called by what they say ("Preparing", "Installing…") - the run on API 37.0 waited three
+# minutes for a name that never came, and never pressed its "Done".
+installer_up() {
+    local i
+    for i in $(seq 1 "$1"); do
+        # Twice in a row: between two windows nothing has the focus for a moment.
+        if ! in_front | grep -q "$PKG/"; then
+            sleep 1
+            in_front | grep -q "$PKG/" || return 0
+        fi
+        sleep 2
+    done
+    return 1
+}
 
 # Android's installer, whatever it asks next, until Vela is on the phone: its "not allowed to install
 # from this source" (Settings, the switch), then "Install". A shot at each step. After the switch
@@ -109,10 +124,7 @@ maps_get() {
     sleep 1; adb exec-out screencap -p > $d/02-getting.png
     sleep 3; adb exec-out screencap -p > $d/03-downloading.png
     # Android's installer comes by itself once the file is here and checked.
-    for i in $(seq 1 60); do
-        in_front | grep -qi "packageinstaller" && break
-        sleep 3
-    done
+    installer_up 90 || echo "maps-get: Android's installer never came up"
     sleep 2
     echo "maps-get: after the download, in front: $(in_front)"
     if through_installer $d 04-android; then
@@ -124,7 +136,7 @@ maps_get() {
     sleep 3; adb exec-out screencap -p > $d/05-installed.png
     # The installer's own "Done" (not the setup list's), then back from the page with the switch,
     # which the installer leaves in front: myCar again.
-    if in_front | grep -qi "packageinstaller"; then tap_text "Done" || tap_text "DONE" || adb shell input keyevent BACK; sleep 3; fi
+    if has_like "App installed"; then tap_text "Done" || tap_text "DONE" || adb shell input keyevent BACK; sleep 3; fi
     for i in 1 2; do
         in_front | grep -qi "settings" || break
         adb exec-out screencap -p > $d/05-settings-left-$i.png
@@ -181,7 +193,7 @@ maps_get() {
         echo "maps-get: the download stopped with Cancel, the offer is back"
         # Once more, to the end: Android's question, answered no, leaves the file ready in myCar.
         tap_text "Get Vela Maps"
-        for i in $(seq 1 20); do in_front | grep -qi "packageinstaller" && break; sleep 2; done
+        installer_up 20 || echo "maps-get: Android's installer never came up the second time"
         sleep 2; adb exec-out screencap -p > $d/16-android-asks.png
         tap_text "Cancel" || tap_text "CANCEL"; sleep 3
     fi
