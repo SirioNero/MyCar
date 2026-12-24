@@ -2733,8 +2733,13 @@ Tutti i token in un solo posto, `car/design/`:
   `CarServices.hasMapToStart`) la pagina della mappa dice in una riga cosa fare («Ancora nessuna mappa.» / «A macchina
   ferma, apri myCar sul telefono e tocca Scarica Vela Maps. Poi la mappa parte qui da sola.»: il nome del tasto è
   `maps_get`, preso dal testo del telefono, in evidenza); «Mostra sul telefono» (`MapsAsk`), **solo a macchina ferma**
-  (`rememberVideoAllowed`), porta myCar davanti sul telefono, sulla Home con la scheda, e per 8 s al suo posto c'è
-  «Ora guarda il telefono. Se è bloccato, sbloccalo.»; «App per auto» solo se qualcosa da scegliere c'è. La pagina si
+  (`rememberVideoAllowed`), porta myCar davanti sul telefono, sulla Home con la scheda che scorre in vista da sola
+  (`bringIntoViewRequester`, una volta per richiesta), e per 8 s al suo posto c'è «Ora sul telefono: sbloccalo e apri
+  myCar.» Detto così perché Android non sempre lascia venire davanti myCar da sola: da Android 14 la finestra sullo
+  schermo dell'auto (un display virtuale) non conta come «app in primo piano» (`WindowState.onSurfaceShownChanged`,
+  letto in AOSP 14 e 16; su Android 12 contava); passa con l'accessibilità di myCar accesa, con un'auto associata per
+  il collegamento da solo, o se myCar era l'ultima app davanti (il caso solito: l'ha aperta il cavo o «Connetti»). Se
+  no non compare niente e nessun errore lo dice: la Home mostra la scheda appena myCar viene aperta; «App per auto» solo se qualcosa da scegliere c'è. La pagina si
   adatta al riquadro (`BoxWithConstraints`): sotto 340 dp di altezza niente segno rotondo, sotto 280 niente «App per
   auto», sotto 320 di larghezza il titolo più piccolo, e se ancora non ci sta scorre. Finché la pagina è in
   vista un ricevitore di `ACTION_PACKAGE_ADDED` rifà `CarServices.autostart(frame, withMedia = false)`: **la mappa

@@ -75,7 +75,7 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
     MapAppWatch(frame)
     val parked = rememberVideoAllowed()
     // After the tap nothing changes on this screen, and the phone may be locked in a pocket: for a
-    // moment the button's place says where to look.
+    // moment the button's place says what to do there (MapsAsk: myCar can't always come up by itself).
     var asked by remember { mutableStateOf(false) }
     LaunchedEffect(asked) {
         if (asked) {
@@ -189,8 +189,15 @@ private fun MapAppWatch(frame: CarEnvironment.Frame) {
 
 /**
  * The car's screen asking the phone to show where a map comes from: myCar comes to the front on the
- * phone, on Home, with its «Maps» card. Seen at once on a phone that's unlocked, after the unlock
- * on one that isn't.
+ * phone, on Home, with its «Maps» card scrolled into sight.
+ *
+ * Android lets an app in the background open a screen only with a reason, and the car's picture
+ * isn't one (from Android 14 a window on a virtual display doesn't count as being in front:
+ * WindowState.onSurfaceShownChanged). The reasons myCar can have: its accessibility service on, a
+ * car allowed to connect by itself (a companion), or myCar being the last app in front - the usual
+ * case, since the cable or "Connect" opened it. Otherwise nothing comes up, with no error to read:
+ * so the car's words ask to unlock the phone and open myCar, which is right either way, and Home
+ * shows the card as soon as it's opened.
  */
 object MapsAsk {
 

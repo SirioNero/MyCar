@@ -83,7 +83,7 @@
     <string name="car_map_none_installed">No map yet.</string>
     <string name="car_map_none_installed_detail">When you\'re parked, open myCar on your phone and tap %1$s. The map then starts here by itself.</string>
     <string name="car_map_show_on_phone">Show on the phone</string>
-    <string name="car_map_look_at_phone">Now look at your phone. If it\'s locked, unlock it.</string>
+    <string name="car_map_look_at_phone">Now on your phone: unlock it and open myCar.</string>
     <!-- The driver closed the map app -->
     <string name="car_map_stopped">Map stopped.</string>
     <string name="car_map_reopen">Reopen</string>

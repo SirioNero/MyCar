@@ -58,7 +58,7 @@
     <string name="car_map_none_installed">Карты пока нет.</string>
     <string name="car_map_none_installed_detail">Когда припаркуетесь, откройте myCar на телефоне и нажмите «%1$s». После этого карта запустится здесь сама.</string>
     <string name="car_map_show_on_phone">Показать на телефоне</string>
-    <string name="car_map_look_at_phone">Теперь посмотрите на телефон. Если он заблокирован, разблокируйте его.</string>
+    <string name="car_map_look_at_phone">Теперь на телефоне: разблокируйте его и откройте myCar.</string>
     <string name="car_map_stopped">Карта остановлена.</string>
     <string name="car_map_reopen">Открыть снова</string>
     <string name="car_map_car_apps">Приложения</string>

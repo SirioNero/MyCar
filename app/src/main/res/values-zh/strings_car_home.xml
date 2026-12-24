@@ -55,7 +55,7 @@
     <string name="car_map_none_installed">还没有地图。</string>
     <string name="car_map_none_installed_detail">停好车后，在手机上打开 myCar，点按“%1$s”。之后地图会自动在这里启动。</string>
     <string name="car_map_show_on_phone">在手机上显示</string>
-    <string name="car_map_look_at_phone">现在看一下手机。如果已锁定，请解锁。</string>
+    <string name="car_map_look_at_phone">现在请看手机：解锁并打开 myCar。</string>
     <string name="car_map_stopped">地图已停止。</string>
     <string name="car_map_reopen">重新打开</string>
     <string name="car_map_car_apps">车载应用</string>
