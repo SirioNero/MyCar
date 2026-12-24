@@ -77,6 +77,7 @@ object SetupSignals {
             keepAndroidAuto = FirstSetup.keepAndroidAuto(context),
             driveMissing = missing.map { Words.get(it.first) },
             driveBlocked = blocked.map { Words.get(it.first) },
+            hasMap = MapApps.usable(context).isNotEmpty(),
             messages = hasNotificationAccess(context),
             calendar = granted(context, Manifest.permission.READ_CALENDAR),
             // Android 12 has no such permission: its notifications need nothing.

@@ -7,7 +7,7 @@ package io.github.sirionero.mycar.setup
  */
 object SetupSteps {
 
-    enum class Id { CERTIFICATE, MYCAR_ON, ANDROID_AUTO, PERMISSIONS, MESSAGES, CALENDAR, NOTIFICATIONS, SCREENING }
+    enum class Id { CERTIFICATE, MYCAR_ON, ANDROID_AUTO, PERMISSIONS, MAPS, MESSAGES, CALENDAR, NOTIFICATIONS, SCREENING }
 
     /** Needed to connect at all; for calls, map and music in the car; and the rest, all optional. */
     enum class Group { CONNECT, DRIVE, MORE }
@@ -27,11 +27,13 @@ object SetupSteps {
         val driveMissing: List<String>,
         /** Of those, the ones Android won't ask for again. */
         val driveBlocked: List<String>,
+        /** A map app for the car is on the phone, one myCar can start (see MapApps). */
+        val hasMap: Boolean,
         val messages: Boolean,
         val calendar: Boolean,
         val notifications: Boolean,
         val screening: Boolean,
-        /** Passed over by the driver ("Done" with something left): not offered first again. */
+        /** Passed over by the driver ("Done" with something left, "Not now" on the map): not offered first again. */
         val skipped: Set<Id> = emptySet(),
     )
 
@@ -57,6 +59,16 @@ object SetupSteps {
                 s.driveMissing.isEmpty() -> Status.DONE
                 s.driveBlocked.isNotEmpty() -> Status.BLOCKED
                 Id.PERMISSIONS in s.skipped -> Status.SKIPPED
+                else -> Status.TODO
+            },
+        ),
+        // The car's map is another app's: with none on the phone, myCar offers to get one.
+        Step(
+            Id.MAPS,
+            Group.DRIVE,
+            when {
+                s.hasMap -> Status.DONE
+                Id.MAPS in s.skipped -> Status.SKIPPED
                 else -> Status.TODO
             },
         ),

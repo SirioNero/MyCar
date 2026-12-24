@@ -18,6 +18,7 @@ class SetupStepsTest {
         keepAndroidAuto = false,
         driveMissing = listOf("Calls", "Contacts", "Location", "Microphone"),
         driveBlocked = emptyList(),
+        hasMap = true,
         messages = false,
         calendar = false,
         notifications = false,
@@ -65,6 +66,35 @@ class SetupStepsTest {
         val blocked = connectable.copy(driveBlocked = listOf("Location"))
         assertEquals(Status.BLOCKED, status(blocked, Id.PERMISSIONS))
         assertNull(next(blocked))
+    }
+
+    @Test
+    fun `with no map app for the car, the map comes after the permissions`() {
+        val connectable = fresh.copy(hasCertificate = true, keepAndroidAuto = true, hasMap = false)
+        assertEquals(Id.PERMISSIONS, next(connectable))
+        assertEquals(Status.TODO, status(connectable, Id.MAPS))
+        val allowed = connectable.copy(driveMissing = emptyList())
+        assertEquals(Id.MAPS, next(allowed))
+        // Permissions passed over or blocked: the map is still the next thing to do.
+        assertEquals(Id.MAPS, next(connectable.copy(skipped = setOf(Id.PERMISSIONS))))
+        assertEquals(Id.MAPS, next(connectable.copy(driveBlocked = listOf("Location"))))
+        // Never in the way of connecting: the car works without a map.
+        assertEquals(emptyList<SetupSteps.Step>(), SetupSteps.leftToConnect(SetupSteps.compute(allowed)))
+    }
+
+    @Test
+    fun `not now on the map is not offered first again, and a map app ticks it`() {
+        val allowed = fresh.copy(hasCertificate = true, keepAndroidAuto = true, driveMissing = emptyList(), hasMap = false)
+        val passed = allowed.copy(skipped = setOf(Id.MAPS))
+        assertEquals(Status.SKIPPED, status(passed, Id.MAPS))
+        assertNull(next(passed))
+        assertEquals(Status.DONE, status(passed.copy(hasMap = true), Id.MAPS))
+        assertEquals(Status.DONE, status(fresh, Id.MAPS))
+    }
+
+    @Test
+    fun `before the certificate the map waits its turn`() {
+        assertEquals(Id.CERTIFICATE, next(fresh.copy(hasMap = false)))
     }
 
     @Test
