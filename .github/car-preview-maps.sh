@@ -201,22 +201,40 @@ maps_get() {
     scroll_to "Try again" && echo "maps-get: with no network it says so, with another try" || echo "maps-get: NO word about the network"
     adb exec-out screencap -p > $d/14-no-network.png
     adb shell cmd connectivity airplane-mode disable; sleep 15
-    # Another try, and the network goes half way through it: on a slowed line (the runner brings the
-    # file in four seconds), and only once the screen says the file is coming - the second run of this
-    # shot cut it a second after the tap, before the first byte, which is "couldn't reach GitHub".
-    adb emu network speed umts >/dev/null 2>&1
+    # Another try, and the network goes half way through it. The runner brings the file in under four
+    # seconds, and the emulator's "network speed" doesn't slow it (two runs said so), so the cut goes
+    # by myCar's own log: a second after the line that says the file is being fetched. The second run
+    # of this shot cut it before the first byte, which is "couldn't reach GitHub".
+    got=$(adb logcat -d -s myCar | grep -c "maps: getting")
     tap_text "Try again"
-    for i in 1 2 3 4 5 6 7 8; do has_like "Downloading Vela Maps" && break; done
+    for i in $(seq 1 40); do
+        [ "$(adb logcat -d -s myCar | grep -c "maps: getting")" -gt "$got" ] && break
+        sleep 0.25
+    done
+    sleep 1
     adb shell cmd connectivity airplane-mode enable
     adb exec-out screencap -p > $d/15-downloading.png
     # A read that hangs gives up after its 30 seconds.
-    for i in $(seq 1 12); do has_text "Try again" && break; sleep 3; done
+    for i in $(seq 1 12); do
+        has_text "Try again" && break
+        in_front | grep -q "$PKG/" || break
+        sleep 3
+    done
     scroll_to "Try again"; adb exec-out screencap -p > $d/15-cut.png
-    has_like "stopped before the end" && echo "maps-get: cut half way, it says the download stopped" || echo "maps-get: cut half way, NO word that the download stopped"
-    adb emu network speed full >/dev/null 2>&1
+    if has_like "stopped before the end"; then
+        echo "maps-get: cut half way, it says the download stopped"
+    elif ! in_front | grep -q "$PKG/" || has_text "Install Vela Maps"; then
+        # Not a fault: the whole file was here before the network went. myCar starts over for the next try.
+        echo "maps-get: the file was here before the network went, nothing to cut this time"
+        adb shell am force-stop "$PKG"
+        adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 5
+    else
+        echo "maps-get: cut half way, NO word that the download stopped"
+    fi
     adb shell cmd connectivity airplane-mode disable; sleep 15
     # Another try, stopped with myCar's own Cancel if it's still going (on the runner the file is here in a few seconds).
-    tap_text "Try again"; tap_text "Cancel"
+    scroll_to "Try again" || scroll_to "Get Vela Maps"
+    tap_text "Try again" || tap_text "Get Vela Maps"; tap_text "Cancel"
     sleep 2; adb exec-out screencap -p > $d/16-cancelled.png
     echo "maps-get: after Cancel, in front: $(in_front)"
     if has_text "Get Vela Maps"; then
