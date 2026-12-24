@@ -237,7 +237,8 @@ maps_get() {
     tap_text "Try again" || tap_text "Get Vela Maps"; tap_text "Cancel"
     sleep 2; adb exec-out screencap -p > $d/16-cancelled.png
     echo "maps-get: after Cancel, in front: $(in_front)"
-    if has_text "Get Vela Maps"; then
+    # The offer's buttons can sit under Home's bar: looked for, not only read off the screen as it is.
+    if in_front | grep -q "$PKG/" && scroll_to "Get Vela Maps" >/dev/null; then
         echo "maps-get: the download stopped with Cancel, the offer is back"
         # Once more, to the end: Android's question, answered no, leaves the file ready in myCar.
         tap_text "Get Vela Maps"

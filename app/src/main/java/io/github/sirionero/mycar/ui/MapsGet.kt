@@ -359,17 +359,17 @@ internal fun MapsCard(live: Boolean) {
             intoSight = false
         }
     }
-    // What the tap led to is shown whole: on a small phone the words of an error, or of the file
-    // being ready, pushed the buttons that answer them under the fold. Only when it turns so with
-    // the card on screen: Home opened later doesn't jump to it.
-    val toAnswer = state is MapInstall.State.Failed || state is MapInstall.State.Ready
-    var answerSeen by remember { mutableStateOf(toAnswer) }
-    LaunchedEffect(toAnswer) {
-        if (toAnswer && !answerSeen) {
+    // What the tap led to is shown whole: on a small phone the words of an error or of the file
+    // being ready, or the offer back after Cancel, left the buttons that answer them under the fold.
+    // Only when the card stops being busy while it's on screen: Home opened later doesn't jump to it.
+    val waits = state.offering || state is MapInstall.State.Ready
+    var waited by remember { mutableStateOf(waits) }
+    LaunchedEffect(waits) {
+        if (waits && !waited) {
             delay(INTO_SIGHT_AFTER_MS)
             requester.bringIntoView()
         }
-        answerSeen = toAnswer
+        waited = waits
     }
     Spacer(Modifier.height(16.dp))
     Surface(
