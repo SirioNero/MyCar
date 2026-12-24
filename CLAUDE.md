@@ -2700,33 +2700,56 @@ Tutti i token in un solo posto, `car/design/`:
   GitHub prima del tocco. Poi `api.github.com/repos/PimpinPumpkin/Vela/releases/latest`, il file per l'ABI del
   telefono (`vela-maps-arm64.apk`, `-armv7`, `-x86_64`, `-x86`, se no `-all`); se l'elenco non si legge (GitHub limita
   le richieste per indirizzo) il file per nome da `…/releases/latest/download/<nome>`, senza dimensione né impronta.
-  Scaricato in `cacheDir/maps/vela-maps.apk` (percorso `maps/` del FileProvider `.logshare`; una cartella sua, perché
-  l'aggiornatore svuota la propria), con avanzamento e Annulla; controllati dimensione e SHA-256 quando GitHub li dà
+  Scaricato in `cacheDir/maps/vela-maps-<tentativo>.apk` (percorso `maps/` del FileProvider `.logshare`; una cartella
+  sua, perché l'aggiornatore svuota la propria; un file per tentativo, perché un tentativo fermato che se ne accorge
+  dopo cancellava il file di quello nuovo, che finiva con «non è di Vela»), con avanzamento e Annulla, lo schermo
+  acceso mentre scarica (uno scaricamento è un thread dell'app: dietro un'altra app Android la addormenta; il testo
+  dice di tenere myCar aperta, e uno scaricamento interrotto dice «si è fermato», non «GitHub non risponde»);
+  controllati dimensione e SHA-256 quando GitHub li dà
   e, sempre, **chi l'ha firmato**: `getPackageArchiveInfo(GET_SIGNING_CERTIFICATES)` deve dare il pacchetto `app.vela`
   e il certificato che Vela pubblica nel suo README, SHA-256
   `29:93:8B:48:58:06:3E:42:E6:77:FF:95:C9:01:CD:48:24:8A:7F:03:2A:3A:E8:5F:9B:9E:56:17:56:8B:0D:36` (anche nella
   storia delle chiavi); se no il file si cancella e niente si installa. Poi `ACTION_VIEW` verso l'installatore di
   Android, che chiede lui al guidatore; la prima volta chiede anche di permettere a myCar di installare app, e dopo
   l'interruttore e Indietro prosegue da solo (letto in AOSP 12, `PackageInstallerActivity.handleUnknownSources`:
-  niente giro nostro nelle impostazioni). Il testo lo dice mentre il file scarica (`maps_next_android`). Tornati in
+  niente giro nostro nelle impostazioni). Il testo lo dice mentre il file scarica, solo a chi quel permesso non l'ha
+  ancora dato (`maps_next_allow`, `MapApps.mayInstall` = `canRequestPackageInstalls`). Tornati in
   myCar con Vela installata (`MapInstall.settle`) il passo ha la spunta, e finché Vela non ha il permesso della
   posizione (`MapApps.velaNeedsOpening`: lo chiede solo aperta sul telefono) il passo dice di aprirla una volta; la
   Home lo ricorda una volta (`hintDue`). Errori con parole nostre (`maps_error_*`: GitHub che non risponde, file che
-  manca, scaricamento interrotto, file diverso da quello elencato, firma di un altro, spazio, installatore), «Riprova» e
-  la pagina di Vela. Vela è di un altro sviluppatore (PimpinPumpkin/Vela, GPL-3.0): niente di suo è dentro myCar,
+  manca, scaricamento interrotto, file danneggiato, «non è la vera Vela Maps», spazio, installatore), «Riprova»,
+  «Non ora» e la pagina di Vela (non dopo «non è la vera Vela Maps»: è da quella pagina che il file è arrivato,
+  `State.Failed.page`). Il peso detto prima del tocco («Circa 70 MB») sta in un posto solo, `MapInstall.ABOUT_MB`.
+  Vela è di un altro sviluppatore, e il testo lo dice (PimpinPumpkin/Vela, GPL-3.0): niente di suo è dentro myCar,
   nemmeno il logo (simbolo `sym_map`, Material Symbols). Il rilascio «latest» di Vela è quello stabile (il 24
   dicembre `v0.5.3476`; `canary` e le notturne sono pre-release).
   **In auto** (`car/NoMap.kt`, `NoMapYet`): senza una mappa da avviare (nessuna app, o solo app che myCar non avvia:
-  `CarServices.hasMapToStart`) la pagina della mappa dice che la mappa è di un'app del telefono e che, a macchina
-  ferma, myCar sul telefono scarica Vela Maps con un tocco; «Mostra sul telefono» (`MapsAsk`) porta myCar davanti
-  sul telefono, sulla Home con la scheda; «App per auto» solo se qualcosa da scegliere c'è. Finché la pagina è in
+  `CarServices.hasMapToStart`) la pagina della mappa dice in una riga cosa fare («Ancora nessuna mappa.» / «A macchina
+  ferma, apri myCar sul telefono e tocca Scarica Vela Maps. Poi la mappa parte qui da sola.»: il nome del tasto è
+  `maps_get`, preso dal testo del telefono, in evidenza); «Mostra sul telefono» (`MapsAsk`), **solo a macchina ferma**
+  (`rememberVideoAllowed`), porta myCar davanti sul telefono, sulla Home con la scheda, e per 8 s al suo posto c'è
+  «Ora guarda il telefono. Se è bloccato, sbloccalo.»; «App per auto» solo se qualcosa da scegliere c'è. La pagina si
+  adatta al riquadro (`BoxWithConstraints`): sotto 340 dp di altezza niente segno rotondo, sotto 280 niente «App per
+  auto», sotto 320 di larghezza il titolo più piccolo, e se ancora non ci sta scorre. Finché la pagina è in
   vista un ricevitore di `ACTION_PACKAGE_ADDED` rifà `CarServices.autostart(frame, withMedia = false)`: **la mappa
   parte da sola appena l'app arriva**, anche a viaggio iniziato. A fine viaggio `hasNavApps` e `hasMapToStart`
   tornano veri, così il viaggio dopo non si apre sul messaggio di prima.
   Testi in `strings_maps.xml` (9 lingue; in piratesco il titolo) e `car_map_none_installed*`, `car_map_show_on_phone`.
-  Scatti CI (`.github/car-preview-maps.sh`, solo se nominati, `shots: maps` li prende tutti): `maps-none`,
-  `maps-none-800x480`, `maps-none-split-800x480`, `maps-show`, `maps-get`. Vela chiede a GitHub e scarica davvero:
-  dalla sessione cloud i rilasci di Vela non si leggono (403), l'emulatore della CI sì.
+  Scatti CI (`.github/car-preview-maps.sh`, solo se nominati, `shots: maps` li prende tutti): `maps-none` (l'auto
+  senza mappa, poi Vela arriva a scatto iniziato e la mappa parte), `maps-none-800x480`, `maps-none-split-800x480`,
+  `maps-none-large-800x480`, `maps-none-xl-800x480` (con la musica accanto, a Large e Molto grande),
+  `maps-none-moving-800x480` (in marcia: niente tasto), `maps-show`, `maps-get` (il telefono da zero: passo, scaricamento
+  vero dal rilascio di Vela, installatore di Android, promemoria, poi la scheda sulla Home senza rete, Annulla, Non
+  ora). myCar chiede a GitHub e scarica davvero: dalla sessione cloud i rilasci di Vela non si leggono (403),
+  l'emulatore della CI sì.
+  **Revisione del supervisore** (24 dicembre, sul codice e sui testi della prima versione: 22 punti, 4 obbligatori):
+  testi troppo lunghi (il corpo del telefono era 4 frasi, ora 2, coi fatti in righe piccole: `maps_facts`,
+  `maps_other_apps` solo con Google Maps o Waze sul telefono, `MapApps.hasGoogleOnes`), «Mostra sul telefono» toccabile
+  in marcia, binario della barra di avanzamento invisibile sulla scheda della Home (colori detti), tasto della pagina di
+  Vela dopo «file non genuino»; e i consigli: segno d'errore e «Non ora» negli errori, un tocco solo in «pronto», tasti
+  affiancati sulla Home, la scheda sotto quella della carica, il segno in un cerchio. Applicati tutti tranne una riga
+  sulla Home per riprendere la scheda dopo «Non ora» (la scheda torna con un'auto collegata o dal tasto dell'auto, e il
+  passo resta nella configurazione iniziale).
   **F-Droid**: una variante senza `REQUEST_INSTALL_PACKAGES` non può installare: lì il tasto deve aprire la pagina
   di Vela (o F-Droid, se Vela ci arriva).
   Non provato: su un telefono vero, in auto, su GrapheneOS.
