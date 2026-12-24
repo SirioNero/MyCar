@@ -1,5 +1,7 @@
 package io.github.sirionero.mycar.ui
 
+import android.content.Context
+import android.os.SystemClock
 import android.text.format.Formatter
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
@@ -105,19 +107,29 @@ internal fun rememberMapsOnPhone(): MapsOnPhone {
     return now
 }
 
-/** The step's words in the setup list, for how the map stands. */
+/** The offer stands (or a try went wrong and stands again): nothing is under way, no file waits for Android. */
+private val MapInstall.State.offering get() = this == MapInstall.State.Idle || this is MapInstall.State.Failed
+
+/**
+ * The step's words in the setup list, for how the map stands. None while the download is under way
+ * or the file waits for Android's installer: the card then says only what is happening.
+ */
 @Composable
-internal fun mapsStepBody(status: Status, maps: MapsOnPhone): String = when (status) {
-    Status.DONE -> stringResource(R.string.maps_body_done, maps.names.joinToString(stringResource(R.string.common_list_separator)))
-    Status.SKIPPED -> stringResource(R.string.maps_body_skipped, stringResource(R.string.maps_get))
+internal fun mapsStepBody(status: Status, maps: MapsOnPhone, install: MapInstall.State): String? = when {
+    status == Status.DONE -> stringResource(R.string.maps_body_done, maps.names.joinToString(stringResource(R.string.common_list_separator)))
+    !install.offering -> null
+    status == Status.SKIPPED -> stringResource(R.string.maps_body_skipped, stringResource(R.string.maps_get))
     else -> stringResource(R.string.maps_body)
 }
 
-/** What the setup list's «Maps» card holds under its words. */
+/**
+ * What the setup list's «Maps» card holds under its words. [openInBar]: the list's big button is
+ * the one that opens Vela Maps for its first time, so the card keeps to its tick.
+ */
 @Composable
-internal fun ColumnScope.SetupMapsStep(status: Status, maps: MapsOnPhone, onNotNow: () -> Unit) {
+internal fun ColumnScope.SetupMapsStep(status: Status, maps: MapsOnPhone, openInBar: Boolean, onNotNow: () -> Unit) {
     if (status == Status.DONE) {
-        if (maps.velaNeedsOpening) OpenVelaOnce()
+        if (maps.velaNeedsOpening && !openInBar) OpenVelaOnce()
     } else {
         // Passed over already: the words above are the short ones, and there's nothing more to pass over.
         val toDo = status == Status.TODO
@@ -135,6 +147,9 @@ internal fun ColumnScope.SetupMapsStep(status: Status, maps: MapsOnPhone, onNotN
 private fun Small(text: String) {
     Text(text, style = MaterialTheme.typography.bodySmall, color = LocalContentColor.current.copy(alpha = 0.75f))
 }
+
+/** A size as the phone writes it, in one piece: "25 MB" used to break after its number at the end of a line. */
+private fun size(context: Context, bytes: Long) = Formatter.formatShortFileSize(context, bytes).replace(' ', '\u00A0')
 
 /** The screen stays on while this is composed: a download behind a dark screen is one Android puts to sleep. */
 @Composable
@@ -194,10 +209,10 @@ internal fun ColumnScope.MapsGetBlock(maps: MapsOnPhone, onNotNow: (() -> Unit)?
                     downloading == null -> stringResource(R.string.maps_looking)
                     downloading.total > 0 -> stringResource(
                         R.string.maps_downloading,
-                        Formatter.formatShortFileSize(context, downloading.done),
-                        Formatter.formatShortFileSize(context, downloading.total),
+                        size(context, downloading.done),
+                        size(context, downloading.total),
                     )
-                    else -> stringResource(R.string.maps_downloading_unknown, Formatter.formatShortFileSize(context, downloading.done))
+                    else -> stringResource(R.string.maps_downloading_unknown, size(context, downloading.done))
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
@@ -253,10 +268,7 @@ private fun ColumnScope.OpenVelaOnce(second: (@Composable () -> Unit)? = null) {
     val context = LocalContext.current
     Text(stringResource(R.string.maps_open_once), style = MaterialTheme.typography.bodyMedium)
     val open: @Composable () -> Unit = {
-        Button(onClick = {
-            MapInstall.hintSeen(context)
-            MapApps.open(context, MapApps.VELA)
-        }) { Text(stringResource(R.string.maps_open)) }
+        Button(onClick = { openVelaMaps(context) }) { Text(stringResource(R.string.maps_open)) }
     }
     if (second == null) open() else OpenAndSecond(open, second)
 }
@@ -268,6 +280,39 @@ private fun OpenAndSecond(first: @Composable () -> Unit, second: @Composable () 
         first()
         second()
     }
+}
+
+/** Opens Vela Maps, which asks for the location itself; the reminder to do so has done its work. */
+internal fun openVelaMaps(context: Context) {
+    MapInstall.hintSeen(context)
+    MapApps.open(context, MapApps.VELA)
+}
+
+/**
+ * Home's «Maps» card asked into sight, once: on a small phone it sits under the fold, and only its
+ * top edge shows above Home's foot. Asked for when the setup list is left with the map still to
+ * get, and for the reminder to open Vela Maps - not at each opening of myCar, which would push the
+ * car's state out of sight. An ask is good for a moment: it isn't kept for a Home opened later.
+ * Main thread.
+ */
+internal object MapsCardSight {
+    private const val GOOD_FOR_MS = 3_000L
+    private var wantedAt = 0L
+    private var reminded = false
+
+    fun want() {
+        wantedAt = SystemClock.uptimeMillis()
+    }
+
+    /** An ask of a moment ago, taken: it counts once. */
+    fun take(): Boolean {
+        val due = wantedAt != 0L && SystemClock.uptimeMillis() - wantedAt < GOOD_FOR_MS
+        wantedAt = 0L
+        return due
+    }
+
+    /** The reminder to open Vela Maps hasn't been brought into sight yet since myCar started. */
+    fun takeReminder(): Boolean = !reminded.also { reminded = true }
 }
 
 /** Home has just come to the front when the car's screen asks: the card is laid out by then. */
@@ -301,13 +346,17 @@ internal fun MapsCard(live: Boolean) {
     val openHint = hasMap && maps.openHint
     val offered = !hasMap && (status != Status.SKIPPED || wanted || state != MapInstall.State.Idle)
     if (putAway || (!offered && !openHint)) return
-    // Sent here from the car's screen: the card comes into sight by itself, under whatever Home shows first.
+    // Sent here from the car's screen, or straight from the setup list, or with the reminder to
+    // show: the card comes into sight by itself, under whatever Home shows first (MapsCardSight).
     val requester = remember { BringIntoViewRequester() }
-    LaunchedEffect(asked) {
-        if (asked > broughtIntoSight) {
+    var intoSight by remember { mutableStateOf(false) }
+    LaunchedEffect(asked, openHint) {
+        if (MapsCardSight.take() || (openHint && MapsCardSight.takeReminder())) intoSight = true
+        if (asked > broughtIntoSight || intoSight) {
             delay(INTO_SIGHT_AFTER_MS)
             requester.bringIntoView()
             broughtIntoSight = asked
+            intoSight = false
         }
     }
     Spacer(Modifier.height(16.dp))
@@ -319,7 +368,8 @@ internal fun MapsCard(live: Boolean) {
     ) {
         Column(
             // The card grows and shrinks with what it holds (the tap, the download, what went wrong) without a jump.
-            Modifier.fillMaxWidth().animateContentSize(tween(220)).padding(20.dp),
+            // Less under it than round it: its last row is buttons, which bring their own air.
+            Modifier.fillMaxWidth().animateContentSize(tween(220)).padding(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -341,14 +391,15 @@ internal fun MapsCard(live: Boolean) {
                 }
             } else {
                 // Shorter than the setup list's words: Home has the car's state above and the rest below.
-                Text(stringResource(R.string.maps_body_home), style = MaterialTheme.typography.bodyMedium)
+                // Only with the offer: once it's under way the card says what is happening, nothing else.
+                if (state.offering) Text(stringResource(R.string.maps_body_home), style = MaterialTheme.typography.bodyMedium)
                 MapsGetBlock(
                     maps,
                     onNotNow = {
                         FirstSetup.skip(context, Id.MAPS)
                         putAway = true
                     },
-                    facts = stringResource(R.string.maps_facts_home, MapInstall.ABOUT_MB),
+                    facts = stringResource(R.string.maps_facts, MapInstall.ABOUT_MB),
                     stacked = false,
                 )
             }

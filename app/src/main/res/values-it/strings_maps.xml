@@ -7,10 +7,9 @@
 <resources>
     <string name="maps_title">Mappe</string>
     <string name="maps_body">La mappa sullo schermo dell\'auto è quella di un\'app di mappe del telefono, e qui non ce n\'è una che funzioni con myCar. Vela Maps sì: è gratuita e open source, fatta da un altro sviluppatore.</string>
-    <string name="maps_facts">Circa %1$d MB dalla pagina di Vela su GitHub, con le mappe di OpenStreetMap. Android chiede prima di installarla.</string>
+    <string name="maps_facts">Circa %1$d MB da GitHub. Android chiede prima di installarla.</string>
     <string name="maps_other_apps">Google Maps e Waze funzionano solo con l\'Android Auto di Google.</string>
     <string name="maps_body_home">All\'auto manca ancora una mappa. myCar può scaricarti Vela Maps: gratuita, open source, fatta da un altro sviluppatore.</string>
-    <string name="maps_facts_home">Circa %1$d MB · Android chiede prima di installarla.</string>
     <string name="maps_body_skipped">Saltato: per ora lo schermo dell\'auto resta senza mappa. Tocca %1$s quando vuoi.</string>
     <string name="maps_body_done">Per la mappa dell\'auto: %1$s.</string>
     <string name="maps_get">Scarica Vela Maps</string>
@@ -34,6 +33,6 @@
     <string name="maps_error_stopped">Lo scaricamento si è fermato prima della fine. Tieni myCar aperta e riprova.</string>
     <string name="maps_error_damaged">Il file è arrivato danneggiato, quindi myCar l\'ha cancellato. Riprova.</string>
     <string name="maps_error_not_vela">Questo file non è la vera Vela Maps: myCar l\'ha cancellato e non ha installato niente.</string>
-    <string name="maps_error_no_space">Non c\'è abbastanza spazio libero sul telefono. Vela Maps occupa circa %1$d MB da scaricare, e di più una volta installata.</string>
+    <string name="maps_error_no_space">Non c\'è abbastanza spazio libero sul telefono. Vela Maps occupa circa %1$d MB da scaricare, e di più una volta installata.</string>
     <string name="maps_error_installer">L\'installatore di Android non si è aperto. Riprova, o prendi Vela Maps dalla sua pagina.</string>
 </resources>

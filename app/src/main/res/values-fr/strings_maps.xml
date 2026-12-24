@@ -7,10 +7,9 @@
 <resources>
     <string name="maps_title">Cartes</string>
     <string name="maps_body">La carte affichée sur l’écran de la voiture est celle d’une app de cartes de ce téléphone, et aucune ici ne fonctionne avec myCar. Vela Maps, si : elle est gratuite et open source, créée par un autre développeur.</string>
-    <string name="maps_facts">Environ %1$d Mo depuis la page GitHub de Vela, avec les cartes d’OpenStreetMap. Android demande avant de l’installer.</string>
+    <string name="maps_facts">Environ %1$d Mo depuis GitHub. Android demande avant de l’installer.</string>
     <string name="maps_other_apps">Google Maps et Waze ne fonctionnent qu’avec l’Android Auto de Google.</string>
     <string name="maps_body_home">Il manque encore une carte à la voiture. myCar peut vous obtenir Vela Maps : gratuite, open source, créée par un autre développeur.</string>
-    <string name="maps_facts_home">Environ %1$d Mo · Android demande avant de l’installer.</string>
     <string name="maps_body_skipped">Passé : pour l’instant, l’écran de la voiture reste sans carte. Appuyez sur %1$s quand vous voulez.</string>
     <string name="maps_body_done">Pour la carte de la voiture : %1$s.</string>
     <string name="maps_get">Obtenir Vela Maps</string>
@@ -34,6 +33,6 @@
     <string name="maps_error_stopped">Le téléchargement s’est arrêté avant la fin. Gardez myCar ouvert et réessayez.</string>
     <string name="maps_error_damaged">Le téléchargement est arrivé endommagé, myCar l’a donc supprimé. Réessayez.</string>
     <string name="maps_error_not_vela">Ce fichier n’est pas le vrai Vela Maps : myCar l’a supprimé et n’a rien installé.</string>
-    <string name="maps_error_no_space">Il n’y a pas assez d’espace libre sur le téléphone. Vela Maps demande environ %1$d Mo à télécharger, et davantage une fois installée.</string>
+    <string name="maps_error_no_space">Il n’y a pas assez d’espace libre sur le téléphone. Vela Maps demande environ %1$d Mo à télécharger, et davantage une fois installée.</string>
     <string name="maps_error_installer">Le programme d’installation d’Android ne s’est pas ouvert. Réessayez, ou obtenez Vela Maps sur sa page.</string>
 </resources>

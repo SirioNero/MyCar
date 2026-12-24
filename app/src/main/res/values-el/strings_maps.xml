@@ -7,10 +7,9 @@
 <resources>
     <string name="maps_title">Χάρτες</string>
     <string name="maps_body">Ο χάρτης στην οθόνη του αυτοκινήτου είναι αυτός μιας εφαρμογής χαρτών του τηλεφώνου, και εδώ δεν υπάρχει καμία που να λειτουργεί με το myCar. Το Vela Maps λειτουργεί: είναι δωρεάν και ανοιχτού κώδικα, από άλλον προγραμματιστή.</string>
-    <string name="maps_facts">Περίπου %1$d MB από τη σελίδα του Vela στο GitHub, με χάρτες του OpenStreetMap. Το Android ρωτά πριν το εγκαταστήσει.</string>
+    <string name="maps_facts">Περίπου %1$d MB από το GitHub. Το Android ρωτά πριν το εγκαταστήσει.</string>
     <string name="maps_other_apps">Το Google Maps και το Waze λειτουργούν μόνο με το Android Auto της Google.</string>
     <string name="maps_body_home">Το αυτοκίνητο δεν έχει ακόμη χάρτη. Το myCar μπορεί να σας κατεβάσει το Vela Maps: δωρεάν, ανοιχτού κώδικα, από άλλον προγραμματιστή.</string>
-    <string name="maps_facts_home">Περίπου %1$d MB · Το Android ρωτά πριν το εγκαταστήσει.</string>
     <string name="maps_body_skipped">Παραλείφθηκε: προς το παρόν η οθόνη του αυτοκινήτου μένει χωρίς χάρτη. Πατήστε «%1$s» όταν είστε έτοιμοι.</string>
     <string name="maps_body_done">Για τον χάρτη του αυτοκινήτου: %1$s.</string>
     <string name="maps_get">Λήψη του Vela Maps</string>
@@ -34,6 +33,6 @@
     <string name="maps_error_stopped">Η λήψη σταμάτησε πριν ολοκληρωθεί. Κρατήστε το myCar ανοιχτό και δοκιμάστε ξανά.</string>
     <string name="maps_error_damaged">Η λήψη βγήκε κατεστραμμένη, οπότε το myCar τη διέγραψε. Δοκιμάστε ξανά.</string>
     <string name="maps_error_not_vela">Αυτό το αρχείο δεν είναι το γνήσιο Vela Maps, οπότε το myCar το διέγραψε και δεν εγκατέστησε τίποτα.</string>
-    <string name="maps_error_no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος στο τηλέφωνο. Το Vela Maps χρειάζεται περίπου %1$d MB για τη λήψη, και περισσότερο μετά την εγκατάσταση.</string>
+    <string name="maps_error_no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος στο τηλέφωνο. Το Vela Maps χρειάζεται περίπου %1$d MB για τη λήψη, και περισσότερο μετά την εγκατάσταση.</string>
     <string name="maps_error_installer">Το πρόγραμμα εγκατάστασης του Android δεν άνοιξε. Δοκιμάστε ξανά ή κατεβάστε το Vela Maps από τη σελίδα του.</string>
 </resources>

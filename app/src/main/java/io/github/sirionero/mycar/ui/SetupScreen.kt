@@ -122,10 +122,15 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
     val steps = SetupSteps.compute(signals)
     fun status(id: Id) = steps.first { it.id == id }.status
     val next = SetupSteps.next(steps)
+    // Vela Maps came from here and hasn't been opened yet: with nothing else left, the big button
+    // does that last thing (it asks for the location there), and "Done" stays under it.
+    val openVela = next == null && maps.openHint
 
     /** [passOver]: "Done" with calls, map and music still off, which then aren't offered first again. */
     fun finish(passOver: Boolean = false) {
         if (passOver && status(Id.PERMISSIONS) == Status.TODO) FirstSetup.skip(context, Id.PERMISSIONS)
+        // The map still to get: Home's card for it comes into sight, on a small phone it's under the fold.
+        if (status(Id.MAPS) == Status.TODO) MapsCardSight.want()
         FirstSetup.finish(context)
         onDone()
     }
@@ -250,6 +255,7 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
                 entry = entry,
                 busy = certBusy,
                 maps = mapInstall,
+                openVela = openVela,
                 onNext = {
                     when (next?.id) {
                         Id.CERTIFICATE -> getCertificates()
@@ -257,7 +263,7 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
                         Id.ANDROID_AUTO -> openAndroidAuto()
                         Id.PERMISSIONS -> allowDrive()
                         Id.MAPS -> MapInstall.get(context)
-                        else -> finish()
+                        else -> if (openVela) openVelaMaps(context) else finish()
                     }
                 },
                 onFinish = { finish(passOver = SetupSteps.leftToConnect(steps).isEmpty()) },
@@ -367,9 +373,9 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
                 stringResource(R.string.maps_title),
                 map,
                 emphasized = next?.id == Id.MAPS,
-                body = mapsStepBody(map, maps),
+                body = mapsStepBody(map, maps, mapInstall),
             ) {
-                SetupMapsStep(map, maps, onNotNow = {
+                SetupMapsStep(map, maps, openInBar = openVela, onNotNow = {
                     FirstSetup.skip(context, Id.MAPS)
                     refresh()
                 })
@@ -581,7 +587,7 @@ private fun SectionLabel(text: String) {
 private fun StepCard(
     title: String,
     status: Status,
-    body: String,
+    body: String?,
     emphasized: Boolean = false,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
@@ -601,7 +607,7 @@ private fun StepCard(
             StepMark(status)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Text(body, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                 content()
             }
         }
@@ -634,6 +640,7 @@ private fun BottomBar(
     entry: SetupEntry,
     busy: Boolean,
     maps: MapInstall.State,
+    openVela: Boolean,
     onNext: () -> Unit,
     onFinish: () -> Unit,
 ) {
@@ -654,6 +661,8 @@ private fun BottomBar(
             is MapInstall.State.Ready -> stringResource(R.string.maps_install)
             else -> stringResource(R.string.maps_getting)
         }
+        // The one thing left is Vela Maps' first opening: the big button goes on doing the next thing.
+        openVela -> stringResource(R.string.maps_open_once) to stringResource(R.string.maps_open)
         else -> stringResource(R.string.setup_bar_ready) to stringResource(R.string.common_done)
     }
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -667,7 +676,7 @@ private fun BottomBar(
             // At least 56 dp: larger text grows it rather than being cut.
             Button(onClick = onNext, enabled = !busy && !gettingMap, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(action) }
             // Without the big button's step done: leave it for later, it stays on Home.
-            if (next != null) {
+            if (next != null || openVela) {
                 TextButton(onClick = onFinish, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         if (leftToConnect > 0) {

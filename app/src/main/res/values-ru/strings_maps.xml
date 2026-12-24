@@ -7,10 +7,9 @@
 <resources>
     <string name="maps_title">Карты</string>
     <string name="maps_body">Карту на экране автомобиля показывает приложение карт с этого телефона, а здесь нет ни одного, которое работает с myCar. Vela Maps работает: это бесплатное приложение с открытым исходным кодом от другого разработчика.</string>
-    <string name="maps_facts">Около %1$d МБ со страницы Vela на GitHub, с картами OpenStreetMap. Android спросит перед установкой.</string>
+    <string name="maps_facts">Около %1$d МБ с GitHub. Android спросит перед установкой.</string>
     <string name="maps_other_apps">Google Карты и Waze работают только с Android Auto от Google.</string>
     <string name="maps_body_home">У автомобиля пока нет карты. myCar может скачать для вас Vela Maps: бесплатное приложение с открытым исходным кодом от другого разработчика.</string>
-    <string name="maps_facts_home">Около %1$d МБ · Android спросит перед установкой.</string>
     <string name="maps_body_skipped">Пропущено: пока экран автомобиля остаётся без карты. Нажмите «%1$s», когда будете готовы.</string>
     <string name="maps_body_done">Для карты в автомобиле: %1$s.</string>
     <string name="maps_get">Скачать Vela Maps</string>
@@ -34,6 +33,6 @@
     <string name="maps_error_stopped">Загрузка прервалась, не дойдя до конца. Не закрывайте myCar и повторите попытку.</string>
     <string name="maps_error_damaged">Файл скачался повреждённым, поэтому myCar удалил его. Повторите попытку.</string>
     <string name="maps_error_not_vela">Этот файл — не настоящее Vela Maps, поэтому myCar удалил его и ничего не установил.</string>
-    <string name="maps_error_no_space">На телефоне недостаточно свободного места. Для загрузки Vela Maps нужно около %1$d МБ, а после установки — больше.</string>
+    <string name="maps_error_no_space">На телефоне недостаточно свободного места. Для загрузки Vela Maps нужно около %1$d МБ, а после установки — больше.</string>
     <string name="maps_error_installer">Установщик Android не открылся. Повторите попытку или скачайте Vela Maps с его страницы.</string>
 </resources>
