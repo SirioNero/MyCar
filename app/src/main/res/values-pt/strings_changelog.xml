@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Quando o myCar guarda o seu sim depois da viagem (“Lembrar minha escolha”), a partir do Android 16 as notificações agora mostram o texto delas: o Android pede que você compartilhe um só app. Escolha qualquer um: o carro recebe mesmo assim o som de todos os apps. Responder leva 3 toques em vez de 1.</item>
+        <item>As notificações do myCar agora têm o ícone Roger, também na barra de status. Durante a viagem, o Android 17 pode mostrá-lo ao lado do relógio.</item>
+        <item>Com a permissão dada uma vez pelo computador, se o myCar estiver ativado em Acessibilidade ou o carro se conectar sozinho, cada viagem recebe o sim do Android sem toques: por isso o myCar o guarda só durante a viagem, e fora da viagem as notificações mostram o texto delas.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“Lembrar minha escolha” (Configurações: no carro depois de “Áudio no carro”, no telefone em Conexão &gt; Áudio no carro): com o som do carro pelo myCar, agora basta um toque na pergunta do Android. O myCar guarda o seu sim, e o som volta sozinho quando o Wi-Fi do carro cai, depois de uma parada e nas próximas viagens, também com o telefone bloqueado.</item>

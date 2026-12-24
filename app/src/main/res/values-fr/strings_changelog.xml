@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Quand myCar garde votre accord après le trajet (« Mémoriser mon choix »), à partir d\'Android 16 les notifications affichent désormais leur texte : Android vous demande de partager une seule app. Choisissez-en une, n\'importe laquelle : la voiture reçoit quand même le son de toutes les apps. Répondre demande 3 appuis au lieu d\'un.</item>
+        <item>Les notifications de myCar ont désormais l\'icône Roger, y compris dans la barre d\'état. Pendant un trajet, Android 17 peut l\'afficher à côté de l\'horloge.</item>
+        <item>Avec l\'autorisation donnée une fois depuis un ordinateur, si myCar est activée dans Accessibilité ou si la voiture se connecte toute seule, chaque trajet reçoit l\'accord d\'Android sans appui : myCar ne le garde donc qu\'autour du trajet, et en dehors du trajet les notifications affichent leur texte.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>« Mémoriser mon choix » (Paramètres : dans la voiture après « Audio en voiture », sur le téléphone dans Connexion &gt; Audio en voiture) : avec le son de la voiture via myCar, un appui sur la demande d\'Android suffit désormais. myCar garde votre accord, et le son revient tout seul quand le Wi-Fi de la voiture tombe, après un arrêt et aux prochains trajets, même avec le téléphone verrouillé.</item>

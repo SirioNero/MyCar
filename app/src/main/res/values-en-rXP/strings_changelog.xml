@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>When myCar keeps your aye after the voyage (\"Remember me choice\"), notifications now show what they say, from Android 16: Android asks you to share one app. Pick any app: the ship still gets the sound of every app. Answering takes 3 taps instead of 1.</item>
+        <item>myCar\'s notifications now fly the Roger icon, also in the status bar. During a voyage, Android 17 can hoist it next to the clock.</item>
+        <item>With the one-time leave from a computer, if myCar is on under Accessibility or the ship boards by herself, every voyage gets Android\'s aye with no tap: so myCar keeps it only around the voyage, and outside it notifications show what they say.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>\"Remember me choice\" (Rigging: aboard after \"Sound aboard\", on the phone in Boarding &gt; Sound aboard): with the ship\'s sound through myCar, one tap on Android\'s question is now enough. myCar keeps your aye, so the sound comes back by itself when the ship\'s Wi-Fi drops, after a stop at anchor and at the next voyages, also with the phone locked.</item>

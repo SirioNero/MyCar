@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Quando o myCar guarda o seu sim no baú depois da travessia (“Guardar minha escolha no baú”), a partir do Android 16 as notificações agora mostram o texto delas: o Android pede que você compartilhe um só app. Escolha qualquer um: o navio recebe mesmo assim o som de todos os apps. Responder leva 3 toques em vez de 1.</item>
+        <item>As notificações do myCar agora trazem o ícone Roger, também na barra de status. Durante a travessia, o Android 17 pode içá-lo ao lado do relógio.</item>
+        <item>Com a permissão dada uma vez pelo computador, se o myCar estiver ativado em Acessibilidade ou o navio abordar sozinho, cada travessia recebe o sim do Android sem toques: por isso o myCar o guarda no baú só durante a travessia, e fora da travessia as notificações mostram o texto delas.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“Guardar minha escolha no baú” (Leme: a bordo depois de “Som a bordo”, no telefone em Abordagem &gt; Som a bordo): com o som do navio pelo myCar, agora basta um toque na pergunta do Android. O myCar guarda o seu sim no baú, e o som volta sozinho quando o Wi-Fi do navio cai, depois de lançar âncora e nas próximas travessias, também com o telefone bloqueado.</item>

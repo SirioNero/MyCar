@@ -5,6 +5,12 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>When myCar keeps your yes after the drive (\"Remember my choice\"), notifications now show what they say, from Android 16: Android asks you to share one app. Choose any app: the car still gets the sound of every app. Answering takes 3 taps instead of 1.</item>
+        <item>myCar\'s notifications now carry the Roger icon, also in the status bar. During a drive, Android 17 can show it next to the clock.</item>
+        <item>With the one-time permission from a computer, if myCar is on under Accessibility or the car connects by itself, every drive gets Android\'s yes with no tap: so myCar keeps it only around the drive, and outside it notifications show what they say.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>\"Remember my choice\" (Settings: in the car after \"Car audio\", on the phone in Connection &gt; Car audio): with the car\'s sound through myCar, one tap on Android\'s question is now enough. myCar keeps your yes, so the sound comes back by itself when the car\'s Wi-Fi drops, after a stop and at the next drives, also with the phone locked.</item>

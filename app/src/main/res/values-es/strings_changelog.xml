@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Cuando myCar conserva tu sí después del viaje («Recordar mi elección»), desde Android 16 las notificaciones ahora muestran su texto: Android te pide que compartas una sola app. Elige cualquiera: al coche le llega igualmente el sonido de todas las apps. Responder lleva 3 toques en lugar de 1.</item>
+        <item>Las notificaciones de myCar llevan ahora el icono Roger, también en la barra de estado. Durante el viaje, Android 17 puede mostrarlo junto al reloj.</item>
+        <item>Con el permiso dado una vez desde un ordenador, si myCar está activada en Accesibilidad o el coche se conecta solo, cada viaje recibe el sí de Android sin toques: así myCar lo conserva solo durante el viaje, y fuera del viaje las notificaciones muestran su texto.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>«Recordar mi elección» (Ajustes: en el coche después de «Audio en el coche», en el teléfono en Conexión &gt; Audio en el coche): con el sonido del coche a través de myCar, ahora basta un toque en la pregunta de Android. myCar conserva tu sí, y el sonido vuelve solo cuando se cae el Wi-Fi del coche, tras una parada y en los próximos viajes, también con el teléfono bloqueado.</item>

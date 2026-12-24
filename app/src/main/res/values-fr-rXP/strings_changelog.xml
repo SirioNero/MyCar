@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Quand myCar arrime votre accord après la traversée (« Arrimer mon choix »), à partir d\'Android 16 les notifications affichent désormais leur texte : Android vous demande de partager une seule app. Choisissez-en une, n\'importe laquelle : le navire reçoit quand même le son de toutes les apps. Répondre demande 3 appuis au lieu d\'un.</item>
+        <item>Les notifications de myCar arborent désormais l\'icône Roger, y compris dans la barre d\'état. Pendant la traversée, Android 17 peut la hisser à côté de l\'horloge.</item>
+        <item>Avec l\'autorisation donnée une fois depuis un ordinateur, si myCar est activée dans Accessibilité ou si le navire aborde tout seul, chaque traversée reçoit l\'accord d\'Android sans appui : myCar ne l\'arrime donc qu\'autour de la traversée, et en dehors de la traversée les notifications affichent leur texte.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>« Arrimer mon choix » (Timonerie : à bord après « Son à bord », sur le téléphone dans Abordage &gt; Son à bord) : avec le son du navire via myCar, un appui sur la demande d\'Android suffit désormais. myCar arrime votre accord, et le son revient tout seul quand le Wi-Fi du navire tombe, après une escale et aux prochaines traversées, même avec le téléphone verrouillé.</item>

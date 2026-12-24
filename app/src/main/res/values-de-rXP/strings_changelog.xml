@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Zurrt myCar dein Ja über den Törn hinaus fest („Meine Wahl festzurren“), zeigen Benachrichtigungen ab Android 16 jetzt ihren Text: Android bittet dich, eine einzelne App zu teilen. Wähle irgendeine: An Bord kommt trotzdem der Ton aller Apps an. Zum Antworten tippst du dreimal statt einmal.</item>
+        <item>Die Benachrichtigungen von myCar tragen jetzt das Roger-Symbol, auch in der Statusleiste. Während des Törns kann Android 17 es neben der Uhr hissen.</item>
+        <item>Mit der einmaligen Erlaubnis vom Computer bekommt jeder Törn das Ja von Android ohne Tippen, wenn myCar in den Bedienungshilfen eingeschaltet ist oder das Schiff von selbst entert: Deshalb zurrt myCar es nur rund um den Törn fest, und außerhalb des Törns zeigen Benachrichtigungen ihren Text.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>„Meine Wahl festzurren“ (Takelage: an Bord nach „Ton an Bord“, auf dem Telefon unter Entern &gt; Ton an Bord): Läuft der Ton des Schiffs über myCar, reicht jetzt ein Tippen auf die Frage von Android. myCar zurrt dein Ja fest, und der Ton kommt von selbst zurück, wenn das WLAN des Schiffs abbricht, nach einem Halt und bei den nächsten Törns, auch bei gesperrtem Telefon.</item>

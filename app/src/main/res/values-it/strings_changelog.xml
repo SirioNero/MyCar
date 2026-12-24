@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Quando myCar tiene il tuo sì dopo il viaggio («Ricorda la mia scelta»), da Android 16 le notifiche ora mostrano il loro testo: Android ti chiede di condividere una sola app. Scegline una qualsiasi: all\'auto arriva comunque l\'audio di tutte le app. Per rispondere servono 3 tocchi invece di 1.</item>
+        <item>Le notifiche di myCar ora hanno l\'icona Roger, anche nella barra di stato. Durante il viaggio Android 17 può mostrarla accanto all\'orologio.</item>
+        <item>Col permesso dato una volta dal computer, se myCar è attiva in Accessibilità o l\'auto si collega da sola, ogni viaggio riceve il sì di Android senza tocchi: così myCar lo tiene solo attorno al viaggio, e fuori dal viaggio le notifiche mostrano il loro testo.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>«Ricorda la mia scelta» (Impostazioni: in auto dopo «Audio in auto», sul telefono in Connessione &gt; Audio in auto): con l\'audio dell\'auto tramite myCar ora basta un tocco sulla domanda di Android. myCar tiene il tuo sì, e l\'audio torna da solo quando cade il Wi-Fi dell\'auto, dopo una sosta e nei viaggi successivi, anche col telefono bloccato.</item>

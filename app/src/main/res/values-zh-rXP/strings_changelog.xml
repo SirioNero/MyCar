@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>当 myCar 在航程结束后仍保留你的同意（“记住我的号令”）时，从 Android 16 起通知现在会显示内容：Android 会请你只共享一个应用。任选一个即可：船上仍会收到所有应用的声音。回答需要点按 3 次，而不是 1 次。</item>
+        <item>myCar 的通知现在挂上了 Roger 图标，状态栏中也是。航程期间，Android 17 可能会把它升在时钟旁。</item>
+        <item>有了从电脑上一次性授予的权限，只要已在“无障碍功能”中启用 myCar，或船会自己登船，每次航程都无需点按即可获得 Android 的同意：因此 myCar 只在航程前后保留同意，航程之外通知会显示内容。</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“记住我的号令”（舵轮：在船上位于“船上音频”之后，在手机上位于 登船 &gt; 船上音频）：船上声音经由 myCar 传送时，现在只需在 Android 的询问上点按一下。myCar 会保留你的同意，船上 WLAN 断开时、抛锚停靠之后以及之后的航程中，声音都会自己回来，即使手机已锁定也一样。</item>

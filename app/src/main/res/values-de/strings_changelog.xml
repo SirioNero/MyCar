@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Behält myCar dein Ja über die Fahrt hinaus („Meine Wahl merken“), zeigen Benachrichtigungen ab Android 16 jetzt ihren Text: Android bittet dich, eine einzelne App zu teilen. Wähle irgendeine: Im Auto kommt trotzdem der Ton aller Apps an. Zum Antworten tippst du dreimal statt einmal.</item>
+        <item>Die Benachrichtigungen von myCar tragen jetzt das Roger-Symbol, auch in der Statusleiste. Während der Fahrt kann Android 17 es neben der Uhr zeigen.</item>
+        <item>Mit der einmaligen Erlaubnis vom Computer bekommt jede Fahrt das Ja von Android ohne Tippen, wenn myCar in den Bedienungshilfen eingeschaltet ist oder sich das Auto von selbst verbindet: Deshalb behält myCar es nur rund um die Fahrt, und außerhalb der Fahrt zeigen Benachrichtigungen ihren Text.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>„Meine Wahl merken“ (Einstellungen: im Auto nach „Audio im Auto“, auf dem Telefon unter Verbindung &gt; Audio im Auto): Läuft der Ton des Autos über myCar, reicht jetzt ein Tippen auf die Frage von Android. myCar behält dein Ja, und der Ton kommt von selbst zurück, wenn das WLAN des Autos abbricht, nach einem Halt und bei den nächsten Fahrten, auch bei gesperrtem Telefon.</item>

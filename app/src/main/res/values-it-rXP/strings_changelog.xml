@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>Quando myCar tiene il tuo sì dopo la traversata («Ricorda la scelta del capitano»), da Android 16 le notifiche ora mostrano il loro testo: Android ti chiede di condividere una sola app. Scegline una qualsiasi: a bordo arriva comunque l\'audio di tutte le app. Per rispondere servono 3 tocchi invece di 1.</item>
+        <item>Le notifiche di myCar ora portano l\'icona Roger, anche nella barra di stato. Durante la traversata Android 17 può issarla accanto all\'orologio.</item>
+        <item>Col permesso dato una volta dal computer, se myCar è attiva in Accessibilità o la nave abborda da sola, ogni traversata riceve il sì di Android senza tocchi: così myCar lo tiene solo attorno alla traversata, e fuori dalla traversata le notifiche mostrano il loro testo.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>«Ricorda la scelta del capitano» (Timone: a bordo dopo «Audio a bordo», sul telefono in Abbordaggio &gt; Audio a bordo): col suono della nave tramite myCar ora basta un tocco sulla domanda di Android. myCar tiene il tuo sì, e il suono torna a bordo da solo quando cade il Wi-Fi della nave, dopo uno scalo e nelle traversate successive, anche col telefono bloccato.</item>
