@@ -10,10 +10,6 @@
     <!-- Its three choices: how long myCar keeps Android's yes after a drive. Short, they sit side by side on the car's screen. -->
     <string name="keep_yes_drive">Pendant la traversée</string>
     <string name="keep_yes_hours">4 heures après la traversée</string>
-    <!-- On the car's Settings screen, under that choice. -->
-    <string name="keep_yes_car_note">Une fois la demande d\'Android acceptée d\'un appui, myCar arrime votre accord pour que le son revienne de lui-même quand le Wi-Fi tombe, et aux prochaines traversées. Tant que l\'accord est arrimé, le téléphone indique que son écran est partagé et, à partir d\'Android 15, masque le contenu des notifications.</string>
-    <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
-    <string name="keep_yes_phone_note">Une fois la demande d\'Android acceptée d\'un appui, myCar arrime votre accord et le réutilise : quand le Wi-Fi du navire tombe, après une escale et aux prochaines traversées, même avec le téléphone verrouillé. Rien n\'est enregistré entre les traversées. Tant que l\'accord est arrimé, Android indique que l\'écran est partagé et, à partir d\'Android 15, masque le contenu des notifications, comme pendant tout partage d\'écran. Un redémarrage du téléphone, une autre app qui partage l\'écran ou un appui sur Arrêter dans la notification de myCar y met fin, et Android redemande une fois à la traversée suivante.</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
     <string name="keep_yes_kept_now">L\'accord donné à Android est arrimé</string>
     <!-- Phone, Settings > Connection > Car audio: a row while nothing is kept; a tap asks Android's question now. -->

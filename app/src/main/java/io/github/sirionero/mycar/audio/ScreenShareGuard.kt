@@ -36,7 +36,7 @@ internal object ScreenShareGuard {
     /** Call before the projection starts: the system decides what to hide at that moment. */
     fun lift(context: Context) {
         if (!canLift(context)) {
-            MyCarLog.i("audio: notifications will be hidden while capturing (no WRITE_SECURE_SETTINGS)")
+            MyCarLog.i("audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)")
             return
         }
         val resolver = context.contentResolver

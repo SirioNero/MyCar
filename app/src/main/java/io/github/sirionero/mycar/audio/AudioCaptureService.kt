@@ -155,7 +155,17 @@ class AudioCaptureService : Service() {
         val micGranted = checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or
             (if (micGranted) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0)
-        startForeground(NOTIFICATION_ID, notification(kept = prepare), type)
+        try {
+            startForeground(NOTIFICATION_ID, notification(kept = prepare), type)
+        } catch (refused: RuntimeException) {
+            // The microphone's type wants myCar in front, and an answer can come with another app there (one app
+            // shared, Android 15: the app picked is opened first). Refused it, the capture runs without it.
+            if (type == ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION ||
+                (refused !is SecurityException && refused !is IllegalStateException)
+            ) throw refused
+            MyCarLog.w("audio: Android refused the capture's service the microphone (${refused.javaClass.simpleName}) - started without it")
+            startForeground(NOTIFICATION_ID, notification(kept = prepare), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+        }
         ScreenShareGuard.lift(this)
         // Asked again while a capture was still here (the last one's reading had ended): let it go
         // first. Android stops it anyway for the new one, and its end used to stop this service,
@@ -226,7 +236,7 @@ class AudioCaptureService : Service() {
         // from the drive's end.
         if (parked || ending) return
         val token = projection
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         val now = android.os.SystemClock.elapsedRealtime()
         if (token == null || projectionStopped || handOver.stage != SharingHandOver.Stage.OWN ||
             KeptYesRules.expired(keep, now, now, KeptYes.afterDriveMs(keep))
@@ -276,7 +286,7 @@ class AudioCaptureService : Service() {
 
     /** The notification, the screens and the alarm that ends it say what's kept now. */
     private fun showKept() {
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         val goesAt = KeptYesRules.goesAt(keep, parkedAt, KeptYes.afterDriveMs(keep))
         KeptYes.showKept(KeptYes.Kept(keep, goesAt))
         runCatching { getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(kept = true)) }
@@ -321,7 +331,7 @@ class AudioCaptureService : Service() {
     /** The alarm, or the setting changed: past its time the kept yes goes. */
     private fun expireIfDue() {
         if (!parked) return
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         if (KeptYesRules.expired(keep, parkedAt, android.os.SystemClock.elapsedRealtime(), KeptYes.afterDriveMs(keep))) {
             MyCarLog.i("audio: Android's yes was kept ${keptFor(keep)} - it goes now")
             end()
@@ -339,7 +349,7 @@ class AudioCaptureService : Service() {
         val token = projection ?: return false
         if (projectionStopped || !parked || ending) return false
         // Past its time (the phone asleep, its alarm late): it goes, and Android is asked.
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         if (KeptYesRules.expired(keep, parkedAt, android.os.SystemClock.elapsedRealtime(), KeptYes.afterDriveMs(keep))) {
             MyCarLog.i("audio: Android's yes was kept ${keptFor(keep)} - its time is over, asking again")
             end()
@@ -617,7 +627,7 @@ class AudioCaptureService : Service() {
             PendingIntent.FLAG_IMMUTABLE,
         )
         val text = if (kept) {
-            when (KeptYes.current(this)) {
+            when (KeptYes.inEffect(this)) {
                 KeepYes.DRIVE -> Words.get(R.string.keep_yes_notification_drive)
                 KeepYes.HOURS -> Words.get(R.string.keep_yes_notification_hours)
                 KeepYes.REBOOT -> Words.get(R.string.keep_yes_notification_reboot)

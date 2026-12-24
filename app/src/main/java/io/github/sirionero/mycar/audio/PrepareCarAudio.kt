@@ -33,7 +33,7 @@ object PrepareCarAudio {
      * opened) with no restart, and the notification said "The phone restarted" all the same.
      */
     fun offer(context: Context, restarted: Boolean = KeptYes.restartedSinceCapture(context)) {
-        val keep = KeptYes.current(context)
+        val keep = KeptYes.inEffect(context)
         val last = KeptYes.lastCaptureAt(context)
         if (!KeptYesRules.prepareAfterBoot(keep, last, System.currentTimeMillis())) return
         if (KeptYes.kept.value != null) return

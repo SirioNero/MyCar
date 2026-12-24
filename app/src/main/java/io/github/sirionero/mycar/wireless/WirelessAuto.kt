@@ -173,6 +173,11 @@ object WirelessAuto {
         reached(context, device)
     }
 
+    /** Whether a car is allowed to connect by itself (Android then lets myCar open a screen from behind the lock). */
+    fun anyCar(context: Context): Boolean = runCatching {
+        context.getSystemService(CompanionDeviceManager::class.java)?.let { companions(it).isNotEmpty() } ?: false
+    }.getOrDefault(false)
+
     /** The cars myCar connects to by itself, by name: for the setting on the phone. */
     @SuppressLint("MissingPermission")
     fun allowedCars(context: Context): List<String> {

@@ -11,10 +11,6 @@
     <string name="keep_yes_drive">During the voyage</string>
     <string name="keep_yes_hours">4 hours after the voyage</string>
     <string name="keep_yes_reboot">Till the phone restarts</string>
-    <!-- On the car's Settings screen, under that choice. -->
-    <string name="keep_yes_car_note">After one tap on Android\'s question, myCar keeps your aye, so the sound comes back by itself when the Wi-Fi drops and at the next voyages. While it\'s kept, the phone shows that its screen is shared, and from Android 15 it hides what notifications say.</string>
-    <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
-    <string name="keep_yes_phone_note">After one tap on Android\'s question, myCar keeps your aye and uses it again: when the ship\'s Wi-Fi drops, after a stop at anchor, and at the next voyages, also with the phone locked. Nothing is recorded between voyages. While the aye is kept, Android shows that the screen is shared, and from Android 15 it hides what notifications say, as during any screen sharing. Restarting the phone, another app sharing the screen, or Stop in myCar\'s notification ends it, and the next voyage asks once.</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
     <string name="keep_yes_kept_now">Android\'s aye is kept</string>
     <!-- Under it. %1$s: a time of day, as the phone writes it -->

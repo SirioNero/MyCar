@@ -130,4 +130,41 @@ class KeptYesTest {
         assertEquals(KeepYes.HOURS, KeepYes.of("hours"))
         assertEquals(KeepYes.DRIVE, KeepYes.of("drive"))
     }
+
+    @Test
+    fun `with the permission from a computer and the screen over the lock, the yes lasts the drive`() {
+        for (keep in KeepYes.entries) {
+            assertEquals(KeepYes.DRIVE, KeptYesRules.inEffect(keep, answeredWithoutWindow = true, opensOverLock = true))
+        }
+    }
+
+    @Test
+    fun `without one of the two, the yes is kept as set`() {
+        for (keep in KeepYes.entries) {
+            // No permission: Android asks, and the kept yes spares the question.
+            assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = false, opensOverLock = true))
+            assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = false, opensOverLock = false))
+            // The permission, but no screen over the lock: the kept yes is what starts the sound in a pocket.
+            assertEquals(keep, KeptYesRules.inEffect(keep, answeredWithoutWindow = true, opensOverLock = false))
+        }
+    }
+
+    @Test
+    fun `from Android 16, a yes kept after the drive is asked for one app`() {
+        for (sdk in listOf(36, 37)) {
+            assertTrue(KeptYesRules.oneApp(sdk, KeepYes.HOURS, answeredWithoutWindow = false))
+            assertTrue(KeptYesRules.oneApp(sdk, KeepYes.REBOOT, answeredWithoutWindow = false))
+            // Kept for the drive only: the whole screen, one tap as before.
+            assertFalse(KeptYesRules.oneApp(sdk, KeepYes.DRIVE, answeredWithoutWindow = false))
+            // Android answers with no window: no question shows.
+            assertFalse(KeptYesRules.oneApp(sdk, KeepYes.REBOOT, answeredWithoutWindow = true))
+        }
+    }
+
+    @Test
+    fun `up to Android 15 the question is for the whole screen`() {
+        for (sdk in 31..35) {
+            for (keep in KeepYes.entries) assertFalse(KeptYesRules.oneApp(sdk, keep, answeredWithoutWindow = false))
+        }
+    }
 }

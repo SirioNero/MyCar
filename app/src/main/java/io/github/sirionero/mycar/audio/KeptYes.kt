@@ -51,6 +51,13 @@ object KeptYes {
         AudioCaptureService.keepChanged()
     }
 
+    /** What works of the setting on this phone now (see [KeptYesRules.inEffect]). */
+    fun inEffect(context: Context): KeepYes = KeptYesRules.inEffect(
+        current(context),
+        answeredWithoutWindow = LockedAudioAsk.answeredWithoutWindow(context),
+        opensOverLock = LockedAudioAsk.mayOpenOverLock(context),
+    )
+
     /** The length of DRIVE and HOURS now (shortened in debug builds by the CI). */
     fun afterDriveMs(keep: KeepYes): Long? = testAfterDriveMs?.takeIf { keep != KeepYes.REBOOT } ?: keep.afterDriveMs
 
