@@ -94,7 +94,8 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean, raised
         }
     }
     // The button's name as the phone writes it, in the same language, and told apart from the words round it.
-    val button = stringResource(R.string.maps_get)
+    // Kept on one line: a name cut in two at the end of a line is no longer read as a name.
+    val button = stringResource(R.string.maps_get).replace(' ', '\u00A0')
     val words = stringResource(R.string.car_map_none_installed_detail, button)
     val strong = scheme.onSurface
     val detail = remember(words, button, strong) {

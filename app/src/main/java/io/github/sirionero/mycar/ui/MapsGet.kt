@@ -359,6 +359,18 @@ internal fun MapsCard(live: Boolean) {
             intoSight = false
         }
     }
+    // What the tap led to is shown whole: on a small phone the words of an error, or of the file
+    // being ready, pushed the buttons that answer them under the fold. Only when it turns so with
+    // the card on screen: Home opened later doesn't jump to it.
+    val toAnswer = state is MapInstall.State.Failed || state is MapInstall.State.Ready
+    var answerSeen by remember { mutableStateOf(toAnswer) }
+    LaunchedEffect(toAnswer) {
+        if (toAnswer && !answerSeen) {
+            delay(INTO_SIGHT_AFTER_MS)
+            requester.bringIntoView()
+        }
+        answerSeen = toAnswer
+    }
     Spacer(Modifier.height(16.dp))
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
