@@ -244,6 +244,7 @@ private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame
             last != null && ComponentName.unflattenFromString(last)?.let { KnownApps.wontStart(context, it.packageName) } != true
         }
         val hasNavApps by CarServices.hasNavApps.collectAsStateWithLifecycle()
+        val hasMapToStart by CarServices.hasMapToStart.collectAsStateWithLifecycle()
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         when (status.phase) {
             CarAppConnection.Phase.BINDING, CarAppConnection.Phase.HANDSHAKE ->
@@ -259,15 +260,10 @@ private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame
                 status.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 GsButton(onClick = navigator::apps, tone = GsTone.Tonal) { Text(stringResource(R.string.car_map_choose_another)) }
             }
-            else -> if (!hasNavApps) {
-                // Nothing to auto-select and nothing to pick from Car apps either - this is the
-                // only case worth a distinct screen, since every other IDLE case resolves itself.
-                Text(stringResource(R.string.car_map_none_installed), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    stringResource(R.string.car_map_none_installed_detail),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            else -> if (!hasNavApps || !hasMapToStart) {
+                // No map on the phone for the drive to start - none at all, or only ones that don't
+                // work with myCar: where one comes from, and it starts here once it arrives (NoMap.kt).
+                NoMapYet(frame, someToChoose = hasNavApps)
             } else if (hasLast) {
                 // IDLE with a last app on record means the driver stopped it themselves - it will
                 // not come back on its own, so the screen must offer a way to bring it back rather

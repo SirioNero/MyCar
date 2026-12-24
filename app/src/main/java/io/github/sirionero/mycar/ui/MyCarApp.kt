@@ -37,6 +37,7 @@ import io.github.sirionero.mycar.BuildConfig
 import io.github.sirionero.mycar.CertCatalog
 import io.github.sirionero.mycar.LocalNetwork
 import io.github.sirionero.mycar.MyCarLog
+import io.github.sirionero.mycar.car.MapsAsk
 import io.github.sirionero.mycar.home.HomeAssistant
 import io.github.sirionero.mycar.stats.UsageStats
 import io.github.sirionero.mycar.xonos.Xonos
@@ -97,6 +98,16 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         } else {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    // The car's screen asked where a map comes from (car/NoMap.kt): Home, where the «Maps» card is.
+    val mapsAsked by MapsAsk.asked.collectAsState()
+    val mapsSeen = remember { intArrayOf(mapsAsked) }
+    LaunchedEffect(mapsAsked) {
+        if (mapsAsked != mapsSeen[0]) {
+            mapsSeen[0] = mapsAsked
+            if (screen != Screen.INTRO) screen = Screen.HOME
         }
     }
 

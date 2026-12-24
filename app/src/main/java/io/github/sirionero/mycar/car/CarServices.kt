@@ -71,6 +71,14 @@ object CarServices {
     val hasNavApps: StateFlow<Boolean> = _hasNavApps.asStateFlow()
 
     /**
+     * Whether one of them is a map myCar starts by itself: not with only apps known not to work
+     * with it, or that turned it down (KnownApps.wontStart). True until [autostart] has checked.
+     * With none, Home says where a map comes from (see NoMap.kt).
+     */
+    private val _hasMapToStart = MutableStateFlow(true)
+    val hasMapToStart: StateFlow<Boolean> = _hasMapToStart.asStateFlow()
+
+    /**
      * True once the drive's first [autostart] has picked its music app: what's playing on the
      * phone, or the app used last. A music app beside the map waits for this before it opens.
      */
@@ -565,6 +573,7 @@ object CarServices {
             // Never auto-pick one already known to fail outright - a driver who plugs in should
             // land on a map, not on the one tile marked with a red X. Nor one that turned myCar down.
             val candidates = navApps.filterNot { KnownApps.wontStart(ctx, it.component.packageName) }
+            _hasMapToStart.value = candidates.isNotEmpty()
             val last = CarSettings.lastNav.value
             // The one used last, or - first run, nothing on record yet - whichever comes first:
             // a driver who plugs in for the first time shouldn't have to go pick one by hand

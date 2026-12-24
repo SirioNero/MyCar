@@ -32,7 +32,7 @@ import io.github.sirionero.mycar.setup.SetupSteps.Id
 
 /** The setup steps as the phone stands now, read again whenever the screen comes back. */
 @Composable
-private fun rememberSetupSteps(): List<SetupSteps.Step> {
+internal fun rememberSetupSteps(): List<SetupSteps.Step> {
     val context = LocalContext.current
     var steps by remember { mutableStateOf(SetupSteps.compute(SetupSignals.read(context))) }
     LifecycleResumeEffect(Unit) {

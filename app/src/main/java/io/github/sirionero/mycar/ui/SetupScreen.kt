@@ -83,6 +83,7 @@ import io.github.sirionero.mycar.notify.NotificationAccess
 import io.github.sirionero.mycar.car.Prefetch
 import io.github.sirionero.mycar.host.AndroidAuto
 import io.github.sirionero.mycar.setup.FirstSetup
+import io.github.sirionero.mycar.setup.MapInstall
 import io.github.sirionero.mycar.setup.SetupSignals
 import io.github.sirionero.mycar.setup.SetupSteps
 import io.github.sirionero.mycar.setup.SetupSteps.Id
@@ -109,11 +110,15 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
     fun refresh() {
         signals = SetupSignals.read(context)
     }
-    // Back from Android's screens (Android Auto, notification access, app info): read it again.
+    // Back from Android's screens (Android Auto, notification access, app info, its installer): read it again.
     LifecycleResumeEffect(Unit) {
+        MapInstall.settle(context)
         refresh()
         onPauseOrDispose {}
     }
+    // The map app for the car, and getting one (MapsGet.kt).
+    val maps = rememberMapsOnPhone()
+    val mapInstall by MapInstall.state.collectAsState()
     val steps = SetupSteps.compute(signals)
     fun status(id: Id) = steps.first { it.id == id }.status
     val next = SetupSteps.next(steps)
@@ -244,12 +249,14 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
                 next = next,
                 entry = entry,
                 busy = certBusy,
+                maps = mapInstall,
                 onNext = {
                     when (next?.id) {
                         Id.CERTIFICATE -> getCertificates()
                         Id.MYCAR_ON -> turnOn()
                         Id.ANDROID_AUTO -> openAndroidAuto()
                         Id.PERMISSIONS -> allowDrive()
+                        Id.MAPS -> MapInstall.get(context)
                         else -> finish()
                     }
                 },
@@ -352,6 +359,20 @@ fun SetupScreen(entry: SetupEntry, onDone: () -> Unit, onRequestCallScreening: (
                     Status.DONE -> Unit
                     else -> Button(onClick = ::allowDrive) { Text(stringResource(R.string.common_allow)) }
                 }
+            }
+            // The car's map is another app's: with none on the phone, one tap gets Vela Maps. Never in
+            // the way of Done: "Not now" passes it over, and Home keeps the offer.
+            val map = status(Id.MAPS)
+            StepCard(
+                stringResource(R.string.maps_title),
+                map,
+                emphasized = next?.id == Id.MAPS,
+                body = mapsStepBody(map, maps),
+            ) {
+                SetupMapsStep(map, maps, onNotNow = {
+                    FirstSetup.skip(context, Id.MAPS)
+                    refresh()
+                })
             }
             // With the drive, not folded away in More: it decides Android's question at each drive and
             // whether the car's radio stays. A choice is always made (Automatic), so it never holds up Done.
@@ -612,10 +633,14 @@ private fun BottomBar(
     next: SetupSteps.Step?,
     entry: SetupEntry,
     busy: Boolean,
+    maps: MapInstall.State,
     onNext: () -> Unit,
     onFinish: () -> Unit,
 ) {
     val leftToConnect = SetupSteps.leftToConnect(steps).size
+    // The map's download under way: the card shows it going, and has the button that stops it.
+    val gettingMap = next?.id == Id.MAPS &&
+        (maps == MapInstall.State.Looking || maps is MapInstall.State.Downloading || maps == MapInstall.State.Checking)
     val (line, action) = when {
         leftToConnect > 0 -> pluralStringResource(R.plurals.setup_bar_steps_left, leftToConnect, leftToConnect) to
             when (next?.id) {
@@ -624,6 +649,11 @@ private fun BottomBar(
                 else -> stringResource(R.string.setup_aa_open)
             }
         next?.id == Id.PERMISSIONS -> stringResource(R.string.setup_bar_ready_to_connect) to stringResource(R.string.setup_bar_allow_drive)
+        next?.id == Id.MAPS -> stringResource(R.string.maps_setup_bar) to when (maps) {
+            MapInstall.State.Idle, is MapInstall.State.Failed -> stringResource(R.string.maps_get)
+            is MapInstall.State.Ready -> stringResource(R.string.maps_install)
+            else -> stringResource(R.string.maps_getting)
+        }
         else -> stringResource(R.string.setup_bar_ready) to stringResource(R.string.common_done)
     }
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -635,7 +665,7 @@ private fun BottomBar(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text(line, style = MaterialTheme.typography.bodyMedium)
             // At least 56 dp: larger text grows it rather than being cut.
-            Button(onClick = onNext, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(action) }
+            Button(onClick = onNext, enabled = !busy && !gettingMap, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(action) }
             // Without the big button's step done: leave it for later, it stays on Home.
             if (next != null) {
                 TextButton(onClick = onFinish, modifier = Modifier.fillMaxWidth()) {
