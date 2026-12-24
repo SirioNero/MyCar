@@ -42,6 +42,21 @@ object MapApps {
     fun installed(context: Context, packageName: String): Boolean =
         runCatching { context.packageManager.getPackageInfo(packageName, 0) }.isSuccess
 
+    /**
+     * Google Maps or Waze is on the phone: whoever has one wonders why the car still has no map.
+     * They work only with Google's Android Auto, and the words under the offer say so.
+     */
+    fun hasGoogleOnes(context: Context): Boolean =
+        listOf("com.google.android.apps.maps", "com.waze").any { installed(context, it) }
+
+    /**
+     * Whether Android already lets myCar hand it apps to install. If not, its installer first sends
+     * the driver to a switch in Settings, and the words say so beforehand. True when Android won't
+     * tell (a build with no way to install has no use for the answer).
+     */
+    fun mayInstall(context: Context): Boolean =
+        runCatching { context.packageManager.canRequestPackageInstalls() }.getOrDefault(true)
+
     /** An app's name as the phone shows it, or its package when the phone won't say. */
     fun label(context: Context, packageName: String): String = runCatching {
         val manager = context.packageManager

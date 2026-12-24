@@ -41,7 +41,7 @@
     <string name="car_map_failed_unknown">The chart app would not set sail.</string>
     <string name="car_map_choose_another">Choose another chart app</string>
     <string name="car_map_none_installed">No chart aboard yet.</string>
-    <string name="car_map_none_installed_detail">The chart here comes from a chart app on your phone, and myCar spotted none it can send to sea. Once you\'re parked, open myCar on the phone: one tap hauls Vela Maps aboard, free and open source, and the chart hoists its sails here on its own.</string>
+    <string name="car_map_none_installed_detail">When you\'re parked, open myCar on your phone and tap %1$s. The chart then hoists its sails here by itself.</string>
     <string name="car_map_stopped">Chart stowed.</string>
     <string name="car_map_car_apps">Ship\'s apps</string>
     <string name="car_map_choose">Choose a chart app.</string>

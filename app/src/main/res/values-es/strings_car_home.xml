@@ -53,9 +53,10 @@
     <string name="car_map_starting_unknown">Iniciando el mapa…</string>
     <string name="car_map_failed_unknown">La app de mapas no se ha iniciado.</string>
     <string name="car_map_choose_another">Elegir otra app</string>
-    <string name="car_map_none_installed">Aún no hay mapa para el coche.</string>
-    <string name="car_map_none_installed_detail">El mapa de aquí es el de una app de mapas de tu teléfono, y myCar no ha encontrado ninguna que pueda iniciar. Con el coche parado, abre myCar en el teléfono: con un toque descargas Vela Maps, gratuita y de código abierto, y el mapa se inicia aquí solo.</string>
+    <string name="car_map_none_installed">Aún no hay mapa.</string>
+    <string name="car_map_none_installed_detail">Con el coche parado, abre myCar en el teléfono y toca %1$s. Después el mapa se inicia aquí solo.</string>
     <string name="car_map_show_on_phone">Mostrar en el teléfono</string>
+    <string name="car_map_look_at_phone">Ahora mira el teléfono. Si está bloqueado, desbloquéalo.</string>
     <string name="car_map_stopped">Mapa detenido.</string>
     <string name="car_map_reopen">Volver a abrir</string>
     <string name="car_map_car_apps">Apps para coche</string>

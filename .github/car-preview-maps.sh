@@ -7,15 +7,19 @@
 #  maps-none                the car's map page with no map app on the phone; 5 s in Vela arrives (as
 #                           after myCar's own install) and the map starts by itself.
 #  maps-none-800x480        the page on a small screen.
-#  maps-none-split-800x480  the same with music beside it: the narrowest the page gets.
-#  maps-show                "Show on the phone" on that page, and the phone's screen after it.
+#  maps-none-split-800x480  the same with music beside it; maps-none-large-800x480 and
+#                           maps-none-xl-800x480 with the car's screen at Large and Extra large too:
+#                           the narrowest the page gets (no sign there, the words and the button).
+#  maps-none-moving-800x480 while the car moves: the words stay, the button that sends to the phone goes.
+#  maps-show                "Show on the phone" on that page: for a moment the page says where to look,
+#                           and the phone's screen after it.
 #  maps-get                 the phone, from a wiped myCar: the setup list with «Maps» as the next step,
 #                           the tap, the real download from Vela's release on GitHub, the check of who
 #                           signed it, Android's installer (the first time through its "allow from
 #                           this source"), the step ticked with the reminder to open Vela Maps once,
 #                           Home's reminder; then Vela taken away again for Home's card: no network
 #                           (what went wrong), another try, Cancel, Not now.
-case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-show maps-get" ;; esac
+case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-none-large-800x480 maps-none-xl-800x480 maps-none-moving-800x480 maps-show maps-get" ;; esac
 
 vela_back() { [ -f third-party/vela.apk ] && { installed $VELA || adb install -r -g third-party/vela.apk >/dev/null; }; }
 
@@ -39,6 +43,9 @@ maps_none_small() {   # maps_none_small <name> <extras>
 }
 maps_none_small maps-none-800x480 ""
 maps_none_small maps-none-split-800x480 "--ez demoSong true"
+maps_none_small maps-none-large-800x480 "--ez demoSong true --es carScale 1.25"
+maps_none_small maps-none-xl-800x480 "--ez demoSong true --es carScale 1.5"
+maps_none_small maps-none-moving-800x480 "--ez moving true"
 
 # In front on the phone, as Android names it.
 in_front() { focus | head -1 | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ }]+).*/\1/'; }
@@ -163,9 +170,9 @@ maps_get() {
 maps_show() {
     case " ${ONLY:-} " in *" maps-show "*) ;; *) return ;; esac
     adb uninstall $VELA >/dev/null 2>&1
-    local script="wait:7000;snap:1-no-map;tapText:Show on the phone;wait:5000;snap:2-asked"
+    local script="wait:7000;snap:1-no-map;tapText:Show on the phone;wait:2000;snap:2-look-at-the-phone;wait:8000;snap:3-button-back"
     EXTRA="--es script '$script'" shoot maps-show 1920 720 240 "" \
-        "sleep 12; adb exec-out screencap -p > previews/maps-show/phone.png; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > previews/maps-show/phone-card.png"
+        "sleep 8; adb exec-out screencap -p > previews/maps-show/phone.png; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > previews/maps-show/phone-card.png"
     echo "--- show on the phone ---"
     grep -h "asked the phone\|could not open myCar" previews/maps-show/log.txt previews/maps-show/stream.txt 2>/dev/null | cut -c1-200 | head -4
     echo "maps-show: in front on the phone: $(in_front)"

@@ -233,7 +233,8 @@ private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame
 
     Column(
         Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.Center,
+        // A little air between a message and the buttons under it: they used to touch.
+        verticalArrangement = Arrangement.spacedBy(MyCarSpace.M, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Not one the drive leaves be (see KnownApps.wontStart, an app that turned myCar down): its

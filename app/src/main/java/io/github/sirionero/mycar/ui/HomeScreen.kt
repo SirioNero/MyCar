@@ -119,10 +119,11 @@ fun HomeScreen(
                     StatusCard(status)
                     if (!live) CertNoticeCard(onOpenHelp = onOpenHelp, onOpenSettings = onOpenCertificate)
                     if (!live) SetupLeftCard(onOpenSetup)
+                    // Composed during a drive too: a car that came on this cable keeps it away until unplugged.
+                    // Above «Maps»: a phone that charges with no car answering is the moment someone needs help.
+                    ChargingNoCarCard()
                     // With a car connected too: its map page is empty, and sends the driver here.
                     MapsCard(live)
-                    // Composed during a drive too: a car that came on this cable keeps it away until unplugged.
-                    ChargingNoCarCard()
                     if (live) BluetoothMissingCard()
                     if (live) AudioDeniedCard()
                     GameOnCarCard()

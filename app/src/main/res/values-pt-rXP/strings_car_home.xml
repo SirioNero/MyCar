@@ -35,7 +35,7 @@
     <string name="car_map_starting">Içando as velas de %1$s…</string>
     <string name="car_map_starting_unknown">Içando as velas do mapa…</string>
     <string name="car_map_none_installed">Ainda não há mapa a bordo.</string>
-    <string name="car_map_none_installed_detail">O mapa daqui é o de um app de mapas do seu telefone, e o myCar não avistou nenhum que consiga pôr a navegar. Com o carro parado, abra o myCar no telefone: um toque traz o Vela Maps a bordo, gratuito e de código aberto, e o mapa zarpa aqui sozinho.</string>
+    <string name="car_map_none_installed_detail">Com o carro parado, abra o myCar no telefone e toque em %1$s. Depois o mapa zarpa aqui sozinho.</string>
     <string name="car_map_car_apps">Apps de bordo</string>
     <string name="car_home_hide_lyrics">Recolher os versos</string>
 

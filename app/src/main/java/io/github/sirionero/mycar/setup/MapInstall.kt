@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
@@ -45,7 +46,8 @@ object MapInstall {
         data object Checking : State
         /** Checked and handed to Android's installer, which asks the driver. */
         data class Ready(val apk: File) : State
-        data class Failed(val message: String) : State
+        /** [page]: Vela's own page is a way out of it (not when the file that came wasn't Vela's). */
+        data class Failed(val message: String, val page: Boolean = true) : State
     }
 
     private val flow = MutableStateFlow<State>(State.Idle)
@@ -63,7 +65,11 @@ object MapInstall {
      */
     private const val SIGNER = "29:93:8B:48:58:06:3E:42:E6:77:FF:95:C9:01:CD:48:24:8A:7F:03:2A:3A:E8:5F:9B:9E:56:17:56:8B:0D:36"
 
-    private const val FILE = "vela-maps.apk"
+    /**
+     * Roughly what the download weighs on a phone, in MB (arm64, December 2026: 66 MB), for the words
+     * that say so before the tap. The real size is shown as it downloads.
+     */
+    const val ABOUT_MB = 70
 
     private const val PREFS = "maps"
     private const val KEY_OPEN_HINT = "open_hint"
@@ -91,10 +97,11 @@ object MapInstall {
 
     private class Cancelled : RuntimeException()
 
-    /** What stopped it, already in the driver's words. */
-    private class Told(message: String) : RuntimeException(message)
+    /** What stopped it, already in the driver's words. [page] as in [State.Failed]. */
+    private class Told(message: String, val page: Boolean = true) : RuntimeException(message)
 
-    private fun told(@StringRes id: Int, vararg args: Any): Nothing = throw Told(Words.get(id, *args))
+    private fun told(@StringRes id: Int, vararg args: Any, page: Boolean = true): Nothing =
+        throw Told(Words.get(id, *args), page)
 
     val busy: Boolean
         get() = flow.value.let { it is State.Looking || it is State.Downloading || it is State.Checking }
@@ -118,7 +125,18 @@ object MapInstall {
             return
         }
         Thread({
-            val apk = File(dir(app).apply { deleteRecursively(); mkdirs() }, FILE)
+            // What an earlier try left goes; each try has a file of its own, so one that was stopped
+            // and only notices later can't take this one's file away.
+            val folder = dir(app)
+            val started = synchronized(this) {
+                if (mine == run) {
+                    folder.deleteRecursively()
+                    folder.mkdirs()
+                }
+                mine == run
+            }
+            if (!started) return@Thread
+            val apk = File(folder, "vela-maps-$mine.apk")
             val result = runCatching {
                 val asset = find()
                 MyCarLog.i("maps: getting ${asset.name}" + if (asset.size > 0) " (${asset.size} bytes)" else "")
@@ -132,7 +150,7 @@ object MapInstall {
                 failure != null -> {
                     apk.delete()
                     MyCarLog.w("maps: could not get Vela Maps: ${failure.javaClass.simpleName}: ${failure.message}")
-                    set(mine, State.Failed(problem(failure)))
+                    set(mine, problem(failure))
                 }
                 set(mine, State.Ready(apk)) -> {
                     MyCarLog.i("maps: downloaded and checked, over to Android's installer")
@@ -145,12 +163,13 @@ object MapInstall {
 
     /** Stops a download under way, or puts away what went wrong. The file goes too. */
     fun cancel(context: Context) {
-        synchronized(this) {
-            run++
+        val mine = synchronized(this) {
             flow.value = State.Idle
+            ++run
         }
         val app = context.applicationContext
-        Thread({ runCatching { dir(app).deleteRecursively() } }, "mycar-maps").start()
+        // Unless another try began in the meantime: the folder is that one's then.
+        Thread({ synchronized(this) { if (mine == run) runCatching { dir(app).deleteRecursively() } } }, "mycar-maps").start()
     }
 
     /**
@@ -246,24 +265,33 @@ object MapInstall {
             var done = 0L
             var shown = -1L
             if (!set(mine, State.Downloading(0, total))) throw Cancelled()
-            conn.inputStream.use { input ->
-                into.outputStream().use { output ->
-                    val buffer = ByteArray(64 * 1024)
-                    while (true) {
-                        val n = input.read(buffer)
-                        if (n < 0) break
-                        if (mine != run) throw Cancelled()
-                        output.write(buffer, 0, n)
-                        digest.update(buffer, 0, n)
-                        done += n
-                        // Whole percents only (or megabytes, with no total), so the screen isn't redrawn for every buffer.
-                        val step = if (total > 0) done * 100 / total else done / 1_000_000
-                        if (step != shown) {
-                            shown = step
-                            if (!set(mine, State.Downloading(done, total))) throw Cancelled()
+            try {
+                conn.inputStream.use { input ->
+                    into.outputStream().use { output ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            if (mine != run) throw Cancelled()
+                            output.write(buffer, 0, n)
+                            digest.update(buffer, 0, n)
+                            done += n
+                            // Whole percents only (or megabytes, with no total), so the screen isn't redrawn for every buffer.
+                            val step = if (total > 0) done * 100 / total else done / 1_000_000
+                            if (step != shown) {
+                                shown = step
+                                if (!set(mine, State.Downloading(done, total))) throw Cancelled()
+                            }
                         }
                     }
                 }
+            } catch (e: IOException) {
+                if (mine != run) throw Cancelled()
+                // The file had begun to come: what broke is the download (the network went, or Android
+                // put myCar to sleep behind another app), not the way to GitHub. A full phone says so itself.
+                MyCarLog.w("maps: the download broke off after $done bytes: ${e.javaClass.simpleName}: ${e.message}")
+                if (noSpace(e)) throw e
+                told(R.string.maps_error_stopped)
             }
             if (asset.size > 0 && done != asset.size) told(R.string.maps_error_stopped)
             val hex = digest.digest().joinToString("") { "%02x".format(it) }
@@ -290,7 +318,8 @@ object MapInstall {
         }
         if (info?.packageName != MapApps.VELA || !MapAsset.signedBy(signers, SIGNER)) {
             MyCarLog.w("maps: the file isn't Vela's own (package ${info?.packageName}, ${signers.size} certificate(s): ${signers.joinToString { it.take(16) }})")
-            told(R.string.maps_error_not_vela)
+            // Not with the way to Vela's page under it: that page is where this file came from.
+            told(R.string.maps_error_not_vela, page = false)
         }
     }
 
@@ -306,14 +335,14 @@ object MapInstall {
      * What stopped it, in the driver's words: myCar's own sentences ([Told]) as they are, Java's
      * ("Unable to resolve host…", "timeout", "ENOSPC…") as what they mean.
      */
-    private fun problem(e: Throwable): String {
-        val message = e.message.orEmpty()
-        return when {
-            e is Told -> message
-            "ENOSPC" in message || message.contains("no space", ignoreCase = true) -> Words.get(R.string.maps_error_no_space)
-            else -> Words.get(R.string.maps_error_no_github)
-        }
+    private fun problem(e: Throwable): State.Failed = when {
+        e is Told -> State.Failed(e.message.orEmpty(), e.page)
+        noSpace(e) -> State.Failed(Words.get(R.string.maps_error_no_space, ABOUT_MB))
+        else -> State.Failed(Words.get(R.string.maps_error_no_github))
     }
+
+    private fun noSpace(e: Throwable): Boolean =
+        e.message.orEmpty().let { "ENOSPC" in it || it.contains("no space", ignoreCase = true) }
 
     private fun dir(context: Context) = File(context.cacheDir, "maps")
 }

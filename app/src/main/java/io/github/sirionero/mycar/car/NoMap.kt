@@ -6,32 +6,47 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.view.Display
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.sirionero.mycar.MyCarActivity
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
+import io.github.sirionero.mycar.car.design.MyCarSize
 import io.github.sirionero.mycar.car.design.MyCarSpace
 import io.github.sirionero.mycar.car.theme.GsButton
 import io.github.sirionero.mycar.car.theme.GsTone
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,9 +54,15 @@ import kotlinx.coroutines.launch
 
 /**
  * Home's map page with no map to start. myCar has no map of its own: the car's map is another
- * app's, and this phone has none myCar can start. It says so, and where one comes from: myCar on
- * the phone gets Vela Maps with a tap (setup/MapInstall). For as long as it shows it watches the
- * phone for a map app arriving, and starts it: nobody has to connect the car again.
+ * app's, and this phone has none myCar can start. It says what to do, in words read at a glance:
+ * myCar on the phone gets Vela Maps with a tap (setup/MapInstall), once parked. For as long as it
+ * shows it watches the phone for a map app arriving, and starts it: nobody has to connect the car
+ * again.
+ *
+ * "Show on the phone" is there only while the car stands still, like everything that sends the
+ * driver to the phone; in motion the words stay. The page fits what room it has: beside the music
+ * on a small screen at Extra large there is none for the sign, nor for the way to the app grid,
+ * which the dock has anyway.
  *
  * [someToChoose]: apps for navigation are on the phone, only none myCar starts by itself (known not
  * to work with it, or they turned it down): the grid is still worth a look.
@@ -50,36 +71,97 @@ import kotlinx.coroutines.launch
 internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
     val context = LocalContext.current
     val navigator = LocalCarNavigator.current
+    val scheme = MaterialTheme.colorScheme
     MapAppWatch(frame)
-    Column(
-        verticalArrangement = Arrangement.spacedBy(MyCarSpace.M),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(
-            painterResource(R.drawable.sym_map),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(56.dp),
-        )
-        Text(
-            stringResource(R.string.car_map_none_installed),
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            stringResource(R.string.car_map_none_installed_detail),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 560.dp),
-        )
-        GsButton(onClick = { MapsAsk.showOnPhone(context) }, tone = GsTone.Tonal) {
-            Text(stringResource(R.string.car_map_show_on_phone))
+    val parked = rememberVideoAllowed()
+    // After the tap nothing changes on this screen, and the phone may be locked in a pocket: for a
+    // moment the button's place says where to look.
+    var asked by remember { mutableStateOf(false) }
+    LaunchedEffect(asked) {
+        if (asked) {
+            delay(LOOK_AT_PHONE_MS)
+            asked = false
         }
-        if (someToChoose) GsButton(onClick = navigator::apps, tone = GsTone.Tonal) { Text(stringResource(R.string.car_map_car_apps)) }
+    }
+    // The button's name as the phone writes it, in the same language, and told apart from the words round it.
+    val button = stringResource(R.string.maps_get)
+    val words = stringResource(R.string.car_map_none_installed_detail, button)
+    val strong = scheme.onSurface
+    val detail = remember(words, button, strong) {
+        buildAnnotatedString {
+            append(words)
+            val at = words.indexOf(button)
+            if (at >= 0) addStyle(SpanStyle(color = strong, fontWeight = FontWeight.SemiBold), at, at + button.length)
+        }
+    }
+    BoxWithConstraints(contentAlignment = Alignment.Center) {
+        val sign = maxHeight >= ROOM_FOR_SIGN
+        val grid = someToChoose && maxHeight >= ROOM_FOR_GRID
+        val narrow = maxWidth < ROOM_FOR_HEADLINE
+        Column(
+            // Should a long language on a small screen still not fit, it scrolls: nothing is cut off.
+            Modifier.verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(MyCarSpace.M),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            // Round and in the accent colour: meant, not switched off - and not a squircle, which would look like an app to tap.
+            if (sign) {
+                Box(Modifier.size(88.dp).background(scheme.surfaceContainerHigh, CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(painterResource(R.drawable.sym_map), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(44.dp))
+                }
+            }
+            Text(
+                stringResource(R.string.car_map_none_installed),
+                style = if (narrow) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                detail,
+                style = MaterialTheme.typography.bodyLarge,
+                color = scheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.widthIn(max = 560.dp),
+            )
+            if (asked) {
+                Box(Modifier.heightIn(min = MyCarSize.TouchTarget), contentAlignment = Alignment.Center) {
+                    Text(
+                        stringResource(R.string.car_map_look_at_phone),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else if (parked) {
+                GsButton(
+                    onClick = {
+                        MapsAsk.showOnPhone(context)
+                        asked = true
+                    },
+                    modifier = Modifier.heightIn(min = MyCarSize.TouchTarget),
+                ) {
+                    Text(stringResource(R.string.car_map_show_on_phone), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+            if (grid) {
+                GsButton(onClick = navigator::apps, modifier = Modifier.heightIn(min = MyCarSize.TouchTarget), tone = GsTone.Tonal) {
+                    Text(stringResource(R.string.car_map_car_apps))
+                }
+            }
+        }
     }
 }
+
+/** How long the page says "look at your phone" after the tap. */
+private const val LOOK_AT_PHONE_MS = 8_000L
+
+/** Under this much height the round sign goes: the words and the button come first. */
+private val ROOM_FOR_SIGN = 340.dp
+
+/** ...and under this much the way to the app grid too, which the dock has anyway. */
+private val ROOM_FOR_GRID = 280.dp
+
+/** Under this much width the title is a size smaller, so it stays on one line. */
+private val ROOM_FOR_HEADLINE = 320.dp
 
 /**
  * An app installed on the phone while the car has no map: the drive looks for its map again, as at

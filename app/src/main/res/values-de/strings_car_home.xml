@@ -53,9 +53,10 @@
     <string name="car_map_starting_unknown">Die Karte wird gestartet…</string>
     <string name="car_map_failed_unknown">Die Karten-App ist nicht gestartet.</string>
     <string name="car_map_choose_another">Andere App wählen</string>
-    <string name="car_map_none_installed">Noch keine Karte fürs Auto.</string>
-    <string name="car_map_none_installed_detail">Die Karte hier kommt von einer Karten-App auf deinem Telefon, und myCar hat keine gefunden, die es starten kann. Öffne myCar auf dem Telefon, sobald du parkst: Ein Tipp holt Vela Maps, kostenlos und Open Source, und die Karte startet hier von selbst.</string>
+    <string name="car_map_none_installed">Noch keine Karte.</string>
+    <string name="car_map_none_installed_detail">Öffne myCar auf dem Telefon, sobald du parkst, und tippe auf „%1$s“. Die Karte startet dann hier von selbst.</string>
     <string name="car_map_show_on_phone">Auf dem Telefon zeigen</string>
+    <string name="car_map_look_at_phone">Schau jetzt auf dein Telefon. Ist es gesperrt, entsperre es.</string>
     <string name="car_map_stopped">Karte beendet.</string>
     <string name="car_map_reopen">Wieder öffnen</string>
     <string name="car_map_car_apps">Auto-Apps</string>

@@ -39,7 +39,7 @@
     <string name="car_map_starting_unknown">Die Schatzkarte wird entrollt…</string>
     <string name="car_map_failed_unknown">Die Karten-App ist nicht in See gestochen.</string>
     <string name="car_map_none_installed">Noch keine Karte an Bord.</string>
-    <string name="car_map_none_installed_detail">Die Karte hier kommt von einer Karten-App auf deinem Telefon, und myCar hat keine gesichtet, die es in See stechen lassen kann. Öffne myCar auf dem Telefon, sobald du parkst: Ein Tipp holt Vela Maps an Bord, kostenlos und Open Source, und die Karte setzt hier von selbst die Segel.</string>
+    <string name="car_map_none_installed_detail">Öffne myCar auf dem Telefon, sobald du parkst, und tippe auf „%1$s“. Die Karte setzt dann hier von selbst die Segel.</string>
     <string name="car_map_stopped">Karte eingerollt.</string>
     <string name="car_map_reopen">Wieder entrollen</string>
     <string name="car_map_car_apps">Bord-Apps</string>

@@ -238,7 +238,9 @@ moving.
   it on the car screen; a missed call's card offers to call back. During a call, a small bubble
   with the contact, the time and a red key to hang up stays over every screen.
 - **Navigation.** myCar hosts real Car App Library map apps on the car screen.
-  Organic Maps, OsmAnd, Flitsmeister, and Vela Maps work today. myCar takes the phone's position
+  Organic Maps, OsmAnd, Flitsmeister, and Vela Maps work today. A phone with none of them gets
+  Vela Maps with a tap, from the setup list or from Home: myCar downloads it from Vela's own
+  release on GitHub, checks who signed it, and Android installs it. myCar takes the phone's position
   for the map as the car arrives, so the map has it even with the phone locked in your pocket,
   and the map starts at its final width beside the music instead of being drawn twice.
 - **Music.** Browse, play, and queue tracks from a car-enabled media app, with a Now
