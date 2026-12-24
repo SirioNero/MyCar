@@ -2266,6 +2266,9 @@ update_channel() {
     adb logcat -d -b crash > $d/crash.txt 2>&1
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "update-channel: no crash"
 }
+# This version's What's new, on the car screen and on the phone (.github/whats-new.sh). Before
+# update-channel, which installs other builds.
+source .github/whats-new.sh
 update_channel
 
 setup_phone() {
