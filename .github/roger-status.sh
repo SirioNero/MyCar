@@ -29,6 +29,9 @@ rs_look() {   # rs_look <look>
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 8
     si look --es look "$1"
     drive keep --es keep reboot
+    # Android's question for the entire screen, one tap (tap_start): kept "Until the phone restarts", from
+    # Android 16 the rule would ask for one app after myCar's note (kept-previews shoots that one).
+    drive question --es question screen
     # The drive's notification, as when a car arrives with myCar on the phone's screen.
     si drive; sleep 4
     adb shell input keyevent KEYCODE_HOME; sleep 4
@@ -46,6 +49,7 @@ rs_look() {   # rs_look <look>
     rs_shot $d/5-kept
     rs_flags "$1" 5-kept
     drive stop; sleep 3
+    drive question --es question rule
 }
 roger_status() {
     case " ${ONLY:-} " in *" roger-status "*) ;; *) return ;; esac
