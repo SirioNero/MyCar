@@ -52,8 +52,9 @@
     <string name="car_map_starting_unknown">正在启动地图…</string>
     <string name="car_map_failed_unknown">地图应用无法启动。</string>
     <string name="car_map_choose_another">选择其他应用</string>
-    <string name="car_map_none_installed">未找到地图应用。</string>
-    <string name="car_map_none_installed_detail">安装一个支持 Android Auto 的导航应用，它就会自动在这里启动。</string>
+    <string name="car_map_none_installed">汽车上还没有地图。</string>
+    <string name="car_map_none_installed_detail">这里的地图来自你手机上的地图应用，而 myCar 没有找到可以启动的。停好车后，在手机上打开 myCar：点一下即可获取免费、开源的 Vela Maps，地图会自动在这里启动。</string>
+    <string name="car_map_show_on_phone">在手机上显示</string>
     <string name="car_map_stopped">地图已停止。</string>
     <string name="car_map_reopen">重新打开</string>
     <string name="car_map_car_apps">车载应用</string>

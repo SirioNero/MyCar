@@ -53,8 +53,9 @@
     <string name="car_map_starting_unknown">Démarrage de la carte…</string>
     <string name="car_map_failed_unknown">L’app de navigation n’a pas démarré.</string>
     <string name="car_map_choose_another">Choisir une autre app</string>
-    <string name="car_map_none_installed">Aucune app de navigation trouvée.</string>
-    <string name="car_map_none_installed_detail">Installez une app de navigation compatible avec Android Auto : elle démarrera ici d’elle-même.</string>
+    <string name="car_map_none_installed">Pas encore de carte pour la voiture.</string>
+    <string name="car_map_none_installed_detail">La carte affichée ici est celle d’une app de cartes de votre téléphone, et myCar n’en a trouvé aucune qu’il puisse démarrer. Une fois à l’arrêt, ouvrez myCar sur le téléphone : un appui suffit pour obtenir Vela Maps, gratuite et open source, et la carte démarre ici d’elle-même.</string>
+    <string name="car_map_show_on_phone">Afficher sur le téléphone</string>
     <string name="car_map_stopped">Carte arrêtée.</string>
     <string name="car_map_reopen">Rouvrir</string>
     <string name="car_map_car_apps">Apps pour voiture</string>

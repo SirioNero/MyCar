@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  «Maps»: a map app for the car, for a phone with none myCar can start (setup/MapInstall.kt,
+  ui/MapsGet.kt). myCar has no map of its own: the setup list's step and Home's card get Vela Maps
+  with one tap, from its page on GitHub, and Android installs it.
+-->
+<resources>
+    <string name="maps_title">Карты</string>
+    <string name="maps_body">Карту на экране автомобиля показывает приложение карт с этого телефона, а здесь нет ни одного, с которым myCar может работать: Google Карты и Waze работают только с Android Auto от Google. Vela Maps — бесплатное приложение с открытым исходным кодом и картами OpenStreetMap. myCar скачает его со страницы на GitHub (около 70 МБ), а Android спросит перед установкой.</string>
+    <string name="maps_body_skipped">Приложения карт для автомобиля пока нет: экран автомобиля останется без карты, пока оно не появится на телефоне. Vela Maps — бесплатное приложение с открытым исходным кодом, около 70 МБ.</string>
+    <string name="maps_body_done">Для карты в автомобиле: %1$s.</string>
+    <string name="maps_get">Скачать Vela Maps</string>
+    <string name="maps_getting">Скачивание Vela Maps…</string>
+    <string name="maps_looking">Поиск последней версии Vela Maps…</string>
+    <string name="maps_downloading">Скачивание Vela Maps: %1$s из %2$s</string>
+    <string name="maps_downloading_unknown">Скачивание Vela Maps: %1$s</string>
+    <string name="maps_checking">Проверка скачанного файла…</string>
+    <string name="maps_next_android">Затем Android спросит, установить ли приложение. В первый раз он может также попросить разрешить myCar устанавливать приложения: включите это разрешение, вернитесь назад и нажмите «Установить».</string>
+    <string name="maps_ready">Vela Maps скачано и проверено.</string>
+    <string name="maps_install">Установить Vela Maps</string>
+    <string name="maps_page">Скачать со страницы Vela</string>
+    <string name="maps_open_once">Откройте Vela Maps один раз на телефоне: там приложение запросит доступ к местоположению, а карте в автомобиле он нужен.</string>
+    <string name="maps_open">Открыть Vela Maps</string>
+    <string name="maps_setup_bar">Можно подключаться. У автомобиля пока нет карты.</string>
+    <string name="maps_error_no_github">Не удалось связаться с GitHub. Проверьте подключение и повторите попытку.</string>
+    <string name="maps_error_no_file">В последнем выпуске Vela нет файла для этого телефона. Скачайте приложение со страницы Vela.</string>
+    <string name="maps_error_not_sent">GitHub не отправил файл (ошибка %1$d). Повторите попытку чуть позже.</string>
+    <string name="maps_error_stopped">Загрузка прервалась, не дойдя до конца. Повторите попытку.</string>
+    <string name="maps_error_damaged">Полученный файл не совпадает с тем, что указан на GitHub, поэтому myCar удалил его. Повторите попытку.</string>
+    <string name="maps_error_not_vela">Файл подписан не разработчиком Vela, поэтому myCar удалил его и ничего не установил.</string>
+    <string name="maps_error_no_space">На телефоне недостаточно свободного места. Для загрузки Vela Maps нужно около 70 МБ, а после установки — больше.</string>
+    <string name="maps_error_installer">Установщик Android не открылся. Повторите попытку или скачайте Vela Maps с его страницы.</string>
+</resources>

@@ -39,8 +39,8 @@
     <string name="car_map_starting_unknown">正在展开海图…</string>
     <string name="car_map_failed_unknown">海图应用没能起航。</string>
     <string name="car_map_choose_another">选其他海图应用</string>
-    <string name="car_map_none_installed">船上没有海图应用。</string>
-    <string name="car_map_none_installed_detail">安装一个支持 Android Auto 的导航应用，它就会自己在这里扬帆起航。</string>
+    <string name="car_map_none_installed">船上还没有海图。</string>
+    <string name="car_map_none_installed_detail">这里的海图来自你手机上的地图应用，而 myCar 没有发现可以启航的。停好车后，在手机上打开 myCar：点一下就能把免费、开源的 Vela Maps 搬上船，海图会自己在这里扬帆起航。</string>
     <string name="car_map_stopped">海图已收起。</string>
     <string name="car_map_reopen">重新展开</string>
     <string name="car_map_car_apps">船载应用</string>

@@ -55,8 +55,9 @@
     <string name="car_map_starting_unknown">Запуск карты…</string>
     <string name="car_map_failed_unknown">Приложение карт не запустилось.</string>
     <string name="car_map_choose_another">Выбрать другое приложение</string>
-    <string name="car_map_none_installed">Приложения карт не найдены.</string>
-    <string name="car_map_none_installed_detail">Установите навигационное приложение с поддержкой Android Auto, и оно само запустится здесь.</string>
+    <string name="car_map_none_installed">Карты для автомобиля пока нет.</string>
+    <string name="car_map_none_installed_detail">Карту здесь показывает приложение карт с вашего телефона, а myCar не нашёл ни одного, которое может запустить. Когда припаркуетесь, откройте myCar на телефоне: одно нажатие — и Vela Maps, бесплатное приложение с открытым исходным кодом, скачается, а карта запустится здесь сама.</string>
+    <string name="car_map_show_on_phone">Показать на телефоне</string>
     <string name="car_map_stopped">Карта остановлена.</string>
     <string name="car_map_reopen">Открыть снова</string>
     <string name="car_map_car_apps">Приложения</string>

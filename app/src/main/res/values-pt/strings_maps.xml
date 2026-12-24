@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  «Maps»: a map app for the car, for a phone with none myCar can start (setup/MapInstall.kt,
+  ui/MapsGet.kt). myCar has no map of its own: the setup list's step and Home's card get Vela Maps
+  with one tap, from its page on GitHub, and Android installs it.
+-->
+<resources>
+    <string name="maps_title">Mapas</string>
+    <string name="maps_body">O mapa na tela do carro é o de um app de mapas deste telefone, e aqui não há nenhum que o myCar possa usar: o Google Maps e o Waze só funcionam com o Android Auto do Google. O Vela Maps é gratuito e de código aberto, com mapas do OpenStreetMap. O myCar baixa o app da página dele no GitHub (cerca de 70 MB), e o Android pergunta antes de instalar.</string>
+    <string name="maps_body_skipped">Ainda não há um app de mapas para o carro: a tela do carro fica sem mapa até haver um neste telefone. O Vela Maps é gratuito e de código aberto, cerca de 70 MB.</string>
+    <string name="maps_body_done">Para o mapa do carro: %1$s.</string>
+    <string name="maps_get">Baixar o Vela Maps</string>
+    <string name="maps_getting">Baixando o Vela Maps…</string>
+    <string name="maps_looking">Procurando a versão mais recente do Vela Maps…</string>
+    <string name="maps_downloading">Baixando o Vela Maps: %1$s de %2$s</string>
+    <string name="maps_downloading_unknown">Baixando o Vela Maps: %1$s</string>
+    <string name="maps_checking">Verificando o arquivo baixado…</string>
+    <string name="maps_next_android">Depois, o Android pergunta se você quer instalar. Na primeira vez, ele também pode pedir que você permita ao myCar instalar apps: ative essa permissão, volte e toque em Instalar.</string>
+    <string name="maps_ready">O Vela Maps foi baixado e verificado.</string>
+    <string name="maps_install">Instalar o Vela Maps</string>
+    <string name="maps_page">Pegar na página do Vela</string>
+    <string name="maps_open_once">Abra o Vela Maps uma vez no telefone: lá ele pede a localização, e o mapa no carro precisa dela.</string>
+    <string name="maps_open">Abrir o Vela Maps</string>
+    <string name="maps_setup_bar">Tudo pronto para conectar. O carro ainda está sem mapa.</string>
+    <string name="maps_error_no_github">Não foi possível acessar o GitHub. Verifique a conexão e tente de novo.</string>
+    <string name="maps_error_no_file">A versão mais recente do Vela não tem um arquivo para este telefone. Pegue o app na página do Vela.</string>
+    <string name="maps_error_not_sent">O GitHub não enviou o arquivo (erro %1$d). Tente de novo daqui a pouco.</string>
+    <string name="maps_error_stopped">O download parou antes do fim. Tente de novo.</string>
+    <string name="maps_error_damaged">O arquivo que chegou não é o que o GitHub lista, então o myCar o apagou. Tente de novo.</string>
+    <string name="maps_error_not_vela">O arquivo não é assinado pelo desenvolvedor do Vela, então o myCar o apagou e não instalou nada.</string>
+    <string name="maps_error_no_space">Não há espaço livre suficiente no telefone. O Vela Maps ocupa cerca de 70 MB para baixar, e mais depois de instalado.</string>
+    <string name="maps_error_installer">O instalador do Android não abriu. Tente de novo ou pegue o Vela Maps na página dele.</string>
+</resources>

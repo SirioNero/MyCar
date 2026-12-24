@@ -911,5 +911,9 @@ object CarServices {
         media.forgetLosses()
         clearSectionCache()
         navStopped = false
+        // The next drive looks at the phone's map apps afresh: one may have come since (NoMap.kt),
+        // and the drive mustn't open on "No map for the car yet" until autostart has looked.
+        _hasNavApps.value = true
+        _hasMapToStart.value = true
     }
 }

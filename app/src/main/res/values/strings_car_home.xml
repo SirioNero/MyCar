@@ -80,8 +80,9 @@
     <string name="car_map_starting_unknown">Starting the map…</string>
     <string name="car_map_failed_unknown">The map app would not start.</string>
     <string name="car_map_choose_another">Choose another app</string>
-    <string name="car_map_none_installed">No mapping apps found.</string>
-    <string name="car_map_none_installed_detail">Install a navigation app that supports Android Auto and it will start here on its own.</string>
+    <string name="car_map_none_installed">No map for the car yet.</string>
+    <string name="car_map_none_installed_detail">The map here comes from a map app on your phone, and myCar found none it can start. Once you\'re parked, open myCar on the phone: one tap gets Vela Maps, free and open source, and the map starts here by itself.</string>
+    <string name="car_map_show_on_phone">Show on the phone</string>
     <!-- The driver closed the map app -->
     <string name="car_map_stopped">Map stopped.</string>
     <string name="car_map_reopen">Reopen</string>

@@ -41,8 +41,8 @@
     <string name="car_map_starting">%1$s поднимает паруса…</string>
     <string name="car_map_starting_unknown">Разворачиваем карту…</string>
     <string name="car_map_failed_unknown">Приложение карт не вышло из порта.</string>
-    <string name="car_map_none_installed">Приложений карт на борту нет.</string>
-    <string name="car_map_none_installed_detail">Установите навигационное приложение с поддержкой Android Auto, и оно само поднимет здесь паруса.</string>
+    <string name="car_map_none_installed">Карты на борту пока нет.</string>
+    <string name="car_map_none_installed_detail">Карту здесь показывает приложение карт с вашего телефона, а myCar не высмотрел ни одного, которое может вывести в море. Когда припаркуетесь, откройте myCar на телефоне: одно нажатие — и Vela Maps, бесплатное приложение с открытым исходным кодом, поднимется на борт, а карта сама поднимет здесь паруса.</string>
     <string name="car_map_stopped">Карта свёрнута.</string>
     <string name="car_map_car_apps">Флот</string>
     <string name="car_home_hide_lyrics">Спрятать куплеты</string>

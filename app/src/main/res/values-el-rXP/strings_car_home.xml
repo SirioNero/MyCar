@@ -41,8 +41,8 @@
     <string name="car_map_starting_unknown">Ξετυλίγουμε τον χάρτη…</string>
     <string name="car_map_failed_unknown">Η εφαρμογή χαρτών δεν σήκωσε άγκυρα.</string>
     <string name="car_map_choose_another">Διαλέξτε εσείς άλλη εφαρμογή</string>
-    <string name="car_map_none_installed">Δεν ξετρυπώσαμε καμία εφαρμογή χαρτών.</string>
-    <string name="car_map_none_installed_detail">Εγκαταστήστε μια εφαρμογή πλοήγησης που υποστηρίζει το Android Auto και θα σαλπάρει εδώ μόνη της.</string>
+    <string name="car_map_none_installed">Δεν υπάρχει ακόμη χάρτης στο κατάστρωμα.</string>
+    <string name="car_map_none_installed_detail">Ο χάρτης εδώ είναι αυτός μιας εφαρμογής χαρτών του τηλεφώνου σας, και το myCar δεν ξετρύπωσε καμία που να μπορεί να σαλπάρει. Όταν σταθμεύσετε, ανοίξτε το myCar στο τηλέφωνο: με ένα πάτημα φορτώνεται το Vela Maps, δωρεάν και ανοιχτού κώδικα, και ο χάρτης σαλπάρει εδώ μόνος του.</string>
     <string name="car_map_stopped">Ο χάρτης τυλίχτηκε.</string>
     <string name="car_map_reopen">Ξετύλιγμα ξανά</string>
     <string name="car_map_car_apps">Εφαρμογές του καραβιού</string>

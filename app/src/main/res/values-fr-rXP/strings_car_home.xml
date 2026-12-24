@@ -35,8 +35,8 @@
     <string name="car_map_starting">Appareillage de %1$s…</string>
     <string name="car_map_starting_unknown">On déroule la carte…</string>
     <string name="car_map_failed_unknown">L’app de navigation n’a pas appareillé.</string>
-    <string name="car_map_none_installed">Aucune app de navigation en vue.</string>
-    <string name="car_map_none_installed_detail">Installez une app de navigation compatible avec Android Auto : elle appareillera ici d’elle-même.</string>
+    <string name="car_map_none_installed">Pas encore de carte à bord.</string>
+    <string name="car_map_none_installed_detail">La carte affichée ici est celle d’une app de cartes de votre téléphone, et myCar n’en a repéré aucune qu’il puisse faire appareiller. Une fois à l’arrêt, ouvrez myCar sur le téléphone : un appui suffit pour embarquer Vela Maps, gratuite et open source, et la carte appareille ici d’elle-même.</string>
     <string name="car_map_stopped">Carte à l’ancre.</string>
     <string name="car_map_car_apps">Apps de bord</string>
     <string name="car_map_choose">Choisissez votre app de navigation, capitaine.</string>

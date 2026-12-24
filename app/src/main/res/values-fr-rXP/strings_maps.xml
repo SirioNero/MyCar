@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  «Maps» in pirate speak (see values/strings_maps.xml): its name is the course. What the download
+  does, what Android asks and what went wrong stay as in the language.
+-->
+<resources>
+    <string name="maps_title">Cap</string>
+</resources>

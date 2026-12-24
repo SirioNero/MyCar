@@ -53,8 +53,9 @@
     <string name="car_map_starting_unknown">Avvio la mappa…</string>
     <string name="car_map_failed_unknown">L\'app di navigazione non si è avviata.</string>
     <string name="car_map_choose_another">Scegli un\'altra app</string>
-    <string name="car_map_none_installed">Nessuna app di navigazione trovata.</string>
-    <string name="car_map_none_installed_detail">Installa un\'app di navigazione che supporta Android Auto e si avvierà qui da sola.</string>
+    <string name="car_map_none_installed">Ancora nessuna mappa per l\'auto.</string>
+    <string name="car_map_none_installed_detail">La mappa qui è quella di un\'app di mappe del telefono, e myCar non ne ha trovata una che possa avviare. A macchina ferma, apri myCar sul telefono: con un tocco scarichi Vela Maps, gratuita e open source, e la mappa parte qui da sola.</string>
+    <string name="car_map_show_on_phone">Mostra sul telefono</string>
     <string name="car_map_stopped">Mappa chiusa.</string>
     <string name="car_map_reopen">Riapri</string>
     <string name="car_map_car_apps">App per auto</string>

@@ -41,8 +41,8 @@
     <string name="car_map_starting_unknown">Srotolo la mappa…</string>
     <string name="car_map_failed_unknown">L\'app di navigazione non ha levato l\'ancora.</string>
     <string name="car_map_choose_another">Scegli tu un\'altra app</string>
-    <string name="car_map_none_installed">Nessuna app di navigazione in vista.</string>
-    <string name="car_map_none_installed_detail">Installa un\'app di navigazione che supporta Android Auto e salperà qui da sola.</string>
+    <string name="car_map_none_installed">Ancora nessuna mappa a bordo.</string>
+    <string name="car_map_none_installed_detail">La mappa qui è quella di un\'app di mappe del telefono, e myCar non ne ha avvistata una che possa far salpare. A macchina ferma, apri myCar sul telefono: con un tocco carichi a bordo Vela Maps, gratuita e open source, e la mappa salpa qui da sola.</string>
     <string name="car_map_stopped">Mappa arrotolata.</string>
     <string name="car_map_reopen">Srotola</string>
     <string name="car_map_car_apps">App di bordo</string>

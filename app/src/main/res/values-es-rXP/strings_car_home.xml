@@ -38,8 +38,8 @@
     <string name="car_map_starting">%1$s leva anclas…</string>
     <string name="car_map_starting_unknown">Desplegando la carta…</string>
     <string name="car_map_failed_unknown">La app de mapas no ha zarpado.</string>
-    <string name="car_map_none_installed">No se ha avistado ninguna app de mapas.</string>
-    <string name="car_map_none_installed_detail">Instala una app de navegación compatible con Android Auto y zarpará aquí sola.</string>
+    <string name="car_map_none_installed">Aún no hay carta a bordo.</string>
+    <string name="car_map_none_installed_detail">La carta de aquí es la de una app de mapas de tu teléfono, y myCar no ha avistado ninguna que pueda hacer zarpar. Con el coche parado, abre myCar en el teléfono: con un toque subes a bordo Vela Maps, gratuita y de código abierto, y la carta zarpa aquí sola.</string>
     <string name="car_map_stopped">Carta anclada.</string>
     <string name="car_map_reopen">Volver a zarpar</string>
     <string name="car_map_car_apps">Apps de a bordo</string>
