@@ -2680,6 +2680,73 @@ Tutti i token in un solo posto, `car/design/`:
   dalla copia di Condividi nella cache, che una copia nuova cancella mentre l'app che l'ha ricevuta può ancora leggerla.
   Nome proposto `mycar-log-<ora>.txt` (l'attuale con l'ora del salvataggio, un precedente con quella d'inizio); un avviso
   dice se è salvato. I tasti in due righe: Condividi e Salva come file, poi Precedenti e Cancella. Non provato sul telefono.
+- **«Mappe»: Vela Maps con un tocco per chi non ha una mappa** (dopo la 0.8.3, ramo `claude/lucid-goldberg-39aw5i`;
+  richiesta dell'utente del 24 dicembre 2026: «chi si scarica myCar potrebbe trovarsi senza mappe… per rendere più
+  semplice possibile l'utilizzo a un utente comune», e una Home del telefono con la mappa in sottofondo e la ricerca).
+  **Decisioni dell'utente** (dopo lo studio delle strade possibili): **nessuna mappa dentro myCar** (niente MapLibre,
+  nessuna dipendenza nuova, la Home del telefono resta senza mappa): myCar propone di installare **Vela Maps** con un
+  tocco; il nome di questa parte è **«Mappe»** (Maps, Mapas, Karten, Cartes, Χάρτες, Карты, 地图; in piratesco «Rotta»,
+  Course, Rumbo, Kurs, Cap, Rumo, Ρότα, Курс, 航线). Non riproporre la mappa integrata senza una nuova richiesta.
+  **Cosa conta come mappa** (`setup/MapApps.kt`, `usable`): le app di navigazione con un `CarAppService`, meno myCar,
+  quelle nascoste (`KnownApps.isHidden`: Google Maps), Android Auto e quelle che myCar non avvia da sola
+  (`KnownApps.wontStart`: Waze non modificata, Magic Earth, chi ha rifiutato myCar); sono le stesse che sceglie
+  `CarServices.autostart`. **Passo «Mappe»** della prima configurazione (`SetupSteps.Id.MAPS`, gruppo DRIVE, dopo i
+  permessi; `SetupStepsTest`): fatto con una mappa utilizzabile, saltato con «Non ora» (`FirstSetup.skip`), se no da
+  fare; il tasto grande in fondo lo fa dopo «Consenti», e «Fine» non lo salta (resta la scheda sulla Home).
+  **Scheda «Mappe» sulla Home** (`ui/MapsGet.kt`, `MapsCard`): senza una mappa utilizzabile, se non è stata saltata o
+  se un'auto è collegata o il suo schermo l'ha chiesta; non mentre manca qualcosa per collegarsi (lì guida
+  `SetupLeftCard`), salvo con l'auto collegata. Passo e scheda hanno lo stesso blocco (`MapsGetBlock`).
+  **Installazione** (`setup/MapInstall.kt`, regole pure `setup/MapAsset.kt` + `MapAssetTest`): niente si chiede a
+  GitHub prima del tocco. Poi `api.github.com/repos/PimpinPumpkin/Vela/releases/latest`, il file per l'ABI del
+  telefono (`vela-maps-arm64.apk`, `-armv7`, `-x86_64`, `-x86`, se no `-all`); se l'elenco non si legge (GitHub limita
+  le richieste per indirizzo) il file per nome da `…/releases/latest/download/<nome>`, senza dimensione né impronta.
+  Scaricato in `cacheDir/maps/vela-maps.apk` (percorso `maps/` del FileProvider `.logshare`; una cartella sua, perché
+  l'aggiornatore svuota la propria), con avanzamento e Annulla; controllati dimensione e SHA-256 quando GitHub li dà
+  e, sempre, **chi l'ha firmato**: `getPackageArchiveInfo(GET_SIGNING_CERTIFICATES)` deve dare il pacchetto `app.vela`
+  e il certificato che Vela pubblica nel suo README, SHA-256
+  `29:93:8B:48:58:06:3E:42:E6:77:FF:95:C9:01:CD:48:24:8A:7F:03:2A:3A:E8:5F:9B:9E:56:17:56:8B:0D:36` (anche nella
+  storia delle chiavi); se no il file si cancella e niente si installa. Poi `ACTION_VIEW` verso l'installatore di
+  Android, che chiede lui al guidatore; la prima volta chiede anche di permettere a myCar di installare app, e dopo
+  l'interruttore e Indietro prosegue da solo (letto in AOSP 12, `PackageInstallerActivity.handleUnknownSources`:
+  niente giro nostro nelle impostazioni). Il testo lo dice mentre il file scarica (`maps_next_android`). Tornati in
+  myCar con Vela installata (`MapInstall.settle`) il passo ha la spunta, e finché Vela non ha il permesso della
+  posizione (`MapApps.velaNeedsOpening`: lo chiede solo aperta sul telefono) il passo dice di aprirla una volta; la
+  Home lo ricorda una volta (`hintDue`). Errori con parole nostre (`maps_error_*`: GitHub che non risponde, file che
+  manca, scaricamento interrotto, file diverso da quello elencato, firma di un altro, spazio, installatore), «Riprova» e
+  la pagina di Vela. Vela è di un altro sviluppatore (PimpinPumpkin/Vela, GPL-3.0): niente di suo è dentro myCar,
+  nemmeno il logo (simbolo `sym_map`, Material Symbols). Il rilascio «latest» di Vela è quello stabile (il 24
+  dicembre `v0.5.3476`; `canary` e le notturne sono pre-release).
+  **In auto** (`car/NoMap.kt`, `NoMapYet`): senza una mappa da avviare (nessuna app, o solo app che myCar non avvia:
+  `CarServices.hasMapToStart`) la pagina della mappa dice che la mappa è di un'app del telefono e che, a macchina
+  ferma, myCar sul telefono scarica Vela Maps con un tocco; «Mostra sul telefono» (`MapsAsk`) porta myCar davanti
+  sul telefono, sulla Home con la scheda; «App per auto» solo se qualcosa da scegliere c'è. Finché la pagina è in
+  vista un ricevitore di `ACTION_PACKAGE_ADDED` rifà `CarServices.autostart(frame, withMedia = false)`: **la mappa
+  parte da sola appena l'app arriva**, anche a viaggio iniziato. A fine viaggio `hasNavApps` e `hasMapToStart`
+  tornano veri, così il viaggio dopo non si apre sul messaggio di prima.
+  Testi in `strings_maps.xml` (9 lingue; in piratesco il titolo) e `car_map_none_installed*`, `car_map_show_on_phone`.
+  Scatti CI (`.github/car-preview-maps.sh`, solo se nominati, `shots: maps` li prende tutti): `maps-none`,
+  `maps-none-800x480`, `maps-none-split-800x480`, `maps-show`, `maps-get`. Vela chiede a GitHub e scarica davvero:
+  dalla sessione cloud i rilasci di Vela non si leggono (403), l'emulatore della CI sì.
+  **F-Droid**: una variante senza `REQUEST_INSTALL_PACKAGES` non può installare: lì il tasto deve aprire la pagina
+  di Vela (o F-Droid, se Vela ci arriva).
+  Non provato: su un telefono vero, in auto, su GrapheneOS.
+- **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
+  Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (0.5.3476): la mappa per l'auto legge solo l'aspetto
+  («Map look», segue il telefono entro un secondo circa) e il Traffico (interruttore, sesta riga delle impostazioni
+  di Vela in auto: l'ingranaggio della sua schermata iniziale; non durante una guida). Non legge mai in auto:
+  Satellite, Rilievo, Linee dei trasporti, Bike sharing, Edifici 3D, la fonte delle icone dei luoghi. Le scelte
+  stanno nelle preferenze private di Vela, e la Car App Library non dà a un host un canale per le preferenze di
+  un'app (solo giorno e notte, che myCar manda già): **da myCar i livelli non si possono scegliere**, per nessuna
+  mappa. myCar disegna già giusti l'ingranaggio e le righe con interruttore di Vela. Per vedere tutti i livelli in
+  auto oggi: la condivisione dello schermo di myCar, che mostra Vela com'è sul telefono. La strada vera è una
+  richiesta allo sviluppatore di Vela (portare in auto gli stessi livelli del telefono): il testo lo pubblica l'utente.
+- **Supervisore di estetica e UX** (richiesta dell'utente del 24 dicembre 2026: «deve essere l'app fighissima, fai in
+  modo che ci sia un agente che supervisiona l'estetica e la user experience»): ogni schermata nuova o cambiata,
+  del telefono o dell'auto, passa da un agente a parte che fa solo il supervisore (non scrive codice): prima sul
+  codice e sui testi, poi sugli scatti veri della CI, con un elenco di punti (obbligatorio / consigliato / facoltativo)
+  e il cambio proposto per ognuno. Le sue proposte più grandi (es. una Home nuova) arrivano all'utente come immagine
+  da approvare prima di costruirle. Se l'agente non può girare (limite di utilizzo), lo si dice all'utente e la
+  revisione si riprende appena riparte.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
   e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.
