@@ -24,6 +24,7 @@
     <string name="help_step_vpn_detail">Innerhalb eines VPN hält Android myCar vom WLAN des Schiffs fern. Nimm myCar in der App des VPN aus (in Tailscale: „Settings“, „App split tunneling“), schalte das VPN für den Törn aus oder nutze das Kabel. Ist „Verbindungen ohne VPN blockieren“ an, blockiert Android myCar auch außerhalb des VPN: Schalte das in den VPN-Einstellungen von Android aus.</string>
     <string name="help_set_up">Klarmachen</string>
     <string name="help_step_audio_prompt">Die Audiofrage für immer über Bord werfen.</string>
+    <string name="help_step_audio_prompt_detail">Verbinde das Telefon mit einem Computer mit aktiviertem USB-Debugging und führe das hier einmal aus. Ohne das beantwortest du die Frage von Android selbst, und myCar zurrt dein Ja fest, wie unter „Meine Wahl festzurren“ eingestellt. Ab Android 16 kann Android dich bitten, eine einzelne App zu teilen: Jede App ist recht, und an Bord kommt der Ton aller Apps an. Kommt danach an Bord kein Ton an, tippe in der Benachrichtigung von myCar auf Stopp und wähle beim nächsten Mal den ganzen Bildschirm.</string>
     <string name="help_step_notifications_detail">Android blendet den Inhalt von Benachrichtigungen aus, während es Ton teilt. Führe auch das aus, dann hebt myCar das nur auf, solange Musik an Bord geht.</string>
 
     <string name="cert_notice_own_refused_text">Um stattdessen die öffentlichen zu verwenden, entferne deins in der Takelage unter „Zertifikat“.</string>

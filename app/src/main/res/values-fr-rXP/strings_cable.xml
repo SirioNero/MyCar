@@ -6,4 +6,5 @@
 
     <string name="setup_audio_auto_effect">À chaque traversée, myCar choisit l’une des deux options ci-dessous : le Bluetooth si votre navire reçoit ainsi les chants du téléphone, sinon via myCar.</string>
     <string name="setup_audio_bluetooth_effect">Aucune demande d’Android à chaque traversée, et la radio de bord reste allumée. Les chants du téléphone n’arrivent à bord que si le navire les reçoit par le Bluetooth : certains navires n’acceptent que les appels par ce biais.</string>
+    <string name="setup_audio_mycar_effect">Le navire diffuse le son du téléphone, par le câble ou le Wi-Fi. Android demande de partager l’écran : acceptez, et myCar arrime votre accord comme l’indique « Arrimer mon choix » (Timonerie, Abordage). C’est cette autorisation qui permet à myCar de transmettre le son de vos autres apps. À partir d’Android 16, Android peut vous demander de partager une seule app : n’importe laquelle convient, et le navire reçoit quand même le son de toutes.</string>
 </resources>

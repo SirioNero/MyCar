@@ -22,6 +22,7 @@
     <string name="help_step_vpn_detail">Dentro de uma VPN, o Android mantém o myCar fora do Wi-Fi do navio. Deixe o myCar de fora no app da VPN (no Tailscale: Settings, App split tunneling), desative a VPN durante a travessia ou use o cabo. Com “Bloquear conexões sem VPN” ativado, o Android também bloqueia o myCar fora da VPN: desative isso nas configurações de VPN do Android.</string>
     <string name="help_set_up">Preparar</string>
     <string name="help_step_audio_prompt">Jogue ao mar de vez a pergunta de áudio.</string>
+    <string name="help_step_audio_prompt_detail">Conecte o telefone a um computador com a depuração USB ativada e execute isto uma vez. Se pular, você mesmo responde à pergunta do Android, e o myCar guarda o seu sim conforme a opção “Guardar minha escolha no baú”. A partir do Android 16, ele pode pedir que você compartilhe um só app: qualquer um serve, e o navio recebe o som de todos os apps. Se depois o navio não receber som, toque em Parar na notificação do myCar e, na próxima vez, escolha a tela inteira.</string>
 
     <string name="cert_notice_own_refused_text">Para usar os públicos, remova o seu no Leme, em Certificado.</string>
     <string name="cert_setup_continue">Avante</string>

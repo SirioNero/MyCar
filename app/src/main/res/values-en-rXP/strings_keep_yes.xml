@@ -11,6 +11,15 @@
     <string name="keep_yes_drive">During the voyage</string>
     <string name="keep_yes_hours">4 hours after the voyage</string>
     <string name="keep_yes_reboot">Till the phone restarts</string>
+    <!-- On the car's Settings screen, under that choice. -->
+    <string name="keep_yes_car_note">Once you answer Android\'s question, myCar keeps your aye, so the sound comes back by itself when the Wi-Fi drops and at the next voyages. While it\'s kept, the phone shows that its screen is shared. From Android 16 you share one app: the ship still gets the sound of every app, and notifications keep their text. With the entire screen shared, from Android 15 Android hides it.</string>
+    <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
+    <string name="keep_yes_phone_note">Once you answer Android\'s question, myCar keeps your aye and uses it again: when the ship\'s Wi-Fi drops, after a stop at anchor, and at the next voyages, also with the phone locked. Nothing is recorded between voyages. While the aye is kept, Android shows that the screen is shared. From Android 16, when the aye is kept after the voyage, Android asks you to share one app: choose any app. Its question speaks of that app alone, but the ship gets the sound of every app, and notifications keep showing what they say. If the entire screen is shared (on Android 15, or if you choose it), Android hides what notifications say. Restarting the phone, another app sharing the screen, or Stop in myCar\'s notification ends it, and the next voyage asks once.</string>
+    <!-- Under "Remember my choice" when Android answers with no window (PROJECT_MEDIA) and myCar asks over the lock: kept only around the drive -->
+    <string name="keep_yes_no_window">On this phone Android answers with no question (the leave from a computer), and myCar asks over the lock screen: so your aye is kept only around the voyage. Outside it, notifications show what they say.</string>
+    <!-- Before Android's question offers one app or the whole screen (from Android 16, the yes kept after the drive): the button is common_next -->
+    <string name="audio_one_app_title">On the horizon: Android asks what to share</string>
+    <string name="audio_one_app_text">Choose to share one app, then any app in the list, which Android then opens. Android\'s question speaks of that app alone, but the ship gets the sound of every app on the phone, as with the entire screen, and your notifications keep showing what they say.</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
     <string name="keep_yes_kept_now">Android\'s aye is kept</string>
     <!-- Under it. %1$s: a time of day, as the phone writes it -->

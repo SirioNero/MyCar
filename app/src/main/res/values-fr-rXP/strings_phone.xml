@@ -27,6 +27,7 @@
     <string name="help_step_screening_detail">Choisissez myCar comme appli d’identification de l’appelant et de spam. Sans cela, l’écran de bord affiche quand même chaque appel, et vous pouvez y répondre ou le refuser.</string>
     <string name="help_set_up">Gréer</string>
     <string name="help_step_audio_prompt">Jetez la demande audio par-dessus bord pour de bon.</string>
+    <string name="help_step_audio_prompt_detail">Branchez le téléphone à un ordinateur avec le débogage USB activé, et lancez ceci une fois. Sinon, vous répondez vous-même à la demande d\'Android, et myCar arrime votre accord comme l\'indique « Arrimer mon choix ». À partir d\'Android 16, Android peut vous demander de partager une seule app : n\'importe laquelle convient, et le navire reçoit le son de toutes les apps. Si le navire ne reçoit ensuite aucun son, appuyez sur Arrêter dans la notification de myCar et choisissez l\'écran entier la fois suivante.</string>
     <string name="help_step_notifications">Gardez les notifications lisibles à bord.</string>
     <string name="help_step_notifications_detail">Android masque le contenu des notifications pendant qu’il partage l’audio. Lancez aussi ceci, et myCar ne lève ce masquage que pendant que la musique passe à bord.</string>
 
