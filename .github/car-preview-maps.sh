@@ -159,12 +159,19 @@ maps_get() {
     scroll_to "Try again" && echo "maps-get: with no network it says so, with another try" || echo "maps-get: NO word about the network"
     adb exec-out screencap -p > $d/14-no-network.png
     adb shell cmd connectivity airplane-mode disable; sleep 15
-    # Another try, and the network goes half way through it.
-    tap_text "Try again"; sleep 1.5
+    # Another try, and the network goes half way through it: on a slowed line (the runner brings the
+    # file in four seconds), and only once the screen says the file is coming - the second run of this
+    # shot cut it a second after the tap, before the first byte, which is "couldn't reach GitHub".
+    adb emu network speed umts >/dev/null 2>&1
+    tap_text "Try again"
+    for i in 1 2 3 4 5 6 7 8; do has_like "Downloading Vela Maps" && break; done
     adb shell cmd connectivity airplane-mode enable
     adb exec-out screencap -p > $d/15-downloading.png
-    sleep 12; scroll_to "Try again"; adb exec-out screencap -p > $d/15-cut.png
+    # A read that hangs gives up after its 30 seconds.
+    for i in $(seq 1 12); do has_text "Try again" && break; sleep 3; done
+    scroll_to "Try again"; adb exec-out screencap -p > $d/15-cut.png
     has_like "stopped before the end" && echo "maps-get: cut half way, it says the download stopped" || echo "maps-get: cut half way, NO word that the download stopped"
+    adb emu network speed full >/dev/null 2>&1
     adb shell cmd connectivity airplane-mode disable; sleep 15
     # Another try, stopped with myCar's own Cancel if it's still going (on the runner the file is here in a few seconds).
     tap_text "Try again"; tap_text "Cancel"
