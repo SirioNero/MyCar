@@ -14,4 +14,7 @@ myCar 0.8.4: a phone with no map app for the car gets one with a tap.
 - Once a map app is on the phone the map starts by itself, also in the middle of a drive: no need to connect the car again.
 
 ## Checked
-- Built and unit-tested in CI.
+- Built and unit-tested in CI: which file is right for the phone, whose signature counts, the new step of the setup list.
+- In an emulator with Android 14, from a phone with no map app: the tap downloads Vela Maps from its real release on GitHub, checks it, and Android installs it, the first time through "Allow from this source"; the step is ticked, Home reminds to open Vela Maps, and myCar keeps running through it all. With no network it says so, with another try; Cancel stops the download; "Not now" puts the card away and the setup list keeps the step.
+- On the car's screen at 1920x720 and 800x480, also beside the music at Large and Extra large: the page with no map, no button while the car moves, "Show on the phone" bringing Home's card into sight, and the map starting by itself a few seconds after Vela Maps is installed.
+- Not tried: on a real phone, in a car, on GrapheneOS.

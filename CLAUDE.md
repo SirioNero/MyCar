@@ -2763,7 +2763,21 @@ Tutti i token in un solo posto, `car/design/`:
   passo resta nella configurazione iniziale).
   **F-Droid**: una variante senza `REQUEST_INSTALL_PACKAGES` non può installare: lì il tasto deve aprire la pagina
   di Vela (o F-Droid, se Vela ci arriva).
-  Non provato: su un telefono vero, in auto, su GrapheneOS.
+  **Verificato in CI** (24 dicembre, API 34, corsa 51601451897 su 94b0a3ee; la prima, 51597153168, aveva lo scatto
+  che premeva Indietro): il passo offre Vela Maps; lo scaricamento vero dal rilascio di Vela (34,8 MB per l'emulatore,
+  con dimensione e impronta dall'elenco di GitHub; nella prima corsa l'elenco non si leggeva ed è arrivato per nome),
+  il controllo della firma sul file vero, l'installatore di Android con la finestra «non consentito», l'interruttore e
+  la domanda che arriva da sola, «App installed»; il pid di myCar uguale prima e dopo; il passo con la spunta e «Open
+  Vela Maps once…», il promemoria sulla Home che va via dopo averla aperta; senza rete «Couldn't reach GitHub» con
+  «Try again»; Annulla di myCar che ferma lo scaricamento; dopo l'Annulla di Android il file resta pronto con «Install
+  Vela Maps»; «Not now» toglie la scheda con un tocco e la configurazione tiene il passo («Skipped…»); nessun crash.
+  In auto: la pagina senza mappa a 1920x720 e 800x480, accanto alla musica a Large e Molto grande, in marcia senza
+  tasto e col posto tenuto; «Show on the phone» porta la Home davanti con la scheda in vista; la mappa di Vela parte
+  da sola 5 s dopo l'installazione («an app arrived on the phone with no map on the car's screen»). Non scattata: la
+  rete tolta a metà scaricamento (lo scatto la toglieva prima del primo byte; ora rallenta la linea e aspetta che il
+  file stia arrivando).
+  Non provato: su un telefono vero, in auto, su GrapheneOS; «Mostra sul telefono» col telefono in tasca durante un
+  viaggio vero (in CI myCar è già davanti sul telefono).
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`): la mappa per l'auto legge solo l'aspetto
   («Map look», segue il telefono entro un secondo circa) e il Traffico (interruttore, sesta riga delle impostazioni
