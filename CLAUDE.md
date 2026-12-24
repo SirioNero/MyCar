@@ -2754,11 +2754,11 @@ Tutti i token in un solo posto, `car/design/`:
   adatta al riquadro (`BoxWithConstraints`): sotto 340 dp di altezza niente segno rotondo, sotto 280 niente «App per
   auto» e parole una misura più piccole e più vicine (`ROOM_FOR_LARGE_WORDS`), sotto 320 di larghezza il titolo più
   piccolo, e se ancora non ci sta scorre. Le soglie vengono da una misura col carattere dell'app (Inter da `res/font`,
-  con PIL: righe e altezze nelle nove lingue, normali e in piratesco; script `measure/fit.py` nella scratchpad di quella
-  sessione): nel riquadro più stretto, accanto alla musica a Molto grande su 800x480, le parole hanno 229×253 dp, e alla
-  misura grande greco, russo e francese ne chiedevano fino a 288 (il tasto usciva tagliato); alla misura piccola la più
-  lunga ne chiede 236. **Un testo nuovo o allungato di questa pagina va rimisurato così**: gli scatti inglesi non lo
-  mostrano. Quando la pagina della mappa
+  con Pillow: righe e altezze nelle nove lingue, normali e in piratesco; `python3 tools/no_map_fit.py`): nel riquadro
+  più stretto, accanto alla musica a Molto grande su 800x480, le parole hanno 229×253 dp, e alla misura grande greco,
+  russo e francese ne chiedevano fino a 288 (il tasto usciva tagliato); alla misura piccola la più lunga ne chiede 236.
+  **Un testo nuovo o allungato di questa pagina va rimisurato con quello script**: gli scatti inglesi non lo mostrano.
+  Quando la pagina della mappa
   non ha un riquadro suo (niente accanto: la mappa andrebbe da bordo a bordo) il messaggio sta in un **riquadro
   rialzato sopra lo sfondo** (`noMapToStart` → `HomePager(mapSplit = splitScreen || noMap)`, `NoMapYet(raised)`,
   `raisedPanel`; l'aria dentro il riquadro secondo l'altezza: 32, 24 o 16 dp, tolta dallo spazio delle soglie): prima
