@@ -12,6 +12,10 @@ Rispondi sempre in **italiano**.
 
 - Un branch per compito: `rename/mycar`, `design/restyle`, `fix/<bug>` (es. `fix/calls`).
 - Commit piccoli e descrittivi, uno per modifica logica.
+- **Salvare ogni 10-15 minuti** (richiesta dell'utente, 24 dicembre 2026: «bisogna che salvi ogni 10/15 min»):
+  commit e push sul ramo di lavoro, anche a metà. Il contenitore della sessione è usa e getta, e una sessione
+  fermata (limite di utilizzo, riavvio) perde tutto ciò che non è su GitHub. Un salvataggio che da solo non
+  compila si dice nel messaggio («in corso») e porta `[skip ci]`, così non fa partire una Build rossa.
 - Non toccare logica estranea al compito; niente refactoring non richiesti.
 - Non riformattare righe che non si stanno cambiando; codice nuovo in file nuovi quando possibile.
 - Licenza AGPL-3.0: mantenere `LICENSE`, il copyright di Twink Software LLC e l'attribuzione a
