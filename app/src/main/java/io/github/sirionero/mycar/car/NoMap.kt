@@ -118,11 +118,15 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean, raised
         val sign = room >= ROOM_FOR_SIGN
         val grid = someToChoose && room >= ROOM_FOR_GRID
         val narrow = maxWidth - airX * 2 < ROOM_FOR_HEADLINE
+        // Short of height (a small screen at Extra large, beside the music or alone): smaller words
+        // and less air between them, so the longest language still shows its button whole.
+        val compact = room < ROOM_FOR_LARGE_WORDS
+        val type = MaterialTheme.typography
         val panel = if (raised) Modifier.raisedPanel().background(scheme.surface).padding(horizontal = airX, vertical = airY) else Modifier
         Column(
             // Should a long language on a small screen still not fit, it scrolls: nothing is cut off.
             panel.verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(MyCarSpace.M),
+            verticalArrangement = Arrangement.spacedBy(if (compact) MyCarSpace.S else MyCarSpace.M),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Round and in the accent colour: meant, not switched off - and not a squircle, which would look like an app to tap.
@@ -133,13 +137,13 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean, raised
             }
             Text(
                 stringResource(R.string.car_map_none_installed),
-                style = if (narrow) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
+                style = if (narrow || compact) type.titleLarge else type.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             )
             Text(
                 detail,
-                style = MaterialTheme.typography.bodyLarge,
+                style = if (compact) type.bodyMedium else type.bodyLarge,
                 color = scheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(max = 560.dp),
@@ -152,7 +156,7 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean, raised
                         Icon(painterResource(R.drawable.sym_smartphone), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(28.dp))
                         Text(
                             stringResource(R.string.car_map_look_at_phone),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = if (compact) type.titleSmall else type.titleMedium,
                             modifier = Modifier.weight(1f, fill = false),
                         )
                     }
@@ -164,7 +168,7 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean, raised
                         },
                         modifier = Modifier.heightIn(min = MyCarSize.TouchTarget),
                     ) {
-                        Text(stringResource(R.string.car_map_show_on_phone), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.car_map_show_on_phone), style = if (compact) type.titleSmall else type.titleMedium)
                     }
                 }
             }
@@ -195,6 +199,14 @@ private val ROOM_FOR_GRID = 280.dp
 
 /** Under this much width the title is a size smaller, so it stays on one line. */
 private val ROOM_FOR_HEADLINE = 320.dp
+
+/**
+ * Under this much height the words are a size smaller and closer together. Measured with the app's
+ * font in the nine languages, plain and pirate: beside the music at Extra large on an 800x480 screen
+ * the words have 229 x 253 dp, and at the large size Greek, Russian and French needed up to 288
+ * (the button came out cut); at this size the tallest needs 236. The page to itself there has 240.
+ */
+private val ROOM_FOR_LARGE_WORDS = 280.dp
 
 /**
  * An app installed on the phone while the car has no map: the drive looks for its map again, as at

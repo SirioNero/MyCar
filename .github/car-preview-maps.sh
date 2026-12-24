@@ -14,8 +14,10 @@
 #  maps-none-alone-large-800x480, maps-none-alone-xl-800x480
 #                           the page to itself (the words in their own panel on the wallpaper) with
 #                           the car's screen at Large and Extra large: the least room that panel has.
-#  maps-none-fr-xl-800x480, maps-none-fr-split-xl-800x480
-#                           French, the longest of the nine here, at Extra large: alone and beside the music.
+#  maps-none-fr-split-xl-800x480, maps-none-ru-split-xl-800x480, maps-none-el-xl-800x480
+#                           the longest words where the page is shortest, at Extra large: French and
+#                           pirate Russian beside the music, pirate Greek alone (measured with the app's
+#                           font in the nine languages, plain and pirate: see ROOM_FOR_LARGE_WORDS).
 #  maps-show                "Show on the phone" on that page: for a moment the page says where to look,
 #                           and the phone's screen after it.
 #  maps-get                 the phone, from a wiped myCar: the setup list with «Maps» as the next step,
@@ -24,7 +26,7 @@
 #                           this source"), the step ticked with the reminder to open Vela Maps once,
 #                           Home's reminder; then Vela taken away again for Home's card: no network
 #                           (what went wrong), another try, Cancel, Not now.
-case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-none-large-800x480 maps-none-xl-800x480 maps-none-moving-800x480 maps-none-alone-large-800x480 maps-none-alone-xl-800x480 maps-none-fr-xl-800x480 maps-none-fr-split-xl-800x480 maps-show maps-get" ;; esac
+case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-none-large-800x480 maps-none-xl-800x480 maps-none-moving-800x480 maps-none-alone-large-800x480 maps-none-alone-xl-800x480 maps-none-fr-split-xl-800x480 maps-none-ru-split-xl-800x480 maps-none-el-xl-800x480 maps-show maps-get" ;; esac
 
 # Not car-preview.sh's installed(): the update-channel shot, when named too, puts another under that name.
 has_vela() { adb shell pm list packages "$VELA" | tr -d '\r' | grep -qx "package:$VELA"; }
@@ -63,8 +65,9 @@ maps_none_lang() {   # maps_none_lang <name> <language> <extras>
     adb shell cmd locale set-app-locales "$PKG" --locales en-US
     vela_back
 }
-maps_none_lang maps-none-fr-xl-800x480 fr "--es carScale 1.5"
 maps_none_lang maps-none-fr-split-xl-800x480 fr "--ez demoSong true --es carScale 1.5"
+maps_none_lang maps-none-ru-split-xl-800x480 ru-XP "--ez demoSong true --es carScale 1.5"
+maps_none_lang maps-none-el-xl-800x480 el-XP "--es carScale 1.5"
 
 # In front on the phone, as Android names it.
 in_front() { focus | head -1 | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ }]+).*/\1/'; }
