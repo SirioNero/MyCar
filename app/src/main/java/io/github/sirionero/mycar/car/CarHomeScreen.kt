@@ -161,7 +161,12 @@ fun CarHome() {
     // same small gap round them as between them; HomePager draws the wallpaper behind them.
     val planciaWeb = LocalPlanciaWeb.current
     val planciaBeside = splitScreen && sideApp?.builtIn == BuiltInApps.Plancia
-    HomePager(onHome, mapSplit = splitScreen) { inView ->
+    // No map to start: the page says so in a panel of its own, raised off the wallpaper like the
+    // panels of a split screen (NoMap.kt), so the wallpaper is drawn behind the map's page then too.
+    val hasNavApps by CarServices.hasNavApps.collectAsStateWithLifecycle()
+    val hasMapToStart by CarServices.hasMapToStart.collectAsStateWithLifecycle()
+    val noMap = noMapToStart(navStatus.phase, hasNavApps, hasMapToStart)
+    HomePager(onHome, mapSplit = splitScreen || noMap) { inView ->
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
     // Plancia's page beside the map stays a frame after it goes (out of view, Close, another choice),
     // so a tap's focus can leave it first (see LeaveWithoutFocus.kt); the column with it.
@@ -184,7 +189,7 @@ fun CarHome() {
                 .then(if (split) Modifier.raisedPanel().background(MaterialTheme.colorScheme.surface) else Modifier),
         ) {
             // Beside Games the music has no column: the mini player is its place, over the map.
-            MapPane(navStatus, frame, inView, mini = miniNow.takeIf { miniPlayerShows(miniOn, navigator.miniPlayerHidden, musicShown, split && !gamesBeside, inView, panning) })
+            MapPane(navStatus, frame, inView, ownPanel = !split, mini = miniNow.takeIf { miniPlayerShows(miniOn, navigator.miniPlayerHidden, musicShown, split && !gamesBeside, inView, panning) })
         }
         // The column's panel at the screen's own density, outside the player's size: its corners, rim and
         // shadow match the map's at any size. Painted over at the corners for Plancia's web page.
@@ -217,7 +222,7 @@ fun CarHome() {
 }
 
 @Composable
-private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame, inView: Boolean, mini: NowPlaying? = null) {
+private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame, inView: Boolean, ownPanel: Boolean, mini: NowPlaying? = null) {
     val navigator = LocalCarNavigator.current
     if (status.phase == CarAppConnection.Phase.RUNNING) {
         // The car's Back key reaches the map's app (its search results, a list of places) while
@@ -264,7 +269,8 @@ private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame
             else -> if (!hasNavApps || !hasMapToStart) {
                 // No map on the phone for the drive to start - none at all, or only ones that don't
                 // work with myCar: where one comes from, and it starts here once it arrives (NoMap.kt).
-                NoMapYet(frame, someToChoose = hasNavApps)
+                // [ownPanel]: the map has the page to itself, so the words bring their own panel.
+                NoMapYet(frame, someToChoose = hasNavApps, raised = ownPanel)
             } else if (hasLast) {
                 // IDLE with a last app on record means the driver stopped it themselves - it will
                 // not come back on its own, so the screen must offer a way to bring it back rather

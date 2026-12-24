@@ -105,7 +105,7 @@ import kotlinx.coroutines.launch
  * view runs a car app, though: apps other than the map share one connection
  * ([CarServices.browse]), and it can draw in one place only. [mapPage] is told when its page is
  * the one in view, for the app beside the map; [mapSplit] says the map shares its page, as panels
- * with the wallpaper round them.
+ * with the wallpaper round them - or has no map to show and says so in a panel of its own (NoMap.kt).
  */
 @Composable
 internal fun HomePager(onHome: Boolean, mapSplit: Boolean, mapPage: @Composable (inView: Boolean) -> Unit) {

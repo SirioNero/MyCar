@@ -11,6 +11,11 @@
 #                           maps-none-xl-800x480 with the car's screen at Large and Extra large too:
 #                           the narrowest the page gets (no sign there, the words and the button).
 #  maps-none-moving-800x480 while the car moves: the words stay, the button that sends to the phone goes.
+#  maps-none-alone-large-800x480, maps-none-alone-xl-800x480
+#                           the page to itself (the words in their own panel on the wallpaper) with
+#                           the car's screen at Large and Extra large: the least room that panel has.
+#  maps-none-fr-xl-800x480, maps-none-fr-split-xl-800x480
+#                           French, the longest of the nine here, at Extra large: alone and beside the music.
 #  maps-show                "Show on the phone" on that page: for a moment the page says where to look,
 #                           and the phone's screen after it.
 #  maps-get                 the phone, from a wiped myCar: the setup list with «Maps» as the next step,
@@ -19,7 +24,7 @@
 #                           this source"), the step ticked with the reminder to open Vela Maps once,
 #                           Home's reminder; then Vela taken away again for Home's card: no network
 #                           (what went wrong), another try, Cancel, Not now.
-case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-none-large-800x480 maps-none-xl-800x480 maps-none-moving-800x480 maps-show maps-get" ;; esac
+case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-none-large-800x480 maps-none-xl-800x480 maps-none-moving-800x480 maps-none-alone-large-800x480 maps-none-alone-xl-800x480 maps-none-fr-xl-800x480 maps-none-fr-split-xl-800x480 maps-show maps-get" ;; esac
 
 # Not car-preview.sh's installed(): the update-channel shot, when named too, puts another under that name.
 has_vela() { adb shell pm list packages "$VELA" | tr -d '\r' | grep -qx "package:$VELA"; }
@@ -48,6 +53,18 @@ maps_none_small maps-none-split-800x480 "--ez demoSong true"
 maps_none_small maps-none-large-800x480 "--ez demoSong true --es carScale 1.25"
 maps_none_small maps-none-xl-800x480 "--ez demoSong true --es carScale 1.5"
 maps_none_small maps-none-moving-800x480 "--ez moving true"
+maps_none_small maps-none-alone-large-800x480 "--es carScale 1.25"
+maps_none_small maps-none-alone-xl-800x480 "--es carScale 1.5"
+
+maps_none_lang() {   # maps_none_lang <name> <language> <extras>
+    case " ${ONLY:-} " in *" $1 "*) ;; *) return ;; esac
+    adb uninstall $VELA >/dev/null 2>&1
+    BEFORE="adb shell cmd locale set-app-locales $PKG --locales $2" EXTRA="$3" shoot "$1" 800 480 160 "$WAIT;$WAIT;$WAIT"
+    adb shell cmd locale set-app-locales "$PKG" --locales en-US
+    vela_back
+}
+maps_none_lang maps-none-fr-xl-800x480 fr "--es carScale 1.5"
+maps_none_lang maps-none-fr-split-xl-800x480 fr "--ez demoSong true --es carScale 1.5"
 
 # In front on the phone, as Android names it.
 in_front() { focus | head -1 | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ }]+).*/\1/'; }
@@ -145,12 +162,18 @@ maps_get() {
     sleep 2; adb exec-out screencap -p > $d/06-step-done.png
     echo "maps-get: back in $(in_front)"
     has_like "s map: Vela" && echo "maps-get: the step is ticked" || echo "maps-get: the step is NOT ticked"
-    scroll_to "Open Vela Maps" && adb exec-out screencap -p > $d/07-open-once.png
+    # Vela has never been opened: that is the one thing left, so the big button does it, with Done under it.
+    if has_text "Open Vela Maps" && has_text "Done"; then
+        echo "maps-get: the big button opens Vela Maps, with Done under it"
+    else
+        echo "maps-get: NO Open Vela Maps on the big button"
+    fi
     adb logcat -d -s myCar > $d/log-install.txt
-    # Done: Home, which says it once too.
+    # Done: Home, which says it once too, and brings that card into sight by itself (on this small
+    # screen it sits under the fold).
     tap_text "Done"; sleep 4; adb exec-out screencap -p > $d/08-home.png
-    adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/09-home-reminder.png
-    has_text "Open Vela Maps" && echo "maps-get: Home reminds to open Vela Maps" || echo "maps-get: NO reminder on Home"
+    has_text "Open Vela Maps" && echo "maps-get: Home reminds to open Vela Maps, in sight by itself" || echo "maps-get: the reminder is NOT in sight on Home"
+    scroll_to "Open Vela Maps"; adb exec-out screencap -p > $d/09-home-reminder.png
     tap_text "Open Vela Maps"; sleep 8; adb exec-out screencap -p > $d/10-vela.png
     echo "maps-get: after Open Vela Maps, in front: $(in_front)"
     adb shell am force-stop $VELA
@@ -158,8 +181,15 @@ maps_get() {
     sleep 4; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/11-home-after.png
     has_text "Open Vela Maps" && echo "maps-get: the reminder is STILL on Home" || echo "maps-get: the reminder is gone, as it should"
 
-    # Home's own card: the setup is done and Vela is gone again. First with no network.
+    # Home's own card: the setup is done and Vela is gone again. Left from the setup list with the
+    # map still to get, Home brings the card into sight by itself.
     adb uninstall $VELA >/dev/null 2>&1
+    adb shell am force-stop "$PKG"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen setup >/dev/null
+    sleep 5; adb exec-out screencap -p > $d/11-setup-again.png
+    tap_text "Done"; sleep 3; adb exec-out screencap -p > $d/11-home-from-setup.png
+    has_text "Get Vela Maps" && echo "maps-get: left the setup list with the map to get, Home's card is in sight by itself" || echo "maps-get: Home's card is NOT in sight after the setup list"
+    # Opened again Home starts at its top, the car's state first. With no network:
     adb shell am force-stop "$PKG"
     adb shell cmd connectivity airplane-mode enable; sleep 4
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null

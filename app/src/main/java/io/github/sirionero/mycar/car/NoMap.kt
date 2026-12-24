@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -44,8 +46,10 @@ import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.car.design.MyCarSize
 import io.github.sirionero.mycar.car.design.MyCarSpace
+import io.github.sirionero.mycar.car.design.raisedPanel
 import io.github.sirionero.mycar.car.theme.GsButton
 import io.github.sirionero.mycar.car.theme.GsTone
+import io.github.sirionero.mycar.host.CarAppConnection
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -66,9 +70,15 @@ import kotlinx.coroutines.launch
  *
  * [someToChoose]: apps for navigation are on the phone, only none myCar starts by itself (known not
  * to work with it, or they turned it down): the grid is still worth a look.
+ *
+ * [raised]: the page is the map's alone, with the wallpaper behind it ([noMapToStart] tells
+ * HomePager): the words sit in a panel of their own, raised off it like the panels of a split
+ * screen. This is the first thing of myCar a newcomer with no map sees in the car, and a black
+ * page cut off against the dock's glass looked switched off. Beside the music the map's panel is
+ * there already, and the words go straight into it.
  */
 @Composable
-internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
+internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean, raised: Boolean) {
     val context = LocalContext.current
     val navigator = LocalCarNavigator.current
     val scheme = MaterialTheme.colorScheme
@@ -95,12 +105,22 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
         }
     }
     BoxWithConstraints(contentAlignment = Alignment.Center) {
-        val sign = maxHeight >= ROOM_FOR_SIGN
-        val grid = someToChoose && maxHeight >= ROOM_FOR_GRID
-        val narrow = maxWidth < ROOM_FOR_HEADLINE
+        // The panel's own air comes off the room the words have: less of it on a small screen.
+        val airY = when {
+            !raised -> 0.dp
+            maxHeight >= 400.dp -> MyCarSpace.XXL
+            maxHeight >= 300.dp -> MyCarSpace.XL
+            else -> MyCarSpace.L
+        }
+        val airX = if (raised) airY + MyCarSpace.S else 0.dp
+        val room = maxHeight - airY * 2
+        val sign = room >= ROOM_FOR_SIGN
+        val grid = someToChoose && room >= ROOM_FOR_GRID
+        val narrow = maxWidth - airX * 2 < ROOM_FOR_HEADLINE
+        val panel = if (raised) Modifier.raisedPanel().background(scheme.surface).padding(horizontal = airX, vertical = airY) else Modifier
         Column(
             // Should a long language on a small screen still not fit, it scrolls: nothing is cut off.
-            Modifier.verticalScroll(rememberScrollState()),
+            panel.verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(MyCarSpace.M),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -126,11 +146,15 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
             // The button's place is kept while the car moves: the words above would jump at every traffic light.
             Box(Modifier.heightIn(min = MyCarSize.TouchTarget), contentAlignment = Alignment.Center) {
                 if (asked) {
-                    Text(
-                        stringResource(R.string.car_map_look_at_phone),
-                        style = MaterialTheme.typography.titleMedium,
-                        textAlign = TextAlign.Center,
-                    )
+                    // A phone before the words: told apart at a glance from the two lines above.
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MyCarSpace.S)) {
+                        Icon(painterResource(R.drawable.sym_smartphone), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(28.dp))
+                        Text(
+                            stringResource(R.string.car_map_look_at_phone),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                    }
                 } else if (parked) {
                     GsButton(
                         onClick = {
@@ -151,6 +175,13 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
         }
     }
 }
+
+/**
+ * The map's page has no map to start and says so ([NoMapYet]): none on the phone, or only ones the
+ * drive leaves be. Not while one is starting or has just failed: those have words of their own.
+ */
+internal fun noMapToStart(phase: CarAppConnection.Phase, hasNavApps: Boolean, hasMapToStart: Boolean): Boolean =
+    phase == CarAppConnection.Phase.IDLE && (!hasNavApps || !hasMapToStart)
 
 /** How long the page says "look at your phone" after the tap. */
 private const val LOOK_AT_PHONE_MS = 8_000L
