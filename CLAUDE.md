@@ -2779,15 +2779,26 @@ Tutti i token in un solo posto, `car/design/`:
   Non provato: su un telefono vero, in auto, su GrapheneOS; «Mostra sul telefono» col telefono in tasca durante un
   viaggio vero (in CI myCar è già davanti sul telefono).
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
-  Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`): la mappa per l'auto legge solo l'aspetto
-  («Map look», segue il telefono entro un secondo circa) e il Traffico (interruttore, sesta riga delle impostazioni
-  di Vela in auto: l'ingranaggio della sua schermata iniziale; non durante una guida). Non legge mai in auto:
-  Satellite, Rilievo, Linee dei trasporti, Bike sharing, Edifici 3D, la fonte delle icone dei luoghi. Le scelte
-  stanno nelle preferenze private di Vela, e la Car App Library non dà a un host un canale per le preferenze di
-  un'app (solo giorno e notte, che myCar manda già): **da myCar i livelli non si possono scegliere**, per nessuna
-  mappa. myCar disegna già giusti l'ingranaggio e le righe con interruttore di Vela. Per vedere tutti i livelli in
-  auto oggi: la condivisione dello schermo di myCar, che mostra Vela com'è sul telefono. La strada vera è una
-  richiesta allo sviluppatore di Vela (portare in auto gli stessi livelli del telefono): il testo lo pubblica l'utente.
+  Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
+  cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un
+  secondo circa, `CarStyleWatch`) e il Traffico (`Traffic`: l'interruttore delle impostazioni di Vela in auto,
+  l'ingranaggio della sua schermata iniziale, è la stessa preferenza del telefono). Il traffico si vede in auto solo
+  senza un percorso in corso, non con «Google free» acceso e mai mentre la mappa disegna dai file scaricati o dalla
+  cache (`CarMapRenderer.applyOverlays`); il ROADMAP di Vela nota che la mappa dell'auto si costruisce una volta per
+  collegamento, e un Traffico acceso dopo può comparire solo al collegamento seguente. Non legge mai in auto:
+  Satellite, Rilievo (Terrain), Linee dei trasporti (Transit lines), Bike sharing, Edifici 3D, la fonte delle icone dei
+  luoghi (nessuna lettura di quegli interruttori in tutta la cartella). Le scelte stanno nelle preferenze private di
+  Vela, e la Car App Library non dà a un host un canale per le preferenze di un'app (solo giorno e notte, che myCar
+  manda già): **da myCar i livelli non si possono scegliere**, per nessuna mappa. myCar disegna già giusti
+  l'ingranaggio e le righe con interruttore di Vela. Per vedere tutti i livelli in auto oggi: la condivisione dello
+  schermo di myCar, che mostra Vela com'è sul telefono. La strada vera è una richiesta allo sviluppatore di Vela
+  (portare in auto gli stessi livelli del telefono, come Google Maps su Android Auto, che dietro l'ingranaggio ha
+  Satellite e Traffico): il testo, nei campi del loro modulo (`.github/ISSUE_TEMPLATE/feature_request.yml`: versione
+  di Vela, cosa si vuole, perché, da dove verrebbero i dati; una richiesta per issue; inglese americano; chi pubblica
+  risponde di ogni affermazione e nomina l'assistente che l'ha aiutato), lo pubblica l'utente. Cercato prima fra le
+  loro issue (24 dicembre): la #749 («Android Auto Map Does Not Match Phone Map», chiusa come fatta il 12 ottobre)
+  chiedeva fra i livelli solo il traffico; la #179 («Android Auto Support», aperta) non li nomina nella parte che la
+  pagina mostra. Dalla sessione cloud le issue di Vela non si leggono con `gh` (403): si leggono le pagine pubbliche.
 - **Supervisore di estetica e UX** (richiesta dell'utente del 24 dicembre 2026: «deve essere l'app fighissima, fai in
   modo che ci sia un agente che supervisiona l'estetica e la user experience»): ogni schermata nuova o cambiata,
   del telefono o dell'auto, passa da un agente a parte che fa solo il supervisore (non scrive codice): prima sul
