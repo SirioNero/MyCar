@@ -2582,6 +2582,28 @@ Tutti i token in un solo posto, `car/design/`:
   del pacchetto, quindi una vecchia icona sulla home può restare col disegno vecchio: la finestra dice di
   toglierla e rimetterla dall'elenco delle app. Non si cambia durante un viaggio (`SessionService.running`: il
   launcher si ridisegnerebbe a metà viaggio). Scatto `app-icon`.
+- **Roger nella barra di stato** (dopo la 0.8.3, branch `feature/roger-status-icon`; richiesta dell'utente: "l'icona rossa
+  in alto a sinistra dà fastidio, piuttosto mettiamo l'icona Roger di myCar in alto a sinistra"). Il segno rosso lo disegna
+  Android finché c'è la proiezione (`ShareToAppChipViewModel`): nessuna app lo toglie o lo cambia. `drawable/ic_stat_roger.xml`
+  (24dp, un colore, le forme di `ic_launcher_fg_roger` un po' più grosse; l'anello fra lucchetto e ossa è un vuoto, una
+  clip sulle ossa; generatore `docs/icon/make_status_icon.py`) è l'icona piccola della notifica del viaggio, di quella
+  della posizione durante il viaggio (`LocationKeepAlive`), di quella della cattura (anche col sì tenuto), di quella dopo
+  un riavvio e di quella della condivisione dello schermo (`MirrorService`): `StatusIcon`. Da Android 16 la notifica del viaggio,
+  mentre l'auto mostra myCar, chiede di essere promossa (`StatusIcon.promoteDrive`: gli extra
+  `android.requestPromotedOngoing` e, solo nella build di prova, `android.shortCriticalText`, per nome perché i metodi del
+  builder dipendono da un flag; `POST_PROMOTED_NOTIFICATIONS` nel manifest, permesso normale che esiste solo col flag
+  `android.app.ui_rich_ongoing`): Android la segna PROMOTED_ONGOING e mette Roger in un segno grigio accanto all'orologio
+  (nascosto con myCar sullo schermo e col telefono bloccato; il guidatore lo spegne nelle impostazioni delle notifiche).
+  Requisiti (AOSP 16 QPR1, `Notification.hasPromotableCharacteristics`, `NotificationManagerService.fixNotificationWithChannel`):
+  la richiesta, in corso, un titolo, stile nessuno/BigText/Call/Metric/Progress, niente viste proprie, non colorizzata,
+  canale sopra IMPORTANCE_MIN, il permesso. Scatto `roger-status` (solo se nominato, `.github/roger-status.sh`, a misura di
+  telefono 1080x2400; `debug/StatusIconReceiver`: la notifica del viaggio senza auto e gli aspetti `before`, `roger`,
+  `chip`, `chip-text`). Verificato in CI (23 dicembre): su Android 17 le icone piccole delle notifiche silenziose di myCar
+  non compaiono nella barra (né quelle di prima né Roger) e la tendina mostra l'icona dell'app; il segno promosso sì, da
+  solo durante il viaggio e accanto al rosso con l'audio tramite myCar (a misura di telefono; sullo schermo piccolo
+  dell'emulatore c'è posto per un segno solo); col sì tenuto e niente viaggio resta solo il rosso. Su Android 16
+  dell'emulatore il flag non c'è (niente segno promosso): la barra mostra un'icona di myCar (prima l'auto), e le notifiche
+  di myCar sono raggruppate da Android. Non provato: su un telefono vero, GrapheneOS.
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
   GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
   `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del

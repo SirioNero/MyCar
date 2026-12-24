@@ -50,7 +50,7 @@ class LocationKeepAlive : Service() {
             NotificationChannel(CHANNEL, Words.get(R.string.car_host_location_channel), NotificationManager.IMPORTANCE_LOW),
         )
         val notification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setSmallIcon(io.github.sirionero.mycar.StatusIcon.location)
             .setContentTitle(Words.get(R.string.car_host_location_notification))
             .setOngoing(true)
             .build()
