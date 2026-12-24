@@ -362,6 +362,11 @@ Rispondi sempre in **italiano**.
   0.8.3-alpha2, on experimental)»; la 0.8.2 pubblicata (51355736166, API 36) «update: 0.8.3-beta is out (this
   is 0.8.2-alpha)». Non provato: l'aggiornamento scaricato e installato dall'app stessa (le corse leggono solo
   che cosa l'app trova).
+  **0.8.4** (24 dicembre; l'utente: sì alla 0.8.4-alpha «con solo Roger accanto all'orologio»): ramo
+  `release/v0.8.4-alpha` da `main` con `fix/kept-yes-previews` (vedi "Le anteprime delle notifiche col sì
+  tenuto") e `feature/roger-status-icon` (vedi "Roger nella barra di stato"), versionCode 60. Scatto
+  `whats-new` della Car preview (solo se nominato, `.github/whats-new.sh`): le Novità della versione come dopo
+  un aggiornamento, sull'auto a 1920x720 e 800x480 e sul telefono in inglese, italiano e piratesco italiano.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
@@ -1088,7 +1093,7 @@ Tutti i token in un solo posto, `car/design/`:
   lo schermo, un tocco come prima. I testi che promettevano un tocco o le notifiche nascoste dicono come va
   (`keep_yes_car_note`, `keep_yes_phone_note`, `setup_audio_mycar_effect`, `help_step_audio_prompt_detail`, che dice anche
   che cosa fare se l'auto non riceve suono: Stop nella notifica e la volta dopo tutto lo schermo); le loro versioni in
-  piratesco sono tolte (si vede la lingua). Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
+  piratesco, tolte sul ramo, sono riscritte nella 0.8.4 insieme ai testi nuovi. Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
   muta, `SilentCapture`): nessun meccanismo automatico (decisione del coordinatore). Se Android rifiuta al servizio della
   cattura il tipo microfono (com'è su Android 15 con una sola app), il servizio parte senza, con una riga nel log, e myCar
   non si chiude. La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
