@@ -2800,21 +2800,27 @@ Tutti i token in un solo posto, `car/design/`:
   stata mandata all'utente: **non si costruisce senza il suo sì**.
   **F-Droid**: una variante senza `REQUEST_INSTALL_PACKAGES` non può installare: lì il tasto deve aprire la pagina
   di Vela (o F-Droid, se Vela ci arriva).
-  **Verificato in CI** (24 dicembre, API 34, corsa 51601451897 su 94b0a3ee; la prima, 51597153168, aveva lo scatto
-  che premeva Indietro): il passo offre Vela Maps; lo scaricamento vero dal rilascio di Vela (34,8 MB per l'emulatore,
-  con dimensione e impronta dall'elenco di GitHub; nella prima corsa l'elenco non si leggeva ed è arrivato per nome),
-  il controllo della firma sul file vero, l'installatore di Android con la finestra «non consentito», l'interruttore e
-  la domanda che arriva da sola, «App installed»; il pid di myCar uguale prima e dopo; il passo con la spunta e «Open
-  Vela Maps once…», il promemoria sulla Home che va via dopo averla aperta; senza rete «Couldn't reach GitHub» con
-  «Try again»; Annulla di myCar che ferma lo scaricamento; dopo l'Annulla di Android il file resta pronto con «Install
-  Vela Maps»; «Not now» toglie la scheda con un tocco e la configurazione tiene il passo («Skipped…»); nessun crash.
-  In auto: la pagina senza mappa a 1920x720 e 800x480, accanto alla musica a Large e Molto grande, in marcia senza
-  tasto e col posto tenuto; «Show on the phone» porta la Home davanti con la scheda in vista; la mappa di Vela parte
-  da sola 5 s dopo l'installazione («an app arrived on the phone with no map on the car's screen»). Non scattata: la
-  rete tolta a metà scaricamento (lo scatto la toglieva prima del primo byte; ora rallenta la linea e aspetta che il
-  file stia arrivando).
+  **Verificato in CI** (24 dicembre; API 34: corse 51601451897 su 94b0a3ee, 51609985677 su 792d80cc, 51613409382 su
+  4b9b0e9e; API 37.0, cioè Android 17: 51604440093 su 0ab2ea54, 51607826350 su ac7469f5 e, sul codice finale,
+  51617326632 su adbb8704; la primissima, 51597153168, aveva lo scatto che premeva Indietro): il passo offre Vela Maps;
+  lo scaricamento vero dal rilascio di Vela (34,8 MB per l'emulatore, con dimensione e impronta dall'elenco di GitHub;
+  quando l'elenco non si legge, 403 in due corse, arriva per nome), il controllo della firma sul file vero,
+  l'installatore di Android con la finestra «non consentito», l'interruttore e la domanda che arriva da sola, «App
+  installed» (su Android 17: «Permission required», la pagina «Install unknown apps», «Install this app?»); il pid di
+  myCar uguale prima e dopo; il passo con la spunta e il tasto grande «Open Vela Maps» con «Done» sotto; sulla Home il
+  promemoria in vista da solo, che va via dopo averla aperta; uscendo dalla configurazione col passo da fare, la scheda
+  in vista da sola; senza rete «Couldn't reach GitHub» con «Try again»; la rete tolta a metà scaricamento («the
+  download broke off after … bytes» nel log, «The download stopped before the end…» sulla scheda); Annulla di myCar che
+  ferma lo scaricamento, con l'offerta che torna in vista; dopo l'Annulla di Android il file resta pronto con «Install
+  Vela Maps»; «Not now» toglie la scheda con un tocco e la configurazione tiene il passo; nessun crash. In auto: la
+  pagina senza mappa nel riquadro rialzato a 1920x720 e 800x480, da sola e accanto alla musica, a Large e Molto grande,
+  anche in francese e in russo e greco in piratesco (i più lunghi: tasto intero, nome del tasto su una riga); in marcia
+  senza tasto e col posto tenuto; «Show on the phone» con «Now on your phone…» e la Home davanti con la scheda in vista;
+  la mappa di Vela parte da sola un secondo dopo che l'app è arrivata («an app arrived on the phone with no map on the
+  car's screen», poi «lent the app a 1776x720 @240dpi surface»).
   Non provato: su un telefono vero, in auto, su GrapheneOS; «Mostra sul telefono» col telefono in tasca durante un
-  viaggio vero (in CI myCar è già davanti sul telefono).
+  viaggio vero (in CI myCar è già davanti sul telefono); i dialoghi di Play Protect; uno scaricamento con myCar dietro
+  un'altra app; una variante senza `REQUEST_INSTALL_PACKAGES`.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
   cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un
