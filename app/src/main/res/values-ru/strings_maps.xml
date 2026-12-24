@@ -9,6 +9,8 @@
     <string name="maps_body">Карту на экране автомобиля показывает приложение карт с этого телефона, а здесь нет ни одного, которое работает с myCar. Vela Maps работает: это бесплатное приложение с открытым исходным кодом от другого разработчика.</string>
     <string name="maps_facts">Около %1$d МБ со страницы Vela на GitHub, с картами OpenStreetMap. Android спросит перед установкой.</string>
     <string name="maps_other_apps">Google Карты и Waze работают только с Android Auto от Google.</string>
+    <string name="maps_body_home">У автомобиля пока нет карты. myCar может скачать для вас Vela Maps: бесплатное приложение с открытым исходным кодом от другого разработчика.</string>
+    <string name="maps_facts_home">Около %1$d МБ · Android спросит перед установкой.</string>
     <string name="maps_body_skipped">Пропущено: пока экран автомобиля остаётся без карты. Нажмите «%1$s», когда будете готовы.</string>
     <string name="maps_body_done">Для карты в автомобиле: %1$s.</string>
     <string name="maps_get">Скачать Vela Maps</string>
@@ -19,7 +21,7 @@
     <string name="maps_checking">Проверяем, что это настоящее Vela Maps…</string>
     <string name="maps_keep_open">Не закрывайте myCar, пока идёт загрузка.</string>
     <string name="maps_next_android">Затем Android спросит, установить ли приложение.</string>
-    <string name="maps_next_allow">В первый раз Android также попросит разрешить myCar устанавливать приложения: включите разрешение и вернитесь назад.</string>
+    <string name="maps_next_allow">В первый раз Android также попросит разрешить myCar устанавливать приложения: включите разрешение, затем нажмите «Установить».</string>
     <string name="maps_ready">Vela Maps скачано и проверено.</string>
     <string name="maps_install">Установить Vela Maps</string>
     <string name="maps_page">Открыть страницу Vela</string>

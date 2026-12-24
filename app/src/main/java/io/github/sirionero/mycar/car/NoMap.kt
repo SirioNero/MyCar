@@ -123,23 +123,24 @@ internal fun NoMapYet(frame: CarEnvironment.Frame, someToChoose: Boolean) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(max = 560.dp),
             )
-            if (asked) {
-                Box(Modifier.heightIn(min = MyCarSize.TouchTarget), contentAlignment = Alignment.Center) {
+            // The button's place is kept while the car moves: the words above would jump at every traffic light.
+            Box(Modifier.heightIn(min = MyCarSize.TouchTarget), contentAlignment = Alignment.Center) {
+                if (asked) {
                     Text(
                         stringResource(R.string.car_map_look_at_phone),
                         style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center,
                     )
-                }
-            } else if (parked) {
-                GsButton(
-                    onClick = {
-                        MapsAsk.showOnPhone(context)
-                        asked = true
-                    },
-                    modifier = Modifier.heightIn(min = MyCarSize.TouchTarget),
-                ) {
-                    Text(stringResource(R.string.car_map_show_on_phone), style = MaterialTheme.typography.titleMedium)
+                } else if (parked) {
+                    GsButton(
+                        onClick = {
+                            MapsAsk.showOnPhone(context)
+                            asked = true
+                        },
+                        modifier = Modifier.heightIn(min = MyCarSize.TouchTarget),
+                    ) {
+                        Text(stringResource(R.string.car_map_show_on_phone), style = MaterialTheme.typography.titleMedium)
+                    }
                 }
             }
             if (grid) {

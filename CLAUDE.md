@@ -2710,9 +2710,15 @@ Tutti i token in un solo posto, `car/design/`:
   e il certificato che Vela pubblica nel suo README, SHA-256
   `29:93:8B:48:58:06:3E:42:E6:77:FF:95:C9:01:CD:48:24:8A:7F:03:2A:3A:E8:5F:9B:9E:56:17:56:8B:0D:36` (anche nella
   storia delle chiavi); se no il file si cancella e niente si installa. Poi `ACTION_VIEW` verso l'installatore di
-  Android, che chiede lui al guidatore; la prima volta chiede anche di permettere a myCar di installare app, e dopo
-  l'interruttore e Indietro prosegue da solo (letto in AOSP 12, `PackageInstallerActivity.handleUnknownSources`:
-  niente giro nostro nelle impostazioni). Il testo lo dice mentre il file scarica, solo a chi quel permesso non l'ha
+  Android, che chiede lui al guidatore; la prima volta chiede anche di permettere a myCar di installare app (finestra
+  «non è consentito installare app da questa origine» → Impostazioni → l'interruttore), e **appena l'interruttore è
+  acceso la domanda «Vuoi installare questa app?» compare da sola sopra quella pagina** (`PackageInstallerActivity`,
+  `UnknownSourcesListener`, c'è da Android 12; visto in CI su Android 14): niente Indietro, che la annullerebbe (la
+  prima versione del testo e dello scatto diceva «torna indietro»: lo scatto annullava l'installazione e rispegneva
+  l'interruttore). Niente giro nostro nelle impostazioni. Dopo «Fine» dell'installatore resta davanti quella pagina
+  di Impostazioni: un Indietro e si è di nuovo in myCar. Accendere l'interruttore **non chiude myCar** (un viaggio in
+  corso resta su): da Android 12 `StorageManagerService.onAppOpsChanged` chiude l'app solo quando il permesso le viene
+  tolto (letto in AOSP 12, 14 e 16); toglierlo a mano dalle impostazioni di Android la chiude, come per ogni app. Il testo lo dice mentre il file scarica, solo a chi quel permesso non l'ha
   ancora dato (`maps_next_allow`, `MapApps.mayInstall` = `canRequestPackageInstalls`). Tornati in
   myCar con Vela installata (`MapInstall.settle`) il passo ha la spunta, e finché Vela non ha il permesso della
   posizione (`MapApps.velaNeedsOpening`: lo chiede solo aperta sul telefono) il passo dice di aprirla una volta; la

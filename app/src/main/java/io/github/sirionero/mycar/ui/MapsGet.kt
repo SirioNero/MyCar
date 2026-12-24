@@ -3,6 +3,7 @@ package io.github.sirionero.mycar.ui
 import android.text.format.Formatter
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
@@ -29,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +55,7 @@ import io.github.sirionero.mycar.setup.MapInstall
 import io.github.sirionero.mycar.setup.SetupSteps
 import io.github.sirionero.mycar.setup.SetupSteps.Id
 import io.github.sirionero.mycar.setup.SetupSteps.Status
+import kotlinx.coroutines.delay
 
 /*
  * «Maps» on the phone: a map app for the car, for a phone that has none. myCar has no map of its
@@ -115,7 +120,13 @@ internal fun ColumnScope.SetupMapsStep(status: Status, maps: MapsOnPhone, onNotN
         if (maps.velaNeedsOpening) OpenVelaOnce()
     } else {
         // Passed over already: the words above are the short ones, and there's nothing more to pass over.
-        MapsGetBlock(maps, onNotNow = onNotNow.takeIf { status == Status.TODO }, facts = status == Status.TODO, stacked = true)
+        val toDo = status == Status.TODO
+        MapsGetBlock(
+            maps,
+            onNotNow = onNotNow.takeIf { toDo },
+            facts = if (toDo) stringResource(R.string.maps_facts, MapInstall.ABOUT_MB) else null,
+            stacked = true,
+        )
     }
 }
 
@@ -141,12 +152,13 @@ private fun KeepScreenOn() {
  * again if it was closed; what went wrong, with another try and the way by hand.
  *
  * [onNotNow] passes the offer over (null where it already was: the second button only stops what
- * is under way). [facts]: with the tap, what the download is. [stacked]: the buttons one under the
- * other, as in the setup list's narrow column; side by side on Home, like the cards next to it.
+ * is under way). [facts]: with the tap, what the download is, in the words of where it's shown.
+ * [stacked]: the buttons one under the other, as in the setup list's narrow column; side by side
+ * on Home, like the cards next to it.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ColumnScope.MapsGetBlock(maps: MapsOnPhone, onNotNow: (() -> Unit)?, facts: Boolean, stacked: Boolean) {
+internal fun ColumnScope.MapsGetBlock(maps: MapsOnPhone, onNotNow: (() -> Unit)?, facts: String?, stacked: Boolean) {
     val context = LocalContext.current
     val state by MapInstall.state.collectAsStateWithLifecycle()
     // Stops what is under way and, where there's an offer to pass over, passes it over: one tap for both.
@@ -164,8 +176,8 @@ internal fun ColumnScope.MapsGetBlock(maps: MapsOnPhone, onNotNow: (() -> Unit)?
 
     when (val s = state) {
         MapInstall.State.Idle -> {
-            if (facts) {
-                Small(stringResource(R.string.maps_facts, MapInstall.ABOUT_MB))
+            if (facts != null) {
+                Small(facts)
                 if (maps.googleOnes) Small(stringResource(R.string.maps_other_apps))
             }
             Buttons {
@@ -226,7 +238,10 @@ internal fun ColumnScope.MapsGetBlock(maps: MapsOnPhone, onNotNow: (() -> Unit)?
             Buttons {
                 Button(onClick = { MapInstall.get(context) }) { Text(stringResource(R.string.common_retry)) }
                 if (s.page) TextButton(onClick = { MapInstall.openPage(context) }) { Text(stringResource(R.string.maps_page)) }
-                TextButton(onClick = away) { Text(awayLabel) }
+                // Where there's no offer to pass over, nothing is under way either: it only puts the message away.
+                TextButton(onClick = away) {
+                    Text(stringResource(if (onNotNow != null) R.string.common_not_now else R.string.common_close))
+                }
             }
         }
     }
@@ -255,6 +270,12 @@ private fun OpenAndSecond(first: @Composable () -> Unit, second: @Composable () 
     }
 }
 
+/** Home has just come to the front when the car's screen asks: the card is laid out by then. */
+private const val INTO_SIGHT_AFTER_MS = 400L
+
+/** The last ask of the car's screen (MapsAsk.asked) the card was scrolled into sight for: once each. Main thread. */
+private var broughtIntoSight = 0
+
 /**
  * On Home, with no map app for the car on the phone: what that means and the tap that gets one.
  * Not while something needed to connect is still missing (the setup list holds the same step, and
@@ -262,6 +283,7 @@ private fun OpenAndSecond(first: @Composable () -> Unit, second: @Composable () 
  * map page is empty, or when the car's screen sent the driver here ("Show on the phone"). After
  * the install, once, the reminder to open Vela Maps so that it can ask for the location.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun MapsCard(live: Boolean) {
     val context = LocalContext.current
@@ -279,11 +301,21 @@ internal fun MapsCard(live: Boolean) {
     val openHint = hasMap && maps.openHint
     val offered = !hasMap && (status != Status.SKIPPED || wanted || state != MapInstall.State.Idle)
     if (putAway || (!offered && !openHint)) return
+    // Sent here from the car's screen: the card comes into sight by itself, under whatever Home shows first.
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(asked) {
+        if (asked > broughtIntoSight) {
+            delay(INTO_SIGHT_AFTER_MS)
+            requester.bringIntoView()
+            broughtIntoSight = asked
+        }
+    }
     Spacer(Modifier.height(16.dp))
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         shape = MaterialTheme.shapes.extraLarge,
+        modifier = Modifier.bringIntoViewRequester(requester),
     ) {
         Column(
             // The card grows and shrinks with what it holds (the tap, the download, what went wrong) without a jump.
@@ -308,14 +340,15 @@ internal fun MapsCard(live: Boolean) {
                     }) { Text(stringResource(R.string.common_not_now)) }
                 }
             } else {
-                Text(stringResource(R.string.maps_body), style = MaterialTheme.typography.bodyMedium)
+                // Shorter than the setup list's words: Home has the car's state above and the rest below.
+                Text(stringResource(R.string.maps_body_home), style = MaterialTheme.typography.bodyMedium)
                 MapsGetBlock(
                     maps,
                     onNotNow = {
                         FirstSetup.skip(context, Id.MAPS)
                         putAway = true
                     },
-                    facts = true,
+                    facts = stringResource(R.string.maps_facts_home, MapInstall.ABOUT_MB),
                     stacked = false,
                 )
             }

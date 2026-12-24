@@ -9,6 +9,8 @@
     <string name="maps_body">The map on the car\'s screen comes from a map app on this phone, and there\'s none here that works with myCar. Vela Maps does: it\'s free and open source, made by another developer.</string>
     <string name="maps_facts">About %1$d MB from Vela\'s page on GitHub, with maps from OpenStreetMap. Android asks before installing it.</string>
     <string name="maps_other_apps">Google Maps and Waze work only with Google\'s Android Auto.</string>
+    <string name="maps_body_home">The car has no map yet. myCar can get you Vela Maps: free, open source, made by another developer.</string>
+    <string name="maps_facts_home">About %1$d MB · Android asks before installing it.</string>
     <string name="maps_body_skipped">Skipped: the car\'s screen has no map for now. Tap %1$s when you\'re ready.</string>
     <string name="maps_body_done">For the car\'s map: %1$s.</string>
     <string name="maps_get">Get Vela Maps</string>
@@ -19,7 +21,7 @@
     <string name="maps_checking">Checking it\'s the genuine Vela Maps…</string>
     <string name="maps_keep_open">Keep myCar open while it downloads.</string>
     <string name="maps_next_android">Next, Android asks whether to install it.</string>
-    <string name="maps_next_allow">The first time, Android also asks to let myCar install apps: turn that on, then go back.</string>
+    <string name="maps_next_allow">The first time, Android also asks to let myCar install apps: turn that on, then tap Install.</string>
     <string name="maps_ready">Vela Maps is downloaded and checked.</string>
     <string name="maps_install">Install Vela Maps</string>
     <string name="maps_page">Open Vela\'s page</string>

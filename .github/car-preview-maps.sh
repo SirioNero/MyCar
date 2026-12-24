@@ -21,7 +21,9 @@
 #                           (what went wrong), another try, Cancel, Not now.
 case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-none-large-800x480 maps-none-xl-800x480 maps-none-moving-800x480 maps-show maps-get" ;; esac
 
-vela_back() { [ -f third-party/vela.apk ] && { installed $VELA || adb install -r -g third-party/vela.apk >/dev/null; }; }
+# Not car-preview.sh's installed(): the update-channel shot, when named too, puts another under that name.
+has_vela() { adb shell pm list packages "$VELA" | tr -d '\r' | grep -qx "package:$VELA"; }
+vela_back() { [ -f third-party/vela.apk ] && { has_vela || adb install -r -g third-party/vela.apk >/dev/null; }; }
 
 maps_none() {
     case " ${ONLY:-} " in *" maps-none "*) ;; *) return ;; esac
@@ -51,30 +53,35 @@ maps_none_small maps-none-moving-800x480 "--ez moving true"
 in_front() { focus | head -1 | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ }]+).*/\1/'; }
 
 # Android's installer, whatever it asks next, until Vela is on the phone: its "not allowed to install
-# from this source" (Settings, the switch, back), then "Install". A shot at each step.
+# from this source" (Settings, the switch), then "Install". A shot at each step. After the switch
+# Android puts its question to install over that page by itself (PackageInstallerActivity's
+# UnknownSourcesListener, there since Android 12): no Back, which would answer it with a no - the
+# first run of this shot pressed it, found the switch again and turned it off.
 through_installer() {   # through_installer <folder> <prefix>
-    local i
-    for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-        installed $VELA && return 0
+    local i allowed=""
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        has_vela && return 0
         adb exec-out screencap -p > "$1/$2-$i.png"
         echo "maps-get: step $i, in front: $(in_front)"
         if tap_text "Install" || tap_text "INSTALL" || tap_text "Update" || tap_text "UPDATE"; then sleep 8; continue; fi
-        if has_text "Allow from this source"; then
-            tap_text "Allow from this source"; sleep 2
+        if [ -z "$allowed" ] && has_text "Allow from this source"; then
+            tap_text "Allow from this source"; allowed=1; sleep 4
             adb exec-out screencap -p > "$1/$2-$i-allowed.png"
-            adb shell input keyevent BACK; sleep 4; continue
+            continue
         fi
         if tap_text "Settings" || tap_text "SETTINGS"; then sleep 4; continue; fi
         sleep 4
     done
-    installed $VELA
+    has_vela
 }
 
 maps_get() {
     case " ${ONLY:-} " in *" maps-get "*) ;; *) return ;; esac
-    local d=previews/maps-get i
+    local d=previews/maps-get i pid
     mkdir -p $d
     adb uninstall $VELA >/dev/null 2>&1
+    # The list of the release comes from api.github.com: whether the emulator reaches it (the first run didn't).
+    echo "maps-get: api.github.com, from the emulator: $(adb shell 'ping -c 1 -W 3 api.github.com 2>&1 | head -1' | tr -d '\r'); from the runner: $(getent hosts api.github.com | head -1)"
     # Google's check of apps from elsewhere would put a question of its own before the install.
     adb shell settings put global package_verifier_enable 0
     adb shell settings put global verifier_verify_adb_installs 0
@@ -96,6 +103,8 @@ maps_get() {
     # «Maps» is the next step now: its card framed and in sight, the big button gets Vela Maps.
     sleep 3; adb exec-out screencap -p > $d/01-maps-next.png
     has_text "Get Vela Maps" && echo "maps-get: the step offers Vela Maps" || echo "maps-get: NO offer of Vela Maps on the setup list"
+    # Turning on "install apps" for myCar must not end its process: with a car connected that would end the drive.
+    pid=$(adb shell pidof "$PKG" | tr -d '\r')
     tap_text "Get Vela Maps"
     sleep 1; adb exec-out screencap -p > $d/02-getting.png
     sleep 3; adb exec-out screencap -p > $d/03-downloading.png
@@ -111,10 +120,17 @@ maps_get() {
     else
         echo "maps-get: Vela Maps NOT installed"
     fi
+    echo "maps-get: myCar's process before the tap: $pid, after the switch and the install: $(adb shell pidof "$PKG" | tr -d '\r')"
     sleep 3; adb exec-out screencap -p > $d/05-installed.png
-    # The installer's own "Done" (not the setup list's): back to myCar.
-    if in_front | grep -qi "packageinstaller"; then tap_text "Done" || tap_text "DONE" || adb shell input keyevent BACK; fi
-    sleep 4; adb exec-out screencap -p > $d/06-step-done.png
+    # The installer's own "Done" (not the setup list's), then back from the page with the switch,
+    # which the installer leaves in front: myCar again.
+    if in_front | grep -qi "packageinstaller"; then tap_text "Done" || tap_text "DONE" || adb shell input keyevent BACK; sleep 3; fi
+    for i in 1 2; do
+        in_front | grep -qi "settings" || break
+        adb exec-out screencap -p > $d/05-settings-left-$i.png
+        adb shell input keyevent BACK; sleep 3
+    done
+    sleep 2; adb exec-out screencap -p > $d/06-step-done.png
     echo "maps-get: back in $(in_front)"
     has_like "s map: Vela" && echo "maps-get: the step is ticked" || echo "maps-get: the step is NOT ticked"
     scroll_to "Open Vela Maps" && adb exec-out screencap -p > $d/07-open-once.png
@@ -136,22 +152,41 @@ maps_get() {
     adb shell cmd connectivity airplane-mode enable; sleep 4
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
     sleep 5; adb exec-out screencap -p > $d/12-home.png
-    adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/13-home-card.png
-    has_text "Get Vela Maps" && echo "maps-get: Home offers Vela Maps" || echo "maps-get: NO offer on Home"
+    # A card's buttons can sit under Home's bar at the bottom: scrolled into sight before each look.
+    scroll_to "Get Vela Maps" && echo "maps-get: Home offers Vela Maps" || echo "maps-get: NO offer on Home"
+    adb exec-out screencap -p > $d/13-home-card.png
     tap_text "Get Vela Maps"; sleep 10
+    scroll_to "Try again" && echo "maps-get: with no network it says so, with another try" || echo "maps-get: NO word about the network"
     adb exec-out screencap -p > $d/14-no-network.png
-    has_text "Try again" && echo "maps-get: with no network it says so, with another try" || echo "maps-get: NO word about the network"
     adb shell cmd connectivity airplane-mode disable; sleep 15
-    # Another try, stopped at once: on the runner the file is here in a few seconds.
+    # Another try, and the network goes half way through it.
+    tap_text "Try again"; sleep 1.5
+    adb shell cmd connectivity airplane-mode enable
+    adb exec-out screencap -p > $d/15-downloading.png
+    sleep 12; scroll_to "Try again"; adb exec-out screencap -p > $d/15-cut.png
+    has_like "stopped before the end" && echo "maps-get: cut half way, it says the download stopped" || echo "maps-get: cut half way, NO word that the download stopped"
+    adb shell cmd connectivity airplane-mode disable; sleep 15
+    # Another try, stopped with myCar's own Cancel if it's still going (on the runner the file is here in a few seconds).
     tap_text "Try again"; tap_text "Cancel"
-    sleep 2; adb exec-out screencap -p > $d/15-cancelled.png
+    sleep 2; adb exec-out screencap -p > $d/16-cancelled.png
     echo "maps-get: after Cancel, in front: $(in_front)"
-    for i in 1 2; do tap_text "Not now" && sleep 2; done
+    if has_text "Get Vela Maps"; then
+        echo "maps-get: the download stopped with Cancel, the offer is back"
+        # Once more, to the end: Android's question, answered no, leaves the file ready in myCar.
+        tap_text "Get Vela Maps"
+        for i in $(seq 1 20); do in_front | grep -qi "packageinstaller" && break; sleep 2; done
+        sleep 2; adb exec-out screencap -p > $d/16-android-asks.png
+        tap_text "Cancel" || tap_text "CANCEL"; sleep 3
+    fi
+    scroll_to "Install Vela Maps" && echo "maps-get: after Android's Cancel the file is ready, with Install" || echo "maps-get: NOT ready after Android's Cancel (in front: $(in_front))"
+    adb exec-out screencap -p > $d/16-ready.png
+    scroll_to "Not now" && tap_text "Not now"; sleep 2
     adb exec-out screencap -p > $d/16-not-now.png
+    has_text "Get Vela Maps" && echo "maps-get: Not now LEFT the offer on Home" || echo "maps-get: Not now put the card away with one tap"
     adb shell am force-stop "$PKG"
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
-    sleep 5; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/17-home-later.png
-    has_text "Get Vela Maps" && echo "maps-get: the card is BACK after Not now" || echo "maps-get: passed over, the card stays away"
+    sleep 5; adb exec-out screencap -p > $d/17-home-later.png
+    scroll_to "Get Vela Maps" >/dev/null && echo "maps-get: the card is BACK after Not now" || echo "maps-get: passed over, the card stays away"
     # ...and the setup list still has it, for whoever goes back.
     adb shell am force-stop "$PKG"
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen setup >/dev/null

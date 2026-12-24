@@ -9,6 +9,8 @@
     <string name="maps_body">La mappa sullo schermo dell\'auto è quella di un\'app di mappe del telefono, e qui non ce n\'è una che funzioni con myCar. Vela Maps sì: è gratuita e open source, fatta da un altro sviluppatore.</string>
     <string name="maps_facts">Circa %1$d MB dalla pagina di Vela su GitHub, con le mappe di OpenStreetMap. Android chiede prima di installarla.</string>
     <string name="maps_other_apps">Google Maps e Waze funzionano solo con l\'Android Auto di Google.</string>
+    <string name="maps_body_home">All\'auto manca ancora una mappa. myCar può scaricarti Vela Maps: gratuita, open source, fatta da un altro sviluppatore.</string>
+    <string name="maps_facts_home">Circa %1$d MB · Android chiede prima di installarla.</string>
     <string name="maps_body_skipped">Saltato: per ora lo schermo dell\'auto resta senza mappa. Tocca %1$s quando vuoi.</string>
     <string name="maps_body_done">Per la mappa dell\'auto: %1$s.</string>
     <string name="maps_get">Scarica Vela Maps</string>
@@ -19,7 +21,7 @@
     <string name="maps_checking">Controllo che sia la vera Vela Maps…</string>
     <string name="maps_keep_open">Tieni myCar aperta mentre scarica.</string>
     <string name="maps_next_android">Poi Android chiede se installarla.</string>
-    <string name="maps_next_allow">La prima volta Android chiede anche di permettere a myCar di installare app: attiva il permesso, poi torna indietro.</string>
+    <string name="maps_next_allow">La prima volta Android chiede anche di permettere a myCar di installare app: attiva il permesso, poi tocca Installa.</string>
     <string name="maps_ready">Vela Maps è scaricata e controllata.</string>
     <string name="maps_install">Installa Vela Maps</string>
     <string name="maps_page">Apri la pagina di Vela</string>
