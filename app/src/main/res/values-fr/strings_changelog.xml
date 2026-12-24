@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>« Cartes » : un téléphone sans app de cartes pour la voiture en obtient une d\'un seul appui. La configuration initiale a une nouvelle étape et l\'Accueil une fiche : myCar télécharge Vela Maps (gratuite et open source, avec les cartes d\'OpenStreetMap) depuis sa page GitHub, vérifie qu\'elle est signée par son développeur, et Android l\'installe.</item>
+        <item>Sur l\'écran de la voiture, sans app de cartes sur le téléphone, la page de la carte indique désormais d\'où vient une carte, avec « Afficher sur le téléphone ». Dès qu\'une app de cartes est installée, la carte démarre d\'elle-même : inutile de reconnecter la voiture.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>« Mémoriser mon choix » (Paramètres : dans la voiture après « Audio en voiture », sur le téléphone dans Connexion &gt; Audio en voiture) : avec le son de la voiture via myCar, un appui sur la demande d\'Android suffit désormais. myCar garde votre accord, et le son revient tout seul quand le Wi-Fi de la voiture tombe, après un arrêt et aux prochains trajets, même avec le téléphone verrouillé.</item>

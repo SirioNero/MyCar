@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>“Mapas”: um telefone sem app de mapas para o carro ganha um com um toque. A configuração inicial tem um passo novo e a tela inicial um cartão: o myCar baixa o Vela Maps (gratuito e de código aberto, com mapas do OpenStreetMap) da página dele no GitHub, confere se foi assinado pelo desenvolvedor, e o Android instala.</item>
+        <item>Na tela do carro, sem um app de mapas no telefone, a página do mapa agora diz de onde vem um mapa, com “Mostrar no telefone”. Assim que um app de mapas é instalado, o mapa abre sozinho: não é preciso conectar o carro de novo.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“Lembrar minha escolha” (Configurações: no carro depois de “Áudio no carro”, no telefone em Conexão &gt; Áudio no carro): com o som do carro pelo myCar, agora basta um toque na pergunta do Android. O myCar guarda o seu sim, e o som volta sozinho quando o Wi-Fi do carro cai, depois de uma parada e nas próximas viagens, também com o telefone bloqueado.</item>

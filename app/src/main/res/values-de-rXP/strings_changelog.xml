@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>„Kurs“: Ein Telefon ohne Karten-App fürs Schiff bekommt mit einem Tipp eine. Beim Seeklarmachen gibt es einen neuen Schritt und auf dem Startbildschirm einen Hinweis dazu: myCar holt Vela Maps (kostenlos und Open Source, mit Karten von OpenStreetMap) von seiner Seite auf GitHub an Bord, prüft, dass der Entwickler von Vela die App signiert hat, und Android installiert sie.</item>
+        <item>An Bord, ohne Karten-App auf dem Telefon, sagt die Kartenseite jetzt, woher eine Karte kommt, mit „Auf dem Telefon zeigen“. Sobald eine Karten-App installiert ist, setzt die Karte von selbst die Segel: Das Schiff muss nicht neu geentert werden.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>„Meine Wahl festzurren“ (Takelage: an Bord nach „Ton an Bord“, auf dem Telefon unter Entern &gt; Ton an Bord): Läuft der Ton des Schiffs über myCar, reicht jetzt ein Tippen auf die Frage von Android. myCar zurrt dein Ja fest, und der Ton kommt von selbst zurück, wenn das WLAN des Schiffs abbricht, nach einem Halt und bei den nächsten Törns, auch bei gesperrtem Telefon.</item>

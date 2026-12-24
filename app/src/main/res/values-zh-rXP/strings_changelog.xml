@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>“航线”：手机上没有船用海图应用时，点一下即可获取。出海准备多了一步，主页多了一张卡片：myCar 会从 Vela Maps 的 GitHub 页面把它搬上船（免费、开源，使用 OpenStreetMap 地图），检查它确由其开发者签名，然后由 Android 安装。</item>
+        <item>在船上，手机没有海图应用时，海图页面现在会说明海图从哪里来，并提供“在手机上显示”。海图应用一装好，海图就会自己扬帆起航，无需重新登船。</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“记住我的号令”（舵轮：在船上位于“船上音频”之后，在手机上位于 登船 &gt; 船上音频）：船上声音经由 myCar 传送时，现在只需在 Android 的询问上点按一下。myCar 会保留你的同意，船上 WLAN 断开时、抛锚停靠之后以及之后的航程中，声音都会自己回来，即使手机已锁定也一样。</item>

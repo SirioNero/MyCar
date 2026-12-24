@@ -2731,7 +2731,7 @@ Tutti i token in un solo posto, `car/design/`:
   di Vela (o F-Droid, se Vela ci arriva).
   Non provato: su un telefono vero, in auto, su GrapheneOS.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
-  Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (0.5.3476): la mappa per l'auto legge solo l'aspetto
+  Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`): la mappa per l'auto legge solo l'aspetto
   («Map look», segue il telefono entro un secondo circa) e il Traffico (interruttore, sesta riga delle impostazioni
   di Vela in auto: l'ingranaggio della sua schermata iniziale; non durante una guida). Non legge mai in auto:
   Satellite, Rilievo, Linee dei trasporti, Bike sharing, Edifici 3D, la fonte delle icone dei luoghi. Le scelte

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>« Cap » : un téléphone sans app de cartes pour le navire en obtient une d\'un seul appui. Le gréement a une nouvelle étape et l\'Accueil une fiche : myCar embarque Vela Maps (gratuite et open source, avec les cartes d\'OpenStreetMap) depuis sa page GitHub, vérifie qu\'elle est signée par son développeur, et Android l\'installe.</item>
+        <item>À bord, sans app de cartes sur le téléphone, la page de la carte indique désormais d\'où vient une carte, avec « Afficher sur le téléphone ». Dès qu\'une app de cartes est installée, la carte appareille d\'elle-même : inutile de remonter à bord.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>« Arrimer mon choix » (Timonerie : à bord après « Son à bord », sur le téléphone dans Abordage &gt; Son à bord) : avec le son du navire via myCar, un appui sur la demande d\'Android suffit désormais. myCar arrime votre accord, et le son revient tout seul quand le Wi-Fi du navire tombe, après une escale et aux prochaines traversées, même avec le téléphone verrouillé.</item>

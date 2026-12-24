@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>\"Course\": a phone with no chart app for the ship gets one with a tap. Fitting out has a new step and Home a card: myCar hauls Vela Maps aboard (free and open source, with OpenStreetMap charts) from its page on GitHub, checks that Vela\'s own maker signed it, and Android installs it.</item>
+        <item>Aboard, with no chart app on the phone, the chart page now says where a chart comes from, with \"Show on the phone\". Once a chart app is installed the chart hoists its sails by itself: no need to board the ship again.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>\"Remember me choice\" (Rigging: aboard after \"Sound aboard\", on the phone in Boarding &gt; Sound aboard): with the ship\'s sound through myCar, one tap on Android\'s question is now enough. myCar keeps your aye, so the sound comes back by itself when the ship\'s Wi-Fi drops, after a stop at anchor and at the next voyages, also with the phone locked.</item>

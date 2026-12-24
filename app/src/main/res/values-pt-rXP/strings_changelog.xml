@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>“Rumo”: um telefone sem app de mapas para o navio ganha um com um toque. Os preparativos para zarpar têm um passo novo e a tela inicial um cartão: o myCar traz a bordo o Vela Maps (gratuito e de código aberto, com mapas do OpenStreetMap) da página dele no GitHub, confere se foi assinado pelo desenvolvedor, e o Android instala.</item>
+        <item>A bordo, sem um app de mapas no telefone, a página do mapa agora diz de onde vem um mapa, com “Mostrar no telefone”. Assim que um app de mapas é instalado, o mapa zarpa sozinho: não é preciso abordar o navio de novo.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“Guardar minha escolha no baú” (Leme: a bordo depois de “Som a bordo”, no telefone em Abordagem &gt; Som a bordo): com o som do navio pelo myCar, agora basta um toque na pergunta do Android. O myCar guarda o seu sim no baú, e o som volta sozinho quando o Wi-Fi do navio cai, depois de lançar âncora e nas próximas travessias, também com o telefone bloqueado.</item>

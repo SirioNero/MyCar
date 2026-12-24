@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>«Rotta»: un telefono senza un\'app di mappe per la nave ne riceve una con un tocco. I preparativi per salpare hanno un passo nuovo e la Home una scheda: myCar carica a bordo Vela Maps (gratuita e open source, con le mappe di OpenStreetMap) dalla sua pagina su GitHub, controlla che l\'abbia firmata il suo sviluppatore, e Android la installa.</item>
+        <item>A bordo, senza un\'app di mappe sul telefono, la pagina della mappa ora dice da dove arriva una mappa, con «Mostra sul telefono». Appena un\'app di mappe è installata la mappa salpa da sola: non serve abbordare di nuovo la nave.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>«Ricorda la scelta del capitano» (Timone: a bordo dopo «Audio a bordo», sul telefono in Abbordaggio &gt; Audio a bordo): col suono della nave tramite myCar ora basta un tocco sulla domanda di Android. myCar tiene il tuo sì, e il suono torna a bordo da solo quando cade il Wi-Fi della nave, dopo uno scalo e nelle traversate successive, anche col telefono bloccato.</item>

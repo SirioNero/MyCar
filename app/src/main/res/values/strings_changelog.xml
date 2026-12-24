@@ -5,6 +5,11 @@
   "Settings >" are the app's own: translate them as the app's screens say them.
 -->
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>\"Maps\": a phone with no map app for the car gets one with a tap. The setup list has a new step and Home a card: myCar downloads Vela Maps (free and open source, with OpenStreetMap maps) from its page on GitHub, checks that Vela\'s developer signed it, and Android installs it.</item>
+        <item>On the car\'s screen, with no map app on the phone, the map page now says where a map comes from, with \"Show on the phone\". Once a map app is installed the map starts by itself: no need to connect the car again.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>\"Remember my choice\" (Settings: in the car after \"Car audio\", on the phone in Connection &gt; Car audio): with the car\'s sound through myCar, one tap on Android\'s question is now enough. myCar keeps your yes, so the sound comes back by itself when the car\'s Wi-Fi drops, after a stop and at the next drives, also with the phone locked.</item>

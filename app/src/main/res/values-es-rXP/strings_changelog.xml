@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>«Rumbo»: un teléfono sin una app de mapas para el barco consigue una con un toque. El aparejo tiene un paso nuevo e Inicio una tarjeta: myCar sube a bordo Vela Maps (gratuita y de código abierto, con mapas de OpenStreetMap) desde su página en GitHub, comprueba que la haya firmado su desarrollador, y Android la instala.</item>
+        <item>A bordo, sin una app de mapas en el teléfono, la página de la carta ahora dice de dónde sale una carta, con «Mostrar en el teléfono». En cuanto hay una app de mapas instalada, la carta zarpa sola: no hace falta volver a abordar el barco.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>«Recordar la elección del capitán» (Aparejos: a bordo después de «Sonido a bordo», en el teléfono en Abordaje &gt; Sonido a bordo): con el sonido del barco a través de myCar, ahora basta un toque en la pregunta de Android. myCar conserva tu sí, y el sonido vuelve solo cuando se cae el Wi-Fi del barco, tras una escala y en las próximas travesías, también con el teléfono bloqueado.</item>

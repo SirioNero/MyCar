@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>“地图”：手机上没有车用地图应用时，点一下即可获取。初始设置多了一步，主页多了一张卡片：myCar 会从 Vela Maps 的 GitHub 页面下载它（免费、开源，使用 OpenStreetMap 地图），检查它确由其开发者签名，然后由 Android 安装。</item>
+        <item>在汽车屏幕上，手机没有地图应用时，地图页面现在会说明地图从哪里来，并提供“在手机上显示”。地图应用一装好，地图就会自动启动，无需重新连接汽车。</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>“记住我的选择”（设置：在车上位于“车载音频”之后，在手机上位于 连接 &gt; 车载音频）：汽车声音经由 myCar 传送时，现在只需在 Android 的询问上点按一下。myCar 会保留你的同意，汽车 WLAN 断开时、停车之后以及之后的行车中，声音都会自己回来，即使手机已锁定也一样。</item>

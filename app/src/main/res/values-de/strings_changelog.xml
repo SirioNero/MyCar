@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.4-alpha -->
+    <string-array name="changelog_60">
+        <item>„Karten“: Ein Telefon ohne Karten-App fürs Auto bekommt mit einem Tipp eine. Die Ersteinrichtung hat einen neuen Schritt und der Startbildschirm einen Hinweis dazu: myCar lädt Vela Maps (kostenlos und Open Source, mit Karten von OpenStreetMap) von seiner Seite auf GitHub, prüft, dass der Entwickler von Vela die App signiert hat, und Android installiert sie.</item>
+        <item>Auf dem Bildschirm des Autos, ohne Karten-App auf dem Telefon, sagt die Kartenseite jetzt, woher eine Karte kommt, mit „Auf dem Telefon zeigen“. Sobald eine Karten-App installiert ist, startet die Karte von selbst: Das Auto muss nicht neu verbunden werden.</item>
+    </string-array>
     <!-- 0.8.3-alpha -->
     <string-array name="changelog_59">
         <item>„Meine Wahl merken“ (Einstellungen: im Auto nach „Audio im Auto“, auf dem Telefon unter Verbindung &gt; Audio im Auto): Läuft der Ton des Autos über myCar, reicht jetzt ein Tippen auf die Frage von Android. myCar behält dein Ja, und der Ton kommt von selbst zurück, wenn das WLAN des Autos abbricht, nach einem Halt und bei den nächsten Fahrten, auch bei gesperrtem Telefon.</item>
