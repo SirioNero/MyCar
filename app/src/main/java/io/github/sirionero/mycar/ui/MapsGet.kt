@@ -162,8 +162,8 @@ private fun ColumnScope.OpenVelaOnce() {
  * On Home, with no map app for the car on the phone: what that means and the tap that gets one.
  * Not while something needed to connect is still missing (the setup list holds the same step, and
  * its own card leads there). "Not now" puts it away for good - except with a car connected, whose
- * map page is empty and sends the driver here. After the install, once, the reminder to open Vela
- * Maps so that it can ask for the location.
+ * map page is empty, or when the car's screen sent the driver here ("Show on the phone"). After
+ * the install, once, the reminder to open Vela Maps so that it can ask for the location.
  */
 @Composable
 internal fun MapsCard(live: Boolean) {
@@ -174,11 +174,13 @@ internal fun MapsCard(live: Boolean) {
     // Put away with "Not now" until Home is opened again, or the car's screen asks for it (car/NoMap.kt).
     val asked by MapsAsk.asked.collectAsStateWithLifecycle()
     var putAway by remember(asked) { mutableStateOf(false) }
-    if (SetupSteps.leftToConnect(steps).isNotEmpty()) return
+    // A car is connected with no map to show, or its screen sent the driver here: the card whatever else is left.
+    val wanted = live || asked > 0
+    if (!wanted && SetupSteps.leftToConnect(steps).isNotEmpty()) return
     val hasMap = maps.names.isNotEmpty()
     val status = steps.first { it.id == Id.MAPS }.status
     val openHint = hasMap && maps.openHint
-    val offered = !hasMap && (status != Status.SKIPPED || live || state != MapInstall.State.Idle)
+    val offered = !hasMap && (status != Status.SKIPPED || wanted || state != MapInstall.State.Idle)
     if (putAway || (!offered && !openHint)) return
     Spacer(Modifier.height(16.dp))
     Surface(

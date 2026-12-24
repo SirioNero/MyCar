@@ -1,0 +1,176 @@
+# Sourced by .github/car-preview.sh: «Maps», a phone with no map app for the car (ui/MapsGet.kt,
+# setup/MapInstall.kt, car/NoMap.kt). myCar has no map of its own: the setup list and Home offer to
+# get Vela Maps with one tap, and the car's map page says where a map comes from. Only when named in
+# the workflow's "shots" ("maps" takes them all): they take Vela off the emulator and put it back,
+# and maps-get wipes myCar's data.
+#
+#  maps-none                the car's map page with no map app on the phone; 5 s in Vela arrives (as
+#                           after myCar's own install) and the map starts by itself.
+#  maps-none-800x480        the page on a small screen.
+#  maps-none-split-800x480  the same with music beside it: the narrowest the page gets.
+#  maps-show                "Show on the phone" on that page, and the phone's screen after it.
+#  maps-get                 the phone, from a wiped myCar: the setup list with «Maps» as the next step,
+#                           the tap, the real download from Vela's release on GitHub, the check of who
+#                           signed it, Android's installer (the first time through its "allow from
+#                           this source"), the step ticked with the reminder to open Vela Maps once,
+#                           Home's reminder; then Vela taken away again for Home's card: no network
+#                           (what went wrong), another try, Cancel, Not now.
+case " ${ONLY:-} " in *" maps "*) ONLY="$ONLY maps-none maps-none-800x480 maps-none-split-800x480 maps-show maps-get" ;; esac
+
+vela_back() { [ -f third-party/vela.apk ] && { installed $VELA || adb install -r -g third-party/vela.apk >/dev/null; }; }
+
+maps_none() {
+    case " ${ONLY:-} " in *" maps-none "*) ;; *) return ;; esac
+    [ -f third-party/vela.apk ] || { echo "maps-none: no Vela to install during the shot"; return; }
+    adb uninstall $VELA >/dev/null 2>&1
+    shoot maps-none 1920 720 240 "$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT" \
+        "adb install -r -g third-party/vela.apk >/dev/null && echo 'maps-none: Vela installed 5 s into the shot'"
+    echo "--- the car with no map app, then one arrives ---"
+    grep -h "an app arrived\|host: " previews/maps-none/log.txt previews/maps-none/stream.txt 2>/dev/null | cut -c1-200 | head -14
+    vela_back
+}
+maps_none
+
+maps_none_small() {   # maps_none_small <name> <extras>
+    case " ${ONLY:-} " in *" $1 "*) ;; *) return ;; esac
+    adb uninstall $VELA >/dev/null 2>&1
+    EXTRA="$2" shoot "$1" 800 480 160 "$WAIT;$WAIT;$WAIT"
+    vela_back
+}
+maps_none_small maps-none-800x480 ""
+maps_none_small maps-none-split-800x480 "--ez demoSong true"
+
+# In front on the phone, as Android names it.
+in_front() { focus | head -1 | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ }]+).*/\1/'; }
+
+# Android's installer, whatever it asks next, until Vela is on the phone: its "not allowed to install
+# from this source" (Settings, the switch, back), then "Install". A shot at each step.
+through_installer() {   # through_installer <folder> <prefix>
+    local i
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        installed $VELA && return 0
+        adb exec-out screencap -p > "$1/$2-$i.png"
+        echo "maps-get: step $i, in front: $(in_front)"
+        if tap_text "Install" || tap_text "INSTALL" || tap_text "Update" || tap_text "UPDATE"; then sleep 8; continue; fi
+        if has_text "Allow from this source"; then
+            tap_text "Allow from this source"; sleep 2
+            adb exec-out screencap -p > "$1/$2-$i-allowed.png"
+            adb shell input keyevent BACK; sleep 4; continue
+        fi
+        if tap_text "Settings" || tap_text "SETTINGS"; then sleep 4; continue; fi
+        sleep 4
+    done
+    installed $VELA
+}
+
+maps_get() {
+    case " ${ONLY:-} " in *" maps-get "*) ;; *) return ;; esac
+    local d=previews/maps-get i
+    mkdir -p $d
+    adb uninstall $VELA >/dev/null 2>&1
+    # Google's check of apps from elsewhere would put a question of its own before the install.
+    adb shell settings put global package_verifier_enable 0
+    adb shell settings put global verifier_verify_adb_installs 0
+    adb shell pm clear "$PKG" >/dev/null
+    adb logcat -G 4M >/dev/null 2>&1
+    adb logcat -c
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity"
+    sleep 6
+    tap_text "Get certificates"; sleep 12
+    if has_text "Open Android Auto"; then
+        scroll_to "No Disable button?" && tap_text "No Disable button?"; sleep 1
+        scroll_to "Keep Android Auto" && tap_text "Keep Android Auto"; sleep 2
+    fi
+    tap_text "Allow calls, map and music"
+    for i in 1 2 3 4 5 6 7; do
+        sleep 3
+        tap_match "permission_allow_foreground_only_button" || tap_match "permission_allow_button" || break
+    done
+    # «Maps» is the next step now: its card framed and in sight, the big button gets Vela Maps.
+    sleep 3; adb exec-out screencap -p > $d/01-maps-next.png
+    has_text "Get Vela Maps" && echo "maps-get: the step offers Vela Maps" || echo "maps-get: NO offer of Vela Maps on the setup list"
+    tap_text "Get Vela Maps"
+    sleep 1; adb exec-out screencap -p > $d/02-getting.png
+    sleep 3; adb exec-out screencap -p > $d/03-downloading.png
+    # Android's installer comes by itself once the file is here and checked.
+    for i in $(seq 1 60); do
+        in_front | grep -qi "packageinstaller" && break
+        sleep 3
+    done
+    sleep 2
+    echo "maps-get: after the download, in front: $(in_front)"
+    if through_installer $d 04-android; then
+        echo "maps-get: Vela Maps installed through myCar"
+    else
+        echo "maps-get: Vela Maps NOT installed"
+    fi
+    sleep 3; adb exec-out screencap -p > $d/05-installed.png
+    # The installer's own "Done" (not the setup list's): back to myCar.
+    if in_front | grep -qi "packageinstaller"; then tap_text "Done" || tap_text "DONE" || adb shell input keyevent BACK; fi
+    sleep 4; adb exec-out screencap -p > $d/06-step-done.png
+    echo "maps-get: back in $(in_front)"
+    has_like "s map: Vela" && echo "maps-get: the step is ticked" || echo "maps-get: the step is NOT ticked"
+    scroll_to "Open Vela Maps" && adb exec-out screencap -p > $d/07-open-once.png
+    adb logcat -d -s myCar > $d/log-install.txt
+    # Done: Home, which says it once too.
+    tap_text "Done"; sleep 4; adb exec-out screencap -p > $d/08-home.png
+    adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/09-home-reminder.png
+    has_text "Open Vela Maps" && echo "maps-get: Home reminds to open Vela Maps" || echo "maps-get: NO reminder on Home"
+    tap_text "Open Vela Maps"; sleep 8; adb exec-out screencap -p > $d/10-vela.png
+    echo "maps-get: after Open Vela Maps, in front: $(in_front)"
+    adb shell am force-stop $VELA
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 4; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/11-home-after.png
+    has_text "Open Vela Maps" && echo "maps-get: the reminder is STILL on Home" || echo "maps-get: the reminder is gone, as it should"
+
+    # Home's own card: the setup is done and Vela is gone again. First with no network.
+    adb uninstall $VELA >/dev/null 2>&1
+    adb shell am force-stop "$PKG"
+    adb shell cmd connectivity airplane-mode enable; sleep 4
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 5; adb exec-out screencap -p > $d/12-home.png
+    adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/13-home-card.png
+    has_text "Get Vela Maps" && echo "maps-get: Home offers Vela Maps" || echo "maps-get: NO offer on Home"
+    tap_text "Get Vela Maps"; sleep 10
+    adb exec-out screencap -p > $d/14-no-network.png
+    has_text "Try again" && echo "maps-get: with no network it says so, with another try" || echo "maps-get: NO word about the network"
+    adb shell cmd connectivity airplane-mode disable; sleep 15
+    # Another try, stopped at once: on the runner the file is here in a few seconds.
+    tap_text "Try again"; tap_text "Cancel"
+    sleep 2; adb exec-out screencap -p > $d/15-cancelled.png
+    echo "maps-get: after Cancel, in front: $(in_front)"
+    for i in 1 2; do tap_text "Not now" && sleep 2; done
+    adb exec-out screencap -p > $d/16-not-now.png
+    adb shell am force-stop "$PKG"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
+    sleep 5; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > $d/17-home-later.png
+    has_text "Get Vela Maps" && echo "maps-get: the card is BACK after Not now" || echo "maps-get: passed over, the card stays away"
+    # ...and the setup list still has it, for whoever goes back.
+    adb shell am force-stop "$PKG"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen setup >/dev/null
+    sleep 5; scroll_to "Get Vela Maps" && adb exec-out screencap -p > $d/18-setup-later.png
+
+    adb logcat -d -s myCar > $d/log.txt
+    adb logcat -d -b crash > $d/crash.txt 2>&1
+    echo "--- maps on the phone ---"
+    grep -h "maps: " $d/log-install.txt $d/log.txt | cut -c1-230 | sort -u | head -40
+    grep -h "FATAL\|AndroidRuntime" $d/crash.txt | head -6
+    [ -s $d/crash.txt ] || echo "maps-get: no crash"
+    adb shell am force-stop "$PKG"
+    vela_back
+}
+
+maps_show() {
+    case " ${ONLY:-} " in *" maps-show "*) ;; *) return ;; esac
+    adb uninstall $VELA >/dev/null 2>&1
+    local script="wait:7000;snap:1-no-map;tapText:Show on the phone;wait:5000;snap:2-asked"
+    EXTRA="--es script '$script'" shoot maps-show 1920 720 240 "" \
+        "sleep 12; adb exec-out screencap -p > previews/maps-show/phone.png; adb shell input swipe 160 420 160 120 400; sleep 1.5; adb exec-out screencap -p > previews/maps-show/phone-card.png"
+    echo "--- show on the phone ---"
+    grep -h "asked the phone\|could not open myCar" previews/maps-show/log.txt previews/maps-show/stream.txt 2>/dev/null | cut -c1-200 | head -4
+    echo "maps-show: in front on the phone: $(in_front)"
+    vela_back
+}
+# After maps-get when both are named: the setup is done then, and the phone opens on Home.
+maps_get
+maps_show
