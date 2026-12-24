@@ -1,0 +1,38 @@
+15:48:17.800 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-154817.log (process 4484)
+15:48:18.208 I APP   projecting 1920x720 @ 240dpi
+15:48:18.209 I APP   preview: displayId=2
+15:48:19.247 I APP   prefetch done in 872ms
+15:48:20.596 E APP   preview: no frame yet for step 0
+15:48:22.092 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+15:48:23.578 I APP   weather: loaded
+15:48:23.620 I APP   weather: loaded
+15:48:24.034 I APP   host: an app arrived on the phone with no map on the car's screen - looking for one again
+15:48:24.119 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+15:48:24.238 I APP   host: binding to app.vela/.car.VelaCarAppService
+15:48:24.688 I APP   preview: wrote preview-0.png
+15:48:24.709 I APP   host: bound; requesting app info
+15:48:24.730 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+15:48:24.731 I APP   host: handshake accepted; creating the app
+15:48:24.923 I APP   host: created; starting
+15:48:24.944 I APP   host: app asked for a surface (callback=true)
+15:48:24.958 I APP   ============================================================
+15:48:24.958 I APP   VERDICT: app.vela accepted myCar as a template host
+15:48:24.958 I APP   Handshake completed at car API level 8.
+15:48:24.958 I APP   ============================================================
+15:48:25.035 I APP   host: template = NavigationTemplate
+15:48:25.047 I APP   host: map start: NavigationTemplate counts as other
+15:48:25.123 I APP   stage: surface ready at 1776x720
+15:48:25.162 I APP   host: lent the app a 1776x720 @240dpi surface
+15:48:27.251 I APP   preview: wrote preview-1.png
+15:48:29.771 I APP   preview: wrote preview-2.png
+15:48:32.303 I APP   preview: wrote preview-3.png
+15:48:34.738 I APP   preview: wrote preview-4.png
+15:48:37.192 I APP   preview: wrote preview-5.png
+15:48:39.700 I APP   preview: wrote preview-6.png
+15:48:42.193 I APP   preview: wrote preview-7.png
+15:48:44.693 I APP   preview: wrote preview-8.png
+15:48:47.198 I APP   preview: wrote preview-9.png
+15:48:49.700 I APP   preview: wrote preview-10.png
+15:48:52.193 I APP   preview: wrote preview-11.png
+15:48:54.696 I APP   preview: wrote preview-12.png
+15:48:57.193 I APP   preview: wrote preview-13.png

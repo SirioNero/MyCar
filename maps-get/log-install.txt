@@ -1,0 +1,58 @@
+--------- beginning of main
+12-24 15:53:07.340  7276  7276 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-155307.log (process 7276)
+12-24 15:53:07.349  7276  7276 I myCar   : myCar ready
+12-24 15:53:07.353  7276  7294 I myCar   : last exit: 6 earlier endings not shown
+12-24 15:53:07.354  7276  7294 I myCar   : last exit: stopped on request at 2026-12-24 15:51:34 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6258
+12-24 15:53:07.355  7276  7294 I myCar   : last exit: stopped on request at 2026-12-24 15:51:57 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6489
+12-24 15:53:07.356  7276  7294 I myCar   : last exit: stopped on request at 2026-12-24 15:52:20 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6731
+12-24 15:53:07.357  7276  7294 I myCar   : last exit: stopped on request at 2026-12-24 15:52:43 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6968
+12-24 15:53:07.358  7276  7294 I myCar   : last exit: stopped on request at 2026-12-24 15:53:06 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to clear data
+12-24 15:53:07.359  7276  7276 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-24 15:53:07.562  7276  7301 I myCar   : prefetch done in 166ms
+12-24 15:53:15.115  7276  7297 I myCar   : fetching https://raw.githubusercontent.com/opencardev/aasdk/5483c6481742d35bd9ed5923eb74a3562eeab84b/cert/headunit.crt
+12-24 15:53:15.823  7276  7297 I myCar   : downloaded headunit.crt (1159 bytes)
+12-24 15:53:15.824  7276  7297 I myCar   : fetching https://raw.githubusercontent.com/opencardev/aasdk/5483c6481742d35bd9ed5923eb74a3562eeab84b/cert/headunit.key
+12-24 15:53:15.915  7276  7297 I myCar   : downloaded headunit.key (1675 bytes)
+12-24 15:53:15.919  7276  7297 I myCar   : aasdk: valid from Fri Jul 04 00:00:00 UTC 2014 to Sat Apr 29 14:28:38 UTC 2045
+12-24 15:53:15.920  7276  7297 I myCar   : === TLS self-test starting ===
+12-24 15:53:15.920  7276  7297 I myCar   : cert source: aasdk (download check)
+12-24 15:53:15.920  7276  7297 I myCar   :   subject = OU=01, O=JVC Kenwood, L=Hachioji, ST=Tokyo, C=JP
+12-24 15:53:15.920  7276  7297 I myCar   :   issuer  = O=Google Automotive Link, L=Mountain View, ST=California, C=US
+12-24 15:53:15.925  7276  7297 I myCar   : TLS handshake COMPLETE - protocol=TLSv1.2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+12-24 15:53:15.926  7276  7297 I myCar   : head unit presented NO certificate (we asked but did not require one)
+12-24 15:53:15.926  7276  7297 I myCar   : === TLS self-test PASSED - certificate, key manager and engine are sound ===
+12-24 15:53:16.412  7276  7297 I myCar   : aasdk: downloaded and checked
+12-24 15:53:16.412  7276  7297 I myCar   : fetching https://raw.githubusercontent.com/andreknieriem/headunit-revived/620af558d7e7e98c9b64053177b636d3a692d233/app/src/main/res/raw/cert
+12-24 15:53:16.497  7276  7297 I myCar   : downloaded cert (1150 bytes)
+12-24 15:53:16.497  7276  7297 I myCar   : fetching https://raw.githubusercontent.com/andreknieriem/headunit-revived/620af558d7e7e98c9b64053177b636d3a692d233/app/src/main/res/raw/privkey
+12-24 15:53:16.679  7276  7297 I myCar   : downloaded privkey (1703 bytes)
+12-24 15:53:16.681  7276  7297 I myCar   : Headunit Revived: valid from Tue Jul 08 22:49:18 UTC 2014 to Thu Jul 07 22:49:18 UTC 2044
+12-24 15:53:16.681  7276  7297 I myCar   : === TLS self-test starting ===
+12-24 15:53:16.681  7276  7297 I myCar   : cert source: Headunit Revived (download check)
+12-24 15:53:16.681  7276  7297 I myCar   :   subject = O=Google-Android-Reference, L=Mountain View, ST=CA, C=US
+12-24 15:53:16.681  7276  7297 I myCar   :   issuer  = O=Google Automotive Link, L=Mountain View, ST=California, C=US
+12-24 15:53:16.684  7276  7297 I myCar   : TLS handshake COMPLETE - protocol=TLSv1.2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+12-24 15:53:16.684  7276  7297 I myCar   : head unit presented NO certificate (we asked but did not require one)
+12-24 15:53:16.684  7276  7297 I myCar   : === TLS self-test PASSED - certificate, key manager and engine are sound ===
+12-24 15:53:17.141  7276  7297 I myCar   : Headunit Revived: downloaded and checked
+12-24 15:53:17.141  7276  7297 I myCar   : fetching https://raw.githubusercontent.com/Iscle/android-auto-certificates/main/android-auto/latest/certificate.pem
+12-24 15:53:17.225  7276  7297 I myCar   : downloaded certificate.pem (2534 bytes)
+12-24 15:53:17.227  7276  7297 I myCar   : fetching https://raw.githubusercontent.com/Iscle/android-auto-certificates/main/android-auto/latest/private-key.pem
+12-24 15:53:17.331  7276  7297 I myCar   : downloaded private-key.pem (1708 bytes)
+12-24 15:53:17.333  7276  7297 I myCar   : CarService: valid from Fri Jul 04 00:00:00 UTC 2014 to Thu Mar 18 00:33:39 UTC 2027
+12-24 15:53:17.333  7276  7297 I myCar   : === TLS self-test starting ===
+12-24 15:53:17.333  7276  7297 I myCar   : cert source: CarService (download check)
+12-24 15:53:17.333  7276  7297 I myCar   :   subject = O=CarService, L=Mountain View, ST=California, C=US
+12-24 15:53:17.333  7276  7297 I myCar   :   issuer  = O=Google Automotive Link, L=Mountain View, ST=California, C=US
+12-24 15:53:17.336  7276  7297 I myCar   : TLS handshake COMPLETE - protocol=TLSv1.2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+12-24 15:53:17.336  7276  7297 I myCar   : head unit presented NO certificate (we asked but did not require one)
+12-24 15:53:17.336  7276  7297 I myCar   : === TLS self-test PASSED - certificate, key manager and engine are sound ===
+12-24 15:53:17.770  7276  7297 I myCar   : CarService: downloaded and checked
+12-24 15:53:17.771  7276  7297 I myCar   : aasdk is the certificate in use
+12-24 15:54:27.824  7276  7301 I myCar   : prefetch done in 163ms
+12-24 15:54:28.369  7276  7305 I myCar   : weather: loaded
+12-24 15:54:42.629  7276  7789 I myCar   : maps: getting vela-maps-x86_64.apk (34815185 bytes)
+12-24 15:54:45.547  7276  7789 I myCar   : maps: downloaded and checked, over to Android's installer
+12-24 15:55:43.250  7276  7276 I myCar   : maps: Vela Maps is on the phone
+12-24 15:55:43.351  7276  7301 I myCar   : prefetch done in 109ms
+12-24 15:55:43.895  7276  7305 I myCar   : weather: loaded

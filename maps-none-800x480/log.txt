@@ -1,0 +1,12 @@
+--------- beginning of main
+12-24 15:49:19.505  5057  5057 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-154919.log (process 5057)
+12-24 15:49:19.520  5057  5076 I myCar   : last exit: stopped on request at 2026-12-24 15:49:18 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 4964
+12-24 15:49:19.743  5057  5057 I myCar   : projecting 800x480 @ 160dpi
+12-24 15:49:19.748  5057  5057 I myCar   : preview: displayId=5
+12-24 15:49:20.367  5057  5099 I myCar   : prefetch done in 439ms
+12-24 15:49:21.210  5057  5122 I myCar   : weather: loaded
+12-24 15:49:21.981  5057  5057 E myCar   : preview: no frame yet for step 0
+12-24 15:49:22.457  5057  5057 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-24 15:49:26.057  5057  5057 I myCar   : preview: wrote preview-0.png
+12-24 15:49:28.556  5057  5057 I myCar   : preview: wrote preview-1.png
+12-24 15:49:31.056  5057  5057 I myCar   : preview: wrote preview-2.png

@@ -1,0 +1,11 @@
+15:51:12.767 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-155112.log (process 6129)
+15:51:12.784 I APP   last exit: stopped on request at 2026-12-24 15:51:11 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6051
+15:51:12.970 I APP   projecting 800x480 @ 160dpi
+15:51:12.971 I APP   preview: displayId=10
+15:51:13.387 I APP   prefetch done in 272ms
+15:51:14.053 I APP   weather: loaded
+15:51:15.529 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+15:51:15.558 I APP   preview: wrote preview-0.png
+15:51:19.651 I APP   preview: wrote preview-1.png
+15:51:22.151 I APP   preview: wrote preview-2.png
+15:51:24.651 I APP   preview: wrote preview-3.png

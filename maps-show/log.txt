@@ -1,0 +1,21 @@
+--------- beginning of main
+12-24 15:59:17.690 10211 10211 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-155917.log (process 10211)
+12-24 15:59:17.714 10211 10232 I myCar   : last exit: stopped on request at 2026-12-24 15:59:15 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10089
+12-24 15:59:17.751 10211 10211 I myCar   : preview: Compose's composition stack traces on
+12-24 15:59:17.840 10211 10211 I myCar   : projecting 1920x720 @ 240dpi
+12-24 15:59:17.842 10211 10211 I myCar   : preview: displayId=18
+12-24 15:59:17.848 10211 10211 I myCar   : preview: script of 7 steps, seed 7
+12-24 15:59:20.149 10211 10211 I myCar   : preview: wrote preview-0.png
+12-24 15:59:20.300 10211 10256 I myCar   : prefetch done in 2325ms
+12-24 15:59:20.452 10211 10289 I myCar   : weather: loaded
+12-24 15:59:20.577 10211 10289 I myCar   : weather: loaded
+12-24 15:59:20.975 10211 10211 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-24 15:59:25.211 10211 10254 I myCar   : preview: step 2: wrote 1-no-map.png
+12-24 15:59:25.233 10211 10254 I myCar   : preview: step 3: tap on 'Show on the phone' at (1032,513)
+12-24 15:59:25.309 10211 10211 I myCar   : host: the car's screen asked the phone to show how to get a map
+12-24 15:59:25.464 10211 10211 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-155925.log (process 10211)
+12-24 15:59:25.465 10211 10211 I myCar   : myCar ready
+12-24 15:59:25.469 10211 10211 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-24 15:59:27.668 10211 10254 I myCar   : preview: step 5: wrote 2-look-at-the-phone.png
+12-24 15:59:36.034 10211 10254 I myCar   : preview: step 7: wrote 3-button-back.png
+12-24 15:59:36.035 10211 10254 I myCar   : preview: script done after 7 steps

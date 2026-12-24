@@ -1,0 +1,14 @@
+15:59:17.691 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261224-155917.log (process 10211)
+15:59:17.720 I APP   last exit: stopped on request at 2026-12-24 15:59:15 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10089
+15:59:17.752 I APP   preview: Compose's composition stack traces on
+15:59:17.841 I APP   projecting 1920x720 @ 240dpi
+15:59:17.842 I APP   preview: displayId=18
+15:59:17.848 I APP   preview: script of 7 steps, seed 7
+15:59:20.149 I APP   preview: wrote preview-0.png
+15:59:20.300 I APP   prefetch done in 2325ms
+15:59:20.452 I APP   weather: loaded
+15:59:20.577 I APP   weather: loaded
+15:59:20.975 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+15:59:25.211 I APP   preview: step 2: wrote 1-no-map.png
+15:59:25.234 I APP   preview: step 3: tap on 'Show on the phone' at (1032,513)
+15:59:25.309 I APP   host: the car's screen asked the phone to show how to get a map
