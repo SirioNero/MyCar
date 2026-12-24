@@ -2692,10 +2692,17 @@ Tutti i token in un solo posto, `car/design/`:
   (`KnownApps.wontStart`: Waze non modificata, Magic Earth, chi ha rifiutato myCar); sono le stesse che sceglie
   `CarServices.autostart`. **Passo «Mappe»** della prima configurazione (`SetupSteps.Id.MAPS`, gruppo DRIVE, dopo i
   permessi; `SetupStepsTest`): fatto con una mappa utilizzabile, saltato con «Non ora» (`FirstSetup.skip`), se no da
-  fare; il tasto grande in fondo lo fa dopo «Consenti», e «Fine» non lo salta (resta la scheda sulla Home).
+  fare; il tasto grande in fondo lo fa dopo «Consenti», e «Fine» non lo salta (resta la scheda sulla Home, che allora
+  scorre in vista da sola: `MapsCardSight.want` in `finish()`). Installata Vela, finché va aperta una volta, il tasto
+  grande è «Apri Vela Maps» con «Fine» sotto (`openVela` in `SetupScreen` / `BottomBar`): prima diceva «Fine» con una
+  cosa ancora da fare.
   **Scheda «Mappe» sulla Home** (`ui/MapsGet.kt`, `MapsCard`): senza una mappa utilizzabile, se non è stata saltata o
   se un'auto è collegata o il suo schermo l'ha chiesta; non mentre manca qualcosa per collegarsi (lì guida
-  `SetupLeftCard`), salvo con l'auto collegata. Passo e scheda hanno lo stesso blocco (`MapsGetBlock`).
+  `SetupLeftCard`), salvo con l'auto collegata. Passo e scheda hanno lo stesso blocco (`MapsGetBlock`). La scheda
+  scorre in vista da sola (`BringIntoViewRequester`; su un telefono piccolo sta sotto il bordo) quando ce la manda lo
+  schermo dell'auto, uscendo dalla configurazione col passo ancora da fare, la prima volta che porta il promemoria
+  (`MapsCardSight`: `want`/`take`, `takeReminder`), e quando passa a un errore o al file pronto mentre è sullo schermo
+  (le righe in più spingevano «Riprova» sotto il bordo); non a ogni apertura della Home.
   **Installazione** (`setup/MapInstall.kt`, regole pure `setup/MapAsset.kt` + `MapAssetTest`): niente si chiede a
   GitHub prima del tocco. Poi `api.github.com/repos/PimpinPumpkin/Vela/releases/latest`, il file per l'ABI del
   telefono (`vela-maps-arm64.apk`, `-armv7`, `-x86_64`, `-x86`, se no `-all`); se l'elenco non si legge (GitHub limita
@@ -2726,6 +2733,10 @@ Tutti i token in un solo posto, `car/design/`:
   manca, scaricamento interrotto, file danneggiato, «non è la vera Vela Maps», spazio, installatore), «Riprova»,
   «Non ora» e la pagina di Vela (non dopo «non è la vera Vela Maps»: è da quella pagina che il file è arrivato,
   `State.Failed.page`). Il peso detto prima del tocco («Circa 70 MB») sta in un posto solo, `MapInstall.ABOUT_MB`.
+  Passo e scheda hanno una riga sola di fatti (`maps_facts`: «Circa 70 MB da GitHub. Android chiede prima di
+  installarla.»), con lo spazio non separabile fra numero e unità, come nelle dimensioni dello scaricamento
+  (`size()`: «35» e «MB» finivano su due righe); mentre scarica o col file pronto non ripetono l'offerta
+  (`mapsStepBody` nullo, `offering`).
   Vela è di un altro sviluppatore, e il testo lo dice (PimpinPumpkin/Vela, GPL-3.0): niente di suo è dentro myCar,
   nemmeno il logo (simbolo `sym_map`, Material Symbols). Il rilascio «latest» di Vela è quello stabile (il 24
   dicembre `v0.5.3476`; `canary` e le notturne sono pre-release).
@@ -2741,7 +2752,13 @@ Tutti i token in un solo posto, `car/design/`:
   il collegamento da solo, o se myCar era l'ultima app davanti (il caso solito: l'ha aperta il cavo o «Connetti»). Se
   no non compare niente e nessun errore lo dice: la Home mostra la scheda appena myCar viene aperta; «App per auto» solo se qualcosa da scegliere c'è. La pagina si
   adatta al riquadro (`BoxWithConstraints`): sotto 340 dp di altezza niente segno rotondo, sotto 280 niente «App per
-  auto», sotto 320 di larghezza il titolo più piccolo, e se ancora non ci sta scorre. Finché la pagina è in
+  auto», sotto 320 di larghezza il titolo più piccolo, e se ancora non ci sta scorre. Quando la pagina della mappa
+  non ha un riquadro suo (niente accanto: la mappa andrebbe da bordo a bordo) il messaggio sta in un **riquadro
+  rialzato sopra lo sfondo** (`noMapToStart` → `HomePager(mapSplit = splitScreen || noMap)`, `NoMapYet(raised)`,
+  `raisedPanel`; l'aria dentro il riquadro secondo l'altezza: 32, 24 o 16 dp, tolta dallo spazio delle soglie): prima
+  era testo su uno schermo tutto nero. Solo questa pagina: «Avvio…», «Mappa chiusa.» e gli errori restano com'erano
+  (toccano l'avvio di ogni viaggio). Il nome del tasto non va a capo a metà (spazi non separabili), e «Ora sul
+  telefono…» ha davanti un telefonino (`sym_smartphone`). Finché la pagina è in
   vista un ricevitore di `ACTION_PACKAGE_ADDED` rifà `CarServices.autostart(frame, withMedia = false)`: **la mappa
   parte da sola appena l'app arriva**, anche a viaggio iniziato. A fine viaggio `hasNavApps` e `hasMapToStart`
   tornano veri, così il viaggio dopo non si apre sul messaggio di prima.
@@ -2749,10 +2766,16 @@ Tutti i token in un solo posto, `car/design/`:
   Scatti CI (`.github/car-preview-maps.sh`, solo se nominati, `shots: maps` li prende tutti): `maps-none` (l'auto
   senza mappa, poi Vela arriva a scatto iniziato e la mappa parte), `maps-none-800x480`, `maps-none-split-800x480`,
   `maps-none-large-800x480`, `maps-none-xl-800x480` (con la musica accanto, a Large e Molto grande),
+  `maps-none-alone-large-800x480`, `maps-none-alone-xl-800x480` (da sola: il riquadro rialzato col meno posto),
+  `maps-none-fr-xl-800x480`, `maps-none-fr-split-xl-800x480` (francese, il testo più lungo dei nove, a Molto grande),
   `maps-none-moving-800x480` (in marcia: niente tasto), `maps-show`, `maps-get` (il telefono da zero: passo, scaricamento
-  vero dal rilascio di Vela, installatore di Android, promemoria, poi la scheda sulla Home senza rete, Annulla, Non
-  ora). myCar chiede a GitHub e scarica davvero: dalla sessione cloud i rilasci di Vela non si leggono (403),
-  l'emulatore della CI sì.
+  vero dal rilascio di Vela, installatore di Android, «Apri Vela Maps» nel tasto grande, promemoria in vista sulla
+  Home, poi la scheda sulla Home uscendo dalla configurazione, senza rete, rete tolta a metà, Annulla, Non ora). myCar
+  chiede a GitHub e scarica davvero: dalla sessione cloud i rilasci di Vela non si leggono (403), l'emulatore della CI
+  sì. Nello script: l'installatore di Android si riconosce dal fatto che myCar non è più davanti (`installer_up`: su
+  Android 17 le sue finestre si chiamano «Preparing» / «Installing…», non col nome del pacchetto), e la rete a metà
+  scaricamento si toglie un secondo dopo la riga «maps: getting» del log di myCar (la «network speed» dell'emulatore
+  non rallenta lo scaricamento, che dura meno di quattro secondi; se il file arriva prima, lo scatto lo dice).
   **Revisione del supervisore** (24 dicembre, sul codice e sui testi della prima versione: 22 punti, 4 obbligatori):
   testi troppo lunghi (il corpo del telefono era 4 frasi, ora 2, coi fatti in righe piccole: `maps_facts`,
   `maps_other_apps` solo con Google Maps o Waze sul telefono, `MapApps.hasGoogleOnes`), «Mostra sul telefono» toccabile
@@ -2760,7 +2783,14 @@ Tutti i token in un solo posto, `car/design/`:
   Vela dopo «file non genuino»; e i consigli: segno d'errore e «Non ora» negli errori, un tocco solo in «pronto», tasti
   affiancati sulla Home, la scheda sotto quella della carica, il segno in un cerchio. Applicati tutti tranne una riga
   sulla Home per riprendere la scheda dopo «Non ora» (la scheda torna con un'auto collegata o dal tasto dell'auto, e il
-  passo resta nella configurazione iniziale).
+  passo resta nella configurazione iniziale). **Secondo parere, sugli scatti veri** (10 punti, uno obbligatorio; nella
+  scratchpad di quella sessione `design/review2.md`): numero e unità su due righe, «Fine» nel tasto grande con Vela
+  ancora da aprire, la scheda della Home sotto il bordo, troppo testo nel passo, la pagina dell'auto un vuoto nero, il
+  testo dell'offerta ancora lì mentre scarica, un segno davanti a «Ora sul telefono…», l'aria sotto i tasti della
+  scheda: applicati (sopra). Non applicati: la pagina delle Impostazioni di Android che resta davanti dopo «Fine»
+  dell'installatore (è di Android), e il momento nero quando Vela arriva in auto (visto solo in emulatore: da guardare
+  su un telefono vero). La sua proposta per una Home del telefono nuova, senza mappa (`design/home-proposal.png`), è
+  stata mandata all'utente: **non si costruisce senza il suo sì**.
   **F-Droid**: una variante senza `REQUEST_INSTALL_PACKAGES` non può installare: lì il tasto deve aprire la pagina
   di Vela (o F-Droid, se Vela ci arriva).
   **Verificato in CI** (24 dicembre, API 34, corsa 51601451897 su 94b0a3ee; la prima, 51597153168, aveva lo scatto
