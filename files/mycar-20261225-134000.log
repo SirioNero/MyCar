@@ -1,0 +1,9 @@
+13:40:00.942 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261225-134000.log (process 4853)
+13:40:00.944 I APP   myCar ready
+13:40:00.956 I AAW   auto-connect: 0 car(s) allowed to connect by themselves
+13:40:00.963 I APP   last exit: stopped on request at 2026-12-25 13:39:23 (io.github.sirionero.mycar, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 3900
+13:40:01.268 I APP   plancia: took the Plancia app's Home Assistant account
+13:40:02.157 I APP   prefetch done in 1155ms
+13:40:02.626 I APP   xonos: took the Xonos app's Music Assistant account
+13:40:03.386 I APP   local network: allowed
+13:41:08.113 I APP   xonos: took the Xonos app's Music Assistant account
