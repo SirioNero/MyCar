@@ -905,15 +905,21 @@ Tutti i token in un solo posto, `car/design/`:
   codice restano `MyCar…` (es. `MyCarActivity`).
 - myCar è autonoma: continua a **definire** il permesso `android.car.permission.TEMPLATE_RENDERER`
   (quindi non si installa insieme a Gearslip).
-- Donazioni: solo Bitcoin, `bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx` (in `ui/AboutLinks.kt` e nel README).
+- Donazioni: Bitcoin, `bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx` (in `ui/AboutLinks.kt` e nel README), e dal 26
+  dicembre 2026 un'offerta Lightning riutilizzabile (BOLT12, 392 caratteri, `lno1…`): per ora solo nel README, nell'app
+  arriva con una prossima versione. Richiesta dell'utente: la stessa parte, con le stesse parole, in myCar, Xonos, myGlass
+  e Plancia, «Offri un liquore a Binks» in ogni lingua. L'offerta si copia sempre da un file, mai a mano, e alla fine si
+  confronta byte per byte con quello.
   Dalla 0.8 col nome **«Buy me a coffee»** (richiesta dell'utente): nell'app la sezione delle Impostazioni e la
   finestra di Bitcoin (`settings_support_title`, `about_bitcoin_title`, 9 lingue; in piratesco, scelta
   dell'utente, «Offri un liquore a Binks», e nelle altre lingue il nome che lì ha la canzone di Binks: «Pour Binks a
   sake», «Offrez un saké à Binks», 宾克斯的美酒…) con una tazza (`sym_local_cafe`); nel README (richiesta
   dell'utente: "anche in GitHub deve esserci scritto così") la sezione `## Pour Binks a sake` col biglietto
-  `docs/readme/pour-binks-a-sake.svg` (bottiglia di sake col teschio che versa in una coppa, gocce animate, indirizzo
-  e QR BIP 21 in maiuscole; generatore `docs/readme/make_binks.py`, pacchetto `qrcode`). Dopo ogni modifica il QR va decodificato (es. `zxing-cpp`)
-  e confrontato con l'indirizzo.
+  `docs/readme/pour-binks-a-sake.svg` (bottiglia di sake col teschio che versa in una coppa, gocce animate, e due QR:
+  `bitcoin:` più l'indirizzo e `LIGHTNING:` più l'offerta, in maiuscole, che per l'offerta vuol dire il modo alfanumerico;
+  generatore `docs/readme/make_binks.py`, pacchetto `qrcode`). Lo stesso biglietto, fatto qui, sta nei README di Xonos,
+  myGlass e Plancia. Dopo ogni modifica i due QR vanno decodificati (es. `zxing-cpp`) e confrontati con l'indirizzo e
+  l'offerta.
 - Bug chiamate: priorità alle chiamate **in arrivo** (branch `fix/calls`).
 - Audio delle chiamate: arriva in auto **solo via Bluetooth** (vivavoce HFP), come con Android Auto.
   Un'app non di sistema non può metterlo sul collegamento USB né spostarlo in vivavoce (da

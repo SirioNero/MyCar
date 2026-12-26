@@ -445,17 +445,25 @@ E4:77:A4:79:4B:98:49:27:36:0E:9A:E4:A3:1E:87:CB:08:A2:6C:54:E0:E2:7E:43:34:11:6D
 ## Pour Binks a sake
 
 <p align="center">
-  <img src="docs/readme/pour-binks-a-sake.svg" alt="Pour Binks a sake, in Bitcoin: any amount to bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx, with its QR code" width="620">
+  <img src="docs/readme/pour-binks-a-sake.svg" alt="Pour Binks a sake: a QR code for Bitcoin and one for Lightning" width="820">
 </p>
 
-myCar is free, with no ads and no tracking. If it makes your drives better, pour Binks a sake: send
-any amount of Bitcoin to this address, or scan the code with your wallet.
+myCar is a free app, with no ads and no tracking. Pour Binks a sake to support the project.
+
+**Bitcoin**: send any amount to this address from your Bitcoin wallet.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
-In the app it's under Settings > Buy me a coffee (Pour Binks a sake when myCar speaks like a pirate),
+**Lightning**: send any amount to this offer from a Lightning wallet that reads BOLT12 offers. The same offer works
+every time.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
+
+In the app the Bitcoin address is under Settings > Buy me a coffee (Pour Binks a sake when myCar speaks like a pirate),
 with buttons to open your wallet or copy the address.
 
 ## Contributing
