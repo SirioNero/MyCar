@@ -15,6 +15,12 @@ object AudioQuestion {
      */
     @Volatile var testChoice: Boolean? = null
 
+    /** Debug builds only (the CI's "kept-previews"): the capture's service not brought up for the answer, as before. */
+    @Volatile var testNoWait: Boolean = false
+
+    /** Debug builds only (the CI's "kept-previews"): the answer handled this much later, the app picked surely in front. */
+    @Volatile var testAnswerLateMs: Long = 0L
+
     /** Whether this question offers Android's choice, one app put first (see [KeptYesRules.oneApp]). */
     fun oneApp(context: Context): Boolean = testChoice ?: KeptYesRules.oneApp(
         Build.VERSION.SDK_INT,

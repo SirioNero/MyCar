@@ -13,11 +13,29 @@
 # in kept-previews/<case>/: the question and what was tapped (with the count of taps), the shade with a
 # message from another app while the yes is kept, Android's projection state at each step, the app picked
 # closed from the recents (one app), and the next drive with the phone locked by a PIN.
+#
+# The microphone's type of the capture's service (kp_mic, kp_types): with one app shared the answer reaches
+# myCar with the app picked in front, and Android gives a service that type only with myCar in front; without
+# it voice can't hear through the phone's microphone with the phone locked. So the service comes up at Next
+# on myCar's note (AudioCaptureService.waitForAnswer). Each case says what types the service holds, as Android
+# keeps them (dumpsys activity services: 20 is the projection's, 80 the microphone's, A0 both): one app twice
+# more, as it is; the answer handled 1.5 s late (AudioQuestion.testAnswerLateMs), the app picked surely in
+# front; the same with the service not brought up for the answer (testNoWait: as it was before, the type
+# refused), and then myCar's screen again, where the service takes the type; Android's question cancelled,
+# where nothing may stay on.
 KP=previews/kept-previews
 TONE_PKG=io.github.sirionero.tone
 kp_taps=0
 kp_tap_text() { tap_text "$1" && kp_taps=$((kp_taps + 1)); }
 kp_tap_match() { tap_match "$1" && kp_taps=$((kp_taps + 1)); }
+# The capture's service as Android keeps it: in the foreground or not, its types, whether it was started in a
+# state that allows the microphone ("gone" when there's none).
+kp_types() {
+    local out
+    out=$(adb shell dumpsys activity services "$PKG/io.github.sirionero.mycar.audio.AudioCaptureService" 2>/dev/null | tr -d '\r' |
+        grep -E "isForeground=|[Aa]llowWhileInUse|AllowWiu" | sed -E 's/^ *//; s/ foregroundNoti=.*//' | cut -c1-120 | paste -sd'|')
+    echo "${out:-gone}"
+}
 kp_shot() {   # the screen and what's on it
     adb exec-out screencap -p > "$1.png"
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -84,6 +102,7 @@ kp_case() {   # kp_case <name> <keep: drive|hours|reboot> <question: rule|app|sc
     sleep 10
     kp_shot $d/03-after
     echo "kept-previews [$1]: taps on Android's question: $kp_taps"
+    echo "kept-previews [$1]: the capture's service: $(kp_types)"
     drive state; sleep 1
     projection_state $d/projection-1-drive.txt
     adb logcat -d -t "$since" -s myCar > $d/log-drive.txt
@@ -135,6 +154,49 @@ kp_case() {   # kp_case <name> <keep: drive|hours|reboot> <question: rule|app|sc
     drive state
     projection_state $d/projection-5-stopped.txt
 }
+# kp_mic <name> <late ms> <wait: true|false> [again|cancel]: one app, and the types of the capture's service.
+# again: then myCar's screen once more; cancel: Android's question cancelled instead of answered.
+kp_mic() {
+    local d=$KP/$1 since
+    mkdir -p $d
+    kp_taps=0
+    echo "=== kept-previews [$1]: one app, the answer handled $2 ms late, the service up for the answer: $3 ${4:-}"
+    adb shell am force-stop "$PKG"
+    adb shell am start -n com.android.settings/.Settings >/dev/null; sleep 3
+    adb shell input keyevent KEYCODE_HOME; sleep 1
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 8
+    drive keep --es keep reboot
+    # One app whatever the Android: the rule asks for it from Android 16.
+    drive question --es question app
+    drive answer --el late "$2" --ez wait "$3"
+    since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+    drive start; sleep 5
+    if has_text "Android will ask what to share"; then
+        kp_tap_text "Next"; sleep 3
+        echo "kept-previews [$1]: at Android's question: $(kp_types)"
+    fi
+    if [ "${4:-}" = cancel ]; then
+        kp_shot $d/01-android
+        kp_tap_text "Cancel" || adb shell input keyevent KEYCODE_BACK
+        sleep 5
+        echo "kept-previews [$1]: after Cancel: $(kp_types)"
+        echo "kept-previews [$1]: myCar's notifications after Cancel: $(adb shell dumpsys notification --noredact 2>/dev/null | grep -c "pkg=$PKG ")"
+    else
+        if has_text "Share one app" || has_text "A single app"; then kp_one_app $d; else tap_start && kp_taps=$((kp_taps + 1)); fi
+        sleep 8
+        kp_shot $d/03-after
+        echo "kept-previews [$1]: taps: $kp_taps; after the answer: $(kp_types)"
+        if [ "${4:-}" = again ]; then
+            adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 5
+            echo "kept-previews [$1]: with myCar on the phone's screen again: $(kp_types)"
+        fi
+    fi
+    adb logcat -d -t "$since" -s myCar > $d/log.txt
+    echo "kept-previews [$1]: $(grep -hE "audio: (Android (said|refused)|the capture's service|capturing|myCar is on|Android's question went|no answer)|debug drive: the answer" $d/log.txt | cut -c34-200 | paste -sd'|')"
+    drive end; sleep 3
+    drive stop; sleep 3
+    echo "kept-previews [$1]: after Stop: $(kp_types)"
+}
 kept_previews() {
     case " ${ONLY:-} " in *" kept-previews "*) ;; *) return ;; esac
     rm -rf $KP; mkdir -p $KP
@@ -147,23 +209,30 @@ kept_previews() {
     rm -f "$KP/tone.apk"
     adb shell pm revoke "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
     adb shell settings put global disable_screen_share_protections_for_apps_and_notifications 0
-    echo "kept-previews: myCar's WRITE_SECURE_SETTINGS: $(adb shell dumpsys package "$PKG" | grep -m1 'WRITE_SECURE_SETTINGS' | tr -d '\r' | sed 's/^ *//'); protections off: $(adb shell settings get global disable_screen_share_protections_for_apps_and_notifications | tr -d '\r')"
+    # Whether it is granted, not only asked for: the line with "granted=" (none when Android took it away whole).
+    echo "kept-previews: myCar's WRITE_SECURE_SETTINGS: $(adb shell dumpsys package "$PKG" | tr -d '\r' | grep 'WRITE_SECURE_SETTINGS' | grep -m1 'granted=' | sed 's/^ *//' || true); protections off: $(adb shell settings get global disable_screen_share_protections_for_apps_and_notifications | tr -d '\r')"
     adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
     adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
     adb logcat -c
-    timeout 1500 "$ADB_BIN" logcat -v time -s myCar Tone > $KP/stream.txt 2>&1 &
+    timeout 2400 "$ADB_BIN" logcat -v time -s myCar Tone > $KP/stream.txt 2>&1 &
     local streaming=$!
     kp_case 1-drive drive rule
     kp_case 2-reboot reboot rule
     if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35 ]; then kp_case 3-app-on-15 reboot app; fi
+    kp_mic 4-mic-again 0 true
+    kp_mic 5-mic-once-more 0 true
+    kp_mic 6-mic-late 1500 true
+    kp_mic 7-mic-as-before 1500 false again
+    kp_mic 8-mic-cancel 0 true cancel
     drive question --es question rule
+    drive answer
     kill $streaming 2>/dev/null
     adb shell am stopservice -n "$TONE_PKG/.Tone\$Player" >/dev/null 2>&1 || true
     adb shell pm grant "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
     adb logcat -d -s myCar > $KP/log.txt
     adb logcat -d -b crash > $KP/crash.txt 2>&1
     echo "--- kept-previews: what the log says ---"
-    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|notifications|screen share)|bench sink: (started|stopped)" $KP/log.txt | cut -c1-220 | head -120
+    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|the capture's service|myCar is on|no answer|Stop|asking|myCar isn't|notifications|screen share)|bench sink: (started|stopped)" $KP/log.txt | cut -c1-220 | head -200
     grep -h "FATAL\|AndroidRuntime" $KP/crash.txt || echo "kept-previews: no crash"
 }
 kept_previews

@@ -136,7 +136,15 @@ class MyCarActivity : ComponentActivity(), Projection {
     }
 
     private val audioConsent = registerForActivityResult(StartActivityForResult()) { result ->
+        // Debug builds only (the CI's "kept-previews"): handled late, with the app picked surely in front by then.
+        val late = io.github.sirionero.mycar.audio.AudioQuestion.testAnswerLateMs
+        if (late > 0L) window.decorView.postDelayed({ audioAnswered(result) }, late) else audioAnswered(result)
+    }
+
+    private fun audioAnswered(result: androidx.activity.result.ActivityResult) {
         questionUp = false
+        // No yes: a capture's service brought up for the answer (the question for one app) goes.
+        if (result.resultCode != RESULT_OK || result.data == null) AudioCaptureService.questionGone()
         // How long the answer took: within a few hundred ms no window showed (Android allowed it for
         // good, with the adb command in the help); seconds, the driver tapped Start.
         val waited = audioAskedAt.takeIf { it > 0L }?.let { "${SystemClock.elapsedRealtime() - it} ms" } ?: "an unknown time"
@@ -357,6 +365,9 @@ class MyCarActivity : ComponentActivity(), Projection {
                 oneAppQuestion?.let { question ->
                     io.github.sirionero.mycar.ui.OneAppQuestionDialog(onNext = {
                         oneAppNotice.value = null
+                        // While myCar is still in front: the answer comes with the app picked there, too late
+                        // for the capture's service to be given the microphone's type.
+                        AudioCaptureService.waitForAnswer(this)
                         launchAudioQuestion(question)
                     })
                 }
@@ -404,6 +415,8 @@ class MyCarActivity : ComponentActivity(), Projection {
         // the tap): on screen, Android lets the drive's foreground service start.
         if (runner != null && !SessionService.running) SessionService.start(this, wireless = wirelessSocket != null)
         io.github.sirionero.mycar.host.LocationKeepAlive.retry(this)
+        // A capture's service refused the microphone's type at its start (myCar wasn't in front) takes it now.
+        AudioCaptureService.myCarInFront()
         // The capture question that waited for myCar to be on screen. Not from onStart: there the
         // lifecycle still reads CREATED - it moves to STARTED only once onStart has returned.
         if (consentPending) {
@@ -608,6 +621,7 @@ class MyCarActivity : ComponentActivity(), Projection {
             .onFailure {
                 questionUp = false
                 audioAskedAt = 0L
+                AudioCaptureService.questionGone()
                 MyCarLog.e("could not ask for audio capture", it)
                 // Asked at home: no drive's "no".
                 if (preparing) preparing = false else CarAudio.denied()

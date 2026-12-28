@@ -23,7 +23,9 @@ import io.github.sirionero.mycar.audio.PrepareCarAudio
  * boot (what the phone's start does: the notification that offers the question at home), message (a
  * test message notification), state (the capture and what's kept, in the log), route (--es route
  * auto|bluetooth|car_link: the car audio route for every car, as chosen on the phone with no car),
- * question (--es question app|screen|rule: what Android's question offers, see AudioQuestion.testChoice).
+ * question (--es question app|screen|rule: what Android's question offers, see AudioQuestion.testChoice),
+ * answer (--el late <ms>: Android's answer handled that much later, the app picked surely in front by then;
+ * --ez wait false: the capture's service not brought up for the answer, as before it was).
  */
 class AudioDriveReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -58,6 +60,14 @@ class AudioDriveReceiver : BroadcastReceiver() {
                     else -> null
                 }
                 MyCarLog.i("debug drive: the question offers ${io.github.sirionero.mycar.audio.AudioQuestion.testChoice ?: "what the rule says"}")
+            }
+            "answer" -> {
+                io.github.sirionero.mycar.audio.AudioQuestion.testAnswerLateMs = intent.getLongExtra("late", 0L)
+                io.github.sirionero.mycar.audio.AudioQuestion.testNoWait = !intent.getBooleanExtra("wait", true)
+                MyCarLog.i(
+                    "debug drive: the answer handled ${io.github.sirionero.mycar.audio.AudioQuestion.testAnswerLateMs} ms late, " +
+                        "the capture's service up for it: ${!io.github.sirionero.mycar.audio.AudioQuestion.testNoWait}",
+                )
             }
             "route" -> {
                 val route = io.github.sirionero.mycar.audio.AudioRoute.of(intent.getStringExtra("route").orEmpty())
