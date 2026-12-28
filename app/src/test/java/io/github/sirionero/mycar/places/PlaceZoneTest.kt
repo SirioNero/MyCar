@@ -13,7 +13,7 @@ class PlaceZoneTest {
         val zone = PlaceZone.of(45.4641, 9.1919, mapZoom = 14.5)!!
         assertEquals(45.5, zone.lat, 0.0)
         assertEquals(9.2, zone.lng, 0.0)
-        assertEquals("lat=45.5&lon=9.2&zoom=11", zone.query)
+        assertEquals("lat=45.5&lon=9.2&zoom=14", zone.query)
     }
 
     @Test
@@ -25,9 +25,9 @@ class PlaceZoneTest {
 
     @Test
     fun `south and west of zero keep their sign, and zero has none`() {
-        assertEquals("lat=-33.9&lon=18.4&zoom=11", PlaceZone.of(-33.9249, 18.4241, mapZoom = 10.0)!!.query)
-        assertEquals("lat=40.4&lon=-3.7&zoom=11", PlaceZone.of(40.4168, -3.7038, mapZoom = 10.0)!!.query)
-        assertEquals("lat=0.0&lon=0.0&zoom=11", PlaceZone.of(-0.04, -0.04, mapZoom = 10.0)!!.query)
+        assertEquals("lat=-33.9&lon=18.4&zoom=14", PlaceZone.of(-33.9249, 18.4241, mapZoom = 10.0)!!.query)
+        assertEquals("lat=40.4&lon=-3.7&zoom=14", PlaceZone.of(40.4168, -3.7038, mapZoom = 10.0)!!.query)
+        assertEquals("lat=0.0&lon=0.0&zoom=14", PlaceZone.of(-0.04, -0.04, mapZoom = 10.0)!!.query)
     }
 
     @Test
@@ -35,7 +35,7 @@ class PlaceZoneTest {
         val before = java.util.Locale.getDefault()
         try {
             java.util.Locale.setDefault(java.util.Locale.ITALY)
-            assertEquals("lat=45.5&lon=9.2&zoom=11", PlaceZone.of(45.4641, 9.1919, mapZoom = 14.5)!!.query)
+            assertEquals("lat=45.5&lon=9.2&zoom=14", PlaceZone.of(45.4641, 9.1919, mapZoom = 14.5)!!.query)
         } finally {
             java.util.Locale.setDefault(before)
         }

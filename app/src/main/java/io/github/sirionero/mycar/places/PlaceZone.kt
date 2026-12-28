@@ -29,10 +29,16 @@ class PlaceZone private constructor(val lat: Double, val lng: Double) {
         const val MIN_MAP_ZOOM = 7.0
 
         /**
-         * How wide around the zone Photon prefers places: its zoom 11 is some 30 km, more than the
-         * rounding moves the middle.
+         * How wide around the zone Photon prefers places. It is no part of where the zone is: the
+         * same for every search. Its zoom 14 is some 4 km, about half the square the rounding makes.
+         *
+         * Tried from the middle of Milan (the CI shot home-map-near-zoom, December 2026). Of the
+         * first eight places found for "farmacia", those within 8 km: one at zoom 11 (the others 20 to
+         * 60 km away), three at 13, six at 14. For "supermercato": none at 11 (the others up to 170 km
+         * away), four at 13 and at 14. The order is never by distance alone: Photon weighs how well
+         * the name fits first, which is why the texts say near places "come higher", not "first".
          */
-        private const val PHOTON_ZOOM = 11
+        private const val PHOTON_ZOOM = 14
 
         /**
          * The zone around [lat], [lng], the middle of a map at [mapZoom]. None off the Earth, or from

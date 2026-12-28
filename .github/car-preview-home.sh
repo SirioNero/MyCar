@@ -41,6 +41,8 @@
 #  home-map-near-zoom NOT part of "home" either (a dozen questions more): what Photon finds near the
 #                     area myCar would send from Milan (45.5, 9.2), for each width it can be told to
 #                     prefer ("zoom" 11 to 14), with how far each place is from the middle of Milan.
+#  home-map-near-far  NOT part of "home": the same for places far away looked up by name (Roma,
+#                     Colosseo...), with the width myCar uses and with no area.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
 #                     its route to it (ACTION_NAVIGATE with the coordinates and the name), which waits
 #                     for the tap on "Go" and starts at it. And small.
@@ -372,8 +374,10 @@ home_map_near_zoom() {
     home_named home-map-near-zoom || return
     local d=previews/home-map-near-zoom z q
     mkdir -p $d
-    for q in farmacia castello%20sforzesco supermercato; do
-        for z in none 11 12 13 14; do
+    # Things near (the width should bring them up) and places far away looked up by name (searching
+    # nearby must not bury them under a street of the same name round the corner).
+    for q in ${NEAR_WORDS:-farmacia castello%20sforzesco supermercato}; do
+        for z in ${NEAR_ZOOMS:-none 11 12 13 14}; do
             echo "--- $q, zoom $z ---" | tee -a "$d/found.txt"
             curl -s -m 20 -A "myCar/CI (https://github.com/SirioNero/MyCar)" -H "Accept: application/json" -H "Accept-Language: it" \
                 "https://photon.komoot.io/api?q=$q&limit=8$([ "$z" = none ] || echo "&lat=45.5&lon=9.2&zoom=$z")" |
@@ -387,6 +391,10 @@ home_map_near_zoom() {
     done
 }
 home_map_near_zoom
+# The same for places far away, at the width myCar uses and with no area at all.
+if home_named home-map-near-far; then
+    ONLY="$ONLY home-map-near-zoom" NEAR_WORDS="roma colosseo venezia bergamo aeroporto%20malpensa via%20roma" NEAR_ZOOMS="none 14" home_map_near_zoom
+fi
 
 home_map_settings() {
     home_named home-map-settings || return

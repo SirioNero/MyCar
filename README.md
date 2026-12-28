@@ -438,8 +438,8 @@ moving.
   language, to the public server of [Photon](https://github.com/komoot/photon), by komoot, or to
   the Photon whose address you write in Settings. At your first search the Home asks once whether
   the area the map shows, rounded to about 10 km, may go with them, so that places near it come
-  first ("Search nearby" or "Only the words"; Settings changes it). Where the phone is never goes
-  with them, and neither the words, nor the area, nor the places are written in myCar's log. The
+  higher in the list ("Search nearby" or "Only the words"; Settings changes it). The phone's exact
+  position never goes, and neither the words, nor the area, nor the places are written in myCar's log. The
   last five places you chose are kept on the phone alone, out of Android's backup and of its copy
   to another phone, and "Clear" empties the list. The place you pick goes to your car's map app
   when the car connects, and the route starts only when you start it there.
