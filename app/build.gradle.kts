@@ -190,6 +190,8 @@ dependencies {
     // Xonos inside myCar: Music Assistant's player, a Media3 library service as in the Xonos app.
     implementation(libs.androidx.media3.session)
     implementation(libs.androidx.media3.common)
+    // The map behind the phone's Home, where a place is looked up and chosen (ui/HomeMap.kt).
+    implementation(libs.maplibre.android)
     testImplementation(libs.junit)
 }
 

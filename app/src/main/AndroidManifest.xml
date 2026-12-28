@@ -104,6 +104,13 @@
     <uses-permission android:name="android.car.permission.TEMPLATE_RENDERER" />
 
     <uses-feature android:name="android.hardware.usb.accessory" android:required="true" />
+    <!-- MapLibre (the map behind the phone's Home) draws with Vulkan and says it can't do without.
+         myCar can: on a phone with no Vulkan the Home has no map (ui/HomeMap.kt asks the phone). -->
+    <uses-feature
+        android:name="android.hardware.vulkan.version"
+        android:required="false"
+        android:version="0x400003"
+        tools:replace="android:required" />
 
     <queries>
     <!-- Named directly: current builds have no launcher-category entry point for the MAIN/

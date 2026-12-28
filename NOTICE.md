@@ -45,6 +45,16 @@ Gearslip only. myCar is available under the AGPL-3.0 alone.
   [Homebrew Hub](https://hh.gbdev.io) by [gbdev](https://gbdev.io), with their authors and licences.
   The games themselves are downloaded on the phone only when you ask, never shipped with myCar,
   and each keeps its own licence; myCar checks each against its size and SHA-256 before keeping it.
+- The map behind the phone's Home is drawn by [MapLibre Native](https://github.com/maplibre/maplibre-native)
+  for Android 13.8.1 (a Gradle dependency, with its `libmaplibre.so`), Copyright © 2021 MapLibre
+  contributors, © 2018–2021 MapTiler.com, © 2014–2020 Mapbox, BSD 2-Clause; its own text and those of
+  the libraries built into it are in [licenses/MapLibre-Native-Android.md](licenses/MapLibre-Native-Android.md).
+  It brings [Gson](https://github.com/google/gson) and [Timber](https://github.com/JakeWharton/timber),
+  both Apache License 2.0. Nothing of the map is shipped with myCar: the phone downloads it while the
+  Home is on screen, from [OpenFreeMap](https://openfreemap.org) (map tiles © [OpenMapTiles](https://openmaptiles.org),
+  data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL). A place is looked
+  up, only when you press Search, with [Photon](https://github.com/komoot/photon) by komoot (Apache
+  License 2.0) on its public server, which answers from OpenStreetMap data.
 - Voice models, downloaded on the phone when you choose them: Kroko ASR by Banafo
   (CC BY-SA 4.0), and Parakeet and Canary by NVIDIA (CC BY 4.0).
 - Car certificates, downloaded on the phone only when you ask and never shipped with myCar: the
