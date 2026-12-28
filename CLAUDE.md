@@ -394,13 +394,14 @@ Modulo unico `:app` (cartella `app/`), package `io.github.sirionero.mycar`. UI *
 | radice | Protocollo AA: `MyCarRunner` (sessione, canali, video/audio), `SessionService` (servizio in primo piano del viaggio), `Tailnet` (Tailscale/VPN per i messaggi di Plancia e Xonos), `Framing`, `Protobuf`, `PhoneTls`, `ServiceDiscovery`, `CertProvider` / `CertDownloader`, `VideoSource` (encoder), `ScreenProjector` (VirtualDisplay + `Presentation` con Compose → encoder → auto), `MyCarActivity` (possiede la sessione USB/wireless), `PermissionActivity` (la domanda di Android sul telefono per un tocco sull'auto), `MyCarLog`, `AppLanguage` (la lingua di myCar) e `Words` (i suoi testi fuori dalle schermate), `MyCarApplication` |
 | `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra, o dove lo mette `DockPlace`; `DockBubbles` le nuvolette), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `Jolly` / `JollyScreen` / `JollyLook` / `JollyKey` / `JollyLookPicker` (il tasto Jolly: comando, scelta, colore e simbolo, animazione al tocco), `GamesApp` / `GamesAsks` / `GamesWidget` / `GameOnCar` (Giochi in auto: app, parte di pagina, accanto alla mappa), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), `CarProfiles` / `CarProfileRules` / `ThisCarSettings` (i profili delle auto), template Car App Library (`Template*`) |
 | `car/theme/` | Design system attuale dei controlli: `GsTheme` / `ControlLook` (temi Flat/Tactile/Keycap), `GsControls` (`GsButton`, `GsIconButton`, `gsColors`), `GsSeekBar`, `GsSwitch` |
-| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `CarProfilesSettings` (Le mie auto: i profili delle auto), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` / `GameControllerScreen` / `GameOnCarCard` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo, controller), `JollySettings` / `JollyLookDialog` (il tasto Jolly dal telefono), `AppIcons` / `AppIconSettings` (l'icona di myCar nel launcher), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
+| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `CarProfilesSettings` (Le mie auto: i profili delle auto), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `GlassDoorSettings` (in Musica, l'interruttore della ricerca di myGlass), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` / `GameControllerScreen` / `GameOnCarCard` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo, controller), `JollySettings` / `JollyLookDialog` (il tasto Jolly dal telefono), `AppIcons` / `AppIconSettings` (l'icona di myCar nel launcher), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
 | `host/` | Host Car App Library per app di terze parti (`CarAppConnection`, `KnownApps`) |
 | `cinema/` | Cinema: `Cinema` (i siti, "solo a macchina ferma", `MORE` suggeriti), `SiteIcons` (l'icona che ogni sito dà di sé, scaricata e tenuta sul telefono), `PhoneVideos` (video del telefono), `TvLists` + `M3u` (liste IPTV), `ChannelLogos` |
 | `games/` | Giochi: `GameNative` (ponte JNI verso mGBA, `app/src/main/cpp/`), `GameCatalog` (Homebrew Hub), `GameLibrary` (giochi sul telefono), `GameShots`, `GameSession` (il gioco in corso), `OtherMusic` (altra musica che suona), `FrameSlots`, `PadLayout` / `GameControls` (tasti sullo schermo, tasti fisici), `Games` ("solo a macchina ferma") |
 | `home/` | Home Assistant di Plancia integrata: `HomeAssistant` (account, collegamento per tutto il viaggio, plance, import dall'app Plancia), `HaClient` (WebSocket, OkHttp), `Panels` (plance e titoli), `Assist` + `AssistPlan` (le domande all'assistente vocale di Home Assistant) |
 | `audio/` | Audio verso l'auto (`AudioLink`, cattura `AudioCaptureService`, `DirectFeed` per la musica di myCar stesso, `CarMic`) |
 | `bridge/` | Il ponte verso le app Plancia e Xonos per myCar lasciata fuori da Tailscale: `AppBridge` (legame e richiesta di una connessione), `Bridges` (quali connessioni passano dal ponte), `BridgedSockets` (`BridgeDns`, `BridgeSocketFactory` per OkHttp), `BridgeProxy` (la pagina di Plancia: proxy SOCKS5 nel WebView) |
+| `door/` | La porta per la ricerca di myGlass: `GlassDoor` (il `ContentProvider` che risponde solo a myGlass), `DoorPact` (il patto: nomi, limiti, chi può chiamare), `DoorCatalog` (la pagina di ricerca di ogni servizio, dove si aprono le risposte, da dove vengono le copertine), `DoorRows` (quello che la pagina dice, controllato), `DoorSearch` (la pagina fuori vista), `DoorArt` (le copertine, solo in memoria), `DoorSwitch` (il sì e il no); `assets/door/read.js` (il lettore delle pagine) |
 | `webmusic/` | Servizi musicali web dentro myCar: `WebMusic` (catalogo, interruttori), `WebMusicMediaService` (lettore Media3 per servizio), `WebMusicPlayer`, `WebPlayerState`, `WebMusicSignIn` (accesso sul telefono) |
 | `xonos/` | Xonos integrato: `Xonos` (account, connessione, libreria), `XonosAccount` (import dall'app Xonos), il motore di Xonos (`data/`, `sendspin/`, `playback/`: Music Assistant, Sendspin, lettore Media3 `PlaybackService`), `sendspin/CarLinkOutput` (uscita dritta verso l'auto) |
 | `call/` | Chiamate: `CarCalls` (stato da `TelephonyCallback` + numero dal broadcast `PHONE_STATE`; risponde/rifiuta/chiude con `TelecomManager`, serve `ANSWER_PHONE_CALLS`), `MyCarCallScreening` (filtro facoltativo: trattiene le chiamate da numeri fuori rubrica solo con l'auto collegata; ignora quelle in uscita) |
@@ -838,6 +839,121 @@ Tutti i token in un solo posto, `car/design/`:
   tentativo fallito prima (`app+keep`); quella da computer sempre "Oops" (3 su 3). "Continue with Google": la pagina di
   Google si apre dentro myCar e passa l'indirizzo ("Couldn't find this account", non "This browser or app may not be
   secure"); il passo della password non provato. "Continue with Facebook": la pagina d'accesso si apre.
+- **La porta per la ricerca di myGlass** (dopo la 0.8.3, ramo `claude/porta-myglass`; richiesta dell'utente del 28
+  dicembre 2026 per myGlass, il suo launcher: «se esiste già l'accesso fatto su mycar si potrebbe utilizzare quello?»;
+  `door/`, `assets/door/read.js`, `ui/GlassDoorSettings.kt`). myGlass (`io.github.sirionero.myglass`, firmata con lo
+  stesso certificato di myCar) cerca canzoni e video nei servizi accesi in myCar; l'app di Spotify non lascia cercare
+  dentro di sé alle altre app. **Gli accessi restano in myCar**: a myGlass arrivano solo risposte (titolo, chi canta,
+  durata, copertina, indirizzo `https` della canzone), mai un cookie, un token, una password, un indirizzo di casa: nel
+  patto non c'è un campo per loro. Il patto intero è in myGlass (`docs/SOURCES.md`, «myCar») e in `DoorPact`.
+  **Chi entra**: `GlassDoor` è un `ContentProvider` esportato senza permesso (autorità `${applicationId}.myglass`,
+  trovato con l'azione `io.github.sirionero.myglass.MEDIA`); a ogni chiamata e a ogni lettura di file guarda
+  `callingPackage == io.github.sirionero.myglass` e `hasSigningCertificate` col certificato di myCar
+  (`DoorPact.mayCall`); chiunque altro riceve `SecurityException` e niente. Mai la `.dev` di myGlass (chiave pubblica),
+  **nessuna scorciatoia nel debug** (le build di debug finiscono sui telefoni).
+  **Il sì**: la porta è `ask` finché qualcuno non dice sì: sulla scheda di myGlass (`allow`) o con l'interruttore
+  «Search from myGlass» in Musica, sezione «myGlass» (chiave `myglass_door`; c'è solo con myGlass installata e firmata
+  come myCar, `<queries>` nel manifest); spento lì è `off`, e un nuovo sì da myGlass lo riapre (è sempre la persona).
+  Con `ask` myGlass riceve l'elenco dei servizi accesi (serve alla sua scheda «Ho trovato myCar»), con `off` niente.
+  **Cosa chiede**: `hello` (senza rete: versione, stato, i servizi accesi con nome, specie `music`/`video`, icona
+  `content://…/icon/<id>` da `SiteIcons`, se c'è un accesso dal cookie del servizio, se dà risposte, il pacchetto
+  dell'app del telefono), `allow`, `search` (servizio, parole, al più 10 risposte, al più 12 s; una per volta: una
+  nuova ferma quella di prima, `stop` la ferma), e le copertine `content://…/art/<chiave>` (JPEG al più 192 px,
+  scaricate da myCar alla prima lettura, solo dagli host di copertine del servizio, **solo in memoria**).
+  Errori: `sign_in`, `offline`, `no_answer`, `driving`, `off`, `unknown`, `stopped`.
+  **Come cerca** (`DoorSearch`): la pagina di ricerca del servizio (`DoorCatalog`) **fuori vista** in un WebView suo,
+  nel motore web di myCar (stessi cookie, stesso user agent da computer delle pagine dell'auto), mai attaccato a uno
+  schermo (misurato a mano, 1280×1800), dove niente suona (`mediaPlaybackRequiresUserGesture`); `read.js` legge le
+  righe come la pagina le mostra, ogni 300 ms, finché sono 10 o non cambiano più. **Un lettore solo per tutti**: un
+  servizio è una riga della tabella `PAGES` di `read.js` (dove sono le righe, il link, chi canta, la copertina) e una
+  di `DoorCatalog` (la pagina, gli host dove si apre e quelli delle copertine, il cookie dell'accesso);
+  `DoorCatalogTest` guarda che le due tabelle dicano gli stessi servizi. Quello che la pagina dice passa da `DoorRows`:
+  una riga senza titolo o che si apre fuori dal servizio non esce, una copertina di un altro host nemmeno.
+  Leggono: Spotify, YouTube Music, SoundCloud, YouTube (Cinema). Gli altri (`reads = false`: Apple Music, Amazon
+  Music, Deezer, TIDAL, Qobuz, gli altri siti di Cinema) danno solo l'indirizzo della loro pagina dei risultati
+  (`page`): nelle prove Amazon Music rispondeva due volte su tre e con tre righe, TIDAL chiede «sei umano?», Qobuz e
+  Apple Music vogliono l'accesso o caricano le righe tardi, Deezer non ha un link per canzone.
+  **Spotify prende le parole da sé** (`DoorPage.home`): si carica `open.spotify.com/search`, senza parole, e al router
+  della pagina si dice l'indirizzo dei risultati (`history.pushState` + `popstate`, come fanno i suoi link); la pagina
+  resta, senza risultati, per la domanda dopo (emulatore di GitHub, Android 17: 3,6-5,5 s la prima, 0,5-1,5 s quelle
+  entro 6 s; caricando ogni volta l'indirizzo coi risultati erano 3,9 s e 2,2-2,7 s). Fra una domanda e l'altra si aspetta che le
+  righe di prima siano sparite (fase `CLEARING`): non sono le risposte di quella nuova. Se il router non prende le
+  parole in 4 s (la pagina è cambiata) si carica l'indirizzo dei risultati, com'è per gli altri servizi.
+  **Le parole sono per il servizio, e non restano in un file** (tutto visto nell'emulatore, non
+  pensato; cosa resta fuori è scritto sotto): (1) la cache HTTP del motore web tiene gli indirizzi delle richieste, e l'indirizzo dei risultati ha le
+  parole dentro; (2) la pagina di Spotify manda l'indirizzo con le parole a tre contatori di visite
+  (`sb.scorecardresearch.com`, `www.google-analytics.com`, `analytics.google.com`); (3) scrive le parole nel suo
+  `localStorage`, che è un file di myCar (YouTube nel suo IndexedDB). Quindi `shouldInterceptRequest` guarda ogni richiesta della pagina
+  (`DoorPage.stops`, puro, con `DoorCatalog.says`, che le trova anche in un indirizzo dentro un indirizzo: `%2520`,
+  `%252B`), finché la pagina vive: riceve una risposta vuota (a) una con nell'indirizzo le parole di **una qualunque
+  delle domande fatte alla pagina** (`sought` è l'insieme, lo svuota `release`: la pagina tenuta 6 s può dire dopo
+  quelle di prima) che non va al servizio stesso (`DoorPage.own`); (b) **ogni richiesta che manda qualcosa** (metodo
+  diverso da GET) a un host che non è del servizio né delle sue copertine, con le parole o senza: il corpo di una POST
+  o di un `sendBeacon` da lì non si vede (`WebResourceRequest` non lo ha). E la pagina stessa non va su un host che
+  non è del servizio (`shouldOverrideUrlLoading`): la domanda finisce `sign_in` se era l'accesso (Google per YouTube),
+  se no `no_answer`. Il log dice quante richieste non sono partite («…; 7 of its page's requests to others got
+  nothing»), mai quali. Se una del servizio aveva le parole nell'indirizzo, a fine ricerca `clearCache(true)` (costa:
+  la cache è di tutto il motore web di myCar, le pagine dell'auto riscaricano i loro file la volta dopo; con Spotify e
+  il suo router non succede; e con un'auto collegata la porta non ha pagine, vedi sotto).
+  `Storage.prototype.setItem` e `IDBObjectStore.put`/`add`, `IDBCursor.update` sono avvolti (`unwritten`): quello che
+  contiene le parole (tutte quelle chieste alla pagina) è rifiutato come quando l'archivio è pieno
+  (`QuotaExceededError`), il resto si scrive (la pagina di YouTube le teneva nel suo IndexedDB). Lo script entra
+  **all'inizio di ogni documento e di ogni frame, prima degli script della pagina** (`addDocumentStartJavaScript`,
+  rimesso a ogni domanda e tolto in `release`; come `PlanciaWeb`, se il motore web lo sa fare), e di nuovo a ogni
+  lettura, che è quello che dice le parole nuove alla pagina che resta (Spotify): solo con la lettura, 500 ms dopo
+  `loadUrl`, gli script della pagina giravano sempre prima (l'IndexedDB di YouTube con le parole, Android 17).
+  `setCacheMode(LOAD_NO_CACHE)` non basta (non legge la cache, ma ci scrive).
+  **Cosa resta fuori** (non coperto, e detto così anche nel codice): una nota scritta come proprietà
+  (`localStorage.x = …`), quello che scrive un worker della pagina (ha il suo IndexedDB e lo script lì non gira), un
+  frame nato prima delle parole nuove, i cookie; le richieste di un service worker della pagina (non passano da
+  `shouldInterceptRequest`; `ServiceWorkerControllerCompat` vale per tutta myCar, quindi anche per le pagine
+  dell'auto: non toccato), i WebSocket, e quello che va al servizio stesso. Se una pagina lo fa lo dice il controllo
+  dei file nella prova. Non provato con un accesso: fermare le POST verso altri ferma anche, nella pagina della porta,
+  il rinnovo dei cookie di Google (`accounts.google.com/RotateCookies`), che la pagina dell'auto fa da sé.
+  **Quanto resta**: il WebView va via 6 s dopo l'ultima domanda (subito in risparmio energetico, e con
+  `onLowMemory`); il processo delle pagine (230-350 MB nell'emulatore, più 40-60 MB in myCar) lo chiude Android poco
+  dopo (20 s dopo c'era ancora, un minuto dopo no). Non di più:
+  Android congela un'app che nessuno usa dopo una decina di secondi, e un `postDelayed` più lungo non scatta finché
+  qualcuno non la risveglia (con 60 s la pagina restava). `onTrimMemory(TRIM_MEMORY_BACKGROUND)` **non** vuol dire
+  poca memoria: Android lo dice a ogni app che nessuno guarda, cioè alla porta sempre (la prima stesura buttava la
+  pagina a ogni ricerca).
+  **«Offline» non subito**: svegliata dopo una ventina di secondi senza che nessuno chieda, myCar per un istante non
+  ha rete (Android 15 e seguenti la tolgono alle app sullo sfondo): `activeNetwork` è null e poi torna. La porta
+  aspetta fino a 1,5 s prima di dire `offline` (nell'emulatore con Android 17 lo diceva in 30 ms, a torto).
+  **Chi guida non se ne accorge**: con myCar sullo schermo di un'auto (`WebMusicPlayer.pages != null`) la porta non
+  cerca (`driving`) e la sua pagina va via: le pagine dell'auto non si toccano mai. **Anche se l'auto arriva mentre
+  cerca, o nei 6 s dopo**: `WebMusicPages`, appena mette `WebMusicPlayer.pages` e prima di fare una pagina, chiama
+  `DoorSearch.carCame()`: la domanda in corso finisce `driving`, la pagina della porta è distrutta (e la cache, se
+  serve, svuotata) prima che quelle dell'auto carichino; `begin`, `poll` e la fine di una domanda guardano lo stesso
+  (la pagina della porta sta nello stesso processo delle pagine che suonano, 230-360 MB). Il processo svegliato solo per
+  questo fa `MyCarApplication.onCreate` (lingua e testi) e legge le impostazioni di Musica e Cinema: nessun servizio,
+  nessuna notifica, nessun viaggio, nessuna voce.
+  **Le parole cercate** non vanno nel log (solo «door: spotify: 10 answers in 2300 ms; 7 of its page's requests to
+  others got nothing»), né in un file, né nelle
+  statistiche; viaggiano in un `Bundle`, mai in un `Uri`; la console della pagina non arriva al log di Android
+  (`onConsoleMessage`).
+  **Le regole di Spotify**: leggere i risultati dalla sua pagina con un programma è, alla lettera, quello che le sue
+  «User guidelines» vietano (punto 5, «crawling or scraping… by automated means»); l'interruttore in Musica lo dice
+  **anche da spento** (`music_myglass_off`: chi dà il sì lo legge prima), e la scheda «Ho trovato myCar» di myGlass lo
+  dice sopra il tasto del sì (patto).
+  La strada dentro le regole è la Web API col Client ID personale (PKCE; da febbraio 2026 serve Premium a chi crea
+  l'app): **non è fatta**, va dietro lo stesso patto (dove c'è un Client ID la porta chiede a quella e la pagina non si
+  legge). Lo stesso per le ricerche pubbliche di Deezer (`api.deezer.com/search`) e di Apple (`itunes.apple.com/search`):
+  le loro condizioni non si sono potute leggere dalla sessione, quindi restano «solo la pagina».
+  **Prove**: `DoorPactTest`, `DoorCatalogTest`, `DoorRowsTest` (JVM). Nell'emulatore la prova sta nel repository di
+  myGlass, ramo `ci/try-mycar-door` (`.github/workflows/mycar-door.yml`, `.github/mycar-door/`): compila questo ramo
+  mettendo **solo nella sua copia** il certificato di una chiave fatta lì al posto di quello di myGlass, e chiede con
+  un'app che fa la parte di myGlass, un'estranea firmata uguale e un'impostora col nome giusto e un'altra chiave;
+  `pages.py` prova `read.js` sulle pagine vere con Chrome; `kept.py` cerca le parole nei file di myCar **copiati sul
+  runner** (`run-as … tar`), in UTF-8 e in UTF-16-LE (il `grep -i` dell'emulatore con Android 15 cade sui byte sopra
+  127 e non trova niente); un'auto che arriva a ricerca in corso deve dare `driving`, con la pagina della porta via
+  prima che quelle dell'auto partano. Da rifare quando una pagina cambia: è il primo posto dove si
+  vede.
+  **Per le note della prossima versione** (ancora senza numero): «myGlass, the Home screen (same author), can find
+  songs and videos in the services that are on in Music: Spotify, YouTube Music, SoundCloud, and YouTube from
+  Cinema. myCar reads them from each service's web page, out of sight, only after a yes given in myGlass;
+  "Search from myGlass" in Settings > Music turns it off. The sign-ins never leave myCar, and what is searched is not
+  written anywhere. Nothing is searched while myCar is on a car's screen.»
 - **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
   Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
   again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):

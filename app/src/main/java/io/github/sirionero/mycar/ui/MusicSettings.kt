@@ -52,6 +52,7 @@ internal fun MusicSettings() {
     val added by WebMusic.added.collectAsState()
     WebMusic.CATALOG.filter { it !== WebMusic.SPOTIFY && it.id in added }.forEach { WebMusicPart(it) }
     AddServiceSection()
+    GlassDoorSection()
 }
 
 /** Xonos's switch; on, its own settings (Music Assistant's address and account) right under it. */

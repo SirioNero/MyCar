@@ -28,6 +28,7 @@ import io.github.sirionero.mycar.BuildConfig
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.Words
 import io.github.sirionero.mycar.MyCarLog
+import io.github.sirionero.mycar.door.DoorSearch
 import io.github.sirionero.mycar.car.design.MyCarPalette
 import io.github.sirionero.mycar.car.design.MyCarSize
 import io.github.sirionero.mycar.cinema.SiteIcons
@@ -63,6 +64,8 @@ internal class WebMusicPages(private val context: Context) : WebMusicPlayer.Page
 
     init {
         WebMusicPlayer.pages = this
+        // The page myGlass's search may have out of sight goes now, before any of these is made: nothing beside them.
+        DoorSearch.carCame()
         // Music that was playing on the screen before this one, in the same drive: on again. Always
         // emptied: at the end of a drive the old screen still fills it.
         val again = WebMusicPlayer.resumeAfterRebuild
