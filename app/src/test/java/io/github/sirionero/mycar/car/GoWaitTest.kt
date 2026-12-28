@@ -93,7 +93,7 @@ class GoWaitTest {
     }
 
     @Test
-    fun `asking the map for something else in the car ends the wait at once`() {
+    fun `the map app gone or the drive over ends the wait at once`() {
         val wait = GoWait()
         wait.hold()
         wait.screen(preview, starts = true)
@@ -102,6 +102,67 @@ class GoWaitTest {
         assertFalse(wait.offered)
         wait.screen(preview, starts = true)
         assertFalse(wait.waiting)
+    }
+
+    @Test
+    fun `a start screen that gives way to another start screen still waits`() {
+        // An app that shows the place's card with one button, then its routes: whether or not a tap
+        // came in between, the route to the phone's place doesn't count itself down.
+        val wait = GoWait()
+        wait.hold()
+        wait.screen(map, starts = true)
+        wait.screen(preview, starts = true)
+        assertTrue(wait.waiting)
+        // And back to the card from the routes.
+        wait.screen(map, starts = true)
+        assertTrue(wait.waiting)
+        // The route started: the wait is over.
+        wait.screen(preview, starts = true)
+        wait.screen(guiding, starts = false)
+        assertFalse(wait.waiting)
+    }
+
+    @Test
+    fun `asked for something else in the car, the wait lasts until the app's next screen`() {
+        val wait = GoWait()
+        wait.hold()
+        wait.screen(preview, starts = true)
+        // "Navigate to the station": the route to the phone's place is still on the screen.
+        wait.releaseAtNextScreen()
+        assertTrue(wait.waiting)
+        // The app answers, here with the routes to the station on the same kind of screen: free to start.
+        wait.screen(preview, starts = true)
+        assertFalse(wait.waiting)
+        assertFalse(wait.offered)
+    }
+
+    @Test
+    fun `asked for something else before any start screen, the next screen ends the wait too`() {
+        val wait = GoWait()
+        wait.hold()
+        wait.screen(places, starts = false)
+        wait.releaseAtNextScreen()
+        assertTrue(wait.waiting)
+        wait.screen("SearchTemplate", starts = false)
+        assertFalse(wait.waiting)
+    }
+
+    @Test
+    fun `a place handed over after such an ask waits in full again`() {
+        val wait = GoWait()
+        wait.hold()
+        wait.releaseAtNextScreen()
+        // Another place chosen on the phone before the app showed anything.
+        wait.hold()
+        wait.screen(preview, starts = true)
+        assertTrue(wait.waiting)
+        assertTrue(wait.offered)
+        // With nothing waiting, an ask in the car changes nothing.
+        wait.release()
+        wait.releaseAtNextScreen()
+        wait.hold()
+        wait.screen(preview, starts = true)
+        assertTrue(wait.waiting)
     }
 
     @Test

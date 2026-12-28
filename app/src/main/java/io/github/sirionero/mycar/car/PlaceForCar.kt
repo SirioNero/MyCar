@@ -81,8 +81,12 @@ internal object PlaceForCar {
     /** Since the place was handed over, the map app has been seen on its way up or running. */
     private var seenRunning = false
 
+    /** The last screen of the map app looked at while a place waited: handed over again, it is no news. */
+    private var lastScreen: Template? = null
+
     private fun hold() {
         seenRunning = false
+        lastScreen = null
         wait.hold()
         waitsForGo = true
     }
@@ -94,10 +98,12 @@ internal object PlaceForCar {
 
     /**
      * The driver asked the map for somewhere else on the car's screen (the assistant, the Jolly key):
-     * that route starts as the ones asked for in the car always do.
+     * that route starts as the ones asked for in the car always do. From the app's next screen on,
+     * the one that answers them: let go at once, the "Go" of the route to the phone's place, still
+     * on the screen while the app looks the new place up, counted itself down and could start first.
      */
     fun askedInCar() {
-        if (waitsForGo) letGo()
+        if (waitsForGo) wait.releaseAtNextScreen()
     }
 
     /**
@@ -112,6 +118,9 @@ internal object PlaceForCar {
     /** Each screen of the map app while a place waits for its Go. */
     private fun onScreen(template: Template?) {
         if (template == null || !wait.waiting) return
+        // The screen already looked at, handed over again as a car's screen is made anew: not the app's answer.
+        if (template === lastScreen) return
+        lastScreen = template
         wait.screen(template.javaClass.name, startsByItself(template))
         if (!wait.waiting) waitsForGo = false
     }
