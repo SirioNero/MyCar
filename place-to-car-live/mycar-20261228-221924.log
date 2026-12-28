@@ -1,0 +1,30 @@
+22:19:24.575 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221924.log (process 17550)
+22:19:24.577 I APP   myCar ready
+22:19:24.603 I AAW   auto-connect: 0 car(s) allowed to connect by themselves
+22:19:24.890 I places a place waits for the next drive
+22:19:28.015 I places the place chosen on the phone goes to Vela Maps, with the map already on the car's screen
+22:19:28.022 I APP   host: app invalidated its template (#1)
+22:19:28.026 I APP   host: app asked for a surface (callback=true)
+22:19:28.759 I APP   preview: wrote preview-0.png
+22:19:28.862 I APP   host: lent the app a 1776x720 @240dpi surface
+22:19:29.426 I APP   preview: wrote preview-1.png
+22:19:29.522 I APP   host: template = RoutePreviewNavigationTemplate
+22:19:30.211 I home map the dark map took myCar's colours on 45 of its layers
+22:19:31.064 I APP   preview: wrote preview-2.png
+22:19:33.575 I APP   preview: wrote preview-3.png
+22:19:34.351 I home map the map drew, 6335 ms after it was made
+22:19:36.256 I APP   preview: wrote preview-4.png
+22:19:38.438 I APP   preview: wrote preview-5.png
+22:19:40.925 I APP   preview: wrote preview-6.png
+22:19:43.430 I APP   preview: wrote preview-7.png
+22:19:45.926 I APP   preview: wrote preview-8.png
+22:19:48.425 I APP   preview: wrote preview-9.png
+22:19:50.926 I APP   preview: wrote preview-10.png
+22:19:51.888 I APP   host: app asked for a surface (callback=true)
+22:19:51.893 I APP   host: app asked for a surface (callback=true)
+22:19:51.895 I APP   host: navigation started
+22:19:51.971 I APP   host: lent the app a 1776x720 @240dpi surface
+22:19:51.984 I APP   host: lent the app a 1776x720 @240dpi surface
+22:19:52.228 I APP   host: template = NavigationTemplate
+22:19:54.713 I APP   preview: wrote preview-11.png
+22:19:55.906 I APP   preview: wrote preview-12.png

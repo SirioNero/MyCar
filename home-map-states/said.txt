@@ -1,0 +1,41 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215923.log (process 7720)
+myCar ready
+last exit: stopped on request at 2026-12-28 21:59:22 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7710
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 172ms
+weather: loaded
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1304 ms after it was made
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215935.log (process 7844)
+myCar ready
+last exit: stopped on request at 2026-12-28 21:59:34 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7833
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 181ms
+weather: loaded
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1407 ms after it was made
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215947.log (process 7975)
+myCar ready
+last exit: stopped on request at 2026-12-28 21:59:47 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7965
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 177ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1354 ms after it was made
+weather fetch failed: SocketTimeoutException
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220000.log (process 8115)
+myCar ready
+last exit: stopped on request at 2026-12-28 21:59:59 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 249 MB, rss 391 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8105
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 172ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1359 ms after it was made
+weather fetch failed: SocketTimeoutException
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220009.log (process 8251)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:00:09 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8240
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 175ms
+weather: loaded
+the light map took myCar's colours on 52 of its layers
+the map drew, 1531 ms after it was made

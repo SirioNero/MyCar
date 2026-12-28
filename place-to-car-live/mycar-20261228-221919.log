@@ -1,0 +1,23 @@
+22:19:19.360 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221919.log (process 17550)
+22:19:19.372 I APP   last exit: stopped on request at 2026-12-28 22:19:18 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 17517
+22:19:19.481 I APP   projecting 1920x720 @ 240dpi
+22:19:19.482 I APP   preview: displayId=8
+22:19:19.854 I APP   prefetch done in 214ms
+22:19:20.577 I APP   weather: loaded
+22:19:21.753 E APP   preview: no frame yet for step 0
+22:19:22.781 I APP   assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+22:19:22.788 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+22:19:22.824 I APP   host: binding to app.vela/.car.VelaCarAppService
+22:19:22.970 I APP   host: bound; requesting app info
+22:19:22.989 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+22:19:23.019 I APP   host: handshake accepted; creating the app
+22:19:23.066 I APP   host: created; starting
+22:19:23.073 I APP   host: app asked for a surface (callback=true)
+22:19:23.078 I APP   ============================================================
+22:19:23.078 I APP   VERDICT: app.vela accepted myCar as a template host
+22:19:23.079 I APP   Handshake completed at car API level 8.
+22:19:23.079 I APP   ============================================================
+22:19:23.144 I APP   stage: surface ready at 1776x720
+22:19:23.163 I APP   host: lent the app a 1776x720 @240dpi surface
+22:19:23.269 I APP   host: template = NavigationTemplate
+22:19:23.303 I APP   host: map start: NavigationTemplate counts as other

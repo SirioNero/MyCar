@@ -1,0 +1,51 @@
+--------- beginning of main
+12-28 22:18:12.242 16997 16997 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221812.log (process 16997)
+12-28 22:18:12.255 16997 17019 I myCar   : last exit: stopped on request at 2026-12-28 22:18:11 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 16963
+12-28 22:18:12.364 16997 16997 I myCar   : projecting 800x480 @ 160dpi
+12-28 22:18:12.364 16997 16997 I myCar   : preview: displayId=5
+12-28 22:18:12.727 16997 17048 I myCar   : prefetch done in 202ms
+12-28 22:18:13.347 16997 17074 I myCar   : weather: loaded
+12-28 22:18:14.491 16997 16997 I myCar   : the place chosen on the phone goes to Vela Maps, as the drive's map starts
+12-28 22:18:14.595 16997 16997 E myCar   : preview: no frame yet for step 0
+12-28 22:18:15.634 16997 16997 I myCar   : assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-28 22:18:15.641 16997 16997 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-28 22:18:15.660 16997 16997 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-28 22:18:15.790 16997 16997 I myCar   : host: bound; requesting app info
+12-28 22:18:15.797 16997 16997 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-28 22:18:15.799 16997 16997 I myCar   : host: handshake accepted; creating the app
+12-28 22:18:15.830 17092 17092 I VelaCar : voice: the car app takes no map voice, Vela speaks on the phone
+12-28 22:18:15.860 16997 16997 I myCar   : host: created; starting
+12-28 22:18:15.879 16997 17011 I myCar   : host: app asked for a surface (callback=true)
+12-28 22:18:15.884 16997 16997 I myCar   : ============================================================
+12-28 22:18:15.885 16997 16997 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-28 22:18:15.887 16997 16997 I myCar   : Handshake completed at car API level 8.
+12-28 22:18:15.888 16997 16997 I myCar   : ============================================================
+12-28 22:18:15.948 16997 16997 I myCar   : stage: surface ready at 704x480
+12-28 22:18:16.040 16997 16997 I myCar   : host: template = RoutePreviewNavigationTemplate
+12-28 22:18:16.043 16997 16997 I myCar   : host: lent the app a 704x480 @160dpi surface
+12-28 22:18:16.069 16997 16997 I myCar   : host: map start: RoutePreviewNavigationTemplate counts as other
+12-28 22:18:16.324 17092 17092 I VelaCar : live car map on a 704x480 display at 160 dpi and 60 Hz, 60 fps cap
+12-28 22:18:16.363 17092 17092 I VelaCar : first fix from gps
+12-28 22:18:16.628 17092 17092 I VelaCar : live car map: first frame 300 ms after start
+12-28 22:18:16.636 17092 17092 I VelaCar : map streamed (look liberty)
+12-28 22:18:16.708 17092 17092 I VelaCar : theme applied dark=true again=false layers=149 in 61 ms
+12-28 22:18:18.530 16997 17012 I myCar   : host: app invalidated its template (#1)
+12-28 22:18:18.658 16997 16997 I myCar   : preview: wrote preview-0.png
+12-28 22:18:21.159 16997 16997 I myCar   : preview: wrote preview-1.png
+12-28 22:18:23.662 16997 16997 I myCar   : preview: wrote preview-2.png
+12-28 22:18:26.163 16997 16997 I myCar   : preview: wrote preview-3.png
+12-28 22:18:28.663 16997 16997 I myCar   : preview: wrote preview-4.png
+12-28 22:18:31.165 16997 16997 I myCar   : preview: wrote preview-5.png
+12-28 22:18:33.662 16997 16997 I myCar   : preview: wrote preview-6.png
+12-28 22:18:36.165 16997 16997 I myCar   : preview: wrote preview-7.png
+12-28 22:18:38.663 16997 16997 I myCar   : preview: wrote preview-8.png
+12-28 22:18:41.163 16997 16997 I myCar   : preview: wrote preview-9.png
+12-28 22:18:42.206 16997 17011 I myCar   : host: app asked for a surface (callback=true)
+12-28 22:18:42.208 16997 17012 I myCar   : host: navigation started
+12-28 22:18:42.255 16997 16997 I myCar   : host: lent the app a 704x480 @160dpi surface
+12-28 22:18:42.324 17092 17092 I VelaCar : turn card for a 409 dp map leads with the place
+12-28 22:18:42.398 17092 17092 I VelaCar : turn card for a 704 dp map leads with the sentence
+12-28 22:18:42.427 16997 16997 I myCar   : host: template = NavigationTemplate
+12-28 22:18:43.687 16997 16997 I myCar   : preview: wrote preview-10.png
+12-28 22:18:45.162 17092 17131 I VelaCar : speed limit read from the streamed archives
+12-28 22:18:46.149 16997 16997 I myCar   : preview: wrote preview-11.png

@@ -1,0 +1,39 @@
+--------- beginning of main
+12-28 22:09:20.057 13170 13170 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220920.log (process 13170)
+12-28 22:09:20.063 13170 13170 I myCar   : myCar ready
+12-28 22:09:20.071 13170 13170 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:09:20.072 13170 13190 I myCar   : last exit: stopped on request at 2026-12-28 22:09:19 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 104 MB, rss 199 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 13160
+12-28 22:09:20.332 13170 13203 I myCar   : prefetch done in 205ms
+12-28 22:09:21.019 13170 13207 I myCar   : weather: loaded
+12-28 22:09:22.668 13170 13170 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:09:23.876 13170 13170 I myCar   : the map drew, 1467 ms after it was made
+12-28 22:09:53.190 13170 13170 I myCar   : 7 found in 1075 ms, asked of Photon's public server, near what the map shows
+12-28 22:10:06.743 13170 13170 I myCar   : 8 found in 265 ms, asked of Photon's public server, near what the map shows
+12-28 22:10:12.471 13527 13527 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221012.log (process 13527)
+12-28 22:10:12.477 13527 13527 I myCar   : myCar ready
+12-28 22:10:12.486 13527 13527 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:10:12.487 13527 13547 I myCar   : last exit: stopped on request at 2026-12-28 22:10:11 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 13516
+12-28 22:10:12.734 13527 13561 I myCar   : prefetch done in 173ms
+12-28 22:10:13.454 13527 13565 I myCar   : weather: loaded
+12-28 22:10:15.088 13527 13527 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:10:16.107 13527 13527 I myCar   : the map drew, 1266 ms after it was made
+12-28 22:10:41.055 13527 13527 I myCar   : 7 found in 928 ms, asked of Photon's public server
+12-28 22:10:53.887 13838 13838 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221053.log (process 13838)
+12-28 22:10:53.896 13838 13838 I myCar   : myCar ready
+12-28 22:10:53.914 13838 13838 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:10:53.934 13838 13860 I myCar   : last exit: stopped on request at 2026-12-28 22:10:52 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 114 MB, rss 167 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 13828
+12-28 22:10:54.473 13838 13874 I myCar   : prefetch done in 426ms
+12-28 22:10:56.739 13838 13838 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:10:58.521 13838 13838 I myCar   : the map drew, 2053 ms after it was made
+12-28 22:11:02.586 13838 13884 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 22:11:30.196 13838 13838 I myCar   : 7 found in 970 ms, asked of Photon's public server, near what the map shows
+12-28 22:11:45.169 13838 13838 I myCar   : 8 found in 469 ms, asked of Photon's public server, near what the map shows
+12-28 22:11:51.338 14203 14203 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221151.log (process 14203)
+12-28 22:11:51.345 14203 14203 I myCar   : myCar ready
+12-28 22:11:51.356 14203 14203 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:11:51.372 14203 14231 I myCar   : last exit: stopped on request at 2026-12-28 22:11:50 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 14191
+12-28 22:11:51.708 14203 14244 I myCar   : prefetch done in 275ms
+12-28 22:11:54.181 14203 14203 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:11:55.897 14203 14203 I myCar   : the map drew, 2108 ms after it was made
+12-28 22:11:59.799 14203 14254 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 22:12:22.386 14203 14203 I myCar   : 7 found in 970 ms, asked of Photon's public server

@@ -1,0 +1,20 @@
+--------- beginning of main
+12-28 21:58:43.900  7350  7350 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215843.log (process 7350)
+12-28 21:58:43.907  7350  7350 I myCar   : myCar ready
+12-28 21:58:43.918  7350  7371 I myCar   : last exit: stopped on request at 2026-12-28 21:58:43 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 163 MB, rss 260 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7339
+12-28 21:58:43.920  7350  7350 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 21:58:44.152  7350  7384 I myCar   : prefetch done in 174ms
+12-28 21:58:44.178  7350  7350 I myCar   : a place waits for the next drive
+12-28 21:58:44.181  7350  7350 I myCar   : the recent places were cleared
+12-28 21:58:44.462  7350  7388 I myCar   : weather: loaded
+12-28 21:58:46.628  7350  7350 I myCar   : the light map took myCar's colours on 52 of its layers
+12-28 21:58:47.543  7350  7350 I myCar   : the map drew, 1266 ms after it was made
+12-28 21:59:08.577  7513  7513 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215908.log (process 7513)
+12-28 21:59:08.583  7513  7513 I myCar   : myCar ready
+12-28 21:59:08.591  7513  7534 I myCar   : last exit: stopped on request at 2026-12-28 21:59:08 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7503
+12-28 21:59:08.592  7513  7513 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 21:59:08.830  7513  7548 I myCar   : prefetch done in 170ms
+12-28 21:59:08.855  7513  7513 I myCar   : the place that waited was taken away
+12-28 21:59:11.126  7513  7513 I myCar   : the light map took myCar's colours on 52 of its layers
+12-28 21:59:12.413  7513  7513 I myCar   : the map drew, 1545 ms after it was made
+12-28 21:59:16.917  7513  7552 W myCar   : weather fetch failed: SocketTimeoutException

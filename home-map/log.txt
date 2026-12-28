@@ -1,0 +1,20 @@
+--------- beginning of main
+12-28 21:56:04.306  5125  5125 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215604.log (process 5125)
+12-28 21:56:04.316  5125  5125 I myCar   : myCar ready
+12-28 21:56:04.337  5125  5125 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 21:56:06.691  5125  5191 I myCar   : prefetch done in 2129ms
+12-28 21:56:11.546  5125  5125 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 21:56:12.583  5125  5125 I myCar   : the map drew, 3661 ms after it was made
+12-28 21:56:13.727  5125  5276 I myCar   : weather: loaded
+12-28 21:56:32.115  5125  5125 I myCar   : 6 found in 952 ms, asked of Photon's public server
+12-28 21:56:48.183  5125  5125 I myCar   : a place waits for the next drive
+12-28 21:56:48.185  5125  5125 I myCar   : 1 recent places kept on the phone
+12-28 21:56:52.323  6269  6269 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-215652.log (process 6269)
+12-28 21:56:52.330  6269  6269 I myCar   : myCar ready
+12-28 21:56:52.347  6269  6269 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 21:56:52.369  6269  6295 I myCar   : last exit: stopped on request at 2026-12-28 21:56:51 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 166 MB, rss 263 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6257
+12-28 21:56:52.990  6269  6309 I myCar   : prefetch done in 518ms
+12-28 21:56:54.560  6269  6320 I myCar   : weather: loaded
+12-28 21:56:55.723  6269  6269 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 21:56:57.182  6269  6269 I myCar   : the map drew, 1890 ms after it was made
+12-28 21:57:06.417  6269  6269 I myCar   : the place that waited was taken away
