@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object WaitingPlace {
 
+    /** The file's name is also in res/xml/data_extraction_rules.xml (it stays out of a copy to another phone): change both. */
     private const val PREFS = "mycar_waiting_place"
     private const val NAME = "name"
     private const val DETAIL = "detail"
