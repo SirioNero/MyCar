@@ -281,6 +281,9 @@ private class HomeMapView(private val context: Context, private val state: HomeM
                 }
             }
             applyStyle()
+            // The first camera was worked out before the bar and the console had their sizes: aimed
+            // again now that they have, or the place stood behind the round button.
+            coveredChanged()
         }
         made.onStart()
         made.onResume()
