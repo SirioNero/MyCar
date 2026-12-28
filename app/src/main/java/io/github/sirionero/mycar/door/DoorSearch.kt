@@ -108,13 +108,25 @@ internal object DoorSearch {
             release("myCar is on a car's screen")
             return answer(ask, Answer(DoorPact.DRIVING))
         }
-        if (context.getSystemService(ConnectivityManager::class.java)?.activeNetwork == null) return answer(ask, Answer(DoorPact.OFFLINE))
+        this.ask = ask
+        main.removeCallbacks(leave)
+        begin(context, ask, SystemClock.uptimeMillis() + NETWORK_MS)
+    }
+
+    private fun begin(context: Context, ask: Ask, until: Long) {
+        if (this.ask !== ask || ask.finished) return
+        if (context.getSystemService(ConnectivityManager::class.java)?.activeNetwork == null) {
+            // An app nobody was using has no network for a moment after it is woken (Android 15 and later keep it
+            // from the ones in the background): "offline" only if it is still so a little later.
+            if (SystemClock.uptimeMillis() >= until) return answer(ask, Answer(DoorPact.OFFLINE))
+            main.postDelayed({ begin(context, ask, until) }, NETWORK_POLL_MS)
+            return
+        }
         val page = web ?: runCatching { make(context) }.getOrElse {
             MyCarLog.w("door: no web engine for a search (${it.javaClass.simpleName})")
             return answer(ask, Answer(DoorPact.NO_ANSWER))
         }.also { web = it }
         if (reader == null) reader = runCatching { context.assets.open("door/read.js").bufferedReader().use { it.readText() } }.getOrNull()
-        this.ask = ask
         sought = ask.words
         asked = ask.page
         main.removeCallbacks(leave)
@@ -356,6 +368,9 @@ internal object DoorSearch {
     private const val WHOLE = 3
     /** How long the page's own router has to show a first row before the results' address is loaded instead. */
     private const val ROUTER_MS = 4_000L
+    /** How long a search waits for the phone to have a network before it says there is none. */
+    private const val NETWORK_MS = 1_500L
+    private const val NETWORK_POLL_MS = 150L
     private const val BLANK = "about:blank"
     private const val WIDTH = 1280
     private const val HEIGHT = 1800
