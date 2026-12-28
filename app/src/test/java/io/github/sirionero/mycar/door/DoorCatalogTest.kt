@@ -1,0 +1,88 @@
+package io.github.sirionero.mycar.door
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class DoorCatalogTest {
+
+    @Test
+    fun `words go in an address whole`() {
+        assertEquals("bohemian%20rhapsody", DoorCatalog.encode("bohemian rhapsody"))
+        assertEquals("caf%C3%A9%20%26%20t%C3%A9", DoorCatalog.encode("café & té"))
+        assertEquals("a%2Fb%3Fc%23d%25", DoorCatalog.encode("a/b?c#d%"))
+        assertEquals("%E6%AD%8C", DoorCatalog.encode("歌"))
+        assertEquals(
+            "https://open.spotify.com/search/bohemian%20rhapsody/tracks",
+            DoorCatalog.byId("spotify")!!.pageFor("bohemian rhapsody"),
+        )
+        // Words can't leave the place they are put in.
+        assertEquals("https://music.youtube.com/search?q=x%26list%3Dy", DoorCatalog.byId("youtube-music")!!.pageFor("x&list=y"))
+    }
+
+    @Test
+    fun `a page's own address is one it may open`() {
+        for (page in DoorCatalog.PAGES) {
+            assertTrue(page.id, page.page.contains("{q}"))
+            assertTrue(page.id, page.mayOpen(page.pageFor("a b")))
+        }
+    }
+
+    @Test
+    fun `a result opens only on its service, over https`() {
+        val spotify = DoorCatalog.byId("spotify")!!
+        assertTrue(spotify.mayOpen("https://open.spotify.com/track/2JiDi0qAXsPwhPqA2qaKGt"))
+        assertFalse(spotify.mayOpen("http://open.spotify.com/track/2JiDi0qAXsPwhPqA2qaKGt"))
+        assertFalse(spotify.mayOpen("https://open.spotify.com.example.org/track/1"))
+        assertFalse(spotify.mayOpen("https://open.spotify.com@example.org/track/1"))
+        assertFalse(spotify.mayOpen("https://example.org/open.spotify.com"))
+        assertFalse(spotify.mayOpen("spotify:track:1"))
+        assertFalse(spotify.mayOpen("intent://open.spotify.com/#Intent;end"))
+        assertFalse(spotify.mayOpen("javascript:alert(1)"))
+        assertFalse(spotify.mayOpen("https://accounts.spotify.com/login"))
+    }
+
+    @Test
+    fun `a cover comes only from where the service keeps its covers`() {
+        val spotify = DoorCatalog.byId("spotify")!!
+        assertTrue(spotify.mayShow("https://i.scdn.co/image/ab67616d00004851fdab4a163ab9f6db72c952ee"))
+        assertFalse(spotify.mayShow("http://i.scdn.co/image/ab"))
+        assertFalse(spotify.mayShow("https://evilscdn.co/image/ab"))
+        assertFalse(spotify.mayShow("https://192.168.1.10/cover.jpg"))
+        assertFalse(spotify.mayShow("https://i.scdn.co:8443/image/ab"))
+        assertFalse(spotify.mayShow("content://media/external/images/1"))
+        // A service the door only knows the page of shows no covers.
+        assertFalse(DoorCatalog.byId("tidal")!!.mayShow("https://resources.tidal.com/images/a.jpg"))
+    }
+
+    @Test
+    fun `hosts`() {
+        assertEquals("open.spotify.com", DoorCatalog.host("https://Open.Spotify.com/track/1?x=1#y"))
+        assertNull(DoorCatalog.host("https://"))
+        assertNull(DoorCatalog.host("https://localhost/x"))
+        assertNull(DoorCatalog.host("ftp://open.spotify.com/"))
+    }
+
+    @Test
+    fun `ids are one each, and Cinema's are by host`() {
+        assertEquals(DoorCatalog.PAGES.size, DoorCatalog.PAGES.map { it.id }.toSet().size)
+        assertEquals("cinema:youtube.com", DoorCatalog.cinema("youtube.com"))
+        assertTrue(DoorCatalog.byId("cinema:youtube.com")!!.video)
+        assertFalse(DoorCatalog.byId("spotify")!!.video)
+        assertNull(DoorCatalog.byId("napster"))
+        assertNull(DoorCatalog.byId(null))
+    }
+
+    /** The reader's table (assets/door/read.js) has a line for every service the door says it reads, and for no other. */
+    @Test
+    fun `the page's reader knows the services the door reads`() {
+        val reader = listOf("src/main/assets/door/read.js", "app/src/main/assets/door/read.js").map(::File).first { it.isFile }.readText()
+        val table = reader.substringAfter("var PAGES = {").substringBefore("\n};")
+        val lines = Regex("^  \"([^\"]+)\": \\{", RegexOption.MULTILINE).findAll(table).map { it.groupValues[1] }.toSet()
+        assertEquals(DoorCatalog.PAGES.filter { it.reads }.map { it.id }.toSet(), lines)
+        for (page in DoorCatalog.PAGES.filter { it.reads }) assertTrue(page.id, page.art.isNotEmpty())
+    }
+}
