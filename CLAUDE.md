@@ -835,6 +835,88 @@ Tutti i token in un solo posto, `car/design/`:
   tentativo fallito prima (`app+keep`); quella da computer sempre "Oops" (3 su 3). "Continue with Google": la pagina di
   Google si apre dentro myCar e passa l'indirizzo ("Couldn't find this account", non "This browser or app may not be
   secure"); il passo della password non provato. "Continue with Facebook": la pagina d'accesso si apre.
+- **La porta per la ricerca di myGlass** (dopo la 0.8.3, ramo `claude/porta-myglass`; richiesta dell'utente del 28
+  dicembre 2026 per myGlass, il suo launcher: «se esiste già l'accesso fatto su mycar si potrebbe utilizzare quello?»;
+  `door/`, `assets/door/read.js`, `ui/GlassDoorSettings.kt`). myGlass (`io.github.sirionero.myglass`, firmata con lo
+  stesso certificato di myCar) cerca canzoni e video nei servizi accesi in myCar; l'app di Spotify non lascia cercare
+  dentro di sé alle altre app. **Gli accessi restano in myCar**: a myGlass arrivano solo risposte (titolo, chi canta,
+  durata, copertina, indirizzo `https` della canzone), mai un cookie, un token, una password, un indirizzo di casa: nel
+  patto non c'è un campo per loro. Il patto intero è in myGlass (`docs/SOURCES.md`, «myCar») e in `DoorPact`.
+  **Chi entra**: `GlassDoor` è un `ContentProvider` esportato senza permesso (autorità `${applicationId}.myglass`,
+  trovato con l'azione `io.github.sirionero.myglass.MEDIA`); a ogni chiamata e a ogni lettura di file guarda
+  `callingPackage == io.github.sirionero.myglass` e `hasSigningCertificate` col certificato di myCar
+  (`DoorPact.mayCall`); chiunque altro riceve `SecurityException` e niente. Mai la `.dev` di myGlass (chiave pubblica),
+  **nessuna scorciatoia nel debug** (le build di debug finiscono sui telefoni).
+  **Il sì**: la porta è `ask` finché qualcuno non dice sì: sulla scheda di myGlass (`allow`) o con l'interruttore
+  «Search from myGlass» in Musica, sezione «myGlass» (chiave `myglass_door`; c'è solo con myGlass installata e firmata
+  come myCar, `<queries>` nel manifest); spento lì è `off`, e un nuovo sì da myGlass lo riapre (è sempre la persona).
+  Con `ask` myGlass riceve l'elenco dei servizi accesi (serve alla sua scheda «Ho trovato myCar»), con `off` niente.
+  **Cosa chiede**: `hello` (senza rete: versione, stato, i servizi accesi con nome, specie `music`/`video`, icona
+  `content://…/icon/<id>` da `SiteIcons`, se c'è un accesso dal cookie del servizio, se dà risposte, il pacchetto
+  dell'app del telefono), `allow`, `search` (servizio, parole, al più 10 risposte, al più 12 s; una per volta: una
+  nuova ferma quella di prima, `stop` la ferma), e le copertine `content://…/art/<chiave>` (JPEG al più 192 px,
+  scaricate da myCar alla prima lettura, solo dagli host di copertine del servizio, **solo in memoria**).
+  Errori: `sign_in`, `offline`, `no_answer`, `driving`, `off`, `unknown`, `stopped`.
+  **Come cerca** (`DoorSearch`): la pagina di ricerca del servizio (`DoorCatalog`) **fuori vista** in un WebView suo,
+  nel motore web di myCar (stessi cookie, stesso user agent da computer delle pagine dell'auto), mai attaccato a uno
+  schermo (misurato a mano, 1280×1800), dove niente suona (`mediaPlaybackRequiresUserGesture`); `read.js` legge le
+  righe come la pagina le mostra, ogni 300 ms, finché sono 10 o non cambiano più. **Un lettore solo per tutti**: un
+  servizio è una riga della tabella `PAGES` di `read.js` (dove sono le righe, il link, chi canta, la copertina) e una
+  di `DoorCatalog` (la pagina, gli host dove si apre e quelli delle copertine, il cookie dell'accesso);
+  `DoorCatalogTest` guarda che le due tabelle dicano gli stessi servizi. Quello che la pagina dice passa da `DoorRows`:
+  una riga senza titolo o che si apre fuori dal servizio non esce, una copertina di un altro host nemmeno.
+  Leggono: Spotify, YouTube Music, SoundCloud, YouTube (Cinema). Gli altri (`reads = false`: Apple Music, Amazon
+  Music, Deezer, TIDAL, Qobuz, gli altri siti di Cinema) danno solo l'indirizzo della loro pagina dei risultati
+  (`page`): nelle prove Amazon Music rispondeva due volte su tre e con tre righe, TIDAL chiede «sei umano?», Qobuz e
+  Apple Music vogliono l'accesso o caricano le righe tardi, Deezer non ha un link per canzone.
+  **Spotify prende le parole da sé** (`DoorPage.home`): si carica `open.spotify.com/search`, senza parole, e al router
+  della pagina si dice l'indirizzo dei risultati (`history.pushState` + `popstate`, come fanno i suoi link); la pagina
+  resta, senza risultati, per la domanda dopo (emulatore di GitHub, Android 17: 3,6-5,5 s la prima, 0,5-1,5 s quelle
+  entro 6 s; caricando ogni volta l'indirizzo coi risultati erano 3,9 s e 2,2-2,7 s). Fra una domanda e l'altra si aspetta che le
+  righe di prima siano sparite (fase `CLEARING`): non sono le risposte di quella nuova. Se il router non prende le
+  parole in 4 s (la pagina è cambiata) si carica l'indirizzo dei risultati, com'è per gli altri servizi.
+  **Le parole vanno al servizio e a nessun altro, e non restano in un file** (tutto visto nell'emulatore, non
+  pensato): (1) la cache HTTP del motore web tiene gli indirizzi delle richieste, e l'indirizzo dei risultati ha le
+  parole dentro; (2) la pagina di Spotify manda l'indirizzo con le parole a tre contatori di visite
+  (`sb.scorecardresearch.com`, `www.google-analytics.com`, `analytics.google.com`); (3) scrive le parole nel suo
+  `localStorage`, che è un file di myCar (YouTube nel suo IndexedDB). Quindi `shouldInterceptRequest` guarda ogni richiesta della pagina
+  (`DoorCatalog.says`, che le trova anche in un indirizzo dentro un indirizzo: `%2520`, `%252B`): una con le parole nell'indirizzo che non va al servizio stesso (`DoorPage.own`) riceve una
+  risposta vuota; se una del servizio le aveva, a fine ricerca `clearCache(true)` (costa: la cache è di tutto il motore
+  web di myCar, le pagine dell'auto riscaricano i loro file la volta dopo; con Spotify e il suo router non succede).
+  E a ogni lettura della pagina `Storage.prototype.setItem` e `IDBObjectStore.put`/`add` sono avvolti (`unwritten`):
+  quello che contiene le parole è rifiutato come quando l'archivio è pieno (`QuotaExceededError`), il resto si scrive
+  (la pagina di YouTube le teneva nel suo IndexedDB). `setCacheMode(LOAD_NO_CACHE)` non basta (non legge la cache, ma ci scrive).
+  **Quanto resta**: il WebView va via 6 s dopo l'ultima domanda (subito in risparmio energetico, e con
+  `onLowMemory`); il processo delle pagine (230-350 MB nell'emulatore, più 40-60 MB in myCar) lo chiude Android poco
+  dopo (20 s dopo c'era ancora, un minuto dopo no). Non di più:
+  Android congela un'app che nessuno usa dopo una decina di secondi, e un `postDelayed` più lungo non scatta finché
+  qualcuno non la risveglia (con 60 s la pagina restava). `onTrimMemory(TRIM_MEMORY_BACKGROUND)` **non** vuol dire
+  poca memoria: Android lo dice a ogni app che nessuno guarda, cioè alla porta sempre (la prima stesura buttava la
+  pagina a ogni ricerca).
+  **Chi guida non se ne accorge**: con myCar sullo schermo di un'auto (`WebMusicPlayer.pages != null`) la porta non
+  cerca (`driving`) e la sua pagina va via: le pagine dell'auto non si toccano mai. Il processo svegliato solo per
+  questo fa `MyCarApplication.onCreate` (lingua e testi) e legge le impostazioni di Musica e Cinema: nessun servizio,
+  nessuna notifica, nessun viaggio, nessuna voce.
+  **Le parole cercate** non vanno nel log (solo «door: spotify: 10 answers in 2300 ms»), né in un file, né nelle
+  statistiche; viaggiano in un `Bundle`, mai in un `Uri`; la console della pagina non arriva al log di Android
+  (`onConsoleMessage`).
+  **Le regole di Spotify**: leggere i risultati dalla sua pagina con un programma è, alla lettera, quello che le sue
+  «User guidelines» vietano (punto 5, «crawling or scraping… by automated means»); l'interruttore in Musica lo dice.
+  La strada dentro le regole è la Web API col Client ID personale (PKCE; da febbraio 2026 serve Premium a chi crea
+  l'app): **non è fatta**, va dietro lo stesso patto (dove c'è un Client ID la porta chiede a quella e la pagina non si
+  legge). Lo stesso per le ricerche pubbliche di Deezer (`api.deezer.com/search`) e di Apple (`itunes.apple.com/search`):
+  le loro condizioni non si sono potute leggere dalla sessione, quindi restano «solo la pagina».
+  **Prove**: `DoorPactTest`, `DoorCatalogTest`, `DoorRowsTest` (JVM). Nell'emulatore la prova sta nel repository di
+  myGlass, ramo `ci/try-mycar-door` (`.github/workflows/mycar-door.yml`, `.github/mycar-door/`): compila questo ramo
+  mettendo **solo nella sua copia** il certificato di una chiave fatta lì al posto di quello di myGlass, e chiede con
+  un'app che fa la parte di myGlass, un'estranea firmata uguale e un'impostora col nome giusto e un'altra chiave;
+  `pages.py` prova `read.js` sulle pagine vere con Chrome. Da rifare quando una pagina cambia: è il primo posto dove si
+  vede.
+  **Per le note della prossima versione** (ancora senza numero): «myGlass, the Home screen (same author), can find
+  songs and videos in the services that are on in Music: Spotify, YouTube Music, SoundCloud, and YouTube from
+  Cinema. myCar reads them from each service's web page, out of sight, only after a yes given in myGlass;
+  "Search from myGlass" in Settings > Music turns it off. The sign-ins never leave myCar, and what is searched is not
+  written anywhere. Nothing is searched while myCar is on a car's screen.»
 - **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
   Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
   again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):
