@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -195,14 +196,28 @@ fun HomeScreen(
     var barBottom by remember { mutableIntStateOf(0) }
     var cardBottom by remember { mutableIntStateOf(0) }
     var consoleHeight by remember { mutableIntStateOf(0) }
+    // The line that says whose map it is: nothing goes over it, and the camera aims above it.
+    var creditHeight by remember { mutableIntStateOf(0) }
+    val creditRoom = if (mapOn) with(density) { creditHeight.toDp() } + 6.dp else 0.dp
     val edge = with(density) { 8.dp.roundToPx() }
     val pinTall = with(density) { 50.dp.roundToPx() }
-    LaunchedEffect(barBottom, cardBottom, consoleHeight, search.chosen) {
+    LaunchedEffect(barBottom, cardBottom, consoleHeight, creditHeight, mapOn, search.chosen) {
         // The pin stands above its place: room for it under the bar, or under the card of the place
         // picked. Below, the whole console counts, the round button's upper half too: a place in the
         // middle of the screen would sit behind it.
         map.coveredTop = (if (search.chosen != null) maxOf(barBottom, cardBottom) else barBottom) + edge + pinTall
-        map.coveredBottom = consoleHeight + edge
+        map.coveredBottom = consoleHeight + (if (mapOn) creditHeight else 0) + edge
+    }
+    // "Take me here" takes the card away: the place comes to the middle of the map that is left.
+    // Not as the Home opens: the map is already where it was left.
+    var waitingShown by remember { mutableStateOf(waiting) }
+    LaunchedEffect(waiting) {
+        if (waiting == waitingShown) return@LaunchedEffect
+        waitingShown = waiting
+        val place = waiting ?: return@LaunchedEffect
+        withFrameNanos { }
+        withFrameNanos { }
+        map.show(place.lat, place.lng)
     }
     // The place picked comes to the middle of what its card and the console leave of the map:
     // two frames on, when the card has its size.
@@ -261,6 +276,7 @@ fun HomeScreen(
                             maxLines = 2,
                             modifier = Modifier
                                 .padding(bottom = 2.dp)
+                                .onSizeChanged { creditHeight = it.height }
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(scheme.background.copy(alpha = 0.6f))
                                 .padding(horizontal = 7.dp, vertical = 3.dp),
@@ -301,14 +317,14 @@ fun HomeScreen(
                             here = map.here,
                             onChoose = { search.chosen = it },
                             onSearch = { search.search(scope, context) },
-                            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = under + 8.dp),
+                            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = maxOf(under, creditRoom) + 8.dp),
                         )
                     }
                     else -> BoxWithConstraints(Modifier.fillMaxSize()) {
                         // What matters now, over the map: never over all of it on a tall phone; on
                         // a small one as much as a card with its buttons needs, short of the line
                         // that says whose map it is.
-                        val most = maxOf(maxHeight * 0.62f, minOf(maxHeight - 30.dp, 264.dp))
+                        val most = maxOf(maxHeight * 0.62f, minOf(maxHeight - creditRoom - 4.dp, 264.dp))
                         val scroll = rememberScrollState()
                         Column(
                             Modifier

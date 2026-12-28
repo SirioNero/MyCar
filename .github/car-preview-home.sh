@@ -289,19 +289,22 @@ place_to_car() {
     # then the tap on "Go" and one more.
     LOGTAGS="VelaCar" shoot "$1" "$2" "$3" "$4" "$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$5;$WAIT"
     echo "--- $1: the place chosen on the phone, as the car's map starts ---"
-    local log="previews/$1/log.txt" untouched started
+    local log="previews/$1/log.txt" offered started
     [ -s "$log" ] || log="previews/$1/stream.txt"
     grep -h "places\|host: \|route\|VelaCar" "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | cut -c1-200 | head -24
     echo "$1: lines of myCar's log that name the place: $(grep "myCar *: " "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | grep -ci "monza\|autodromo\|45\.61\|9\.28")"
-    # The last shot before the tap, and where in the log the app said its route had started.
-    untouched=$(grep -n "wrote preview-10.png" "$log" 2>/dev/null | head -1 | cut -d: -f1)
-    started=$(grep -n "host: navigation started" "$log" 2>/dev/null | head -1 | cut -d: -f1)
-    if [ -z "$started" ]; then
+    # From the route's start screen to the route starting, by the log's clock: the tap on "Go" comes
+    # 25 s into the shot, and the host's own countdown, were it running, would start the route in 5.
+    offered=$(grep -m1 "host: template = RoutePreviewNavigationTemplate" "$log" 2>/dev/null | awk '{ split($2, t, ":"); print int(t[1] * 3600 + t[2] * 60 + t[3]) }')
+    started=$(grep -m1 "host: navigation started" "$log" 2>/dev/null | awk '{ split($2, t, ":"); print int(t[1] * 3600 + t[2] * 60 + t[3]) }')
+    if [ -z "$offered" ]; then
+        echo "$1: the map app never showed its route to the place"
+    elif [ -z "$started" ]; then
         echo "$1: the route never started: the tap on Go at $5 did nothing"
-    elif [ -n "$untouched" ] && [ "$started" -gt "$untouched" ]; then
-        echo "$1: the route waited for the driver's tap on Go, and started at it"
+    elif [ $((started - offered)) -ge 18 ]; then
+        echo "$1: the route waited $((started - offered)) s on its start screen for the driver's tap on Go, and started at it"
     else
-        echo "$1: THE ROUTE STARTED BY ITSELF, before the tap on Go"
+        echo "$1: THE ROUTE STARTED BY ITSELF, $((started - offered)) s after its start screen showed"
     fi
     # Back on the phone: the place no longer waits.
     home_open "--es phoneTheme dark --ez homeCards false"

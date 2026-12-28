@@ -243,9 +243,14 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         }
         // Whatever failed (the style, a tile) has loaded since.
         made.addOnDidFinishLoadingStyleListener { state.failed = false }
+        val madeAt = android.os.SystemClock.elapsedRealtime()
         made.addOnDidFinishLoadingMapListener {
             state.failed = false
             readCredit()
+            if (!drawnSaid) {
+                drawnSaid = true
+                log.i("the map drew, ${android.os.SystemClock.elapsedRealtime() - madeAt} ms after it was made")
+            }
         }
         made.addOnSourceChangedListener { readCredit() }
         made.getMapAsync { ready ->
@@ -437,8 +442,9 @@ private class HomeMapView(private val context: Context, private val state: HomeM
     }
 
     private companion object {
-        /** Said once a run: how the dark map's colours went on. */
+        /** Said once a run: how the dark map's colours went on, and that the map drew. */
         private var nightSaid = false
+        private var drawnSaid = false
 
         /** OpenFreeMap's own styles: no key, no account. The dark one for myCar's dark themes. */
         const val DARK_STYLE = "https://tiles.openfreemap.org/styles/dark"

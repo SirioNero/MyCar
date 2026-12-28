@@ -248,8 +248,14 @@ private fun Door(icon: ImageVector, label: String, onClick: () -> Unit, modifier
         Icon(icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
         Text(
             label,
-            // Tight, and broken with a hyphen where a long word has to break: a door is 80 dp wide on a small phone.
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp, letterSpacing = 0.sp, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            // Tight: a door is 80 dp wide on a small phone. Two words break between them; only a
+            // single long word breaks with a hyphen ("Come col-legarsi" read worse than two lines).
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontSize = 11.5.sp,
+                letterSpacing = 0.sp,
+                hyphens = if (label.any { it.isWhitespace() }) Hyphens.None else Hyphens.Auto,
+                lineBreak = LineBreak.Heading,
+            ),
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             maxLines = 2,

@@ -37,6 +37,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -166,6 +168,8 @@ internal fun HomeSearchBar(
             .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), shape),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // The bar is no Material surface: left alone, a name or an icon in it would be black, on a dark bar too.
+        CompositionLocalProvider(LocalContentColor provides scheme.onSurface) {
         when {
             state.open -> SearchField(state, onSearch)
             waiting != null -> WaitingPlaceRow(waiting, waitingFor, onRemoveWaiting, onChange = { state.open = true })
@@ -186,6 +190,7 @@ internal fun HomeSearchBar(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+        }
         }
     }
 }
