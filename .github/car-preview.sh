@@ -1836,6 +1836,10 @@ remember_choice() {
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
     sleep 8
     drive keep --es keep reboot
+    # Android's question for the entire screen, one tap (tap_start): kept "Until the phone restarts", from
+    # Android 16 the rule offers one app behind myCar's own note, which this shot doesn't answer (it left the
+    # question up, and every step after it tried nothing). One app is kept-previews' to try.
+    drive question --es question screen
     echo "remember-choice: 1. a drive starts, myCar asks, Start tapped"
     drive start; sleep 5
     adb exec-out screencap -p > $d/01-question.png
@@ -1892,6 +1896,7 @@ remember_choice() {
     drive state
     projection_state $d/projection-5-bluetooth.txt
     drive route --es route auto
+    drive question --es question rule
     echo "remember-choice: 7. Android's boot completed, as the system sends it, with myCar's process gone"
     # First with the phone not restarted: from Android 15 an app that was stopped and is opened again is sent
     # it too, and "The phone restarted" came up with no restart. Then with the phone's count of starts moved
@@ -1929,6 +1934,9 @@ remember_choice() {
     grep -h "audio:" $d/boot-same-start.txt $d/boot-new-start.txt 2>/dev/null | cut -c1-200
 }
 remember_choice
+
+# Roger in the status bar: myCar's own notifications, before and after (.github/roger-status.sh).
+source .github/roger-status.sh
 
 # Android's audio question with the phone locked by a PIN, for a phone that answers it with no window
 # (PROJECT_MEDIA allowed with adb, as How to connect says): myCar asks from a see-through screen over
@@ -1980,6 +1988,9 @@ locked_audio() {
     grep -h "FATAL\|AndroidRuntime" previews/locked-audio/crash.txt || echo "locked-audio: no crash"
 }
 locked_audio
+
+# The yes kept and the notifications' previews: the whole screen or one app (.github/kept-previews.sh).
+source .github/kept-previews.sh
 
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
@@ -2260,6 +2271,9 @@ update_channel() {
     adb logcat -d -b crash > $d/crash.txt 2>&1
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "update-channel: no crash"
 }
+# This version's What's new, on the car screen and on the phone (.github/whats-new.sh). Before
+# update-channel, which installs other builds.
+source .github/whats-new.sh
 update_channel
 
 setup_phone() {

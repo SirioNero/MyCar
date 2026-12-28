@@ -114,7 +114,7 @@ class MirrorService : Service() {
         return Notification.Builder(this, CHANNEL)
             .setContentTitle(Words.get(R.string.mirror_notification_title))
             .setContentText(Words.get(R.string.mirror_notification_text))
-            .setSmallIcon(android.R.drawable.ic_menu_view)
+            .setSmallIcon(io.github.sirionero.mycar.StatusIcon.mirror)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, Words.get(R.string.service_notification_stop), stop).build())
             .build()

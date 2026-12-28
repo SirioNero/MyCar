@@ -2,6 +2,9 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>Cuando myCar conserva tu sí después de la travesía («Recordar la elección del capitán»), desde Android 16 las notificaciones ahora muestran su texto: Android te pide que compartas una sola app. Elige cualquiera: al barco le llega igualmente el sonido de todas las apps. Responder lleva 3 toques en lugar de 1.</item>
+        <item>Las notificaciones de myCar llevan ahora el icono Roger, también en la barra de estado. Durante la travesía, Android 17 puede izarlo junto al reloj.</item>
+        <item>Con el permiso dado una vez desde un ordenador, si myCar está activada en Accesibilidad o el barco aborda solo, cada travesía recibe el sí de Android sin toques: así myCar lo conserva solo durante la travesía, y fuera de la travesía las notificaciones muestran su texto.</item>
         <item>myGlass, la pantalla de inicio del mismo carpintero de ribera que myCar, ahora sale a la caza de canciones y vídeos en los servicios activados en Tonadas (Spotify, YouTube Music, SoundCloud) y en YouTube de Cinema. Solo tras un sí dado en myGlass, y «Búsqueda desde myGlass» en Aparejos &gt; Tonadas la desactiva. Hace falta myGlass 0.9.0 o posterior.</item>
         <item>myCar lee los resultados de la página web de cada servicio, sin mostrarla, con la sesión iniciada aquí: las sesiones nunca abandonan myCar. Las normas de los servicios, también las de Spotify, no lo permiten. Mientras myCar está en la pantalla de un barco no se busca nada.</item>
         <item>De la 0.8.4 (aguas sin cartografiar): «Rumbo»: un teléfono sin una app de mapas para el barco consigue una con un toque. El aparejo tiene un paso nuevo e Inicio una tarjeta: myCar sube a bordo Vela Maps (gratuita y de código abierto, con mapas de OpenStreetMap) desde su página en GitHub, comprueba que la haya firmado su desarrollador, y Android la instala.</item>

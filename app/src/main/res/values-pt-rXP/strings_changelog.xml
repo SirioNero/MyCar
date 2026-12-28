@@ -2,6 +2,9 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>Quando o myCar guarda o seu sim no baú depois da travessia (“Guardar minha escolha no baú”), a partir do Android 16 as notificações agora mostram o texto delas: o Android pede que você compartilhe um só app. Escolha qualquer um: o navio recebe mesmo assim o som de todos os apps. Responder leva 3 toques em vez de 1.</item>
+        <item>As notificações do myCar agora trazem o ícone Roger, também na barra de status. Durante a travessia, o Android 17 pode içá-lo ao lado do relógio.</item>
+        <item>Com a permissão dada uma vez pelo computador, se o myCar estiver ativado em Acessibilidade ou o navio abordar sozinho, cada travessia recebe o sim do Android sem toques: por isso o myCar o guarda no baú só durante a travessia, e fora da travessia as notificações mostram o texto delas.</item>
         <item>O myGlass, a tela inicial do mesmo mestre carpinteiro do myCar, agora sai à caça de músicas e vídeos nos serviços ligados em Cantigas (Spotify, YouTube Music, SoundCloud) e no YouTube do Cinema. Só depois de um sim dado no myGlass, e “Pesquisa a partir do myGlass” em Leme &gt; Cantigas desliga. Precisa do myGlass 0.9.0 ou mais novo.</item>
         <item>O myCar lê os resultados na página web de cada serviço, sem mostrá-la, com a sessão iniciada aqui: as sessões nunca deixam o myCar. As regras dos serviços, também as do Spotify, não permitem isso. Enquanto o myCar está na tela de um navio, nada é pesquisado.</item>
         <item>Da 0.8.4 (águas desconhecidas): “Rumo”: um telefone sem app de mapas para o navio ganha um com um toque. Os preparativos para zarpar têm um passo novo e a tela inicial um cartão: o myCar traz a bordo o Vela Maps (gratuito e de código aberto, com mapas do OpenStreetMap) da página dele no GitHub, confere se foi assinado pelo desenvolvedor, e o Android instala.</item>

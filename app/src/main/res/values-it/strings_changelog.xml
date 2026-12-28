@@ -2,6 +2,9 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>Quando myCar tiene il tuo sì dopo il viaggio («Ricorda la mia scelta»), da Android 16 le notifiche ora mostrano il loro testo: Android ti chiede di condividere una sola app. Scegline una qualsiasi: all\'auto arriva comunque l\'audio di tutte le app. Per rispondere servono 3 tocchi invece di 1.</item>
+        <item>Le notifiche di myCar ora hanno l\'icona Roger, anche nella barra di stato. Durante il viaggio Android 17 può mostrarla accanto all\'orologio.</item>
+        <item>Col permesso dato una volta dal computer, se myCar è attiva in Accessibilità o l\'auto si collega da sola, ogni viaggio riceve il sì di Android senza tocchi: così myCar lo tiene solo attorno al viaggio, e fuori dal viaggio le notifiche mostrano il loro testo.</item>
         <item>myGlass, la schermata Home dello stesso autore di myCar, ora trova canzoni e video nei servizi accesi in Musica (Spotify, YouTube Music, SoundCloud) e su YouTube di Cinema. Solo dopo un sì dato in myGlass, e «Ricerca da myGlass» in Impostazioni &gt; Musica la spegne. Serve myGlass 0.9.0 o più nuova.</item>
         <item>myCar legge i risultati dalla pagina web di ogni servizio, fuori vista, con l\'accesso fatto qui: gli accessi non escono mai da myCar. Le regole dei servizi, anche di Spotify, non lo permettono. Mentre myCar è sullo schermo di un\'auto non si cerca niente.</item>
         <item>Dalla 0.8.4 (sperimentale): «Mappe»: un telefono senza un\'app di mappe per l\'auto ne riceve una con un tocco. La configurazione iniziale ha un passo nuovo e la Home una scheda: myCar scarica Vela Maps (gratuita e open source, con le mappe di OpenStreetMap) dalla sua pagina su GitHub, controlla che l\'abbia firmata il suo sviluppatore, e Android la installa.</item>

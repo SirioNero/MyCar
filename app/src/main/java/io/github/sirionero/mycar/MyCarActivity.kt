@@ -136,7 +136,15 @@ class MyCarActivity : ComponentActivity(), Projection {
     }
 
     private val audioConsent = registerForActivityResult(StartActivityForResult()) { result ->
+        // Debug builds only (the CI's "kept-previews"): handled late, with the app picked surely in front by then.
+        val late = io.github.sirionero.mycar.audio.AudioQuestion.testAnswerLateMs
+        if (late > 0L) window.decorView.postDelayed({ audioAnswered(result) }, late) else audioAnswered(result)
+    }
+
+    private fun audioAnswered(result: androidx.activity.result.ActivityResult) {
         questionUp = false
+        // No yes: a capture's service brought up for the answer (the question for one app) goes.
+        if (result.resultCode != RESULT_OK || result.data == null) AudioCaptureService.questionGone()
         // How long the answer took: within a few hundred ms no window showed (Android allowed it for
         // good, with the adb command in the help); seconds, the driver tapped Start.
         val waited = audioAskedAt.takeIf { it > 0L }?.let { "${SystemClock.elapsedRealtime() - it} ms" } ?: "an unknown time"
@@ -353,6 +361,16 @@ class MyCarActivity : ComponentActivity(), Projection {
                         onDismiss = { micBlockedNotice.value = false },
                     )
                 }
+                val oneAppQuestion by oneAppNotice.collectAsState()
+                oneAppQuestion?.let { question ->
+                    io.github.sirionero.mycar.ui.OneAppQuestionDialog(onNext = {
+                        oneAppNotice.value = null
+                        // While myCar is still in front: the answer comes with the app picked there, too late
+                        // for the capture's service to be given the microphone's type.
+                        AudioCaptureService.waitForAnswer(this)
+                        launchAudioQuestion(question)
+                    })
+                }
             }
         }
 
@@ -397,6 +415,8 @@ class MyCarActivity : ComponentActivity(), Projection {
         // the tap): on screen, Android lets the drive's foreground service start.
         if (runner != null && !SessionService.running) SessionService.start(this, wireless = wirelessSocket != null)
         io.github.sirionero.mycar.host.LocationKeepAlive.retry(this)
+        // A capture's service refused the microphone's type at its start (myCar wasn't in front) takes it now.
+        AudioCaptureService.myCarInFront()
         // The capture question that waited for myCar to be on screen. Not from onStart: there the
         // lifecycle still reads CREATED - it moves to STARTED only once onStart has returned.
         if (consentPending) {
@@ -577,22 +597,31 @@ class MyCarActivity : ComponentActivity(), Projection {
     /** [prepareCarAudio] asked for by the notification, waiting for myCar to be on the screen (onResume). */
     private var preparePending = false
 
+    /** Android's question offering one app, waiting while myCar says what that means (OneAppQuestionDialog). */
+    private val oneAppNotice = kotlinx.coroutines.flow.MutableStateFlow<Intent?>(null)
+
     private fun askAudioCapture() {
         val manager = getSystemService(MediaProjectionManager::class.java)
-        // The whole screen as the only choice: one tap on Start, with no list of apps to pick
-        // from first - and the sound of every app reaches the car, not just the one picked.
-        val intent = if (Build.VERSION.SDK_INT >= 34) {
-            manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
-        } else {
-            manager.createScreenCaptureIntent()
-        }
+        val oneApp = io.github.sirionero.mycar.audio.AudioQuestion.oneApp(this)
+        val intent = io.github.sirionero.mycar.audio.AudioQuestion.intent(manager, oneApp)
         questionUp = true
+        if (oneApp) {
+            // First what it means: Android's question speaks of one app, and the car gets the sound of every app.
+            MyCarLog.i("audio: Android's question will offer one app - myCar says what that means first")
+            oneAppNotice.value = intent
+            return
+        }
+        launchAudioQuestion(intent)
+    }
+
+    private fun launchAudioQuestion(intent: Intent) {
         audioAskedAt = SystemClock.elapsedRealtime()
         MyCarLog.i("audio: Android's question asked")
         runCatching { audioConsent.launch(intent) }
             .onFailure {
                 questionUp = false
                 audioAskedAt = 0L
+                AudioCaptureService.questionGone()
                 MyCarLog.e("could not ask for audio capture", it)
                 // Asked at home: no drive's "no".
                 if (preparing) preparing = false else CarAudio.denied()

@@ -2,6 +2,9 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>当 myCar 在行车结束后仍保留你的同意（“记住我的选择”）时，从 Android 16 起通知现在会显示内容：Android 会请你只共享一个应用。任选一个即可：汽车仍会收到所有应用的声音。回答需要点按 3 次，而不是 1 次。</item>
+        <item>myCar 的通知现在使用 Roger 图标，状态栏中也是。行车期间，Android 17 可能会在时钟旁显示它。</item>
+        <item>有了从电脑上一次性授予的权限，只要已在“无障碍功能”中启用 myCar，或汽车会自动连接，每次行车都无需点按即可获得 Android 的同意：因此 myCar 只在行车前后保留同意，行车之外通知会显示内容。</item>
         <item>myGlass（同一作者的主屏幕）现在可以在“音乐”中已开启的服务（Spotify、YouTube Music、SoundCloud）以及 Cinema 的 YouTube 中查找歌曲和视频。只有在 myGlass 中同意后才会启用；在“设置 &gt; 音乐”中关闭“从 myGlass 搜索”即可停用。需要 myGlass 0.9.0 或更高版本。</item>
         <item>myCar 在后台从各服务的网页读取结果，使用在此处完成的登录：登录信息绝不会离开 myCar。各服务的规则（包括 Spotify）不允许这样做。myCar 显示在车机屏幕上时不会搜索。</item>
         <item>来自 0.8.4（实验版）：“地图”：手机上没有车用地图应用时，点一下即可获取。初始设置多了一步，主页多了一张卡片：myCar 会从 Vela Maps 的 GitHub 页面下载它（免费、开源，使用 OpenStreetMap 地图），检查它确由其开发者签名，然后由 Android 安装。</item>

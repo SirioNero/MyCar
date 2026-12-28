@@ -58,6 +58,15 @@ class AudioCaptureService : Service() {
      */
     @Volatile private var ending = false
 
+    /**
+     * Up for Android's answer only ([waitForAnswer]): in the foreground with the microphone's type alone, no
+     * projection yet, nothing read and nothing kept.
+     */
+    @Volatile private var waiting = false
+
+    /** Android refused the microphone's type at the start, the answer having come with another app in front. */
+    @Volatile private var micLeftOut = false
+
     /** When the drive that left the yes kept ended, on the clock since boot. */
     private var parkedAt = 0L
 
@@ -131,7 +140,12 @@ class AudioCaptureService : Service() {
         if (intent?.action == ACTION_EXPIRE) {
             // The alarm of a yes no longer kept, with the service started again just for it (myCar's process
             // ended meanwhile): it goes. A capture under way, even on the screen sharing's projection, stays.
-            if (projection == null && sharedProjection == null && thread == null) stopSelf() else expireIfDue()
+            if (projection == null && sharedProjection == null && thread == null && !waiting) stopSelf() else expireIfDue()
+            return START_NOT_STICKY
+        }
+        if (intent?.action == ACTION_WAIT) {
+            // With a yes kept or a capture here already, only the microphone's type, if it was left out.
+            if (projection != null && !projectionStopped) takeMicrophone() else waitInForeground()
             return START_NOT_STICKY
         }
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
@@ -155,7 +169,26 @@ class AudioCaptureService : Service() {
         val micGranted = checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or
             (if (micGranted) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0)
-        startForeground(NOTIFICATION_ID, notification(kept = prepare), type)
+        // The answer is here: no longer up for it alone (waitForAnswer).
+        val waited = waiting
+        waiting = false
+        main.removeCallbacks(waitOver)
+        try {
+            startForeground(NOTIFICATION_ID, notification(kept = prepare), type)
+            micLeftOut = false
+            if (waited) MyCarLog.i("audio: the capture's service, up for the answer, keeps the microphone with the projection")
+        } catch (refused: RuntimeException) {
+            // The microphone's type wants myCar in front, and an answer can come with another app there (one app
+            // shared: the app picked is opened first). For that the service comes up before the question, with
+            // myCar still in front (waitForAnswer). Refused all the same, the capture runs without it, and
+            // takes it the next time myCar is on the phone's screen (takeMicrophone).
+            if (type == ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION ||
+                (refused !is SecurityException && refused !is IllegalStateException)
+            ) throw refused
+            MyCarLog.w("audio: Android refused the capture's service the microphone (${refused.javaClass.simpleName}) - started without it")
+            startForeground(NOTIFICATION_ID, notification(kept = prepare), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+            micLeftOut = true
+        }
         ScreenShareGuard.lift(this)
         // Asked again while a capture was still here (the last one's reading had ended): let it go
         // first. Android stops it anyway for the new one, and its end used to stop this service,
@@ -212,6 +245,66 @@ class AudioCaptureService : Service() {
         return START_NOT_STICKY
     }
 
+    // --- The microphone's type ---------------------------------------------------------------
+
+    /**
+     * [waitForAnswer]: into the foreground with the microphone's type alone, while myCar is still on the phone's
+     * screen. Android gives that type only then, and a service that holds it keeps it when the answer brings the
+     * projection's type too. Nothing is read from the microphone here, or anywhere in this service.
+     */
+    private fun waitInForeground() {
+        try {
+            startForeground(NOTIFICATION_ID, notification(waiting = true), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        } catch (refused: RuntimeException) {
+            if (refused !is SecurityException && refused !is IllegalStateException) throw refused
+            // Started as a plain service, so one that can't enter the foreground may simply go.
+            MyCarLog.w("audio: the capture's service couldn't come up for the answer (${refused.javaClass.simpleName})")
+            stopSelf()
+            return
+        }
+        waiting = true
+        main.removeCallbacks(waitOver)
+        main.postDelayed(waitOver, WAIT_MS)
+        MyCarLog.i("audio: the capture's service is up for Android's answer, with the microphone's type")
+        // The question went meanwhile (it couldn't be asked): nothing stays on.
+        if (waitOff) endWait("Android's question went with no yes")
+    }
+
+    private val waitOver = Runnable { endWait("no answer to Android's question in ${WAIT_MS / 60_000} minutes") }
+
+    /** The question went with no yes, or stayed unanswered: a service up only for the answer goes. */
+    private fun endWait(why: String) {
+        if (!waiting) return
+        waiting = false
+        main.removeCallbacks(waitOver)
+        MyCarLog.i("audio: $why - the capture's service, up for the answer, goes")
+        end()
+    }
+
+    /**
+     * myCar is on the phone's screen ([myCarInFront]), and the service runs without the microphone's type,
+     * refused at its start: Android gives it now.
+     */
+    private fun takeMicrophone() {
+        if (!micLeftOut || ending || projection == null || projectionStopped) return
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+        try {
+            startForeground(
+                NOTIFICATION_ID, notification(kept = parked),
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE,
+            )
+            micLeftOut = false
+            MyCarLog.i("audio: myCar is on the phone's screen - the capture's service has the microphone now")
+        } catch (refused: RuntimeException) {
+            if (refused !is SecurityException && refused !is IllegalStateException) throw refused
+            if (!micRefusedAgain) MyCarLog.w("audio: the capture's service still has no microphone (${refused.javaClass.simpleName})")
+            micRefusedAgain = true
+        }
+    }
+
+    /** [takeMicrophone] was refused once already: said once in the log. */
+    private var micRefusedAgain = false
+
     // --- Kept between drives ("Remember my choice") -------------------------------------------
 
     /**
@@ -222,11 +315,14 @@ class AudioCaptureService : Service() {
      */
     private fun park(justStarted: Boolean = false) {
         parking = false
+        // Up only for Android's answer (waitForAnswer): nothing to keep or to end yet. The answer, or its
+        // time running out, says what happens to it.
+        if (waiting && projection == null) return
         // Kept already (myCar's screen closed at home, the sound moved to Bluetooth): its time still counts
         // from the drive's end.
         if (parked || ending) return
         val token = projection
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         val now = android.os.SystemClock.elapsedRealtime()
         if (token == null || projectionStopped || handOver.stage != SharingHandOver.Stage.OWN ||
             KeptYesRules.expired(keep, now, now, KeptYes.afterDriveMs(keep))
@@ -276,7 +372,7 @@ class AudioCaptureService : Service() {
 
     /** The notification, the screens and the alarm that ends it say what's kept now. */
     private fun showKept() {
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         val goesAt = KeptYesRules.goesAt(keep, parkedAt, KeptYes.afterDriveMs(keep))
         KeptYes.showKept(KeptYes.Kept(keep, goesAt))
         runCatching { getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(kept = true)) }
@@ -321,7 +417,7 @@ class AudioCaptureService : Service() {
     /** The alarm, or the setting changed: past its time the kept yes goes. */
     private fun expireIfDue() {
         if (!parked) return
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         if (KeptYesRules.expired(keep, parkedAt, android.os.SystemClock.elapsedRealtime(), KeptYes.afterDriveMs(keep))) {
             MyCarLog.i("audio: Android's yes was kept ${keptFor(keep)} - it goes now")
             end()
@@ -339,7 +435,7 @@ class AudioCaptureService : Service() {
         val token = projection ?: return false
         if (projectionStopped || !parked || ending) return false
         // Past its time (the phone asleep, its alarm late): it goes, and Android is asked.
-        val keep = KeptYes.current(this)
+        val keep = KeptYes.inEffect(this)
         if (KeptYesRules.expired(keep, parkedAt, android.os.SystemClock.elapsedRealtime(), KeptYes.afterDriveMs(keep))) {
             MyCarLog.i("audio: Android's yes was kept ${keptFor(keep)} - its time is over, asking again")
             end()
@@ -517,6 +613,9 @@ class AudioCaptureService : Service() {
         super.onDestroy()
         ending = true
         main.removeCallbacks(giveUp)
+        // Stopped while up for Android's answer (the notification's Stop): its wait ends with it.
+        waiting = false
+        main.removeCallbacks(waitOver)
         unpark()
         reading = false
         runCatching { thread?.join(500) }
@@ -605,8 +704,11 @@ class AudioCaptureService : Service() {
         stopSelf()
     }
 
-    /** While the sound goes to the car, or, [kept], while only Android's yes is kept between drives. */
-    private fun notification(kept: Boolean = false): Notification {
+    /**
+     * While the sound goes to the car, or, [kept], while only Android's yes is kept between drives, or,
+     * [waiting], while Android's question is up ([waitForAnswer]): what myCar's note before it said.
+     */
+    private fun notification(kept: Boolean = false, waiting: Boolean = false): Notification {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL, Words.get(R.string.channel_audio), NotificationManager.IMPORTANCE_LOW),
@@ -616,8 +718,10 @@ class AudioCaptureService : Service() {
             Intent(this, AudioCaptureService::class.java).setAction(ACTION_STOP),
             PendingIntent.FLAG_IMMUTABLE,
         )
-        val text = if (kept) {
-            when (KeptYes.current(this)) {
+        val text = if (waiting) {
+            Words.get(R.string.audio_one_app_text)
+        } else if (kept) {
+            when (KeptYes.inEffect(this)) {
                 KeepYes.DRIVE -> Words.get(R.string.keep_yes_notification_drive)
                 KeepYes.HOURS -> Words.get(R.string.keep_yes_notification_hours)
                 KeepYes.REBOOT -> Words.get(R.string.keep_yes_notification_reboot)
@@ -625,11 +729,16 @@ class AudioCaptureService : Service() {
         } else {
             Words.get(R.string.audio_notification_text)
         }
+        val title = when {
+            waiting -> R.string.audio_one_app_title
+            kept -> R.string.keep_yes_notification_title
+            else -> R.string.audio_notification_title
+        }
         return Notification.Builder(this, CHANNEL)
-            .setContentTitle(Words.get(if (kept) R.string.keep_yes_notification_title else R.string.audio_notification_title))
+            .setContentTitle(Words.get(title))
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
-            .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off)
+            .setSmallIcon(io.github.sirionero.mycar.StatusIcon.audio)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, Words.get(R.string.service_notification_stop), stop).build())
             .build()
@@ -640,6 +749,13 @@ class AudioCaptureService : Service() {
         private const val NOTIFICATION_ID = 43
         private const val ACTION_STOP = "io.github.sirionero.mycar.STOP_AUDIO"
         private const val ACTION_EXPIRE = "io.github.sirionero.mycar.KEPT_AUDIO_EXPIRES"
+        private const val ACTION_WAIT = "io.github.sirionero.mycar.AUDIO_ANSWER_WAIT"
+
+        /** How long a service up only for Android's answer waits for it. */
+        private const val WAIT_MS = 5 * 60_000L
+
+        /** [questionGone] came before the service asked for by [waitForAnswer] was up. */
+        @Volatile private var waitOff = false
         private const val EXTRA_RESULT_CODE = "resultCode"
         private const val EXTRA_RESULT_DATA = "resultData"
         private const val EXTRA_PREPARE = "prepare"
@@ -747,6 +863,38 @@ class AudioCaptureService : Service() {
                     .putExtra(EXTRA_RESULT_DATA, data)
                     .putExtra(EXTRA_PREPARE, true),
             )
+        }
+
+        /**
+         * Android's question is about to offer one app ([AudioQuestion.oneApp]), with myCar on the phone's
+         * screen: the service comes up now, in the foreground with the microphone's type alone, and waits for
+         * the answer. The answer reaches myCar with the app picked in front, and Android gives a service the
+         * microphone's type only with myCar in front: asked for then it was refused, and for as long as that
+         * yes was kept voice couldn't hear the driver through the phone's microphone with the phone locked. A
+         * service that holds the type already keeps it. Nothing is recorded; a "no" ends it ([questionGone]).
+         */
+        fun waitForAnswer(context: Context) {
+            if (AudioQuestion.testNoWait) return
+            if (context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+            appContext = context.applicationContext
+            waitOff = false
+            // A plain start: one that can't enter the foreground after all may go without closing myCar.
+            runCatching {
+                context.startService(Intent(context, AudioCaptureService::class.java).setAction(ACTION_WAIT))
+                started = true
+            }.onFailure { MyCarLog.w("audio: could not bring the capture's service up for the answer: $it") }
+        }
+
+        /** Android's question went with no yes (a no, Cancel, or it couldn't be asked): a service up only for the answer goes. */
+        fun questionGone() {
+            waitOff = true
+            val service = current ?: return
+            main().post { if (current === service) service.endWait("Android's question went with no yes") }
+        }
+
+        /** myCar is on the phone's screen: a service refused the microphone's type at its start takes it now. */
+        fun myCarInFront() {
+            current?.takeMicrophone()
         }
 
         /** The service's Stop: the capture, and Android's yes with it. */
