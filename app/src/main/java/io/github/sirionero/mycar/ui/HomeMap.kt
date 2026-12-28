@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import android.text.Html
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.compose.runtime.Composable
@@ -111,6 +112,13 @@ internal class HomeMapState {
     /** The map has nothing to draw: no network and nothing kept from before. */
     var failed: Boolean by mutableStateOf(false)
 
+    /**
+     * Whose map it is, in the words its style declares for itself, whole. OpenFreeMap's own until the
+     * style has loaded and said them.
+     */
+    var credit: String by mutableStateOf(OPENFREEMAP_CREDIT)
+        internal set
+
     /** Pixels of the map that the bar above and the console below cover: the camera aims between them. */
     var coveredTop: Int by mutableIntStateOf(0)
     var coveredBottom: Int by mutableIntStateOf(0)
@@ -132,6 +140,9 @@ internal class HomeMapState {
 
         /** The part of town around the phone. */
         const val HERE_ZOOM = 13.5
+
+        /** The attribution OpenFreeMap asks for (its README), as its styles declare it. */
+        const val OPENFREEMAP_CREDIT = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap"
     }
 }
 
@@ -230,7 +241,11 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         }
         // Whatever failed (the style, a tile) has loaded since.
         made.addOnDidFinishLoadingStyleListener { state.failed = false }
-        made.addOnDidFinishLoadingMapListener { state.failed = false }
+        made.addOnDidFinishLoadingMapListener {
+            state.failed = false
+            readCredit()
+        }
+        made.addOnSourceChangedListener { readCredit() }
         made.getMapAsync { ready ->
             if (view !== made) return@getMapAsync
             map = ready
@@ -318,6 +333,21 @@ private class HomeMapView(private val context: Context, private val state: HomeM
                 PropertyFactory.iconIgnorePlacement(true),
             ),
         )
+    }
+
+    /**
+     * The attribution each of the style's sources declares, as text: the tags taken out, nothing
+     * else changed. A source says it once its description has loaded.
+     */
+    private fun readCredit() {
+        val declared = runCatching {
+            style?.sources.orEmpty()
+                .mapNotNull { it.attribution }
+                .map { Html.fromHtml(it, Html.FROM_HTML_MODE_COMPACT).toString().replace(Regex("\\s+"), " ").trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+        }.getOrDefault(emptyList())
+        if (declared.isNotEmpty()) state.credit = declared.joinToString(" · ")
     }
 
     fun pinChanged() {

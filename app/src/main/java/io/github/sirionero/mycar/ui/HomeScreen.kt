@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -55,7 +56,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -218,6 +218,22 @@ fun HomeScreen(
                     .onGloballyPositioned { barBottom = it.boundsInRoot().bottom.roundToInt() },
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
+                if (mapOn) {
+                    // Whose map it is, in the style's own words and always in sight; a tap says the rest.
+                    Text(
+                        map.credit,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onBackground.copy(alpha = 0.85f),
+                        maxLines = 2,
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(start = 8.dp, end = 70.dp, bottom = 2.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(scheme.background.copy(alpha = 0.6f))
+                            .clickable(onClickLabel = stringResource(R.string.home_map_credits_title)) { credits = true }
+                            .padding(horizontal = 7.dp, vertical = 3.dp),
+                    )
+                }
                 val chosen = search.chosen
                 when {
                     chosen != null -> HomePlaceCard(
@@ -270,17 +286,6 @@ fun HomeScreen(
                 modifier = Modifier.onGloballyPositioned { consoleHeight = it.size.height },
             ) {
                 if (mapOn) {
-                    // Whose map it is, always in sight; a tap says the rest.
-                    Text(
-                        MAP_CREDIT,
-                        style = MaterialTheme.typography.labelSmall.copy(shadow = Shadow(scheme.background, blurRadius = 6f)),
-                        color = scheme.onBackground.copy(alpha = 0.75f),
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(start = 6.dp)
-                            .clickable(onClickLabel = stringResource(R.string.home_map_credits_title)) { credits = true }
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
-                    )
                     val whereAmI = stringResource(R.string.home_map_where_am_i)
                     Box(
                         Modifier
@@ -356,9 +361,6 @@ private fun HomeCards(
 
 /** The pin's red, the same on every map and theme: it has to stand out from all of them. */
 private val PIN_COLOR = Color(0xFFFF5A4E)
-
-/** Whose data the map is, as its owners ask it to be said; the tap on it says the rest. */
-private const val MAP_CREDIT = "© OpenStreetMap"
 
 /** A word under the bar: the place just went to the car's map app, or the map has nothing to show. */
 @Composable

@@ -11,6 +11,8 @@
 #                     "Take me here", the place waiting in the bar, myCar closed and opened again
 #                     (the place still waits, the map opens on it), the X. At the end the log is
 #                     searched for the words and the place: neither may be there.
+#  home-map-big       the same Home on a full-size phone (1080x2400 at 420 dpi, as Release check
+#                     sets the emulator): dark and light, a place waiting, a place picked, connected.
 #  home-map-light     myCar's light theme, with a place waiting.
 #  home-map-states    the console while connecting, connected and after a start that failed.
 #  home-map-off       the map turned off in Settings: the same Home on plain ground, and a search.
@@ -20,7 +22,16 @@
 #  home-map-settings  Settings > General: the Home's two settings and the search service's dialog.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
 #                     its route to it (ACTION_NAVIGATE with the coordinates and the name). And small.
-case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings place-to-car place-to-car-800x480" ;; esac
+case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-big home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings place-to-car place-to-car-800x480" ;; esac
+
+# What the app weighs with the map's library in it (the debug build carries two processors' worth).
+if [ -n "${ONLY:-}" ] && [ -f build/myCar-debug.apk ]; then
+    case " $ONLY " in *" home-map "*)
+        echo "--- the debug APK ---"
+        ls -l build/myCar-debug.apk
+        unzip -lv build/myCar-debug.apk | grep -E "libmaplibre|lib/.*\.so" | awk '{print $1, $3, $NF}' ;;
+    esac
+fi
 
 HOME_ACT="$PKG/io.github.sirionero.mycar.MyCarActivity"
 DUOMO="45.4641,9.1919,Duomo di Milano"
@@ -86,6 +97,33 @@ home_map() {
     home_logs $d duomo milano "45\.46" "9\.19"
 }
 home_map
+
+# On a full-size phone: the emulator's screen made 1080x2400 at 420 dpi for the shots, and put back.
+home_map_big() {
+    home_named home-map-big || return
+    local d=previews/home-map-big i
+    mkdir -p $d
+    adb logcat -c
+    adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false"
+    sleep 18; home_shot $d/01-home.png
+    tap_text "Where to?"; sleep 3
+    adb shell input text "duomo%smilano"; sleep 2
+    tap_match 'content-desc="Search"'
+    for i in $(seq 1 15); do has_like "Found by Photon" && break; has_like "Try again" && break; sleep 1; done
+    sleep 1; home_shot $d/02-found.png
+    home_first_found; sleep 7; home_shot $d/03-place.png
+    tap_text "Take me here"; sleep 3; home_shot $d/04-waiting.png
+    home_open "--es phoneTheme dark --ez homeCards false --es homeState connected"
+    sleep 12; home_shot $d/05-connected.png
+    home_open "--es phoneTheme light --ez homeCards false"
+    sleep 14; home_shot $d/06-light.png
+    home_open "--es phoneTheme dark --es waitingPlace none"
+    sleep 10; home_shot $d/07-cards.png
+    home_logs $d duomo milano
+    adb shell wm size reset; adb shell wm density reset; sleep 3
+}
+home_map_big
 
 home_map_light() {
     home_named home-map-light || return
