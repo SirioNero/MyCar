@@ -25,13 +25,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.sirionero.mycar.R
+import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.places.PlaceSearch
 import io.github.sirionero.mycar.places.PlaceService
 
 /**
- * Settings > General > Home: the map behind the Home on or off, and the service a place is looked
- * up with. Both say what leaves the phone: the map is downloaded from OpenFreeMap while the Home
- * shows, the words of a search go to the service when Search is pressed.
+ * Settings > General > Home: the map behind the Home on or off, the service a place is looked up
+ * with, and whether the zone the map shows goes with a search's words. Each says what leaves the
+ * phone: the map is downloaded from OpenFreeMap while the Home shows, the words of a search go to
+ * the service when Search is pressed, the zone goes with them only if the driver said so.
  */
 @Composable
 internal fun HomeMapSection() {
@@ -69,6 +71,22 @@ internal fun HomeMapSection() {
                 if (PlaceService.isPublic(service)) stringResource(R.string.settings_place_search_public, host) else host
             },
         )
+        SettingsDivider()
+        // The answer to the question the Home asks at the first search, to change here. With no map
+        // there is no zone to send, whatever was answered.
+        val nearby by remember { PlaceNearby.choice(context) }.collectAsStateWithLifecycle()
+        val mapOn = wanted && canDraw && !leftOff
+        SwitchRow(
+            stringResource(R.string.settings_place_near),
+            checked = mapOn && nearby == PlaceNearby.Choice.NEAR,
+            subtitle = stringResource(
+                when {
+                    !mapOn -> R.string.settings_place_near_no_map
+                    nearby == PlaceNearby.Choice.NEAR -> R.string.settings_place_near_on
+                    else -> R.string.settings_place_near_off
+                },
+            ),
+        ) { if (mapOn) PlaceNearby.set(context, it) }
     }
     if (writing) {
         PlaceServiceDialog(

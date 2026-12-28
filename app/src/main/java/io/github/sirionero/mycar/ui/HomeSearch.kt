@@ -77,6 +77,8 @@ import io.github.sirionero.mycar.car.DistanceUnit
 import io.github.sirionero.mycar.car.UnitSystem
 import io.github.sirionero.mycar.places.Place
 import io.github.sirionero.mycar.places.PlaceSearch
+import io.github.sirionero.mycar.places.PlaceZone
+import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.places.PlaceService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -107,18 +109,46 @@ internal class HomeSearchState {
     /** The place looked at: its card shows, and the map's pin is on it. */
     var chosen: Place? by mutableStateOf(null)
 
+    /**
+     * The first search with a zone to send: the Home asks whether it may go with the words
+     * ([PlaceNearby]). Nothing has been sent yet; the search goes on from the answer.
+     */
+    var askingNear: Boolean by mutableStateOf(false)
+        private set
+
     private var asking: Job? = null
     private var askedAt = 0L
 
     fun typed(text: String) {
         words = text.take(PlaceSearch.MAX_WORDS)
-        // What was found belongs to the words it was found with.
+        // What was found belongs to the words it was found with; the question comes back at the next press.
         if (!finding) answer = null
+        askingNear = false
     }
 
-    /** The press of Search: one question, and none while one is still out. */
-    fun search(scope: CoroutineScope, context: Context) {
+    /**
+     * The press of Search: one question, and none while one is still out. [zone] is the part of the
+     * world the Home's map shows, none with the map off or showing half a continent.
+     */
+    fun search(scope: CoroutineScope, context: Context, zone: PlaceZone?) {
         if (finding || words.isBlank()) return
+        val choice = PlaceNearby.choice(context).value
+        if (zone != null && choice == PlaceNearby.Choice.UNASKED) {
+            answer = null
+            askingNear = true
+            return
+        }
+        ask(scope, context, zone.takeIf { choice == PlaceNearby.Choice.NEAR })
+    }
+
+    /** The driver's answer to the question: kept, and the search they pressed goes with it. */
+    fun answerNear(scope: CoroutineScope, context: Context, near: Boolean, zone: PlaceZone?) {
+        PlaceNearby.set(context, near)
+        askingNear = false
+        if (!finding && words.isNotBlank()) ask(scope, context, zone.takeIf { near })
+    }
+
+    private fun ask(scope: CoroutineScope, context: Context, zone: PlaceZone?) {
         finding = true
         answer = null
         asking = scope.launch {
@@ -127,7 +157,7 @@ internal class HomeSearchState {
                 val wait = askedAt + BETWEEN_MS - SystemClock.elapsedRealtime()
                 if (wait > 0) delay(wait)
                 askedAt = SystemClock.elapsedRealtime()
-                answer = PlaceSearch.search(context.applicationContext, words)
+                answer = PlaceSearch.search(context.applicationContext, words, zone)
             } finally {
                 finding = false
             }
@@ -141,6 +171,7 @@ internal class HomeSearchState {
         words = ""
         answer = null
         chosen = null
+        askingNear = false
     }
 
     private companion object {
@@ -322,30 +353,47 @@ private fun SearchSurface(modifier: Modifier = Modifier, content: @Composable ()
 }
 
 /**
- * Under the open bar: where the words go, before the first press; then what was found, or why
- * nothing was. [here] is where the phone is, for how far each place is.
+ * Under the open bar: the places sent on their way lately and where the words go, before the first
+ * press; at the first press with a zone to send, the question whether it may go; then what was
+ * found, or why nothing was. [here] is where the phone is, for how far each place is; [near] whether
+ * the zone the map shows goes with the words.
  */
 @Composable
 internal fun HomeSearchPanel(
     state: HomeSearchState,
     here: HomeMapState.Here?,
+    recent: List<Place>,
+    near: Boolean,
     onChoose: (Place) -> Unit,
     onSearch: () -> Unit,
+    onNear: (Boolean) -> Unit,
+    onClearRecent: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
+    val host = remember(state.finding, state.askingNear) { PlaceService.host(PlaceSearch.service(context)) }
     SearchSurface(modifier) {
         Column {
             if (state.finding) LinearProgressIndicator(Modifier.fillMaxWidth())
-            when (val answer = state.answer) {
-                null -> {
-                    val host = remember(state.finding) { PlaceService.host(PlaceSearch.service(context)) }
+            val answer = state.answer
+            when {
+                state.askingNear -> NearQuestion(host, onNear)
+                answer == null -> {
+                    // What was chosen lately, while nothing is typed: a tap and it is the place again, nobody asked.
+                    if (!state.finding && state.words.isBlank() && recent.isNotEmpty()) {
+                        Recent(recent, here, onChoose, onClearRecent, Modifier.weight(1f, fill = false))
+                        HorizontalDivider(color = homeHairline())
+                    }
                     Note(
-                        if (state.finding) stringResource(R.string.home_search_finding) else stringResource(R.string.home_search_goes_to, host),
+                        when {
+                            state.finding -> stringResource(R.string.home_search_finding)
+                            near -> stringResource(R.string.home_search_goes_to_near, host)
+                            else -> stringResource(R.string.home_search_goes_to, host)
+                        },
                     )
                 }
-                is PlaceSearch.Answer.Found -> if (answer.places.isEmpty()) {
+                answer is PlaceSearch.Answer.Found -> if (answer.places.isEmpty()) {
                     Note(stringResource(R.string.home_search_none))
                 } else {
                     val scroll = rememberScrollState()
@@ -381,8 +429,74 @@ internal fun HomeSearchPanel(
                         )
                     }
                 }
-                PlaceSearch.Answer.Offline -> Note(stringResource(R.string.home_search_offline), onSearch)
-                PlaceSearch.Answer.Failed -> Note(stringResource(R.string.home_search_failed), onSearch)
+                answer is PlaceSearch.Answer.Offline -> Note(stringResource(R.string.home_search_offline), onSearch)
+                else -> Note(stringResource(R.string.home_search_failed), onSearch)
+            }
+        }
+    }
+}
+
+/**
+ * Asked once, at the first search, before anything is sent: may the zone the map shows go with the
+ * words, for places near it to come first? It says what goes and what never does; either answer
+ * starts the search that was pressed, and Settings changes it afterwards.
+ */
+@Composable
+private fun NearQuestion(host: String, onNear: (Boolean) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 12.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
+        Text(stringResource(R.string.home_search_near_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(
+            stringResource(R.string.home_search_near_text, host),
+            style = MaterialTheme.typography.bodyMedium,
+            color = scheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        Button(onClick = { onNear(true) }, modifier = Modifier.padding(top = 14.dp).fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.home_search_near_yes), fontWeight = FontWeight.SemiBold)
+        }
+        TextButton(onClick = { onNear(false) }, modifier = Modifier.padding(top = 2.dp).fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.home_search_near_no), fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/** The places sent on their way lately, the newest first, and the button that clears them. */
+@Composable
+private fun Recent(places: List<Place>, here: HomeMapState.Here?, onChoose: (Place) -> Unit, onClear: () -> Unit, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    Column(modifier) {
+        Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.home_recent_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = scheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = onClear, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.home_recent_clear)) }
+        }
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+            places.forEach { place ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { onChoose(place) }
+                        .heightIn(min = 52.dp)
+                        .padding(horizontal = 18.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    Icon(painterResource(R.drawable.xonos_cat_recent), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(place.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (place.detail.isNotEmpty()) {
+                            Text(place.detail, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                    if (here != null) {
+                        Text(distanceText(place.metersFrom(here.lat, here.lng)), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
+                    }
+                }
             }
         }
     }

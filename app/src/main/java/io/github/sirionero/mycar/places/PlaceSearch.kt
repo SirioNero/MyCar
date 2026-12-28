@@ -32,11 +32,13 @@ import kotlin.coroutines.resumeWithException
  * letter, and an address that can be changed in Settings ([PlaceService]).
  *
  * What leaves the phone with a question: the words, the language of myCar's texts, and a User-Agent
- * that says "myCar" and its version. Never where the phone is: results are not "near me", and the
- * distance shown beside each is worked out on the phone.
+ * that says "myCar" and its version. If the driver said so at their first search ([PlaceNearby]), also
+ * the zone the Home's map shows, to a tenth of a degree ([PlaceZone]), for places near it to come
+ * first. Never where the phone is: the distance shown beside each place is worked out on the phone.
  *
- * What stays out of the log: the words, the places that come back, and the address of a service
- * someone runs themselves. The log says how many places came back and how long it took.
+ * What stays out of the log: the words, the zone, the places that come back, and the address of a
+ * service someone runs themselves. The log says how many places came back, how long it took, and
+ * whether a zone went with the words.
  */
 object PlaceSearch {
 
@@ -82,8 +84,8 @@ object PlaceSearch {
             .build()
     }
 
-    /** Asks the service for [words], once. */
-    suspend fun search(context: Context, words: String): Answer {
+    /** Asks the service for [words], once; with [zone], for places near it first. */
+    suspend fun search(context: Context, words: String, zone: PlaceZone? = null): Answer {
         val asked = words.trim().take(MAX_WORDS)
         if (asked.isEmpty()) return Answer.Found(emptyList())
         if (!online(context)) {
@@ -95,6 +97,7 @@ object PlaceSearch {
         val url = "$address/api".toHttpUrlOrNull()?.newBuilder()
             ?.addQueryParameter("q", asked)
             ?.addQueryParameter("limit", LIMIT.toString())
+            ?.apply { zone?.parameters?.forEach { (name, value) -> addQueryParameter(name, value) } }
             ?.build()
             ?: return Answer.Failed
         val request = Request.Builder().url(url)
@@ -121,7 +124,8 @@ object PlaceSearch {
             log.w("$which answered with no list of places")
             return Answer.Failed
         }
-        log.i("${places.size} found in ${(System.nanoTime() - started) / 1_000_000} ms, asked of $which")
+        val near = if (zone != null) ", near what the map shows" else ""
+        log.i("${places.size} found in ${(System.nanoTime() - started) / 1_000_000} ms, asked of $which$near")
         return Answer.Found(places)
     }
 

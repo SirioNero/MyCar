@@ -121,6 +121,13 @@ internal class HomeMapState {
     var credit: String by mutableStateOf(OPENFREEMAP_CREDIT)
         internal set
 
+    /**
+     * The middle of what the map shows and how close, as it last came to rest: what a search may
+     * round into a zone ([io.github.sirionero.mycar.places.PlaceZone]). None until the map has come to rest once.
+     */
+    var centre: Move? by mutableStateOf(null)
+        internal set
+
     /** Pixels of the map that the bar above and the console below cover: the camera aims between them. */
     var coveredTop: Int by mutableIntStateOf(0)
     var coveredBottom: Int by mutableIntStateOf(0)
@@ -274,6 +281,10 @@ private class HomeMapView(private val context: Context, private val state: HomeM
             if (view !== made) return@getMapAsync
             map = ready
             ready.setMaxZoomPreference(18.0)
+            ready.addOnCameraIdleListener {
+                val at = ready.cameraPosition
+                at.target?.let { middle -> state.centre = HomeMapState.Move(middle.latitude, middle.longitude, at.zoom) }
+            }
             ready.addOnCameraMoveStartedListener { reason ->
                 if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) {
                     moved = true

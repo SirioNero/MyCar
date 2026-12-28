@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -86,6 +87,9 @@ import io.github.sirionero.mycar.car.CarSettings
 import io.github.sirionero.mycar.car.PlaceForCar
 import io.github.sirionero.mycar.places.Place
 import io.github.sirionero.mycar.places.WaitingPlace
+import io.github.sirionero.mycar.places.RecentPlaces
+import io.github.sirionero.mycar.places.PlaceZone
+import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.speech.SpeechModels
 import io.github.sirionero.mycar.stats.WorkedPrompt
 import kotlinx.coroutines.delay
@@ -190,6 +194,16 @@ fun HomeScreen(
         }
     }
 
+    // What a search may say of where the map is: the middle of what it shows, rounded, and only
+    // with the map on and close enough to be about somewhere. Whether it goes is the driver's choice.
+    val nearby by remember { PlaceNearby.choice(context) }.collectAsStateWithLifecycle()
+    fun zone(): PlaceZone? = if (mapOn) map.centre?.let { PlaceZone.of(it.lat, it.lng, it.zoom) } else null
+    // Whether there is one, for the line under the bar to say so before the press; it changes only
+    // when the answer does, not at every rest of the map.
+    val hasZone by remember(mapOn) { derivedStateOf { zone() != null } }
+    // The places sent on their way lately: the search offers them again.
+    val recent by remember { RecentPlaces.load(context); RecentPlaces.places }.collectAsStateWithLifecycle()
+
     // Back closes what the search opened, a step at a time, before it leaves myCar.
     BackHandler(enabled = search.open || search.chosen != null) {
         if (search.chosen != null) search.chosen = null else search.close()
@@ -265,7 +279,7 @@ fun HomeScreen(
                 waiting = waiting,
                 waitingFor = mapApp,
                 onRemoveWaiting = { WaitingPlace.clear(context) },
-                onSearch = { search.chosen = null; search.search(scope, context) },
+                onSearch = { search.chosen = null; search.search(scope, context, zone()) },
                 modifier = Modifier
                     .padding(start = 16.dp, end = 16.dp, top = 8.dp)
                     .onGloballyPositioned { barBottom = it.boundsInRoot().bottom.roundToInt() },
@@ -321,6 +335,7 @@ fun HomeScreen(
                         goesNow = status.phase == SessionStatus.Phase.PROJECTING,
                         onGo = {
                             WaitingPlace.keep(context, chosen)
+                            RecentPlaces.add(context, chosen)
                             search.close()
                         },
                         onClose = { search.chosen = null },
@@ -333,8 +348,12 @@ fun HomeScreen(
                         HomeSearchPanel(
                             state = search,
                             here = map.here,
+                            recent = recent,
+                            near = nearby == PlaceNearby.Choice.NEAR && hasZone,
                             onChoose = { search.chosen = it },
-                            onSearch = { search.search(scope, context) },
+                            onSearch = { search.search(scope, context, zone()) },
+                            onNear = { search.answerNear(scope, context, it, zone()) },
+                            onClearRecent = { RecentPlaces.clear(context) },
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = under + creditRoom + 8.dp),
                         )
                     }

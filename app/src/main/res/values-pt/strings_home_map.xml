@@ -14,6 +14,13 @@
     <string name="home_search_clear">Apagar as palavras</string>
     <string name="home_search_another">Buscar outro lugar</string>
     <string name="home_search_goes_to">Toque em Buscar e estas palavras vão para %1$s, o serviço de busca, com o idioma do myCar. A sua posição não é enviada.</string>
+    <string name="home_search_near_title">Buscar perto do que o mapa mostra?</string>
+    <string name="home_search_near_text">Com “Buscar por perto”, as suas palavras vão para %1$s junto com a área que o mapa mostra, arredondada para cerca de 10 km, para que os lugares próximos venham primeiro. A posição do telefone nunca é enviada. Você pode mudar isso nas Configurações.</string>
+    <string name="home_search_near_yes">Buscar por perto</string>
+    <string name="home_search_near_no">Só as palavras</string>
+    <string name="home_search_goes_to_near">Toque em Buscar e estas palavras vão para %1$s, o serviço de busca, com o idioma do myCar e a área que o mapa mostra, arredondada para cerca de 10 km. A sua posição não é enviada.</string>
+    <string name="home_recent_title">Recentes</string>
+    <string name="home_recent_clear">Limpar</string>
     <string name="home_search_finding">Buscando…</string>
     <string name="home_search_none">Nenhum lugar com estas palavras.</string>
     <string name="home_search_offline">Sem rede: nada foi buscado.</string>
@@ -34,7 +41,7 @@
     <string name="home_position_denied">Para ver onde você está, dê ao myCar a permissão de Localização.</string>
     <string name="home_position_unknown">O telefone não sabe onde está agora.</string>
     <string name="home_map_credits_title">De onde vem o mapa</string>
-    <string name="home_map_credits_text">O mapa é do OpenFreeMap (© OpenMapTiles, dados © colaboradores do OpenStreetMap) e é desenhado pelo MapLibre. Os lugares são encontrados pelo Photon, da komoot, nos dados do OpenStreetMap.\n\nEnquanto esta tela está aberta, o telefone baixa do OpenFreeMap a área do mapa que você olha: ao abrir, a que fica ao seu redor. Quem a fornece vê qual área é, não o ponto exato onde você está. Uma busca envia suas palavras, com o idioma do myCar, só quando você toca em Buscar, e nunca onde você está.</string>
+    <string name="home_map_credits_text">O mapa é do OpenFreeMap (© OpenMapTiles, dados © colaboradores do OpenStreetMap) e é desenhado pelo MapLibre. Os lugares são encontrados pelo Photon, da komoot, nos dados do OpenStreetMap.\n\nEnquanto esta tela está aberta, o telefone baixa do OpenFreeMap a área do mapa que você olha: ao abrir, a que fica ao seu redor. Quem a fornece vê qual área é, não o ponto exato onde você está. Uma busca envia suas palavras, com o idioma do myCar, só quando você toca em Buscar; se você escolheu “Buscar por perto”, também a área que o mapa mostra, arredondada para cerca de 10 km. Nunca a posição do telefone. Os últimos lugares escolhidos ficam só neste telefone.</string>
     <string name="home_map_left_off">O myCar fechou duas vezes enquanto o mapa iniciava: por enquanto o mapa está desligado.</string>
     <string name="home_map_not_loading">O mapa não está carregando.</string>
     <string name="home_map_offline">Sem rede: o mapa não está carregando.</string>
@@ -47,6 +54,10 @@
     <string name="settings_place_search">Busca de lugares</string>
     <string name="settings_place_search_public">Servidor público do Photon (%1$s)</string>
     <string name="settings_place_search_text">As palavras de uma busca vão para este endereço quando você toca em Buscar. O myCar usa o servidor público do Photon, mantido pela komoot: gratuito, para buscas ocasionais, sem garantia de que responda. Se você tem um Photon próprio, escreva aqui o endereço dele. Deixe vazio para usar o público.</string>
+    <string name="settings_place_near">Buscar perto do mapa</string>
+    <string name="settings_place_near_on">Com as palavras, vai para o serviço de busca a área que o mapa mostra, arredondada para cerca de 10 km. Nunca a posição do telefone</string>
+    <string name="settings_place_near_off">Só as palavras vão para o serviço de busca</string>
+    <string name="settings_place_near_no_map">Com o mapa desligado não há área para enviar: só as palavras vão</string>
     <string name="settings_place_search_address">Endereço</string>
     <string name="settings_place_search_bad">Isto não é o endereço de um serviço.</string>
     <string name="about_map_credits">Créditos do mapa</string>
