@@ -1,0 +1,400 @@
+package io.github.sirionero.mycar.ui
+
+import android.content.Context
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import io.github.sirionero.mycar.AppSettings
+import io.github.sirionero.mycar.MyCarLog
+import io.github.sirionero.mycar.places.Place
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapLibreMapOptions
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+import org.maplibre.android.style.layers.CircleLayer
+import org.maplibre.android.style.layers.Property
+import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.geojson.Feature
+import org.maplibre.geojson.FeatureCollection
+import org.maplibre.geojson.Point
+
+/**
+ * The map behind the phone's Home: there to see a place and pick it, never to guide (the car's map
+ * app does that). Drawn by MapLibre Native from OpenFreeMap's tiles, which the phone downloads
+ * while the Home is on screen; nothing of the map is in myCar.
+ *
+ * It exists only while the Home is in view. With the phone locked, another app in front or another
+ * of myCar's screens up, the map is taken down and its memory given back: a drive with the phone in
+ * a pocket carries no map of myCar's.
+ */
+
+/** Whether the Home has its map: on, unless turned off in Settings or the phone can't draw one. */
+internal object HomeMapSetting {
+
+    private const val KEY = "home_map"
+    private const val OFF = "off"
+
+    /** MapLibre draws with Vulkan 1.0 (its manifest's own number), and nothing else in this build. */
+    private const val VULKAN_1_0 = 0x400003
+
+    @Volatile private var flow: MutableStateFlow<Boolean>? = null
+
+    private fun flow(context: Context): MutableStateFlow<Boolean> =
+        flow ?: synchronized(this) {
+            flow ?: MutableStateFlow(AppSettings.getString(context, KEY, "") != OFF).also { flow = it }
+        }
+
+    /** The choice in Settings. */
+    fun wanted(context: Context): StateFlow<Boolean> = flow(context)
+
+    fun set(context: Context, on: Boolean) {
+        AppSettings.putString(context, KEY, if (on) "" else OFF)
+        flow(context).value = on
+    }
+
+    /** Whether this phone can draw the map at all. Nearly every phone with Android 12 can. */
+    fun canDraw(context: Context): Boolean =
+        context.packageManager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, VULKAN_1_0)
+}
+
+/** How the map looks: which of OpenFreeMap's styles, and the colours of what myCar draws on it. */
+internal data class HomeMapLook(val dark: Boolean, val ground: Int, val accent: Int, val pin: Int)
+
+/** What the Home asks of its map, and what the map says back. */
+@Stable
+internal class HomeMapState {
+    /** The place under the pin: the one looked at, else the one that waits for the drive. */
+    var pin: Place? by mutableStateOf(null)
+
+    /** Where the phone is, when myCar may know: the blue dot. */
+    var here: Here? by mutableStateOf(null)
+
+    /** The map has nothing to draw: no network and nothing kept from before. */
+    var failed: Boolean by mutableStateOf(false)
+
+    /** Pixels of the map that the bar above and the console below cover: the camera aims between them. */
+    var coveredTop: Int by mutableIntStateOf(0)
+    var coveredBottom: Int by mutableIntStateOf(0)
+
+    /** Where the camera is asked to go next; the map takes it. */
+    internal var move: Move? by mutableStateOf(null)
+
+    /** Brings [lat], [lng] to the middle of what shows of the map. */
+    fun show(lat: Double, lng: Double, zoom: Double = PLACE_ZOOM) {
+        move = Move(lat, lng, zoom)
+    }
+
+    class Here(val lat: Double, val lng: Double)
+    internal class Move(val lat: Double, val lng: Double, val zoom: Double)
+
+    companion object {
+        /** Streets around a place, with their names. */
+        const val PLACE_ZOOM = 15.0
+
+        /** The part of town around the phone. */
+        const val HERE_ZOOM = 13.5
+    }
+}
+
+/** The map itself, filling [modifier]'s box. Compose draws over it. */
+@Composable
+internal fun HomeMap(state: HomeMapState, look: HomeMapLook, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val owner = LocalLifecycleOwner.current
+    val map = remember { HomeMapView(context, state) }
+    // Straight from the lifecycle, not through a recomposition: Compose stops recomposing with the
+    // screen off, which is exactly when the map has to go.
+    DisposableEffect(owner, map) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> map.start()
+                Lifecycle.Event.ON_STOP -> map.stop()
+                else -> Unit
+            }
+        }
+        // Adding it replays ON_START to a screen already in view.
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            map.stop()
+        }
+    }
+    LaunchedEffect(map, look) { map.look(look) }
+    LaunchedEffect(map) { snapshotFlow { state.pin }.collect { map.pinChanged() } }
+    LaunchedEffect(map) { snapshotFlow { state.here }.collect { map.hereChanged() } }
+    LaunchedEffect(map) { snapshotFlow { state.move }.collect { map.moveAsked() } }
+    AndroidView(factory = { map.container }, modifier = modifier)
+}
+
+/** MapLibre's view, made when the Home comes into view and destroyed when it leaves. */
+private class HomeMapView(private val context: Context, private val state: HomeMapState) {
+
+    private val log = MyCarLog.tagged("home map")
+
+    /** Stays in the Home's layout; the map's view comes and goes inside it. */
+    val container = FrameLayout(context)
+
+    private var view: MapView? = null
+    private var map: MapLibreMap? = null
+    private var style: Style? = null
+    private var look: HomeMapLook? = null
+
+    /** Where the camera was when the map last went, for it to come back there. In memory alone. */
+    private var camera: CameraPosition? = null
+
+    /** The driver has moved the map with a finger: the phone's first position no longer recentres it. */
+    private var moved = false
+
+    /** Whether the Home is in view: the map is made then, as soon as it knows how to look. */
+    private var inView = false
+
+    fun start() {
+        inView = true
+        make()
+    }
+
+    fun stop() {
+        inView = false
+        unmake()
+    }
+
+    private fun make() {
+        if (view != null || !inView) return
+        val look = look ?: return
+        val made = try {
+            MapLibre.getInstance(context.applicationContext)
+            val options = MapLibreMapOptions.createFromAttributes(context)
+                // myCar says where the map comes from in its own words, over the console.
+                .logoEnabled(false)
+                .attributionEnabled(false)
+                .compassEnabled(false)
+                // North up and flat: a map to find a place on, read at a glance.
+                .rotateGesturesEnabled(false)
+                .tiltGesturesEnabled(false)
+                .foregroundLoadColor(look.ground)
+                .camera(camera ?: firstCamera())
+            MapView(context, options).apply { onCreate(null) }
+        } catch (error: Throwable) {
+            // A phone MapLibre can't run on (no library for its processor, say): the Home without a map.
+            log.w("the map can't be made here (${error.javaClass.simpleName})")
+            state.failed = true
+            return
+        }
+        view = made
+        state.failed = false
+        container.addView(made, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        made.addOnDidFailLoadingMapListener {
+            // Never the reason itself: MapLibre's words can hold the address it asked for.
+            if (!state.failed) log.w("the map didn't load")
+            state.failed = true
+        }
+        // Whatever failed (the style, a tile) has loaded since.
+        made.addOnDidFinishLoadingStyleListener { state.failed = false }
+        made.addOnDidFinishLoadingMapListener { state.failed = false }
+        made.getMapAsync { ready ->
+            if (view !== made) return@getMapAsync
+            map = ready
+            ready.setMaxZoomPreference(18.0)
+            ready.addOnCameraMoveStartedListener { reason ->
+                if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) moved = true
+            }
+            applyStyle()
+        }
+        made.onStart()
+        made.onResume()
+    }
+
+    private fun unmake() {
+        val gone = view ?: return
+        camera = map?.cameraPosition ?: camera
+        view = null
+        map = null
+        style = null
+        runCatching {
+            gone.onPause()
+            gone.onStop()
+            container.removeView(gone)
+            gone.onDestroy()
+        }.onFailure { log.w("taking the map down failed (${it.javaClass.simpleName})") }
+    }
+
+    fun look(look: HomeMapLook) {
+        val before = this.look
+        this.look = look
+        // The first look arrives after the lifecycle's start: the map waited for it.
+        if (view == null) make() else if (before != look) applyStyle()
+    }
+
+    private fun applyStyle() {
+        val map = map ?: return
+        val look = look ?: return
+        style = null
+        map.setStyle(Style.Builder().fromUri(if (look.dark) DARK_STYLE else LIGHT_STYLE)) { loaded ->
+            if (this.map !== map) return@setStyle
+            style = loaded
+            runCatching { addOurs(loaded, look) }
+                .onFailure { log.w("the pin and the dot couldn't be added (${it.javaClass.simpleName})") }
+            pinChanged()
+            hereChanged()
+            moveAsked()
+        }
+    }
+
+    /** The phone's dot under the place's pin, both over everything the style draws. */
+    private fun addOurs(style: Style, look: HomeMapLook) {
+        style.addSource(GeoJsonSource(HERE))
+        style.addSource(GeoJsonSource(PIN))
+        style.addLayer(
+            CircleLayer(HERE_HALO, HERE).withProperties(
+                PropertyFactory.circleRadius(24f),
+                PropertyFactory.circleColor(look.accent),
+                PropertyFactory.circleOpacity(0.17f),
+            ),
+        )
+        style.addLayer(
+            CircleLayer(HERE, HERE).withProperties(
+                PropertyFactory.circleRadius(8f),
+                PropertyFactory.circleColor(look.accent),
+                PropertyFactory.circleStrokeColor(android.graphics.Color.WHITE),
+                PropertyFactory.circleStrokeWidth(2.8f),
+            ),
+        )
+        style.addImage(PIN, pinImage(context, look.pin))
+        style.addLayer(
+            SymbolLayer(PIN, PIN).withProperties(
+                PropertyFactory.iconImage(PIN),
+                PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
+                PropertyFactory.iconAllowOverlap(true),
+                PropertyFactory.iconIgnorePlacement(true),
+            ),
+        )
+    }
+
+    fun pinChanged() {
+        val source = style?.getSourceAs<GeoJsonSource>(PIN) ?: return
+        val place = state.pin
+        if (place == null) source.setGeoJson(NOTHING) else source.setGeoJson(Feature.fromGeometry(Point.fromLngLat(place.lng, place.lat)))
+    }
+
+    fun hereChanged() {
+        val here = state.here
+        val source = style?.getSourceAs<GeoJsonSource>(HERE) ?: return
+        if (here == null) {
+            source.setGeoJson(NOTHING)
+            return
+        }
+        source.setGeoJson(Feature.fromGeometry(Point.fromLngLat(here.lng, here.lat)))
+        // The first time the phone knows where it is, the map goes there: unless a place has the
+        // pin, the driver has already moved the map, or it came back to where it was left.
+        if (!moved && camera == null && state.pin == null && state.move == null) {
+            moved = true
+            go(here.lat, here.lng, HomeMapState.HERE_ZOOM, animate = true)
+        }
+    }
+
+    fun moveAsked() {
+        val move = state.move ?: return
+        if (map == null) return
+        state.move = null
+        moved = true
+        go(move.lat, move.lng, move.zoom, animate = true)
+    }
+
+    private fun go(lat: Double, lng: Double, zoom: Double, animate: Boolean) {
+        val map = map ?: return
+        val position = CameraPosition.Builder()
+            .target(LatLng(lat, lng))
+            .zoom(zoom)
+            .padding(0.0, state.coveredTop.toDouble(), 0.0, state.coveredBottom.toDouble())
+            .build()
+        val update = CameraUpdateFactory.newCameraPosition(position)
+        if (animate) map.animateCamera(update, 700) else map.moveCamera(update)
+    }
+
+    /** Before anything is known: the place with the pin, else where the phone is, else the whole world. */
+    private fun firstCamera(): CameraPosition {
+        val builder = CameraPosition.Builder()
+        val pin = state.pin
+        val here = state.here
+        when {
+            pin != null -> builder.target(LatLng(pin.lat, pin.lng)).zoom(HomeMapState.PLACE_ZOOM)
+            here != null -> builder.target(LatLng(here.lat, here.lng)).zoom(HomeMapState.HERE_ZOOM)
+            else -> builder.target(LatLng(25.0, 10.0)).zoom(0.6)
+        }
+        if (pin != null || here != null) {
+            moved = true
+            builder.padding(0.0, state.coveredTop.toDouble(), 0.0, state.coveredBottom.toDouble())
+        }
+        return builder.build()
+    }
+
+    private companion object {
+        /** OpenFreeMap's own styles: no key, no account. The dark one for myCar's dark themes. */
+        const val DARK_STYLE = "https://tiles.openfreemap.org/styles/dark"
+        const val LIGHT_STYLE = "https://tiles.openfreemap.org/styles/positron"
+
+        const val HERE = "mycar-here"
+        const val HERE_HALO = "mycar-here-halo"
+        const val PIN = "mycar-pin"
+
+        val NOTHING: FeatureCollection = FeatureCollection.fromFeatures(emptyList<Feature>())
+
+        /** The pin: a drop with a white edge and a white eye, its tip on the place. 34 x 49 dp. */
+        fun pinImage(context: Context, color: Int): Bitmap {
+            val d = context.resources.displayMetrics.density
+            val bitmap = Bitmap.createBitmap((38 * d).toInt(), (52 * d).toInt(), Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            // Drawn around its tip, as the sketch has it: the tip at the middle of the bottom edge.
+            canvas.translate(19 * d, 50.5f * d)
+            canvas.scale(d, d)
+            val drop = Path().apply {
+                moveTo(0f, 0f)
+                cubicTo(-4.4f, -12f, -17f, -17f, -17f, -31f)
+                arcTo(RectF(-17f, -48f, 17f, -14f), 180f, 180f)
+                cubicTo(17f, -17f, 4.4f, -12f, 0f, 0f)
+                close()
+            }
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            paint.style = Paint.Style.FILL
+            paint.color = color
+            canvas.drawPath(drop, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.2f
+            paint.strokeJoin = Paint.Join.ROUND
+            paint.color = android.graphics.Color.WHITE
+            canvas.drawPath(drop, paint)
+            paint.style = Paint.Style.FILL
+            canvas.drawCircle(0f, -31f, 6f, paint)
+            return bitmap
+        }
+    }
+}

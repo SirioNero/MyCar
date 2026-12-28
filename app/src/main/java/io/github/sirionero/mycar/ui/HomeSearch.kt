@@ -1,0 +1,472 @@
+package io.github.sirionero.mycar.ui
+
+import android.content.Context
+import android.os.SystemClock
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.sirionero.mycar.R
+import io.github.sirionero.mycar.car.CarSettings
+import io.github.sirionero.mycar.car.DistanceUnit
+import io.github.sirionero.mycar.car.UnitSystem
+import io.github.sirionero.mycar.places.Place
+import io.github.sirionero.mycar.places.PlaceSearch
+import io.github.sirionero.mycar.places.PlaceService
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/**
+ * The search at the top of the phone's Home: the bar, what was found under it, and the card of the
+ * place picked, with "Take me here".
+ *
+ * One question goes to the search service at each press of Search, never while typing
+ * ([PlaceSearch]). The bar says where the words go before the first press.
+ */
+@Stable
+internal class HomeSearchState {
+    /** The bar is a field to type in, with what was found under it. */
+    var open: Boolean by mutableStateOf(false)
+    var words: String by mutableStateOf("")
+
+    /** A question is with the service. */
+    var finding: Boolean by mutableStateOf(false)
+        private set
+
+    /** The answer to the last question; null before the first, and once the words change. */
+    var answer: PlaceSearch.Answer? by mutableStateOf(null)
+        private set
+
+    /** The place looked at: its card shows, and the map's pin is on it. */
+    var chosen: Place? by mutableStateOf(null)
+
+    private var asking: Job? = null
+    private var askedAt = 0L
+
+    fun typed(text: String) {
+        words = text.take(PlaceSearch.MAX_WORDS)
+        // What was found belongs to the words it was found with.
+        if (!finding) answer = null
+    }
+
+    /** The press of Search: one question, and none while one is still out. */
+    fun search(scope: CoroutineScope, context: Context) {
+        if (finding || words.isBlank()) return
+        finding = true
+        answer = null
+        asking = scope.launch {
+            try {
+                // Presses in a row are still occasional searches: the public server asks for that.
+                val wait = askedAt + BETWEEN_MS - SystemClock.elapsedRealtime()
+                if (wait > 0) delay(wait)
+                askedAt = SystemClock.elapsedRealtime()
+                answer = PlaceSearch.search(context.applicationContext, words)
+            } finally {
+                finding = false
+            }
+        }
+    }
+
+    /** Back to the bar as it was: nothing typed, nothing found, no place looked at. */
+    fun close() {
+        asking?.cancel()
+        open = false
+        words = ""
+        answer = null
+        chosen = null
+    }
+
+    private companion object {
+        const val BETWEEN_MS = 1_500L
+    }
+}
+
+/** The pill at the top of the Home: the question, the field to type in, or the place that waits. */
+@Composable
+internal fun HomeSearchBar(
+    state: HomeSearchState,
+    waiting: Place?,
+    waitingFor: String?,
+    onRemoveWaiting: () -> Unit,
+    onShowWaiting: () -> Unit,
+    onSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val tall = !state.open && waiting != null
+    val shape = RoundedCornerShape(32.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = if (tall) 64.dp else 54.dp)
+            .shadow(10.dp, shape)
+            .clip(shape)
+            .background(scheme.surfaceContainerHigh)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), shape),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        when {
+            state.open -> SearchField(state, onSearch)
+            waiting != null -> WaitingPlaceRow(waiting, waitingFor, onRemoveWaiting, onShowWaiting, onChange = { state.open = true })
+            else -> Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button) { state.open = true }
+                    .padding(horizontal = 20.dp, vertical = 15.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(Icons.Filled.Search, contentDescription = null, tint = scheme.onSurface.copy(alpha = 0.8f), modifier = Modifier.size(22.dp))
+                Text(
+                    stringResource(R.string.home_search_hint),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.SearchField(state: HomeSearchState, onSearch: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val focus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    // Opened by a tap on the bar: the keyboard comes with it.
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    val go = {
+        if (state.words.isNotBlank()) {
+            // The list has the room the keyboard took.
+            keyboard?.hide()
+            onSearch()
+        }
+    }
+    IconButton(onClick = state::close, modifier = Modifier.padding(start = 4.dp)) {
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
+    }
+    BasicTextField(
+        value = state.words,
+        onValueChange = state::typed,
+        modifier = Modifier.weight(1f).focusRequester(focus).padding(vertical = 15.dp),
+        singleLine = true,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = scheme.onSurface),
+        cursorBrush = SolidColor(scheme.primary),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { go() }),
+        decorationBox = { field ->
+            Box(contentAlignment = Alignment.CenterStart) {
+                if (state.words.isEmpty()) {
+                    Text(
+                        stringResource(R.string.home_search_hint),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                field()
+            }
+        },
+    )
+    if (state.words.isNotEmpty()) {
+        IconButton(onClick = { state.typed("") }) {
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.home_search_clear), tint = scheme.onSurfaceVariant)
+        }
+        // The press that asks: here as well as on the keyboard, where its key is easy to miss.
+        Box(
+            Modifier
+                .padding(end = 7.dp)
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(scheme.primary)
+                .clickable(role = Role.Button, onClick = go),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.home_search_go), tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
+        }
+    } else {
+        Spacer(Modifier.width(16.dp))
+    }
+}
+
+/** The place that waits for the drive: its name, where it will open, and the X that takes it away. */
+@Composable
+private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, onRemove: () -> Unit, onShow: () -> Unit, onChange: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        Modifier
+            .weight(1f)
+            .clickable(onClickLabel = stringResource(R.string.home_place_show), onClick = onShow)
+            .padding(start = 11.dp, top = 11.dp, bottom = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(Modifier.size(42.dp).clip(CircleShape).background(scheme.primaryContainer), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Place, contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(23.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(place.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                if (mapApp != null) stringResource(R.string.home_place_next_drive_in, mapApp) else stringResource(R.string.home_place_next_drive),
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = scheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    // Another place instead of this one.
+    IconButton(onClick = onChange) {
+        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.home_search_another), tint = scheme.onSurfaceVariant)
+    }
+    Box(
+        Modifier
+            .padding(end = 12.dp)
+            .size(38.dp)
+            .clip(CircleShape)
+            .background(scheme.onSurface.copy(alpha = 0.09f))
+            .clickable(role = Role.Button, onClick = onRemove),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.home_place_remove), modifier = Modifier.size(18.dp))
+    }
+}
+
+/** A panel over the map, under the bar: the look of the bar, with less round corners. */
+@Composable
+private fun SearchSurface(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shadowElevation = 8.dp,
+        content = content,
+    )
+}
+
+/**
+ * Under the open bar: where the words go, before the first press; then what was found, or why
+ * nothing was. [here] is where the phone is, for how far each place is.
+ */
+@Composable
+internal fun HomeSearchPanel(
+    state: HomeSearchState,
+    here: HomeMapState.Here?,
+    onChoose: (Place) -> Unit,
+    onSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val scheme = MaterialTheme.colorScheme
+    SearchSurface(modifier) {
+        Column {
+            if (state.finding) LinearProgressIndicator(Modifier.fillMaxWidth())
+            when (val answer = state.answer) {
+                null -> {
+                    val host = remember(state.finding) { PlaceService.host(PlaceSearch.service(context)) }
+                    Note(
+                        if (state.finding) stringResource(R.string.home_search_finding) else stringResource(R.string.home_search_goes_to, host),
+                    )
+                }
+                is PlaceSearch.Answer.Found -> if (answer.places.isEmpty()) {
+                    Note(stringResource(R.string.home_search_none))
+                } else {
+                    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                        answer.places.forEachIndexed { index, place ->
+                            if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = scheme.outlineVariant.copy(alpha = 0.5f))
+                            Found(place, here, onClick = { onChoose(place) })
+                        }
+                    }
+                    // Who found them, and whose data it is: said wherever their results show.
+                    Text(
+                        stringResource(R.string.home_search_credit),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+                    )
+                }
+                PlaceSearch.Answer.Offline -> Note(stringResource(R.string.home_search_offline), onSearch)
+                PlaceSearch.Answer.Failed -> Note(stringResource(R.string.home_search_failed), onSearch)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Note(text: String, onRetry: (() -> Unit)? = null) {
+    Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = if (onRetry == null) 14.dp else 4.dp)) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (onRetry != null) {
+            TextButton(onClick = onRetry, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.common_retry)) }
+        }
+    }
+}
+
+@Composable
+private fun Found(place: Place, here: HomeMapState.Here?, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 18.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(place.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (place.detail.isNotEmpty()) {
+                Text(place.detail, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (here != null) {
+            Text(distanceText(place.metersFrom(here.lat, here.lng)), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
+        }
+    }
+}
+
+/**
+ * The place picked from what was found: its name, where it is, how far, and "Take me here", which
+ * keeps it for the drive. [goesNow] with a car's screen up, [mapApp] the app that will open on it.
+ */
+@Composable
+internal fun HomePlaceCard(
+    place: Place,
+    here: HomeMapState.Here?,
+    mapApp: String?,
+    goesNow: Boolean,
+    onGo: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    SearchSurface(modifier) {
+        Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 14.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f).padding(top = 10.dp)) {
+                    Text(place.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val far = here?.let { distanceText(place.metersFrom(it.lat, it.lng)) }
+                    val where = listOfNotNull(place.detail.takeIf { it.isNotEmpty() }, far).joinToString(" · ")
+                    if (where.isNotEmpty()) {
+                        Text(where, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+                    }
+                }
+                IconButton(onClick = onClose) {
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.common_close), tint = scheme.onSurfaceVariant)
+                }
+            }
+            Button(onClick = onGo, modifier = Modifier.padding(top = 10.dp).heightIn(min = 48.dp)) {
+                Icon(carIcon(), contentDescription = null, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.home_place_go), fontWeight = FontWeight.SemiBold)
+            }
+            Text(
+                when {
+                    mapApp == null -> stringResource(R.string.home_place_no_map)
+                    goesNow -> stringResource(R.string.home_place_opens_now, mapApp)
+                    else -> stringResource(R.string.home_place_opens_next, mapApp)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp, end = 12.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun carIcon(): Painter = painterResource(R.drawable.sym_directions_car)
+
+/** A word over the map, under the bar: the place just went to the car, or the map isn't loading. */
+@Composable
+internal fun HomeMapNote(text: String, modifier: Modifier = Modifier, strong: Boolean = false) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        color = if (strong) scheme.primaryContainer else scheme.surfaceContainerHigh,
+        contentColor = if (strong) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+        shadowElevation = 6.dp,
+    ) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp))
+    }
+}
+
+/** [meters] as the crow flies, in the units chosen in myCar: "3,4 km", "0.8 mi". */
+@Composable
+internal fun distanceText(meters: Double): String {
+    val (number, unit) = UnitSystem.distance(meters, CarSettings.resolvedUnits())
+    return stringResource(
+        when (unit) {
+            DistanceUnit.FEET -> R.string.car_nav_feet
+            DistanceUnit.YARDS -> R.string.car_nav_yards
+            DistanceUnit.MILES -> R.string.car_nav_miles
+            DistanceUnit.METERS -> R.string.car_nav_meters
+            DistanceUnit.KILOMETERS -> R.string.car_nav_kilometers
+        },
+        number,
+    )
+}

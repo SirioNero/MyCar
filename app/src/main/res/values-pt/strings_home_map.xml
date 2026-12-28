@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The phone's Home with its map (ui/HomeScreen.kt, HomeSearch.kt, HomeConsole.kt, HomeMap.kt): the
+  search bar, the place picked and the one that waits for the drive, the word on where the map and
+  the search come from, their two settings (ui/HomeMapSettings.kt) and their credits in About. The
+  texts that say what leaves the phone are plain in every language, the pirate talk included.
+-->
+<resources>
+    <string name="home_door_whats_new">Novidades</string>
+    <string name="home_search_hint">Para onde você quer ir?</string>
+    <string name="home_search_go">Buscar</string>
+    <string name="home_search_clear">Apagar as palavras</string>
+    <string name="home_search_another">Buscar outro lugar</string>
+    <string name="home_search_goes_to">Toque em Buscar e estas palavras vão para %1$s, o serviço de busca. Nada mais seu vai junto.</string>
+    <string name="home_search_finding">Buscando…</string>
+    <string name="home_search_none">Nenhum lugar com estas palavras.</string>
+    <string name="home_search_offline">Sem rede: nada foi buscado.</string>
+    <string name="home_search_failed">O serviço de busca não respondeu.</string>
+    <string name="home_search_credit">Encontrados pelo Photon · dados © OpenStreetMap</string>
+    <string name="home_place_go">Leve-me até aqui</string>
+    <string name="home_place_show">Mostrar no mapa</string>
+    <string name="home_place_remove">Tirar o lugar</string>
+    <string name="home_place_next_drive">Na próxima viagem</string>
+    <string name="home_place_next_drive_in">Na próxima viagem · %1$s</string>
+    <string name="home_place_opens_next">Quando o carro se conectar, o %1$s abre com a rota até aqui. Você inicia por lá.</string>
+    <string name="home_place_opens_now">O %1$s abre agora com a rota até aqui, na tela do carro.</string>
+    <string name="home_place_no_map">Este telefone ainda não tem um app de mapas para o carro. O lugar espera aqui.</string>
+    <string name="home_place_sent">%1$s está na tela do carro.</string>
+    <string name="home_place_sent_in">%1$s está na tela do carro, no %2$s.</string>
+    <string name="home_map_where_am_i">Onde estou</string>
+    <string name="home_map_credits_title">De onde vem o mapa</string>
+    <string name="home_map_credits_text">O mapa é do OpenFreeMap (© OpenMapTiles, dados © colaboradores do OpenStreetMap) e é desenhado pelo MapLibre. Os lugares são encontrados pelo Photon, da komoot, nos dados do OpenStreetMap.\n\nO telefone baixa o mapa enquanto esta tela está aberta. Uma busca envia suas palavras só quando você toca em Buscar. A posição do telefone nunca sai dele.</string>
+    <string name="home_map_not_loading">O mapa não está carregando.</string>
+    <string name="home_map_offline">Sem rede: o mapa não está carregando.</string>
+    <string name="car_place_from_phone">Do telefone: %1$s, agora no %2$s.</string>
+    <string name="settings_home_title">Tela inicial</string>
+    <string name="settings_home_map">Mapa na tela inicial</string>
+    <string name="settings_home_map_on">Baixado do OpenFreeMap enquanto a tela inicial está aberta</string>
+    <string name="settings_home_map_off">Nenhum mapa é baixado. A busca continua funcionando</string>
+    <string name="settings_home_map_cannot">Este telefone não consegue desenhar o mapa</string>
+    <string name="settings_place_search">Busca de lugares</string>
+    <string name="settings_place_search_public">Servidor público do Photon (%1$s)</string>
+    <string name="settings_place_search_text">As palavras de uma busca vão para este endereço quando você toca em Buscar. O myCar usa o servidor público do Photon, mantido pela komoot: gratuito, para buscas ocasionais, sem garantia de que responda. Se você tem um Photon próprio, escreva aqui o endereço dele. Deixe vazio para usar o público.</string>
+    <string name="settings_place_search_address">Endereço</string>
+    <string name="settings_place_search_bad">Isto não é o endereço de um serviço.</string>
+    <string name="about_map_credits">Créditos do mapa</string>
+    <string name="about_map_credits_detail">O mapa da tela inicial é desenhado pelo MapLibre Native (BSD 2-Clause) com os blocos do OpenFreeMap (© OpenMapTiles, dados © colaboradores do OpenStreetMap). Os lugares são buscados com o Photon da komoot, só quando você toca em Buscar</string>
+</resources>

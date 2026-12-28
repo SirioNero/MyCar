@@ -188,6 +188,7 @@ fun SettingsScreen(
                         LanguageSection()
                         ThemeSection()
                         AppIconSection()
+                        HomeMapSection()
                         SettingsSection(stringResource(R.string.settings_updates_title)) { UpdateRow() }
                     }
                     SettingsPage.CAR -> {

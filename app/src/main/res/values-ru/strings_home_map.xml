@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The phone's Home with its map (ui/HomeScreen.kt, HomeSearch.kt, HomeConsole.kt, HomeMap.kt): the
+  search bar, the place picked and the one that waits for the drive, the word on where the map and
+  the search come from, their two settings (ui/HomeMapSettings.kt) and their credits in About. The
+  texts that say what leaves the phone are plain in every language, the pirate talk included.
+-->
+<resources>
+    <string name="home_door_whats_new">Что нового</string>
+    <string name="home_search_hint">Куда вы хотите поехать?</string>
+    <string name="home_search_go">Найти</string>
+    <string name="home_search_clear">Стереть слова</string>
+    <string name="home_search_another">Найти другое место</string>
+    <string name="home_search_goes_to">Нажмите «Найти», и эти слова уйдут на %1$s, сервис поиска. Больше ничего о вас с ними не уходит.</string>
+    <string name="home_search_finding">Ищу…</string>
+    <string name="home_search_none">По этим словам ничего не найдено.</string>
+    <string name="home_search_offline">Нет сети: поиск не выполнен.</string>
+    <string name="home_search_failed">Сервис поиска не ответил.</string>
+    <string name="home_search_credit">Найдено через Photon · данные © OpenStreetMap</string>
+    <string name="home_place_go">Отвезите меня сюда</string>
+    <string name="home_place_show">Показать на карте</string>
+    <string name="home_place_remove">Убрать место</string>
+    <string name="home_place_next_drive">В следующей поездке</string>
+    <string name="home_place_next_drive_in">В следующей поездке · %1$s</string>
+    <string name="home_place_opens_next">Когда автомобиль подключится, %1$s откроется с маршрутом сюда. Запускаете его там.</string>
+    <string name="home_place_opens_now">%1$s открывается сейчас с маршрутом сюда, на экране автомобиля.</string>
+    <string name="home_place_no_map">На этом телефоне пока нет приложения карт для автомобиля. Место подождёт здесь.</string>
+    <string name="home_place_sent">%1$s на экране автомобиля.</string>
+    <string name="home_place_sent_in">%1$s на экране автомобиля, в %2$s.</string>
+    <string name="home_map_where_am_i">Где я</string>
+    <string name="home_map_credits_title">Откуда карта</string>
+    <string name="home_map_credits_text">Карта от OpenFreeMap (© OpenMapTiles, данные © участники OpenStreetMap), её рисует MapLibre. Места находит Photon от komoot в данных OpenStreetMap.\n\nТелефон загружает карту, пока открыт этот экран. Поиск отправляет слова, только когда вы нажимаете «Найти». Местоположение телефона никогда его не покидает.</string>
+    <string name="home_map_not_loading">Карта не загружается.</string>
+    <string name="home_map_offline">Нет сети: карта не загружается.</string>
+    <string name="car_place_from_phone">С телефона: %1$s, теперь в %2$s.</string>
+    <string name="settings_home_title">Главный экран</string>
+    <string name="settings_home_map">Карта на главном экране</string>
+    <string name="settings_home_map_on">Загружается с OpenFreeMap, пока открыт главный экран</string>
+    <string name="settings_home_map_off">Карта не загружается. Поиск работает и без неё</string>
+    <string name="settings_home_map_cannot">Этот телефон не может нарисовать карту</string>
+    <string name="settings_place_search">Поиск мест</string>
+    <string name="settings_place_search_public">Общедоступный сервер Photon (%1$s)</string>
+    <string name="settings_place_search_text">Слова поиска уходят на этот адрес, когда вы нажимаете «Найти». myCar использует общедоступный сервер Photon, который поддерживает komoot: бесплатный, для редких запросов, без обещания, что он ответит. Если у вас есть свой Photon, напишите здесь его адрес. Оставьте пустым для общедоступного.</string>
+    <string name="settings_place_search_address">Адрес</string>
+    <string name="settings_place_search_bad">Это не адрес сервиса.</string>
+    <string name="about_map_credits">Авторы карты</string>
+    <string name="about_map_credits_detail">Карту главного экрана рисует MapLibre Native (BSD 2-Clause) из плиток OpenFreeMap (© OpenMapTiles, данные © участники OpenStreetMap). Места ищет Photon от komoot, только когда вы нажимаете «Найти»</string>
+</resources>

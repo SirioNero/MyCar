@@ -1,66 +1,103 @@
 package io.github.sirionero.mycar.ui
 
-import io.github.sirionero.mycar.speech.SpeechModels
-
-import androidx.compose.material3.LinearProgressIndicator
-
+import android.content.Intent
+import android.net.ConnectivityManager
+import android.os.SystemClock
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import android.content.Context
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.ui.graphics.Color
-import io.github.sirionero.mycar.car.CarSettings
-import io.github.sirionero.mycar.car.BluetoothAudioCheck
-import android.provider.Settings
-import android.content.Intent
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import io.github.sirionero.mycar.BuildConfig
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.SessionStatus
-import io.github.sirionero.mycar.notify.TestMessage
+import io.github.sirionero.mycar.car.BluetoothAudioCheck
+import io.github.sirionero.mycar.car.CarSettings
+import io.github.sirionero.mycar.car.PlaceForCar
+import io.github.sirionero.mycar.places.Place
+import io.github.sirionero.mycar.places.WaitingPlace
+import io.github.sirionero.mycar.speech.SpeechModels
 import io.github.sirionero.mycar.stats.WorkedPrompt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
+/**
+ * The phone's Home: a map behind everything, a bar at the top to look a place up and pick it, and
+ * at the bottom, where a thumb reaches, the console that says whether the car is connected
+ * ([HomeConsole]). In between, over the map, only what matters now: what was found, the place
+ * picked, or the cards of the moment (a map app to get, an update, a setup left half way).
+ *
+ * The place picked waits in the bar until a car connects, and its map app then opens on it
+ * ([WaitingPlace], [PlaceForCar]). The map here is to see and pick a place, never to guide.
+ *
+ * With the map turned off in Settings, or on a phone that can't draw it, the Home is the same on
+ * the theme's plain ground: the search needs no map.
+ */
 @Composable
 fun HomeScreen(
     onOpenSettings: () -> Unit,
@@ -73,112 +110,216 @@ fun HomeScreen(
 ) {
     val status by SessionStatus.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val scheme = MaterialTheme.colorScheme
+    val density = LocalDensity.current
     val workedCar by remember { WorkedPrompt.pending(context) }.collectAsStateWithLifecycle()
     val live = status.phase == SessionStatus.Phase.CONNECTING ||
         status.phase == SessionStatus.Phase.PROJECTING
-
     val celebrate by WorkedPrompt.celebrate.collectAsStateWithLifecycle()
-    Box {
-        Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = 24.dp),
-            ) {
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState()),
-                ) {
-                    Spacer(Modifier.height(24.dp))
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            "myCar",
-                            style = MaterialTheme.typography.displayLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground,
-                        )
-                        IconButton(
-                            onClick = onOpenSettings,
-                            modifier = Modifier.size(56.dp),
-                        ) {
-                            Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.common_settings), modifier = Modifier.size(40.dp))
-                        }
-                    }
-                    Text(
-                        "v${LocalContext.current.appVersionName()}",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    StatusCard(status)
-                    if (!live) CertNoticeCard(onOpenHelp = onOpenHelp, onOpenSettings = onOpenCertificate)
-                    if (!live) SetupLeftCard(onOpenSetup)
-                    // Composed during a drive too: a car that came on this cable keeps it away until unplugged.
-                    // Above «Maps»: a phone that charges with no car answering is the moment someone needs help.
-                    ChargingNoCarCard()
-                    // With a car connected too: its map page is empty, and sends the driver here.
-                    MapsCard(live)
-                    if (live) BluetoothMissingCard()
-                    if (live) AudioDeniedCard()
-                    GameOnCarCard()
-                    PhoneAddressCard()
-                    VoiceDownloadCard()
-                    // The first drive that worked asks once to share it, right under the result.
-                    val car = workedCar
-                    if (car != null && !live) {
-                        Spacer(Modifier.height(16.dp))
-                        WorkedCard(car, onSeeWhatsSent = onOpenUsageNotes)
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    UpdateCard()
-                }
 
-                // Sits at the bottom, where a thumb reaches it.
-                Column(Modifier.padding(vertical = 16.dp)) {
-                    SettingsCard {
-                        SettingsRow(
-                            stringResource(R.string.home_whats_new_in, Intro.release),
-                            Modifier.clickable(onClick = onOpenWhatsNew),
-                            icon = Icons.Filled.Star,
-                            trailing = { Arrow() },
-                        )
-                        SettingsDivider()
-                        SettingsRow(
-                            stringResource(R.string.help_title),
-                            Modifier.clickable(onClick = onOpenHelp),
-                            subtitle = stringResource(R.string.home_how_to_connect_subtitle),
-                            icon = Icons.Filled.Info,
-                            trailing = { Arrow() },
+    val mapWanted by remember { HomeMapSetting.wanted(context) }.collectAsStateWithLifecycle()
+    val canDraw = remember { HomeMapSetting.canDraw(context) }
+    val mapOn = mapWanted && canDraw
+    val map = remember { HomeMapState() }
+    val search = remember { HomeSearchState() }
+    val dark = phoneDark()
+    val look = remember(dark, scheme.background, scheme.primary) {
+        HomeMapLook(dark, scheme.background.toArgb(), scheme.primary.toArgb(), PIN_COLOR.toArgb())
+    }
+
+    // The place that waits for the drive, and the map app it will open in.
+    remember { WaitingPlace.load(context) }
+    val waiting by WaitingPlace.place.collectAsStateWithLifecycle()
+    val sent by PlaceForCar.sent.collectAsStateWithLifecycle()
+    var mapApp by remember { mutableStateOf<String?>(null) }
+    LifecycleResumeEffect(Unit) {
+        // Read again each time the Home comes back: a map app may have been installed meanwhile.
+        val reading = scope.launch { mapApp = PlaceForCar.mapApp(context.applicationContext)?.label }
+        onPauseOrDispose { reading.cancel() }
+    }
+    // The pin is on the place looked at; with none, on the one that waits.
+    LaunchedEffect(search.chosen, waiting) { map.pin = search.chosen ?: waiting }
+
+    // Where the phone is: only if myCar already may know, and only while the Home is in view.
+    var mayKnow by remember { mutableStateOf(HomePosition.allowed(context)) }
+    val owner = LocalLifecycleOwner.current
+    LifecycleResumeEffect(Unit) {
+        mayKnow = HomePosition.allowed(context)
+        onPauseOrDispose { }
+    }
+    LaunchedEffect(mayKnow, owner) {
+        if (!mayKnow) return@LaunchedEffect
+        owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            HomePosition.last(context)?.let { map.here = HomeMapState.Here(it.latitude, it.longitude) }
+            HomePosition.updates(context).collect { map.here = HomeMapState.Here(it.latitude, it.longitude) }
+        }
+    }
+    var goHere by remember { mutableStateOf(false) }
+    val askPosition = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        mayKnow = HomePosition.allowed(context)
+        goHere = mayKnow
+    }
+    // Asked for at the button: the map goes there as soon as the phone says where it is.
+    LaunchedEffect(goHere, map.here) {
+        val here = map.here
+        if (goHere && here != null) {
+            goHere = false
+            map.show(here.lat, here.lng, HomeMapState.HERE_ZOOM)
+        }
+    }
+
+    // Back closes what the search opened, a step at a time, before it leaves myCar.
+    BackHandler(enabled = search.open || search.chosen != null) {
+        if (search.chosen != null) search.chosen = null else search.close()
+    }
+
+    var barBottom by remember { mutableIntStateOf(0) }
+    var cardBottom by remember { mutableIntStateOf(0) }
+    var consoleHeight by remember { mutableIntStateOf(0) }
+    val edge = with(density) { 12.dp.roundToPx() }
+    LaunchedEffect(barBottom, cardBottom, consoleHeight, search.chosen) {
+        map.coveredTop = (if (search.chosen != null) maxOf(barBottom, cardBottom) else barBottom) + edge
+        map.coveredBottom = (consoleHeight - with(density) { CONSOLE_ABOVE.roundToPx() }).coerceAtLeast(0) + edge
+    }
+    // The place picked comes to the middle of what its card and the console leave of the map:
+    // two frames on, when the card has its size.
+    LaunchedEffect(search.chosen) {
+        val place = search.chosen ?: return@LaunchedEffect
+        withFrameNanos { }
+        withFrameNanos { }
+        map.show(place.lat, place.lng)
+    }
+
+    var credits by remember { mutableStateOf(false) }
+
+    Box(Modifier.fillMaxSize().background(scheme.background)) {
+        if (mapOn) {
+            HomeMap(map, look, Modifier.fillMaxSize())
+            // The status bar and the search bar stay readable over any map.
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 110.dp)
+                    .background(Brush.verticalGradient(listOf(scheme.background.copy(alpha = 0.82f), scheme.background.copy(alpha = 0f)))),
+            )
+        }
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+            if (BuildConfig.DEBUG) DebugBuildBanner()
+            HomeSearchBar(
+                state = search,
+                waiting = waiting,
+                waitingFor = mapApp,
+                onRemoveWaiting = { WaitingPlace.clear(context) },
+                onShowWaiting = { waiting?.let { map.show(it.lat, it.lng) } },
+                onSearch = { search.chosen = null; search.search(scope, context) },
+                modifier = Modifier
+                    .padding(start = 14.dp, end = 14.dp, top = 8.dp)
+                    .onGloballyPositioned { barBottom = it.boundsInRoot().bottom.roundToInt() },
+            )
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                val chosen = search.chosen
+                when {
+                    chosen != null -> HomePlaceCard(
+                        place = chosen,
+                        here = map.here,
+                        mapApp = mapApp,
+                        goesNow = status.phase == SessionStatus.Phase.PROJECTING,
+                        onGo = {
+                            WaitingPlace.keep(context, chosen)
+                            search.close()
+                        },
+                        onClose = { search.chosen = null },
+                        modifier = Modifier
+                            .padding(start = 14.dp, end = 14.dp, top = 8.dp)
+                            .onGloballyPositioned { cardBottom = it.boundsInRoot().bottom.roundToInt() },
+                    )
+                    search.open -> {
+                        // The keyboard covers the console and then some: what was found ends above it.
+                        val keyboard = WindowInsets.ime.getBottom(density)
+                        val under = with(density) { (keyboard - consoleHeight).coerceAtLeast(0).toDp() }
+                        HomeSearchPanel(
+                            state = search,
+                            here = map.here,
+                            onChoose = { search.chosen = it },
+                            onSearch = { search.search(scope, context) },
+                            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = under + 8.dp),
                         )
                     }
-                    if (live) {
-                        Spacer(Modifier.height(16.dp))
-                        // A drive under way asks first: a big button where a thumb reaches, on a
-                        // screen kept on all drive, ended it at a stray touch. Still connecting
-                        // (a wireless start that hangs), it stops at once.
-                        var askDisconnect by remember { mutableStateOf(false) }
-                        Button(
-                            onClick = { if (status.phase == SessionStatus.Phase.PROJECTING) askDisconnect = true else onDisconnect() },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    else -> BoxWithConstraints(Modifier.fillMaxSize()) {
+                        // What matters now, over the map and never over all of it.
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = maxHeight * 0.62f)
+                                .verticalScroll(rememberScrollState())
+                                .padding(horizontal = 14.dp),
                         ) {
-                            Text(stringResource(R.string.home_disconnect))
-                        }
-                        if (askDisconnect) {
-                            ConfirmDialog(
-                                title = stringResource(R.string.home_disconnect_title),
-                                text = stringResource(R.string.home_disconnect_text),
-                                confirm = stringResource(R.string.home_disconnect),
-                                onConfirm = onDisconnect,
-                                onDismiss = { askDisconnect = false },
-                            )
+                            HomeNotes(map, mapOn, sent)
+                            if (!live) CertNoticeCard(onOpenHelp = onOpenHelp, onOpenSettings = onOpenCertificate)
+                            if (!live) SetupLeftCard(onOpenSetup)
+                            // Composed during a drive too: a car that came on this cable keeps it away until unplugged.
+                            // Above «Maps»: a phone that charges with no car answering is the moment someone needs help.
+                            ChargingNoCarCard()
+                            // With a car connected too: its map page is empty, and sends the driver here.
+                            MapsCard(live)
+                            if (live) BluetoothMissingCard()
+                            if (live) AudioDeniedCard()
+                            GameOnCarCard()
+                            PhoneAddressCard()
+                            VoiceDownloadCard()
+                            // The first drive that worked asks once to share it, right under the result.
+                            val car = workedCar
+                            if (car != null && !live) {
+                                Spacer(Modifier.height(16.dp))
+                                WorkedCard(car, onSeeWhatsSent = onOpenUsageNotes)
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            UpdateCard()
                         }
                     }
+                }
+            }
+            HomeConsole(
+                status = status,
+                onOpenWhatsNew = onOpenWhatsNew,
+                onOpenHelp = onOpenHelp,
+                onOpenSettings = onOpenSettings,
+                onDisconnect = onDisconnect,
+                modifier = Modifier.onGloballyPositioned { consoleHeight = it.size.height },
+            ) {
+                if (mapOn) {
+                    // Whose map it is, always in sight; a tap says the rest.
+                    Text(
+                        MAP_CREDIT,
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = Shadow(scheme.background, blurRadius = 6f)),
+                        color = scheme.onBackground.copy(alpha = 0.75f),
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(start = 6.dp)
+                            .clickable(onClickLabel = stringResource(R.string.home_map_credits_title)) { credits = true }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                    )
+                    val whereAmI = stringResource(R.string.home_map_where_am_i)
+                    Box(
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(end = 14.dp)
+                            .size(48.dp)
+                            .shadow(8.dp, CircleShape)
+                            .clip(CircleShape)
+                            .background(scheme.surfaceContainerHigh)
+                            .clickable(role = Role.Button) {
+                                val here = map.here
+                                when {
+                                    !mayKnow -> askPosition.launch(HomePosition.permissions)
+                                    here != null -> map.show(here.lat, here.lng, HomeMapState.HERE_ZOOM)
+                                    else -> goHere = true
+                                }
+                            }
+                            .semantics { contentDescription = whereAmI },
+                        contentAlignment = Alignment.Center,
+                    ) { LocateIcon(scheme.primary) }
                 }
             }
         }
@@ -186,6 +327,69 @@ fun HomeScreen(
         if (celebrate) ConfettiFall(onDone = WorkedPrompt::celebrated)
         // The usage notes ask comes first; the donation ask waits until that's answered.
         if (workedCar == null) DonateDialog(live)
+    }
+    if (credits) {
+        AlertDialog(
+            onDismissRequest = { credits = false },
+            title = { Text(stringResource(R.string.home_map_credits_title)) },
+            text = { Text(stringResource(R.string.home_map_credits_text)) },
+            confirmButton = { TextButton(onClick = { credits = false }) { Text(stringResource(R.string.common_ok)) } },
+        )
+    }
+}
+
+/** The pin's red, the same on every map and theme: it has to stand out from all of them. */
+private val PIN_COLOR = Color(0xFFFF5A4E)
+
+/** Whose data the map is, as its owners ask it to be said; the tap on it says the rest. */
+private const val MAP_CREDIT = "© OpenStreetMap"
+
+/** A word under the bar: the place just went to the car's map app, or the map has nothing to show. */
+@Composable
+private fun HomeNotes(map: HomeMapState, mapOn: Boolean, sent: PlaceForCar.Sent?) {
+    val context = LocalContext.current
+    if (sent != null) {
+        // Said for a few seconds, and only when it has just happened: not hours later, at the next look.
+        val fresh = remember(sent) { SystemClock.elapsedRealtime() - sent.at < SENT_FRESH_MS }
+        LaunchedEffect(sent) {
+            if (fresh) delay(SENT_SHOWN_MS)
+            PlaceForCar.sentSeen(sent)
+        }
+        if (fresh) {
+            Spacer(Modifier.height(10.dp))
+            HomeMapNote(
+                if (sent.app.isEmpty()) stringResource(R.string.home_place_sent, sent.place.name)
+                else stringResource(R.string.home_place_sent_in, sent.place.name, sent.app),
+                strong = true,
+            )
+        }
+    }
+    if (mapOn && map.failed) {
+        val online = remember(map.failed) { context.getSystemService(ConnectivityManager::class.java)?.activeNetwork != null }
+        Spacer(Modifier.height(10.dp))
+        HomeMapNote(stringResource(if (online) R.string.home_map_not_loading else R.string.home_map_offline))
+    }
+}
+
+private const val SENT_FRESH_MS = 60_000L
+private const val SENT_SHOWN_MS = 8_000L
+
+/** "Where am I": a ring round a dot, with four marks. */
+@Composable
+private fun LocateIcon(color: Color) {
+    Canvas(Modifier.size(24.dp)) {
+        val u = size.minDimension / 24f
+        val middle = Offset(size.width / 2, size.height / 2)
+        drawCircle(color, 6.2f * u, middle, style = Stroke(2f * u))
+        drawCircle(color, 2.5f * u, middle)
+        for ((dx, dy) in listOf(0f to -1f, 0f to 1f, -1f to 0f, 1f to 0f)) {
+            drawLine(
+                color,
+                Offset(middle.x + dx * 6.2f * u, middle.y + dy * 6.2f * u),
+                Offset(middle.x + dx * 9.6f * u, middle.y + dy * 9.6f * u),
+                strokeWidth = 2f * u, cap = StrokeCap.Round,
+            )
+        }
     }
 }
 
@@ -236,60 +440,3 @@ private fun VoiceDownloadCard() {
         }
     }
 }
-
-@Composable
-private fun Arrow() = Icon(
-    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-    contentDescription = null,
-    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-)
-
-@Composable
-private fun StatusCard(status: SessionStatus.Snapshot) {
-    val scheme = MaterialTheme.colorScheme
-    val (container, content) = when (status.phase) {
-        SessionStatus.Phase.PROJECTING -> scheme.primaryContainer to scheme.onPrimaryContainer
-        SessionStatus.Phase.CONNECTING -> scheme.secondaryContainer to scheme.onSecondaryContainer
-        SessionStatus.Phase.FAILED -> scheme.errorContainer to scheme.onErrorContainer
-        SessionStatus.Phase.IDLE, SessionStatus.Phase.DISCONNECTED ->
-            scheme.surfaceContainerHigh to scheme.onSurface
-    }
-
-    val live = status.phase == SessionStatus.Phase.CONNECTING || status.phase == SessionStatus.Phase.PROJECTING
-    Surface(color = container, contentColor = content, shape = MaterialTheme.shapes.extraLarge) {
-      Column(Modifier.fillMaxWidth().padding(24.dp)) {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            if (status.phase == SessionStatus.Phase.CONNECTING) {
-                CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp, color = content)
-            } else {
-                Surface(
-                    modifier = Modifier.size(14.dp),
-                    shape = MaterialTheme.shapes.extraLarge,
-                    color = if (status.phase == SessionStatus.Phase.IDLE ||
-                        status.phase == SessionStatus.Phase.DISCONNECTED
-                    ) content.copy(alpha = 0.4f) else content,
-                ) {}
-            }
-            Column {
-                Text(status.headline, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(4.dp))
-                Text(status.detail, style = MaterialTheme.typography.bodyMedium)
-            }
-        }
-        // The other way in: wireless, right under the cable's instructions.
-        if (!live) {
-            Spacer(Modifier.height(20.dp))
-            WirelessButton()
-        }
-      }
-    }
-}
-
-/** The version shown on screen, straight from the manifest - one place to bump per release. */
-private fun Context.appVersionName(): String =
-    runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "?"
-

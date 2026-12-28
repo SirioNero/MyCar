@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The phone's Home with its map (ui/HomeScreen.kt, HomeSearch.kt, HomeConsole.kt, HomeMap.kt): the
+  search bar, the place picked and the one that waits for the drive, the word on where the map and
+  the search come from, their two settings (ui/HomeMapSettings.kt) and their credits in About. The
+  texts that say what leaves the phone are plain in every language, the pirate talk included.
+-->
+<resources>
+    <string name="home_door_whats_new">Neuigkeiten</string>
+    <string name="home_search_hint">Wohin soll es gehen?</string>
+    <string name="home_search_go">Suchen</string>
+    <string name="home_search_clear">Wörter löschen</string>
+    <string name="home_search_another">Einen anderen Ort suchen</string>
+    <string name="home_search_goes_to">Tippe auf Suchen, und diese Wörter gehen an %1$s, den Suchdienst. Sonst geht nichts von dir mit.</string>
+    <string name="home_search_finding">Suche läuft…</string>
+    <string name="home_search_none">Kein Ort mit diesen Wörtern gefunden.</string>
+    <string name="home_search_offline">Kein Netz: Es wurde nichts gesucht.</string>
+    <string name="home_search_failed">Der Suchdienst hat nicht geantwortet.</string>
+    <string name="home_search_credit">Gefunden von Photon · Daten © OpenStreetMap</string>
+    <string name="home_place_go">Bring mich hin</string>
+    <string name="home_place_show">Auf der Karte zeigen</string>
+    <string name="home_place_remove">Ort entfernen</string>
+    <string name="home_place_next_drive">Bei der nächsten Fahrt</string>
+    <string name="home_place_next_drive_in">Bei der nächsten Fahrt · %1$s</string>
+    <string name="home_place_opens_next">Wenn sich das Auto verbindet, öffnet sich %1$s mit der Route dorthin. Du startest sie dort.</string>
+    <string name="home_place_opens_now">%1$s öffnet sich jetzt mit der Route dorthin, auf dem Bildschirm des Autos.</string>
+    <string name="home_place_no_map">Auf diesem Telefon fehlt noch eine Karten-App fürs Auto. Der Ort wartet hier.</string>
+    <string name="home_place_sent">%1$s ist auf dem Bildschirm des Autos.</string>
+    <string name="home_place_sent_in">%1$s ist auf dem Bildschirm des Autos, in %2$s.</string>
+    <string name="home_map_where_am_i">Wo bin ich</string>
+    <string name="home_map_credits_title">Woher die Karte kommt</string>
+    <string name="home_map_credits_text">Die Karte stammt von OpenFreeMap (© OpenMapTiles, Daten © OpenStreetMap-Mitwirkende) und wird von MapLibre gezeichnet. Orte findet Photon von komoot in den Daten von OpenStreetMap.\n\nDas Telefon lädt die Karte, solange dieser Bildschirm offen ist. Eine Suche sendet ihre Wörter nur, wenn du auf Suchen tippst. Der Standort des Telefons verlässt es nie.</string>
+    <string name="home_map_not_loading">Die Karte lädt nicht.</string>
+    <string name="home_map_offline">Kein Netz: Die Karte lädt nicht.</string>
+    <string name="car_place_from_phone">Vom Telefon: %1$s, jetzt in %2$s.</string>
+    <string name="settings_home_title">Startseite</string>
+    <string name="settings_home_map">Karte auf der Startseite</string>
+    <string name="settings_home_map_on">Wird von OpenFreeMap geladen, solange die Startseite offen ist</string>
+    <string name="settings_home_map_off">Es wird keine Karte geladen. Die Suche funktioniert trotzdem</string>
+    <string name="settings_home_map_cannot">Dieses Telefon kann die Karte nicht zeichnen</string>
+    <string name="settings_place_search">Ortssuche</string>
+    <string name="settings_place_search_public">Öffentlicher Server von Photon (%1$s)</string>
+    <string name="settings_place_search_text">Die Wörter einer Suche gehen an diese Adresse, wenn du auf Suchen tippst. myCar nutzt den öffentlichen Server von Photon, den komoot betreibt: kostenlos, für gelegentliche Suchen, ohne Zusage, dass er antwortet. Wenn du ein eigenes Photon betreibst, schreib hier seine Adresse. Leer lassen für den öffentlichen.</string>
+    <string name="settings_place_search_address">Adresse</string>
+    <string name="settings_place_search_bad">Das ist keine Adresse eines Dienstes.</string>
+    <string name="about_map_credits">Credits für die Karte</string>
+    <string name="about_map_credits_detail">Die Karte der Startseite zeichnet MapLibre Native (BSD 2-Clause) mit den Kacheln von OpenFreeMap (© OpenMapTiles, Daten © OpenStreetMap-Mitwirkende). Orte werden mit Photon von komoot gesucht, nur wenn du auf Suchen tippst</string>
+</resources>

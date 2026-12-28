@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The phone's Home with its map in pirate speak (see values/strings_home_map.xml): the place to go is
+  a course to set. What leaves the phone, what went wrong and the settings stay as in the language.
+-->
+<resources>
+    <string name="home_door_whats_new">战利品</string>
+    <string name="home_search_hint">航向何方？</string>
+    <string name="home_place_go">向这里启航</string>
+    <string name="home_place_next_drive">下次航程</string>
+    <string name="home_place_next_drive_in">下次航程 · %1$s</string>
+</resources>

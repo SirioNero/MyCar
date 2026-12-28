@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The phone's Home with its map (ui/HomeScreen.kt, HomeSearch.kt, HomeConsole.kt, HomeMap.kt): the
+  search bar, the place picked and the one that waits for the drive, the word on where the map and
+  the search come from, their two settings (ui/HomeMapSettings.kt) and their credits in About. The
+  texts that say what leaves the phone are plain in every language, the pirate talk included.
+-->
+<resources>
+    <string name="home_door_whats_new">Τι νέο υπάρχει</string>
+    <string name="home_search_hint">Πού θέλετε να πάτε;</string>
+    <string name="home_search_go">Αναζήτηση</string>
+    <string name="home_search_clear">Διαγραφή των λέξεων</string>
+    <string name="home_search_another">Αναζήτηση άλλου μέρους</string>
+    <string name="home_search_goes_to">Πατήστε Αναζήτηση και αυτές οι λέξεις πηγαίνουν στο %1$s, την υπηρεσία αναζήτησης. Τίποτα άλλο δικό σας δεν φεύγει μαζί τους.</string>
+    <string name="home_search_finding">Αναζήτηση…</string>
+    <string name="home_search_none">Δεν βρέθηκε μέρος με αυτές τις λέξεις.</string>
+    <string name="home_search_offline">Χωρίς δίκτυο: δεν έγινε αναζήτηση.</string>
+    <string name="home_search_failed">Η υπηρεσία αναζήτησης δεν απάντησε.</string>
+    <string name="home_search_credit">Βρέθηκαν από το Photon · δεδομένα © OpenStreetMap</string>
+    <string name="home_place_go">Πηγαίνετέ με εδώ</string>
+    <string name="home_place_show">Εμφάνιση στον χάρτη</string>
+    <string name="home_place_remove">Αφαίρεση του μέρους</string>
+    <string name="home_place_next_drive">Στην επόμενη διαδρομή</string>
+    <string name="home_place_next_drive_in">Στην επόμενη διαδρομή · %1$s</string>
+    <string name="home_place_opens_next">Όταν συνδεθεί το αυτοκίνητο, το %1$s ανοίγει με τη διαδρομή ως εδώ. Την ξεκινάτε από εκεί.</string>
+    <string name="home_place_opens_now">Το %1$s ανοίγει τώρα με τη διαδρομή ως εδώ, στην οθόνη του αυτοκινήτου.</string>
+    <string name="home_place_no_map">Σε αυτό το τηλέφωνο λείπει ακόμη μια εφαρμογή χαρτών για το αυτοκίνητο. Το μέρος περιμένει εδώ.</string>
+    <string name="home_place_sent">Το %1$s είναι στην οθόνη του αυτοκινήτου.</string>
+    <string name="home_place_sent_in">Το %1$s είναι στην οθόνη του αυτοκινήτου, στο %2$s.</string>
+    <string name="home_map_where_am_i">Πού βρίσκομαι</string>
+    <string name="home_map_credits_title">Από πού έρχεται ο χάρτης</string>
+    <string name="home_map_credits_text">Ο χάρτης είναι του OpenFreeMap (© OpenMapTiles, δεδομένα © συνεισφέροντες του OpenStreetMap) και τον σχεδιάζει το MapLibre. Τα μέρη τα βρίσκει το Photon, της komoot, στα δεδομένα του OpenStreetMap.\n\nΤο τηλέφωνο κατεβάζει τον χάρτη όσο αυτή η οθόνη είναι ανοιχτή. Μια αναζήτηση στέλνει τις λέξεις της μόνο όταν πατάτε Αναζήτηση. Η θέση του τηλεφώνου δεν φεύγει ποτέ από αυτό.</string>
+    <string name="home_map_not_loading">Ο χάρτης δεν φορτώνει.</string>
+    <string name="home_map_offline">Χωρίς δίκτυο: ο χάρτης δεν φορτώνει.</string>
+    <string name="car_place_from_phone">Από το τηλέφωνο: %1$s, τώρα στο %2$s.</string>
+    <string name="settings_home_title">Αρχική</string>
+    <string name="settings_home_map">Χάρτης στην Αρχική</string>
+    <string name="settings_home_map_on">Κατεβαίνει από το OpenFreeMap όσο η Αρχική είναι ανοιχτή</string>
+    <string name="settings_home_map_off">Δεν κατεβαίνει κανένας χάρτης. Η αναζήτηση λειτουργεί κανονικά</string>
+    <string name="settings_home_map_cannot">Αυτό το τηλέφωνο δεν μπορεί να σχεδιάσει τον χάρτη</string>
+    <string name="settings_place_search">Αναζήτηση μερών</string>
+    <string name="settings_place_search_public">Δημόσιος διακομιστής του Photon (%1$s)</string>
+    <string name="settings_place_search_text">Οι λέξεις μιας αναζήτησης πηγαίνουν σε αυτή τη διεύθυνση όταν πατάτε Αναζήτηση. Το myCar χρησιμοποιεί τον δημόσιο διακομιστή του Photon, που διαχειρίζεται η komoot: δωρεάν, για περιστασιακές αναζητήσεις, χωρίς εγγύηση ότι θα απαντήσει. Αν έχετε δικό σας Photon, γράψτε εδώ τη διεύθυνσή του. Αφήστε το κενό για τον δημόσιο.</string>
+    <string name="settings_place_search_address">Διεύθυνση</string>
+    <string name="settings_place_search_bad">Αυτή δεν είναι διεύθυνση υπηρεσίας.</string>
+    <string name="about_map_credits">Συντελεστές χάρτη</string>
+    <string name="about_map_credits_detail">Τον χάρτη της Αρχικής τον σχεδιάζει το MapLibre Native (BSD 2-Clause) με τα πλακίδια του OpenFreeMap (© OpenMapTiles, δεδομένα © συνεισφέροντες του OpenStreetMap). Τα μέρη αναζητούνται με το Photon της komoot, μόνο όταν πατάτε Αναζήτηση</string>
+</resources>

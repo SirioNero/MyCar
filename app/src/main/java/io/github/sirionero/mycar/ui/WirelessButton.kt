@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,31 +62,68 @@ private val WIRELESS_PERMISSIONS = buildList {
 }.toTypedArray()
 
 /**
- * Wireless Android Auto, in Home's status card: pick the paired car, and myCar connects to
- * it over Bluetooth and Wi-Fi.
+ * Wireless Android Auto, from the Home: pick the paired car, and myCar connects to it over Bluetooth
+ * and Wi-Fi. What the tap starts and what it may have to say, apart from what is tapped: the Home's
+ * round status button and its "Connect wirelessly" both start it ([connect]), [WirelessStartNotes]
+ * says what stands in the way, [WirelessStartDialog] asks which car.
  */
-@Composable
-internal fun WirelessButton() {
-    val context = LocalContext.current
-    var devices by remember { mutableStateOf<List<BluetoothDevice>?>(null) }
-    var denied by remember { mutableStateOf(false) }
+@Stable
+internal class WirelessStart(
+    private val granted: () -> Boolean,
+    private val ask: () -> Unit,
+    private val enabled: () -> Boolean,
+    private val paired: () -> List<BluetoothDevice>,
+) {
+    var devices by mutableStateOf<List<BluetoothDevice>?>(null)
+    var denied by mutableStateOf(false)
     // "Use myCar in the car" off: the car's network was joined and then dropped without a word,
     // and the card kept spinning on "reaching" the car.
-    var switchedOff by remember { mutableStateOf(false) }
+    var switchedOff by mutableStateOf(false)
+
+    /** The tap: the cars to pick from, or first what Android or myCar's own switch still hold back. */
+    fun connect() {
+        denied = false
+        if (!enabled()) {
+            switchedOff = true
+            return
+        }
+        if (granted()) devices = paired() else ask()
+    }
+}
+
+@Composable
+internal fun rememberWirelessStart(): WirelessStart {
+    val context = LocalContext.current
     fun granted() = WIRELESS_PERMISSIONS.all {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
     }
+    val holder = remember { arrayOfNulls<WirelessStart>(1) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (granted()) devices = WirelessLink.pairedDevices(context) else denied = true
+        val start = holder[0] ?: return@rememberLauncherForActivityResult
+        if (granted()) start.devices = WirelessLink.pairedDevices(context) else start.denied = true
+    }
+    val start = remember {
+        WirelessStart(
+            granted = { granted() },
+            ask = { ask.launch(WIRELESS_PERMISSIONS) },
+            enabled = { AppSettings.myCarEnabled(context) },
+            paired = { WirelessLink.pairedDevices(context) },
+        ).also { holder[0] = it }
     }
     // Allowed in Android's settings meanwhile: the note about the permission goes.
     LifecycleResumeEffect(Unit) {
-        if (denied && granted()) denied = false
-        if (switchedOff && AppSettings.myCarEnabled(context)) switchedOff = false
+        if (start.denied && granted()) start.denied = false
+        if (start.switchedOff && AppSettings.myCarEnabled(context)) start.switchedOff = false
         onPauseOrDispose { }
     }
+    return start
+}
 
-    if (denied) {
+/** What stands in the way of a wireless start, with the way round it; nothing when nothing does. */
+@Composable
+internal fun WirelessStartNotes(start: WirelessStart) {
+    val context = LocalContext.current
+    if (start.denied) {
         // Named as Android names them: on Android 12 it can be the precise location still off (the
         // setup takes the approximate one), with Nearby devices already allowed.
         val ok = { p: String -> ContextCompat.checkSelfPermission(context, p) == PackageManager.PERMISSION_GRANTED }
@@ -118,7 +156,7 @@ internal fun WirelessButton() {
             modifier = Modifier.padding(bottom = 4.dp),
         ) { Text(stringResource(R.string.wireless_button_enable_permission)) }
     }
-    if (switchedOff) {
+    if (start.switchedOff) {
         Text(
             stringResource(R.string.wireless_button_switched_off),
             style = MaterialTheme.typography.bodyMedium,
@@ -126,31 +164,20 @@ internal fun WirelessButton() {
         TextButton(
             onClick = {
                 AppSettings.setMyCarEnabled(context, true)
-                switchedOff = false
+                start.switchedOff = false
             },
             modifier = Modifier.padding(bottom = 4.dp),
         ) { Text(stringResource(R.string.wireless_button_turn_on)) }
     }
-    Button(
-        onClick = {
-            denied = false
-            if (!AppSettings.myCarEnabled(context)) {
-                switchedOff = true
-                return@Button
-            }
-            if (granted()) devices = WirelessLink.pairedDevices(context) else ask.launch(WIRELESS_PERMISSIONS)
-        },
-        // At least 64 dp: larger text puts "wirelessly" on a second line, which a fixed height cut.
-        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-    ) {
-        Box(Modifier.size(28.dp)) { WifiIcon(MaterialTheme.colorScheme.onPrimary) }
-        Spacer(Modifier.width(12.dp))
-        Text(stringResource(R.string.wireless_button_connect), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    }
+}
 
-    devices?.let { list ->
+/** Which car: the paired ones, as Android knows them. */
+@Composable
+internal fun WirelessStartDialog(start: WirelessStart) {
+    val context = LocalContext.current
+    start.devices?.let { list ->
         AlertDialog(
-            onDismissRequest = { devices = null },
+            onDismissRequest = { start.devices = null },
             title = { Text(stringResource(R.string.wireless_button_which_car)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -172,7 +199,7 @@ internal fun WirelessButton() {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
-                                    devices = null
+                                    start.devices = null
                                     // myCar is on screen at the tap: the car map's position, before the phone locks.
                                     io.github.sirionero.mycar.host.LocationKeepAlive.holdForDrive(context, untilStartUpEnds = true)
                                     WirelessLink.start(context, device)
@@ -193,13 +220,13 @@ internal fun WirelessButton() {
             },
             dismissButton = {
                 TextButton(onClick = {
-                    devices = null
+                    start.devices = null
                     runCatching {
                         context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 }) { Text(stringResource(R.string.home_bluetooth_settings)) }
             },
-            confirmButton = { TextButton(onClick = { devices = null }) { Text(stringResource(R.string.common_cancel)) } },
+            confirmButton = { TextButton(onClick = { start.devices = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }

@@ -203,4 +203,10 @@ internal fun AboutLinkRows() {
         subtitle = stringResource(R.string.about_games_credits_detail),
         icon = Icons.Filled.Favorite,
     )
+    SettingsDivider()
+    SettingsRow(
+        stringResource(R.string.about_map_credits),
+        subtitle = stringResource(R.string.about_map_credits_detail),
+        icon = Icons.Filled.Favorite,
+    )
 }

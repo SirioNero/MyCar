@@ -149,15 +149,19 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
         return
     }
 
+    // Home draws its map under the status bar too, and keeps its own bar and banner clear of it.
+    val underStatusBar = screen == Screen.HOME
     Column(
         Modifier
             .fillMaxSize()
             // The band under the status bar in the theme's colour, not the window's.
             .background(MaterialTheme.colorScheme.background)
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .consumeWindowInsets(WindowInsets.statusBars),
+            .then(
+                if (underStatusBar) Modifier
+                else Modifier.windowInsetsPadding(WindowInsets.statusBars).consumeWindowInsets(WindowInsets.statusBars),
+            ),
     ) {
-        if (BuildConfig.DEBUG && screen != Screen.CAR_PREVIEW && screen != Screen.INTRO) DebugBuildBanner()
+        if (BuildConfig.DEBUG && screen != Screen.CAR_PREVIEW && screen != Screen.INTRO && !underStatusBar) DebugBuildBanner()
 
         Column(Modifier.weight(1f)) {
             when (screen) {
@@ -237,7 +241,7 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
  * never mistaken for a release one.
  */
 @Composable
-private fun DebugBuildBanner() {
+internal fun DebugBuildBanner() {
     Surface(
         modifier = Modifier.fillMaxWidth().height(28.dp),
         color = Color(0xFFF5C518),
