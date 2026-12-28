@@ -89,6 +89,7 @@ import io.github.sirionero.mycar.places.Place
 import io.github.sirionero.mycar.places.WaitingPlace
 import io.github.sirionero.mycar.places.RecentPlaces
 import io.github.sirionero.mycar.places.PlaceZone
+import io.github.sirionero.mycar.places.NearbyChoice
 import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.speech.SpeechModels
 import io.github.sirionero.mycar.stats.WorkedPrompt
@@ -349,7 +350,7 @@ fun HomeScreen(
                             state = search,
                             here = map.here,
                             recent = recent,
-                            near = nearby == PlaceNearby.Choice.NEAR && hasZone,
+                            near = nearby == NearbyChoice.NEAR && hasZone,
                             onChoose = { search.chosen = it },
                             onSearch = { search.search(scope, context, zone()) },
                             onNear = { search.answerNear(scope, context, it, zone()) },

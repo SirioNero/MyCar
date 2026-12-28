@@ -25,6 +25,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.sirionero.mycar.R
+import io.github.sirionero.mycar.places.NearbyChoice
 import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.places.PlaceSearch
 import io.github.sirionero.mycar.places.PlaceService
@@ -78,11 +79,11 @@ internal fun HomeMapSection() {
         val mapOn = wanted && canDraw && !leftOff
         SwitchRow(
             stringResource(R.string.settings_place_near),
-            checked = mapOn && nearby == PlaceNearby.Choice.NEAR,
+            checked = mapOn && nearby == NearbyChoice.NEAR,
             subtitle = stringResource(
                 when {
                     !mapOn -> R.string.settings_place_near_no_map
-                    nearby == PlaceNearby.Choice.NEAR -> R.string.settings_place_near_on
+                    nearby == NearbyChoice.NEAR -> R.string.settings_place_near_on
                     else -> R.string.settings_place_near_off
                 },
             ),

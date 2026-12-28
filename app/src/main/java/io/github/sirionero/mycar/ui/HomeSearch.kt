@@ -78,6 +78,8 @@ import io.github.sirionero.mycar.car.UnitSystem
 import io.github.sirionero.mycar.places.Place
 import io.github.sirionero.mycar.places.PlaceSearch
 import io.github.sirionero.mycar.places.PlaceZone
+import io.github.sirionero.mycar.places.NearbyChoice
+import io.github.sirionero.mycar.places.NearbyRule
 import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.places.PlaceService
 import kotlinx.coroutines.CoroutineScope
@@ -132,20 +134,22 @@ internal class HomeSearchState {
      */
     fun search(scope: CoroutineScope, context: Context, zone: PlaceZone?) {
         if (finding || words.isBlank()) return
-        val choice = PlaceNearby.choice(context).value
-        if (zone != null && choice == PlaceNearby.Choice.UNASKED) {
-            answer = null
-            askingNear = true
-            return
+        when (NearbyRule.atSearch(PlaceNearby.choice(context).value, hasArea = zone != null)) {
+            NearbyRule.Step.ASK -> {
+                answer = null
+                askingNear = true
+            }
+            NearbyRule.Step.WITH_AREA -> ask(scope, context, zone)
+            NearbyRule.Step.WORDS_ONLY -> ask(scope, context, null)
         }
-        ask(scope, context, zone.takeIf { choice == PlaceNearby.Choice.NEAR })
     }
 
     /** The driver's answer to the question: kept, and the search they pressed goes with it. */
     fun answerNear(scope: CoroutineScope, context: Context, near: Boolean, zone: PlaceZone?) {
         PlaceNearby.set(context, near)
         askingNear = false
-        if (!finding && words.isNotBlank()) ask(scope, context, zone.takeIf { near })
+        if (finding || words.isBlank()) return
+        ask(scope, context, zone.takeIf { NearbyRule.afterAnswer(near, hasArea = zone != null) == NearbyRule.Step.WITH_AREA })
     }
 
     private fun ask(scope: CoroutineScope, context: Context, zone: PlaceZone?) {
@@ -444,7 +448,13 @@ internal fun HomeSearchPanel(
 @Composable
 private fun NearQuestion(host: String, onNear: (Boolean) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 12.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
+    Column(
+        Modifier
+            // On a small phone with large letters the question can be taller than the room: it scrolls.
+            .verticalScroll(rememberScrollState())
+            .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 12.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
         Text(stringResource(R.string.home_search_near_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Text(
             stringResource(R.string.home_search_near_text, host),
