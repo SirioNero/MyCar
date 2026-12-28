@@ -438,22 +438,56 @@ Rispondi sempre in **italiano**.
   **Trovato in queste corse**: su Android 17, con una sola app condivisa, «Android refused the capture's service the
   microphone (SecurityException) - started without it» (52338784411); non su Android 16 (52338819948) né su Android
   17 nella corsa del 23 dicembre (51463658159). Non è la versione di Android: dipende da quando la risposta arriva a
-  myCar rispetto all'app scelta, che Android apre davanti. Vedi "Le anteprime delle notifiche col sì tenuto": che
-  cosa costa e che cosa resta da decidere.
+  myCar rispetto all'app scelta, che Android apre davanti. **Corretto** sul ramo `fix/one-app-microphone` (da
+  eb4a4099, poi portato qui senza forzare): il servizio della cattura sale al «Next» della nota, con myCar davanti, e
+  tiene il microfono; vedi "Le anteprime delle notifiche col sì tenuto" («Il tipo microfono con una sola app») per
+  il rimedio e le prove. Sul codice finale del rimedio (8198ca9b; dopo, solo gli script della
+  CI, un commento, il manifest della build di prova, le note e questo file): Build verde a ogni commit; Release check
+  `tag=branch`, `over=v0.8.4-alpha`, Android 17, `lan` (52353598440): «Success» da versionCode 60 a 61, «settings: 5
+  files, each as it was» (uno meno della prima corsa: lì la 0.8.4-alpha aveva già scritto `updates.xml`, il file del
+  controllo degli aggiornamenti), la bandiera alla prima apertura, «v0.8.5-alpha» sulla Home alla seconda, nessun
+  crash, le due righe «At home:»; `roger-status whats-new` su Android 17 (52353745059): Roger accanto all'orologio
+  durante il viaggio e accanto al rosso con l'audio tramite myCar, solo il rosso col sì tenuto, le Novità da 60 a 61;
+  `kept-previews` su Android 17 (52356582535, e 52356915361 col ricevitore di prova chiuso alla shell) e su Android 16
+  (52356597656): le anteprime come prima (un tocco e testo nascosto; 3 tocchi e testo leggibile anche dopo aver chiuso
+  l'app scelta; viaggio dopo col PIN senza domanda), il microfono e il telefono bloccato come sopra, Annulla che non
+  lascia niente. **Due prove che non provavano**, trovate rileggendo gli script: in una corsa (52353610908) il caso
+  «Annulla» aveva l'emulatore ancora dietro il blocco del caso prima, la nota non è comparsa e le sue righe («gone», 0
+  notifiche) si leggevano come una prova riuscita: ora lo sblocco digita il PIN, ogni caso toglie il blocco prima di
+  cominciare e senza la nota scrive «NOT TRIED»; e lo scatto `remember-choice`, dal 23 dicembre, su Android 16 e 17
+  lasciava la domanda aperta (la regola lì offre una sola app dietro la nota di myCar, e lo scatto tocca solo «Start»)
+  e finiva in verde senza provare niente: ora chiede tutto lo schermo (`drive question --es question screen`), e su
+  Android 17 rifà i suoi sette passi (52360262221: sì tenuto, viaggio dopo col PIN senza domanda, scadenza, notifica
+  dopo il riavvio, Bluetooth, BOOT_COMPLETED senza e con riavvio); `locked-audio` su Android 17 (52356930105) come il
+  22 dicembre.
   **Chi ha scritto anteprime e Roger**: i 30 commit di `release/v0.8.4-alpha` dopo 3c60800b (23 e 24 dicembre) sono
-  di una sessione che non girava sul modello scelto dall'utente il 22 dicembre (lo dicono le loro righe
-  «Co-Authored-By» e la sessione stessa; vedi «Modello» in "Regole di lavoro"). Detto al coordinatore il 28 dicembre,
-  perché lo sappia l'utente prima di pubblicare. Nella sessione dell'unione, sul modello scelto, il loro codice Kotlin
-  (circa 330 righe: `AudioQuestion`, `KeptYesRules`, `KeptYes`, `AudioCaptureService`, `LockedAudioAsk`,
-  `MyCarActivity`, `OneAppQuestion`, `StatusIcon`, le notifiche, `KeepYesSettings`, `WirelessAuto.anyCar`, i test)
-  è stato riletto riga per riga: nessun errore trovato oltre al microfono qui sopra, che le corse hanno mostrato. I
-  testi nelle lingue, i ricevitori della build di debug e gli script della CI non sono stati riletti.
+  di una sessione creata dal coordinatore sul modello di prima (vedi «Modello» in "Regole di lavoro"; lo dicono le
+  loro righe «Co-Authored-By»), col permesso dell'utente del 22 dicembre, che per i sottoagenti lascia al coordinatore
+  la scelta fra i due modelli secondo l'impegno (parole dell'utente riferite dal coordinatore il 28 dicembre, non lette
+  nella sessione dell'unione). Nella sessione dell'unione, sul modello scelto, è stato riletto tutto quello che
+  avevano scritto: il codice Kotlin riga per riga (circa 330 righe: `AudioQuestion`, `KeptYesRules`, `KeptYes`,
+  `AudioCaptureService`, `LockedAudioAsk`, `MyCarActivity`, `OneAppQuestion`, `StatusIcon`, le notifiche,
+  `KeepYesSettings`, `WirelessAuto.anyCar`); i testi nuovi o cambiati (7 testi e le 3 righe delle Novità: inglese,
+  italiano e i due pirateschi parola per parola, le altre lingue per senso, segnaposto e apostrofi); i ricevitori e il
+  manifest della build di debug, `KeptYesTest`, gli script `kept-previews.sh`, `roger-status.sh`, `whats-new.sh` e
+  l'app del tono. Trovato e corretto: il microfono qui sopra (lo hanno mostrato le corse); l'ultima frase di
+  `keep_yes_car_note`, che si poteva leggere come «Android nasconde lo schermo» (in inglese, italiano, tedesco,
+  francese, russo e nei loro pirateschi: ora «Android nasconde quel testo»); nello script delle anteprime la riga di
+  prova sul permesso WRITE_SECURE_SETTINGS, che leggeva il permesso chiesto e non quello concesso (ora «yes» o «no»);
+  le due prove che non provavano, qui sopra; il ricevitore dei viaggi finti della build di prova, aperto a qualsiasi
+  app del telefono (c'era da prima di quella sessione: ora risponde solo alla shell di adb).
+  Visto e lasciato: `keep_yes_car_note` dice «Da Android 16 condividi una sola app» senza ripetere «col sì tenuto dopo
+  il viaggio» (lo dice la frase prima); due testi più vecchi, non di quella sessione (`help_step_notifications_detail`,
+  `setup_guide_secure_settings_body`), dicono che Android nasconde il testo delle notifiche «mentre condivide
+  l'audio», vero ormai solo con tutto lo schermo; `KeptYes.inEffect` non si rilegge quando l'accessibilità di myCar
+  cambia con un sì già tenuto (il sì resta fino al suo tempo, com'era stato chiesto).
   **Non provato**: la porta sul codice unito (la prova sta nel repository di myGlass e clona `release/v0.8.5-alpha`;
   i file della porta qui sono gli stessi, per `release/v0.8.5-alpha2` serve un ramo `ci/try-mycar-<nome>` fatto
   allo stesso modo); la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0), su un telefono vero,
   su GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso: 59); anteprime e Roger su un
-  telefono vero, su Android 15 sul codice unito (provato sul ramo, il 23 dicembre); la voce a telefono bloccato quando
-  il servizio della cattura è partito senza microfono.
+  telefono vero; Roger su Android 16 sul codice unito (provato sul ramo, il 23 dicembre: l'emulatore lì non ha il
+  segno accanto all'orologio); la voce vera a telefono bloccato con una sola app condivisa (nell'emulatore il
+  riconoscimento non gira).
   **Da fare**: (1) l'utente sceglie il nome e pubblica lo sperimentale da `release/v0.8.5-alpha2`:
   `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha2&title=myCar%200.8.5-alpha&prerelease=1`
   (o, se la `v0.8.5-alpha` è già uscita dal primo ramo, `tag=v0.8.5-alpha2` e `title=myCar%200.8.5-alpha2`);
@@ -1235,6 +1269,9 @@ Tutti i token in un solo posto, `car/design/`:
   rimandano ora alla scelta. Scatto CI `remember-choice` (solo se nominato; `debug/AudioDriveReceiver`, solo debug:
   viaggi finti con la sink di banco, `--es op start|end|keep|stop|boot|message|state`): domanda e Avvia toccato,
   fine, PIN e un minuto, nuovo viaggio senza domanda, sì tenuto 20 s che scade, notifica dopo un riavvio simulato.
+  Lo scatto chiede tutto lo schermo (`drive question --es question screen`): da Android 16 la regola offre una sola
+  app dietro la nota di myCar, che lo scatto non sa toccare (dal 23 al 28 dicembre lì finiva in verde senza provare
+  niente); una sola app la prova `kept-previews`.
   Una revisione indipendente (sola lettura, prima della CI) ha trovato nove punti, corretti: la protezione delle notifiche
   (ScreenShareGuard) rimessa a `park` (5 s dopo per un sì chiesto a casa: SystemUI la legge solo quando una proiezione
   parte), così la condivisione di un'altra app iniziata mentre il sì è tenuto è protetta; "Answer Android's question now"
@@ -1300,8 +1337,9 @@ Tutti i token in un solo posto, `car/design/`:
   resta, anche dopo averla chiusa dalle recenti, e su 36 e 37 la cattura prende lo stesso il suono del tono (picco 0,244),
   il sì resta dopo il viaggio e il viaggio dopo, col PIN, riparte senza domanda. Il segno rosso c'è nei due casi. Tocchi:
   tutto lo schermo 1; una sola app 2 («Next», già su «Share one app»; su Android 15 «Start», già su «A single app»; poi
-  un'app dell'elenco, che Android apre). **Su Android 15 una sola app chiude myCar**: col risultato arriva davanti l'app
-  scelta, e Android rifiuta il servizio della cattura col tipo microfono (SecurityException in `startForeground`). Android
+  un'app dell'elenco, che Android apre). **Su Android 15 una sola app chiudeva myCar**: col risultato arriva davanti l'app
+  scelta, e Android rifiutava il servizio della cattura col tipo microfono (SecurityException in `startForeground`;
+  oggi il servizio parte senza, e col rimedio qui sotto lo tiene). Android
   17 piega le notifiche silenziose in una riga di icone, e nella tendina mostra l'icona dell'app, non quella piccola.
   **Col permesso fisso** (PROJECT_MEDIA) e la domanda sopra il blocco possibile (`LockedAudioAsk.mayOpenOverLock`:
   l'accessibilità di myCar o un'auto che si collega da sola, `WirelessAuto.anyCar`) ogni viaggio ha un sì nuovo senza
@@ -1318,25 +1356,61 @@ Tutti i token in un solo posto, `car/design/`:
   che cosa fare se l'auto non riceve suono: Stop nella notifica e la volta dopo tutto lo schermo); le loro versioni in
   piratesco, tolte sul ramo, sono riscritte su `release/v0.8.4-alpha` insieme ai testi nuovi. Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
   muta, `SilentCapture`): nessun meccanismo automatico (decisione del coordinatore). Se Android rifiuta al servizio della
-  cattura il tipo microfono (com'è su Android 15 con una sola app), il servizio parte senza, con una riga nel log, e myCar
-  non si chiude. **Succede anche da Android 16, a volte** (28 dicembre, sul ramo `release/v0.8.5-alpha2`: su Android 17
-  sì, corsa 52338784411; su Android 16 no, 52338819948; su Android 17 il 23 dicembre no, 51463658159): con una sola app
-  la risposta arriva a myCar mentre davanti c'è l'app scelta, e il tipo microfono vuole myCar davanti quando il servizio
-  parte. Il suono all'auto arriva lo stesso, anche al viaggio dopo. Che cosa costa: quel tipo è ciò che lascia sentire
-  dal microfono del telefono a telefono bloccato (il commento in `AudioCaptureService`); senza, con un'auto senza un
-  microfono suo che vada (`SpeechEngine`: `carMic()` nullo → `phoneMic()`), la voce risponde «The phone's microphone
-  is silenced. Unlock the phone and try again.» finché quel sì è tenuto, cioè col predefinito fino al riavvio. Con
-  tutto lo schermo non succedeva: la risposta arrivava con myCar davanti. Non provato, e **da decidere** (28 dicembre,
-  detto al coordinatore): richiedere il tipo quando myCar torna davanti (un secondo `startForeground`, che Android
-  rivaluta: aiuta solo chi riapre myCar), un servizio a parte col solo tipo microfono avviato al «Next» della nota, o
-  dire nella nota di scegliere myCar stessa nell'elenco (resta davanti lei: da provare). La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
+  cattura il tipo microfono, il servizio parte senza, con una riga nel log, e myCar non si chiude.
+  **Il tipo microfono con una sola app** (28 dicembre, ramo `fix/one-app-microphone`). Il rifiuto succedeva anche da
+  Android 16, a volte (sul ramo `release/v0.8.5-alpha2`: su Android 17 sì, corsa 52338784411; su Android 16 no,
+  52338819948; su Android 17 il 23 dicembre no, 51463658159): con una sola app la risposta arriva a myCar mentre
+  davanti c'è l'app scelta, e Android dà a un servizio il tipo microfono solo se parte con myCar davanti. Il suono
+  all'auto arrivava lo stesso. Che cosa costava: quel tipo è ciò che lascia sentire dal microfono del telefono a
+  telefono bloccato (Android lo zittisce a un'app sullo sfondo); senza, con un'auto senza un microfono suo che vada
+  (`SpeechEngine`: `carMic()` nullo → `phoneMic()`), la voce risponde «The phone's microphone is silenced. Unlock the
+  phone and try again.» finché quel sì è tenuto, cioè col predefinito fino al riavvio. Con tutto lo schermo non
+  succede: la risposta arriva con myCar davanti. **Rimedio** (la strada indicata dal coordinatore fra le tre
+  proposte): al «Next» della nota, con myCar ancora davanti, `AudioCaptureService.waitForAnswer` fa salire il servizio
+  della cattura in primo piano col solo tipo microfono (`ACTION_WAIT`, `waitInForeground`; la notifica ha titolo e
+  testo della nota, nessun testo nuovo), e quando arriva il sì lo stesso servizio prende anche il tipo della
+  proiezione: il microfono gli resta, perché Android decide «app in uso» una volta per servizio, alla partenza
+  (`mAllowWiu_noBinding` in `dumpsys activity services`), e lo tiene finché il servizio resta in primo piano. Sale
+  con un `startService` semplice, non con `startForegroundService`: un servizio che non riesce a entrare in primo
+  piano così se ne va, senza chiudere myCar. Il servizio non legge niente dal microfono, né allora né dopo. Un no,
+  Annulla o la domanda che non parte lo chiudono subito (`questionGone`, da `MyCarActivity.audioAnswered` e
+  `launchAudioQuestion`); senza risposta va via dopo 5 minuti (`WAIT_MS`); lo Stop della sua notifica lo chiude. La
+  fine del viaggio durante l'attesa lo lascia stare (`park`), e il sì arrivato dopo si tiene come prima. **Rete in
+  più**: un servizio partito senza microfono (`micLeftOut`: senza l'attesa, o rifiutato lo stesso) lo prende appena
+  myCar torna sullo schermo del telefono (`myCarInFront` da `onResume` → `takeMicrophone`: un secondo
+  `startForeground` coi due tipi, che Android rivaluta). Solo nella build di prova: `AudioQuestion.testNoWait`
+  (com'era prima) e `testAnswerLateMs` (la risposta gestita in ritardo, con l'app scelta di sicuro davanti), messi
+  dall'operazione `answer` di `AudioDriveReceiver` (`--el late <ms>`, `--ez wait false`); l'operazione `mic` apre il
+  microfono del telefono come lo apre la voce (VOICE_RECOGNITION, 16 kHz, 2 s) e scrive che cosa ne dice Android
+  (`isClientSilenced`). Nello scatto `kept-previews`: `kp_types` legge dal sistema i tipi del servizio (`types=0x…`:
+  20 la proiezione, 80 il microfono, A0 tutti e due) e se la partenza permetteva il microfono; casi `4-mic-again` e
+  `5-mic-once-more` (una sola app, com'è), `6-mic-late` (la risposta gestita 1,5 s dopo), `7-mic-as-before` (senza
+  l'attesa: il controllo, poi myCar di nuovo sullo schermo), `8-mic-cancel` (Annulla). **Verificato in CI** (28
+  dicembre, commit ac8c077e: API 37.0 corsa 52347643689, API 36 52347658955, API 35 52347674302 con una sola app
+  forzata; uguale sui tre): alla domanda di Android il servizio ha `types=0x00000080`; dopo la risposta `0x000000A0`
+  con `mAllowWiu_noBinding=PROC_STATE_TOP`, quattro volte su quattro per corsa (il caso della regola, due volte
+  ancora, e con la risposta in ritardo); senza l'attesa e con la risposta in ritardo `0x00000020`, `DENIED` e la riga
+  «Android refused the capture's service the microphone», poi `0x000000A0` appena myCar torna sullo schermo; dopo
+  Annulla nessun servizio e nessuna notifica di myCar; nessun crash. A telefono bloccato col PIN (commit 3a025614: API 37.0
+  corsa 52350550834, API 36 52350565773; uguale sui due), il microfono del telefono aperto come lo apre la voce: col
+  rimedio e la risposta in ritardo «silenced by Android: false (peak 8 in 32000 samples)»; senza l'attesa «silenced by
+  Android: true (peak 0 in 32000 samples)», cioè i due secondi di zeri esatti per cui `SpeechEngine` scrive «speech:
+  the phone's microphone gives only silence» (`SILENCED_MS`, 1,5 s), e dopo che myCar è tornata sullo schermo di nuovo
+  «false». Il riconoscimento vero nell'emulatore non gira (la libreria è solo arm64): quella riga non si è potuta
+  guardare, si è guardato ciò che la fa uscire. `AudioDriveReceiver` risponde solo alla shell di adb
+  (`android:permission="android.permission.DUMP"` nel manifest della build di prova): le build di prova finiscono sui
+  telefoni, e l'operazione `mic` apre il microfono.
+  Su Android 15 la regola resta tutto lo schermo (`KeptYesRules.oneApp` da Android 16, deciso quando lì il microfono
+  era rifiutato sempre): col rimedio il servizio lo tiene anche lì, con suono e testo leggibile; offrire una sola
+  app anche su Android 15 è una decisione a parte (cambia la regola e i testi che dicono «da Android 16»).
+  La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
   scatto `kept-previews` sulla regola vera; API 37.0, corsa 51463658159): «Durante il viaggio» tutto lo schermo, un tocco,
   testo delle altre app nascosto finché il sì resta; «Fino al riavvio» la nota di myCar, poi una sola app (3 tocchi), suono
   del tono, testo leggibile anche dopo aver chiuso l'app scelta, viaggio dopo col PIN senza domanda. API 35 (corsa
   51463669614): con la regola tutto lo schermo nei due casi (un tocco, testo nascosto); con una sola app forzata «Android
   refused the capture's service the microphone (SecurityException) - started without it», suono e testo leggibile,
-  nessuna chiusura. Non provato: su un telefono vero, GrapheneOS, in auto, il suono vero, l'assistente col telefono
-  bloccato quando il servizio è partito senza microfono.
+  nessuna chiusura. Non provato: su un telefono vero, GrapheneOS, in auto, il suono vero, la voce vera col telefono
+  bloccato (nell'emulatore il riconoscimento non gira: lì si è chiesto ad Android se zittisce il microfono).
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
