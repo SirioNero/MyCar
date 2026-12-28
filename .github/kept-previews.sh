@@ -22,7 +22,9 @@
 # more, as it is; the answer handled 1.5 s late (AudioQuestion.testAnswerLateMs), the app picked surely in
 # front; the same with the service not brought up for the answer (testNoWait: as it was before, the type
 # refused), and then myCar's screen again, where the service takes the type; Android's question cancelled,
-# where nothing may stay on.
+# where nothing may stay on. In the two late cases, with the phone locked by a PIN, the phone's microphone is
+# opened as voice opens it (the debug op "mic"): Android says whether it silences it for myCar. The emulator
+# can't run voice itself (its library is for arm64 phones only).
 KP=previews/kept-previews
 TONE_PKG=io.github.sirionero.tone
 kp_taps=0
@@ -35,6 +37,22 @@ kp_types() {
     out=$(adb shell dumpsys activity services "$PKG/io.github.sirionero.mycar.audio.AudioCaptureService" 2>/dev/null | tr -d '\r' |
         grep -E "isForeground=|[Aa]llowWhileInUse|AllowWiu" | sed -E 's/^ *//; s/ foregroundNoti=.*//' | cut -c1-120 | paste -sd'|')
     echo "${out:-gone}"
+}
+kp_lock() { adb shell locksettings set-pin $PIN; adb shell input keyevent KEYCODE_SLEEP; sleep 8; }
+kp_unlock() {
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 1
+    adb shell locksettings clear --old $PIN || true
+    adb shell wm dismiss-keyguard || true
+    sleep 2
+}
+# The phone locked, the phone's microphone opened as voice opens it: what Android says of it.
+kp_mic_locked() {   # kp_mic_locked <case> <when>
+    local since
+    kp_lock
+    since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+    drive mic; sleep 5
+    echo "kept-previews [$1]: the phone locked, $2: $(adb logcat -d -t "$since" -s myCar | grep -h "the phone's microphone" | sed 's/.*the phone.s microphone: //' | tail -1)"
+    kp_unlock
 }
 kp_shot() {   # the screen and what's on it
     adb exec-out screencap -p > "$1.png"
@@ -186,9 +204,12 @@ kp_mic() {
         sleep 8
         kp_shot $d/03-after
         echo "kept-previews [$1]: taps: $kp_taps; after the answer: $(kp_types)"
+        if [ "$2" != 0 ]; then kp_mic_locked "$1" "after the answer"; fi
         if [ "${4:-}" = again ]; then
             adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 5
             echo "kept-previews [$1]: with myCar on the phone's screen again: $(kp_types)"
+            adb shell input keyevent KEYCODE_HOME; sleep 2
+            kp_mic_locked "$1" "after myCar's screen again"
         fi
     fi
     adb logcat -d -t "$since" -s myCar > $d/log.txt

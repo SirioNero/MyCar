@@ -25,7 +25,8 @@ import io.github.sirionero.mycar.audio.PrepareCarAudio
  * auto|bluetooth|car_link: the car audio route for every car, as chosen on the phone with no car),
  * question (--es question app|screen|rule: what Android's question offers, see AudioQuestion.testChoice),
  * answer (--el late <ms>: Android's answer handled that much later, the app picked surely in front by then;
- * --ez wait false: the capture's service not brought up for the answer, as before it was).
+ * --ez wait false: the capture's service not brought up for the answer, as before it was), mic (the phone's
+ * microphone opened for 2 s as voice opens it: whether Android silences it for myCar now).
  */
 class AudioDriveReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -69,12 +70,56 @@ class AudioDriveReceiver : BroadcastReceiver() {
                         "the capture's service up for it: ${!io.github.sirionero.mycar.audio.AudioQuestion.testNoWait}",
                 )
             }
+            // What voice gets from the phone's microphone now (SpeechEngine.phoneMic): behind another app or with
+            // the phone locked, Android silences it unless a foreground service holds the microphone's type.
+            "mic" -> {
+                val pending = goAsync()
+                Thread {
+                    MyCarLog.i("debug drive: the phone's microphone: ${runCatching { micProbe() }.getOrElse { "not opened ($it)" }}")
+                    pending.finish()
+                }.start()
+            }
             "route" -> {
                 val route = io.github.sirionero.mycar.audio.AudioRoute.of(intent.getStringExtra("route").orEmpty())
                     ?: io.github.sirionero.mycar.audio.AudioRoute.AUTO
                 io.github.sirionero.mycar.car.CarSettings.setAudioRoute(route)
                 MyCarLog.i("debug drive: route ${route.id}, a kept yes worth keeping: ${KeptYes.worthKeeping()}")
             }
+        }
+    }
+
+    @android.annotation.SuppressLint("MissingPermission") // the CI grants it
+    private fun micProbe(): String {
+        val rate = 16_000
+        val min = android.media.AudioRecord.getMinBufferSize(
+            rate, android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT,
+        )
+        val recorder = android.media.AudioRecord(
+            android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION, rate,
+            android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 6400),
+        )
+        if (recorder.state != android.media.AudioRecord.STATE_INITIALIZED) {
+            recorder.release()
+            return "not opened"
+        }
+        try {
+            recorder.startRecording()
+            val frame = ShortArray(1600)
+            var peak = 0
+            var read = 0
+            val until = android.os.SystemClock.elapsedRealtime() + 2_000L
+            while (android.os.SystemClock.elapsedRealtime() < until) {
+                val got = recorder.read(frame, 0, frame.size)
+                if (got <= 0) break
+                read += got
+                for (i in 0 until got) peak = maxOf(peak, kotlin.math.abs(frame[i].toInt()))
+            }
+            // Android's own word for it: the recording goes on, and its samples are zeros.
+            val silenced = recorder.activeRecordingConfiguration?.isClientSilenced
+            return "silenced by Android: $silenced (peak $peak in $read samples)"
+        } finally {
+            runCatching { recorder.stop() }
+            recorder.release()
         }
     }
 
