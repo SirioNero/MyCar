@@ -7,7 +7,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import android.os.SystemClock
 import android.text.Html
+import android.view.Choreographer
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.compose.runtime.Composable
@@ -213,7 +215,20 @@ private class HomeMapView(private val context: Context, private val state: HomeM
 
     fun start() {
         inView = true
-        make()
+        makeAfterTheHome()
+    }
+
+    /**
+     * Makes the map once the Home has drawn a frame of its own. Its library and its graphics side
+     * take a moment to start, on this thread, and the bar and the console must not wait for them:
+     * this is the screen myCar opens on, also when a car connects. (In an emulator that draws by
+     * software the moment was seconds, with the screen still black three seconds in.)
+     */
+    private fun makeAfterTheHome() {
+        if (view != null || !inView || look == null) return
+        val frames = Choreographer.getInstance()
+        // A callback runs as its frame begins, before the drawing: at the second, the first is drawn.
+        frames.postFrameCallback { frames.postFrameCallback { make() } }
     }
 
     fun stop() {
@@ -226,6 +241,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         val look = look ?: return
         // Written down before the native side starts: see HomeMapGuard.
         HomeMapGuard.starting(context)
+        val began = SystemClock.elapsedRealtime()
         val made = try {
             MapLibre.getInstance(context.applicationContext)
             quiet()
@@ -250,6 +266,8 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         view = made
         state.failed = false
         container.addView(made, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        // How long the Home's own thread was held: the one figure of the map's start a phone's log can't do without.
+        log.i("the map's view made in ${SystemClock.elapsedRealtime() - began} ms")
         made.addOnDidFailLoadingMapListener {
             // Never the reason itself: MapLibre's words can hold the address it asked for.
             if (!state.failed) log.w("the map didn't load")
@@ -330,7 +348,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         val before = this.look
         this.look = look
         // The first look arrives after the lifecycle's start: the map waited for it.
-        if (view == null) make() else if (before != look) applyStyle()
+        if (view == null) makeAfterTheHome() else if (before != look) applyStyle()
     }
 
     private fun applyStyle() {
