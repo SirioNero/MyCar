@@ -263,6 +263,8 @@ object CarServices {
      */
     fun connectNav(app: TemplateApp, frame: CarEnvironment.Frame, destination: String? = null) {
         navStopped = false
+        // Asked for on the car's screen: it starts as such routes do, whatever place from the phone waited for its Go.
+        if (destination != null && !io.github.sirionero.mycar.places.PlaceLink.isPlace(destination)) PlaceForCar.askedInCar()
         CarSettings.setLastNav(app.component.flattenToString())
         val same = nav.connectedComponent == app.component
         if (destination != null && same && nav.status.value.phase in LIVE) {
@@ -873,6 +875,8 @@ object CarServices {
         pausedForCar.forget()
         context?.let { io.github.sirionero.mycar.notify.CarMotion.stop(it) }
         io.github.sirionero.mycar.call.CarCalls.stop()
+        // A place from the phone that its map app never took waits on the phone again.
+        context?.let { PlaceForCar.driveEnded(it) }
         runCatching { nav.disconnect() }
         runCatching { media.disconnect() }
         runCatching { browse.disconnect() }

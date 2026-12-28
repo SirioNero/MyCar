@@ -65,9 +65,11 @@ home_logs() {
     adb logcat -d -b crash > "$d/crash.txt" 2>&1
     grep -h "FATAL\|AndroidRuntime" "$d/crash.txt" | head -5 || true
     grep -q "FATAL" "$d/crash.txt" || echo "$(basename "$d"): no crash"
-    grep -h "places\|home map" "$d/log.txt" | cut -c1-170 | tail -12
+    # What myCar wrote, without the time each line starts with (a time can look like a coordinate).
+    sed -E 's/^.*myCar *: //' "$d/log.txt" > "$d/said.txt"
+    grep -h "found in\|place\|map\|answer" "$d/said.txt" | cut -c1-170 | tail -12
     for word in "$@"; do
-        found=$(grep -ci -- "$word" "$d/log.txt")
+        found=$(grep -ci -- "$word" "$d/said.txt")
         [ "$found" = 0 ] || echo "$(basename "$d"): PRIVACY: \"$word\" is in myCar's log $found times"
     done
     echo "$(basename "$d"): the log searched for: $*"
@@ -132,7 +134,7 @@ home_map_light() {
     adb logcat -c
     home_open "--es phoneTheme light --es waitingPlace '$DUOMO' --ez homeCards false"
     sleep 16; home_shot $d/01-waiting.png
-    tap_match 'content-desc="Look up another place"'; sleep 3; home_shot $d/02-search.png
+    tap_text "Duomo di Milano"; sleep 3; home_shot $d/02-search.png
     adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
     home_open "--es phoneTheme light --es waitingPlace none --ez homeCards false"
     sleep 12; home_shot $d/03-home.png
@@ -189,7 +191,7 @@ home_map_offline() {
     adb shell cmd connectivity airplane-mode enable; sleep 4
     home_open "--es phoneTheme dark --es waitingPlace '$DUOMO' --ez homeCards false"
     sleep 12; home_shot $d/01-home.png
-    tap_match 'content-desc="Look up another place"'; sleep 3
+    tap_text "Duomo di Milano"; sleep 3
     adb shell input text "duomo%smilano"; sleep 2
     tap_match 'content-desc="Search"'; sleep 4; home_shot $d/02-search.png
     adb shell cmd connectivity airplane-mode disable; sleep 8

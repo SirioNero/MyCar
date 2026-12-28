@@ -3,6 +3,16 @@ package io.github.sirionero.mycar.car
 import android.content.ComponentName
 import android.content.Context
 import androidx.car.app.CarToast
+import androidx.car.app.model.Pane
+import androidx.car.app.model.PaneTemplate
+import androidx.car.app.model.Template
+import androidx.car.app.navigation.model.MapTemplate
+import androidx.car.app.navigation.model.MapWithContentTemplate
+import androidx.car.app.navigation.model.RoutePreviewNavigationTemplate
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.Words
@@ -10,15 +20,18 @@ import io.github.sirionero.mycar.host.CarAppCatalog
 import io.github.sirionero.mycar.host.CarAppConnection
 import io.github.sirionero.mycar.host.KnownApps
 import io.github.sirionero.mycar.host.TemplateApp
+import io.github.sirionero.mycar.host.isDrawable
 import io.github.sirionero.mycar.places.Place
 import io.github.sirionero.mycar.places.PlaceLink
 import io.github.sirionero.mycar.places.WaitingPlace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 
@@ -53,6 +66,73 @@ internal object PlaceForCar {
     }
 
     /**
+     * A place from the phone is with the map app, and the "Go" of the route to it waits for the
+     * driver's own tap. A route asked for in the car starts by itself on the map app's start screen
+     * after a few seconds (the host's AutoStartButton, as Android Auto's own does); a place picked
+     * on the phone, perhaps hours before the drive, must not: the driver sees where it goes and
+     * starts it. Read by that button; the rule is [GoWait].
+     */
+    var waitsForGo: Boolean by mutableStateOf(false)
+        private set
+
+    private val wait = GoWait()
+
+    /** Since the place was handed over, the map app has been seen on its way up or running. */
+    private var seenRunning = false
+
+    private fun hold() {
+        seenRunning = false
+        wait.hold()
+        waitsForGo = true
+    }
+
+    private fun letGo() {
+        wait.release()
+        waitsForGo = false
+    }
+
+    /**
+     * The driver asked the map for somewhere else on the car's screen (the assistant, the Jolly key):
+     * that route starts as the ones asked for in the car always do.
+     */
+    fun askedInCar() {
+        if (waitsForGo) letGo()
+    }
+
+    /**
+     * The drive is over: nothing waits on a start screen any more, and a place its map app never
+     * got to take waits on the phone again.
+     */
+    fun driveEnded(context: Context) {
+        letGo()
+        giveBack(context)
+    }
+
+    /** Each screen of the map app while a place waits for its Go. */
+    private fun onScreen(template: Template?) {
+        if (template == null || !wait.waiting) return
+        wait.screen(template.javaClass.name, startsByItself(template))
+        if (!wait.waiting) waitsForGo = false
+    }
+
+    /** Each state of the map app while a place waits for its Go: gone after it had come, nothing is left to wait on. */
+    private fun onState(status: CarAppConnection.Status) {
+        if (!wait.waiting) return
+        if (status.phase in LIVE) seenRunning = true else if (seenRunning) letGo()
+    }
+
+    /** Whether the host draws [template] with a start button that counts itself down (AutoStartButton's three places). */
+    private fun startsByItself(template: Template): Boolean = when (template) {
+        // The screen that proposes routes: its "navigate" is that button, missing only while routes load.
+        is RoutePreviewNavigationTemplate -> true
+        is MapTemplate -> template.pane.oneAction()
+        is MapWithContentTemplate -> (template.contentTemplate as? PaneTemplate)?.pane.oneAction()
+        else -> false
+    }
+
+    private fun Pane?.oneAction(): Boolean = this?.actions.orEmpty().count { it.isDrawable() } == 1
+
+    /**
      * The map app a place goes to with no car connected yet: the one a drive opens by itself (the one
      * used last, else the first that can start), as CarServices.autostart picks it. None when the
      * phone has no map app myCar can start.
@@ -85,20 +165,25 @@ internal object PlaceForCar {
         WaitingPlace.load(context)
         val nav = CarServices.nav
         launch {
+            // A map app that shows the place another way (the point on its map, no start screen)
+            // holds nothing back for good: routes asked for later in the drive start as they always do.
+            snapshotFlow { waitsForGo }.collectLatest { held ->
+                if (held) {
+                    delay(HOLD_MS)
+                    if (!wait.offered) letGo()
+                }
+            }
+        }
+        launch { nav.template.collect { onScreen(it) } }
+        launch {
             nav.status.collect { status ->
+                onState(status)
                 when (status.phase) {
                     CarAppConnection.Phase.RUNNING -> unconfirmed = null
                     CarAppConnection.Phase.BINDING, CarAppConnection.Phase.HANDSHAKE -> Unit
-                    // The map app never got to run (it turned myCar down, it fell, the drive ended):
-                    // the place it was handed waits again, rather than be lost without a word.
-                    else -> unconfirmed?.let { place ->
-                        unconfirmed = null
-                        sentFlow.value = null
-                        if (WaitingPlace.place.value == null) {
-                            WaitingPlace.keep(context, place)
-                            log.i("the map app never started: the place waits again")
-                        }
-                    }
+                    // The map app never got to run (it turned myCar down, it fell): the place it was
+                    // handed waits again, rather than be lost without a word.
+                    else -> giveBack(context)
                 }
             }
         }
@@ -117,12 +202,29 @@ internal object PlaceForCar {
     /** A place handed to a map app that isn't running yet; see [watch]. */
     @Volatile private var unconfirmed: Place? = null
 
+    private fun giveBack(context: Context) {
+        val place = unconfirmed ?: return
+        unconfirmed = null
+        sentFlow.value = null
+        if (WaitingPlace.place.value == null) {
+            WaitingPlace.keep(context, place)
+            log.i("the map app never started: the place waits again")
+        }
+    }
+
     private fun went(place: Place, app: String, how: String) {
         log.i("the place chosen on the phone goes to ${app.ifEmpty { "the map app" }}, $how")
         unconfirmed = place.takeIf { CarServices.nav.status.value.phase != CarAppConnection.Phase.RUNNING }
+        hold()
         sentFlow.value = Sent(place, app, android.os.SystemClock.elapsedRealtime())
         CarToasts.show(this, Words.get(R.string.car_place_from_phone, place.name, app), CarToast.LENGTH_LONG)
     }
+
+    /**
+     * How long a place waits for a start screen that may never come: long enough for a map app that
+     * needs a while to find where the phone is before it can propose a route.
+     */
+    private const val HOLD_MS = 5 * 60_000L
 
     private val LIVE = setOf(
         CarAppConnection.Phase.BINDING,

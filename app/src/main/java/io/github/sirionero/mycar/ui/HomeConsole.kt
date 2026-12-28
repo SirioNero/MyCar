@@ -7,6 +7,21 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -114,24 +129,19 @@ internal fun HomeConsole(
                     textAlign = TextAlign.Center,
                 )
                 // With no car in sight the words under the state are the button's own: connect wirelessly.
-                if (status.phase != SessionStatus.Phase.IDLE && status.detail.isNotBlank()) {
-                    Text(
-                        status.detail,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = scheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
+                if (status.phase != SessionStatus.Phase.IDLE && status.detail.isNotBlank()) StateDetail(status)
                 if (live) {
                     // A drive under way asks first: a button where a thumb reaches, on a screen kept
                     // on all drive, ended it at a stray touch. Still connecting (a wireless start
                     // that hangs), it stops at once.
                     var askDisconnect by remember { mutableStateOf(false) }
+                    val connected = status.phase == SessionStatus.Phase.PROJECTING
                     OutlinedButton(
-                        onClick = { if (status.phase == SessionStatus.Phase.PROJECTING) askDisconnect = true else onDisconnect() },
+                        onClick = { if (connected) askDisconnect = true else onDisconnect() },
                         modifier = Modifier.padding(top = 6.dp).heightIn(min = 48.dp),
-                    ) { Text(stringResource(R.string.home_disconnect)) }
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = scheme.onSurface),
+                        border = BorderStroke(1.5.dp, scheme.outline),
+                    ) { Text(stringResource(if (connected) R.string.home_disconnect else R.string.common_cancel), fontWeight = FontWeight.SemiBold) }
                     if (askDisconnect) {
                         ConfirmDialog(
                             title = stringResource(R.string.home_disconnect_title),
@@ -154,10 +164,14 @@ internal fun HomeConsole(
                         )
                     }
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Door(Icons.Filled.Star, stringResource(R.string.home_door_whats_new), onOpenWhatsNew, Modifier.weight(1f))
-                    Door(Icons.Filled.Info, stringResource(R.string.help_title), onOpenHelp, Modifier.weight(1f))
-                    Door(Icons.Filled.Settings, stringResource(R.string.common_settings), onOpenSettings, Modifier.weight(1f))
+                // One height for the three, the tallest's: a name on two lines doesn't leave its door alone taller.
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 6.dp).height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Door(Icons.Filled.Star, stringResource(R.string.home_door_whats_new), onOpenWhatsNew, Modifier.weight(1f).fillMaxHeight())
+                    Door(Icons.Filled.Info, stringResource(R.string.home_door_help), onOpenHelp, Modifier.weight(1f).fillMaxHeight())
+                    Door(Icons.Filled.Settings, stringResource(R.string.common_settings), onOpenSettings, Modifier.weight(1f).fillMaxHeight())
                 }
             }
         }
@@ -165,12 +179,57 @@ internal fun HomeConsole(
             phase = status.phase,
             // Connected or connecting, the button only shows: Disconnect is the one below, which asks first.
             onClick = if (live) null else wireless::connect,
-            label = if (live) status.headline else stringResource(R.string.wireless_button_connect),
+            label = stringResource(R.string.wireless_button_connect),
+            state = status.headline,
             modifier = Modifier.align(Alignment.TopCenter).padding(top = CONSOLE_ABOVE - ORB / 2),
         )
     }
     WirelessStartDialog(wireless)
 }
+
+/**
+ * The words under the state: what stage a start is at, why one failed. Some are long (a VPN in the
+ * way takes a paragraph): three lines here, and the whole of it behind a tap, so the console never
+ * grows over the map.
+ */
+@Composable
+private fun StateDetail(status: SessionStatus.Snapshot) {
+    val scheme = MaterialTheme.colorScheme
+    var cut by remember(status) { mutableStateOf(false) }
+    var whole by remember(status) { mutableStateOf(false) }
+    Text(
+        status.detail,
+        style = MaterialTheme.typography.bodyMedium,
+        color = scheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis,
+        onTextLayout = { cut = it.hasVisualOverflow },
+        modifier = Modifier
+            .padding(top = 2.dp)
+            .then(if (cut) Modifier.clickable(onClickLabel = stringResource(R.string.home_read_all)) { whole = true } else Modifier),
+    )
+    if (cut) {
+        TextButton(onClick = { whole = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.home_read_all)) }
+    }
+    if (whole) {
+        AlertDialog(
+            onDismissRequest = { whole = false },
+            title = { Text(status.headline) },
+            text = { Text(status.detail, modifier = Modifier.verticalScroll(rememberScrollState())) },
+            confirmButton = { TextButton(onClick = { whole = false }) { Text(stringResource(R.string.common_ok)) } },
+        )
+    }
+}
+
+/**
+ * What stands out from the Home's ground, over the map: the search bar, its panels, the "where am
+ * I" button, the status button's disc. A tone up from the ground in the dark themes; in the light
+ * ones the lightest there is, with their shadow doing the rest (a grey one sank into the console).
+ */
+@Composable
+internal fun homeRaised(): Color =
+    if (phoneDark()) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLowest
 
 /** One of the three ways out of the Home: an icon over a word or two. */
 @Composable
@@ -189,10 +248,12 @@ private fun Door(icon: ImageVector, label: String, onClick: () -> Unit, modifier
         Icon(icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
         Text(
             label,
-            style = MaterialTheme.typography.labelMedium,
+            // Tight, and broken with a hyphen where a long word has to break: a door is 80 dp wide on a small phone.
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp, letterSpacing = 0.sp, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -205,7 +266,7 @@ internal val CONSOLE_ABOVE = 62.dp
 
 /** The round status button: a ring that tells the state, around a disc with myCar's mark. */
 @Composable
-private fun StatusOrb(phase: SessionStatus.Phase, onClick: (() -> Unit)?, label: String, modifier: Modifier = Modifier) {
+private fun StatusOrb(phase: SessionStatus.Phase, onClick: (() -> Unit)?, label: String, state: String, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val on = phase == SessionStatus.Phase.PROJECTING
     val connecting = phase == SessionStatus.Phase.CONNECTING
@@ -216,13 +277,20 @@ private fun StatusOrb(phase: SessionStatus.Phase, onClick: (() -> Unit)?, label:
     } else {
         0f
     }
-    val disc = if (on) scheme.primaryContainer else scheme.surfaceContainerHigh
+    val disc = if (on) scheme.primaryContainer else homeRaised()
     Box(
         modifier
             .size(ORB)
             .clip(CircleShape)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .semantics { contentDescription = label },
+            // The words under it already say the state: a screen reader hears the button once, as
+            // what a tap does, and not at all when a tap does nothing.
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label; stateDescription = state }
+                } else {
+                    Modifier.clearAndSetSemantics { }
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.size(ORB)) {
@@ -253,7 +321,11 @@ private fun StatusOrb(phase: SessionStatus.Phase, onClick: (() -> Unit)?, label:
                 )
             }
         }
-        Box(Modifier.size(78.dp).clip(CircleShape).background(disc), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(78.dp).shadow(if (on) 0.dp else 3.dp, CircleShape).clip(CircleShape).background(disc)
+                .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
             MyCarMark(awake = on, asleep = scheme.onSurfaceVariant, ground = disc, modifier = Modifier.size(width = 46.dp, height = 40.dp))
         }
     }

@@ -54,7 +54,9 @@ import org.maplibre.geojson.Point
 /**
  * The map behind the phone's Home: there to see a place and pick it, never to guide (the car's map
  * app does that). Drawn by MapLibre Native from OpenFreeMap's tiles, which the phone downloads
- * while the Home is on screen; nothing of the map is in myCar.
+ * while the Home is on screen; nothing of the map is in myCar. The tiles the phone asks for say
+ * which part of the map is looked at (as the Home opens, the part around the phone), and the Home's
+ * credits say so; where the phone is exactly is never sent anywhere.
  *
  * It exists only while the Home is in view. With the phone locked, another app in front or another
  * of myCar's screens up, the map is taken down and its memory given back: a drive with the phone in
@@ -329,6 +331,8 @@ private class HomeMapView(private val context: Context, private val state: HomeM
             SymbolLayer(PIN, PIN).withProperties(
                 PropertyFactory.iconImage(PIN),
                 PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
+                // The picture's last few dp are the pin's shadow on the ground: the tip is on the place.
+                PropertyFactory.iconOffset(arrayOf(0f, PIN_UNDER_TIP)),
                 PropertyFactory.iconAllowOverlap(true),
                 PropertyFactory.iconIgnorePlacement(true),
             ),
@@ -382,10 +386,11 @@ private class HomeMapView(private val context: Context, private val state: HomeM
 
     private fun go(lat: Double, lng: Double, zoom: Double, animate: Boolean) {
         val map = map ?: return
+        val (top, bottom) = covered()
         val position = CameraPosition.Builder()
             .target(LatLng(lat, lng))
             .zoom(zoom)
-            .padding(0.0, state.coveredTop.toDouble(), 0.0, state.coveredBottom.toDouble())
+            .padding(0.0, top, 0.0, bottom)
             .build()
         val update = CameraUpdateFactory.newCameraPosition(position)
         if (animate) map.animateCamera(update, 700) else map.moveCamera(update)
@@ -403,9 +408,25 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         }
         if (pin != null || here != null) {
             moved = true
-            builder.padding(0.0, state.coveredTop.toDouble(), 0.0, state.coveredBottom.toDouble())
+            val (top, bottom) = covered()
+            builder.padding(0.0, top, 0.0, bottom)
         }
         return builder.build()
+    }
+
+    /**
+     * What the bar above and the console below cover, for the camera to aim between them. On a
+     * small phone with a card open they can leave next to nothing: then each gives way in proportion,
+     * so that a strip of map is always left to aim at.
+     */
+    private fun covered(): Pair<Double, Double> {
+        val top = state.coveredTop.toDouble()
+        val bottom = state.coveredBottom.toDouble()
+        val height = container.height.toDouble()
+        val strip = 24 * context.resources.displayMetrics.density
+        if (height <= 0 || top + bottom <= height - strip) return top to bottom
+        val room = (height - strip).coerceAtLeast(0.0)
+        return top * room / (top + bottom) to bottom * room / (top + bottom)
     }
 
     private companion object {
@@ -419,13 +440,16 @@ private class HomeMapView(private val context: Context, private val state: HomeM
 
         val NOTHING: FeatureCollection = FeatureCollection.fromFeatures(emptyList<Feature>())
 
-        /** The pin: a drop with a white edge and a white eye, its tip on the place. 34 x 49 dp. */
+        /** dp of the pin's picture under its tip: the shadow it casts on the ground. */
+        const val PIN_UNDER_TIP = 5f
+
+        /** The pin: a drop with a white edge and a white eye, and a little shadow where its tip stands. */
         fun pinImage(context: Context, color: Int): Bitmap {
             val d = context.resources.displayMetrics.density
-            val bitmap = Bitmap.createBitmap((38 * d).toInt(), (52 * d).toInt(), Bitmap.Config.ARGB_8888)
+            val bitmap = Bitmap.createBitmap((38 * d).toInt(), (56 * d).toInt(), Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
-            // Drawn around its tip, as the sketch has it: the tip at the middle of the bottom edge.
-            canvas.translate(19 * d, 50.5f * d)
+            // Drawn around its tip, as the sketch has it: the tip in the middle, PIN_UNDER_TIP from the bottom edge.
+            canvas.translate(19 * d, (56 - PIN_UNDER_TIP) * d)
             canvas.scale(d, d)
             val drop = Path().apply {
                 moveTo(0f, 0f)
@@ -434,6 +458,9 @@ private class HomeMapView(private val context: Context, private val state: HomeM
                 cubicTo(17f, -17f, 4.4f, -12f, 0f, 0f)
                 close()
             }
+            val shadow = Paint(Paint.ANTI_ALIAS_FLAG)
+            shadow.color = android.graphics.Color.argb(115, 0, 0, 0)
+            canvas.drawOval(RectF(-9f, -1.9f, 9f, 4.9f), shadow)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             paint.style = Paint.Style.FILL
             paint.color = color

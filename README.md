@@ -432,12 +432,13 @@ moving.
   here as pre-releases before a normal release for whoever wants to try them first; the normal
   release installs over a test build.
 - **The phone's Home has a map and a search, and says what they send.** The map behind the Home
-  is downloaded from [OpenFreeMap](https://openfreemap.org) while the Home is on screen: no
-  account, no key, and Settings > General > Home turns it off. A place is looked up only when you
-  press Search: the words go to the public server of [Photon](https://github.com/komoot/photon), by
-  komoot, or to the Photon whose address you write in Settings. Where the phone is never goes with
-  them, and neither the words nor the places are written in myCar's log. The place you pick goes to
-  your car's map app when the car connects, and you start the route there.
+  is downloaded from [OpenFreeMap](https://openfreemap.org) while the Home is on screen, the part
+  you look at (as it opens, the part around you): no account, no key, and Settings > General > Home
+  turns it off. A place is looked up only when you press Search: the words go, with myCar's
+  language, to the public server of [Photon](https://github.com/komoot/photon), by komoot, or to
+  the Photon whose address you write in Settings. Where the phone is never goes with them, and
+  neither the words nor the places are written in myCar's log. The place you pick goes to your
+  car's map app when the car connects, and the route starts only when you start it there.
 - **No usage data.** myCar sends no usage notes or statistics.
 
 ## Verify your download

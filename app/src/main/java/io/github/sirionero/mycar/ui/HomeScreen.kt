@@ -1,6 +1,7 @@
 package io.github.sirionero.mycar.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.net.ConnectivityManager
 import android.os.SystemClock
 import android.provider.Settings
@@ -9,7 +10,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -66,7 +69,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -124,8 +129,8 @@ fun HomeScreen(
     val map = remember { HomeMapState() }
     val search = remember { HomeSearchState() }
     val dark = phoneDark()
-    val look = remember(dark, scheme.background, scheme.primary) {
-        HomeMapLook(dark, scheme.background.toArgb(), scheme.primary.toArgb(), PIN_COLOR.toArgb())
+    val look = remember(dark, scheme.background) {
+        HomeMapLook(dark, scheme.background.toArgb(), HERE_COLOR.toArgb(), PIN_COLOR.toArgb())
     }
 
     // The place that waits for the drive, and the map app it will open in.
@@ -144,8 +149,12 @@ fun HomeScreen(
     // Where the phone is: only if myCar already may know, and only while the Home is in view.
     var mayKnow by remember { mutableStateOf(HomePosition.allowed(context)) }
     val owner = LocalLifecycleOwner.current
+    // What the "where am I" button couldn't do, said under the bar rather than nothing happening.
+    var positionNote by remember { mutableStateOf(PositionNote.NONE) }
     LifecycleResumeEffect(Unit) {
         mayKnow = HomePosition.allowed(context)
+        // Allowed in Android's settings meanwhile: the note about the permission goes.
+        if (mayKnow && positionNote == PositionNote.DENIED) positionNote = PositionNote.NONE
         onPauseOrDispose { }
     }
     LaunchedEffect(mayKnow, owner) {
@@ -159,13 +168,22 @@ fun HomeScreen(
     val askPosition = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         mayKnow = HomePosition.allowed(context)
         goHere = mayKnow
+        // A no, or Android no longer asking: the way back is the app's own settings.
+        positionNote = if (mayKnow) PositionNote.NONE else PositionNote.DENIED
     }
     // Asked for at the button: the map goes there as soon as the phone says where it is.
     LaunchedEffect(goHere, map.here) {
         val here = map.here
-        if (goHere && here != null) {
+        if (!goHere) return@LaunchedEffect
+        if (here != null) {
             goHere = false
+            positionNote = PositionNote.NONE
             map.show(here.lat, here.lng, HomeMapState.HERE_ZOOM)
+        } else {
+            // Location turned off on the phone, or no fix indoors: said after a while, and the
+            // map still goes there if the phone finds out.
+            delay(POSITION_WAIT_MS)
+            positionNote = PositionNote.UNKNOWN
         }
     }
 
@@ -177,10 +195,14 @@ fun HomeScreen(
     var barBottom by remember { mutableIntStateOf(0) }
     var cardBottom by remember { mutableIntStateOf(0) }
     var consoleHeight by remember { mutableIntStateOf(0) }
-    val edge = with(density) { 12.dp.roundToPx() }
+    val edge = with(density) { 8.dp.roundToPx() }
+    val pinTall = with(density) { 50.dp.roundToPx() }
     LaunchedEffect(barBottom, cardBottom, consoleHeight, search.chosen) {
-        map.coveredTop = (if (search.chosen != null) maxOf(barBottom, cardBottom) else barBottom) + edge
-        map.coveredBottom = (consoleHeight - with(density) { CONSOLE_ABOVE.roundToPx() }).coerceAtLeast(0) + edge
+        // The pin stands above its place: room for it under the bar, or under the card of the place
+        // picked. Below, the whole console counts, the round button's upper half too: a place in the
+        // middle of the screen would sit behind it.
+        map.coveredTop = (if (search.chosen != null) maxOf(barBottom, cardBottom) else barBottom) + edge + pinTall
+        map.coveredBottom = consoleHeight + edge
     }
     // The place picked comes to the middle of what its card and the console leave of the map:
     // two frames on, when the card has its size.
@@ -211,7 +233,6 @@ fun HomeScreen(
                 waiting = waiting,
                 waitingFor = mapApp,
                 onRemoveWaiting = { WaitingPlace.clear(context) },
-                onShowWaiting = { waiting?.let { map.show(it.lat, it.lng) } },
                 onSearch = { search.chosen = null; search.search(scope, context) },
                 modifier = Modifier
                     .padding(start = 14.dp, end = 14.dp, top = 8.dp)
@@ -219,19 +240,40 @@ fun HomeScreen(
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (mapOn) {
-                    // Whose map it is, in the style's own words and always in sight; a tap says the rest.
-                    Text(
-                        map.credit,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onBackground.copy(alpha = 0.85f),
-                        maxLines = 2,
-                        modifier = Modifier
+                    // Whose map it is, in the style's own words and always in sight; a tap says the
+                    // rest. A thin line to look at, 48 dp to touch.
+                    Box(
+                        Modifier
                             .align(Alignment.BottomStart)
-                            .padding(start = 8.dp, end = 70.dp, bottom = 2.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(scheme.background.copy(alpha = 0.6f))
-                            .clickable(onClickLabel = stringResource(R.string.home_map_credits_title)) { credits = true }
-                            .padding(horizontal = 7.dp, vertical = 3.dp),
+                            .padding(start = 8.dp, end = 70.dp)
+                            .heightIn(min = 48.dp)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClickLabel = stringResource(R.string.home_map_credits_title),
+                            ) { credits = true },
+                        contentAlignment = Alignment.BottomStart,
+                    ) {
+                        Text(
+                            map.credit,
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.1.sp),
+                            color = scheme.onBackground.copy(alpha = 0.85f),
+                            maxLines = 2,
+                            modifier = Modifier
+                                .padding(bottom = 2.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(scheme.background.copy(alpha = 0.6f))
+                                .padding(horizontal = 7.dp, vertical = 3.dp),
+                        )
+                    }
+                } else if (status.phase == SessionStatus.Phase.IDLE && !search.open && search.chosen == null) {
+                    // With no map there is room to say how a car connects: the cable isn't named anywhere else here.
+                    Text(
+                        status.detail,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = scheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(start = 32.dp, end = 32.dp, bottom = 20.dp),
                     )
                 }
                 val chosen = search.chosen
@@ -263,16 +305,30 @@ fun HomeScreen(
                         )
                     }
                     else -> BoxWithConstraints(Modifier.fillMaxSize()) {
-                        // What matters now, over the map and never over all of it.
+                        // What matters now, over the map: never over all of it on a tall phone; on
+                        // a small one as much as a card with its buttons needs, short of the line
+                        // that says whose map it is.
+                        val most = maxOf(maxHeight * 0.62f, minOf(maxHeight - 30.dp, 264.dp))
+                        val scroll = rememberScrollState()
                         Column(
                             Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = maxHeight * 0.62f)
-                                .verticalScroll(rememberScrollState())
+                                .heightIn(max = most)
+                                .verticalScroll(scroll)
                                 .padding(horizontal = 14.dp),
                         ) {
-                            HomeNotes(map, mapOn, sent)
+                            HomeNotes(map, mapOn, sent, positionNote)
                             if (HomePreview.cards) HomeCards(live, workedCar, onOpenHelp, onOpenCertificate, onOpenSetup, onOpenUsageNotes)
+                        }
+                        // More below: the cards fade at the edge, rather than end in a clean cut.
+                        if (scroll.canScrollForward) {
+                            Box(
+                                Modifier
+                                    .padding(top = (most - 24.dp).coerceAtLeast(0.dp))
+                                    .fillMaxWidth()
+                                    .height(24.dp)
+                                    .background(Brush.verticalGradient(listOf(scheme.background.copy(alpha = 0f), scheme.background.copy(alpha = 0.85f)))),
+                            )
                         }
                     }
                 }
@@ -294,7 +350,8 @@ fun HomeScreen(
                             .size(48.dp)
                             .shadow(8.dp, CircleShape)
                             .clip(CircleShape)
-                            .background(scheme.surfaceContainerHigh)
+                            .background(homeRaised())
+                            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), CircleShape)
                             .clickable(role = Role.Button) {
                                 val here = map.here
                                 when {
@@ -362,10 +419,34 @@ private fun HomeCards(
 /** The pin's red, the same on every map and theme: it has to stand out from all of them. */
 private val PIN_COLOR = Color(0xFFFF5A4E)
 
+/** The blue of where the phone is: fixed too, or a theme's own accent could make it a second pin. */
+private val HERE_COLOR = Color(0xFF3D8BFF)
+
+/** What the "where am I" button has to say when it can't show it. */
+private enum class PositionNote { NONE, DENIED, UNKNOWN }
+
+/** How long the button waits for the phone to say where it is before saying it doesn't know. */
+private const val POSITION_WAIT_MS = 10_000L
+
 /** A word under the bar: the place just went to the car's map app, or the map has nothing to show. */
 @Composable
-private fun HomeNotes(map: HomeMapState, mapOn: Boolean, sent: PlaceForCar.Sent?) {
+private fun HomeNotes(map: HomeMapState, mapOn: Boolean, sent: PlaceForCar.Sent?, position: PositionNote) {
     val context = LocalContext.current
+    when (position) {
+        PositionNote.NONE -> Unit
+        PositionNote.DENIED -> {
+            Spacer(Modifier.height(10.dp))
+            HomeMapNote(stringResource(R.string.home_position_denied), action = stringResource(R.string.common_open_settings)) {
+                runCatching {
+                    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+                }
+            }
+        }
+        PositionNote.UNKNOWN -> {
+            Spacer(Modifier.height(10.dp))
+            HomeMapNote(stringResource(R.string.home_position_unknown))
+        }
+    }
     if (sent != null) {
         // Said for a few seconds, and only when it has just happened: not hours later, at the next look.
         val fresh = remember(sent) { SystemClock.elapsedRealtime() - sent.at < SENT_FRESH_MS }

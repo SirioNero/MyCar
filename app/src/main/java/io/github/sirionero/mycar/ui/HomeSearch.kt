@@ -56,12 +56,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.car.CarSettings
 import io.github.sirionero.mycar.car.DistanceUnit
@@ -146,7 +150,6 @@ internal fun HomeSearchBar(
     waiting: Place?,
     waitingFor: String?,
     onRemoveWaiting: () -> Unit,
-    onShowWaiting: () -> Unit,
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -159,13 +162,13 @@ internal fun HomeSearchBar(
             .heightIn(min = if (tall) 64.dp else 54.dp)
             .shadow(10.dp, shape)
             .clip(shape)
-            .background(scheme.surfaceContainerHigh)
+            .background(homeRaised())
             .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), shape),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         when {
             state.open -> SearchField(state, onSearch)
-            waiting != null -> WaitingPlaceRow(waiting, waitingFor, onRemoveWaiting, onShowWaiting, onChange = { state.open = true })
+            waiting != null -> WaitingPlaceRow(waiting, waitingFor, onRemoveWaiting, onChange = { state.open = true })
             else -> Row(
                 Modifier
                     .fillMaxWidth()
@@ -233,30 +236,31 @@ private fun RowScope.SearchField(state: HomeSearchState, onSearch: () -> Unit) {
             Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.home_search_clear), tint = scheme.onSurfaceVariant)
         }
         // The press that asks: here as well as on the keyboard, where its key is easy to miss.
+        // 40 dp to look at, 48 to touch.
         Box(
-            Modifier
-                .padding(end = 7.dp)
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(scheme.primary)
-                .clickable(role = Role.Button, onClick = go),
+            Modifier.padding(end = 3.dp).size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = go),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.home_search_go), tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
+            Box(Modifier.size(40.dp).clip(CircleShape).background(scheme.primary), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.home_search_go), tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
+            }
         }
     } else {
         Spacer(Modifier.width(16.dp))
     }
 }
 
-/** The place that waits for the drive: its name, where it will open, and the X that takes it away. */
+/**
+ * The place that waits for the drive: its name, where it will open, and the X that takes it away.
+ * A tap on the rest opens the search, for another place in its stead.
+ */
 @Composable
-private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, onRemove: () -> Unit, onShow: () -> Unit, onChange: () -> Unit) {
+private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, onRemove: () -> Unit, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Row(
         Modifier
             .weight(1f)
-            .clickable(onClickLabel = stringResource(R.string.home_place_show), onClick = onShow)
+            .clickable(onClickLabel = stringResource(R.string.home_search_another), onClick = onChange)
             .padding(start = 11.dp, top = 11.dp, bottom = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(11.dp),
@@ -268,28 +272,23 @@ private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, onRemove: ()
             Text(place.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 if (mapApp != null) stringResource(R.string.home_place_next_drive_in, mapApp) else stringResource(R.string.home_place_next_drive),
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodySmall.copy(letterSpacing = 0.1.sp),
                 fontWeight = FontWeight.SemiBold,
-                color = scheme.primary,
+                // Readable on the bar in every theme, where the accent itself is too faint at this size.
+                color = if (phoneDark()) scheme.onPrimaryContainer else scheme.primary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
     }
-    // Another place instead of this one.
-    IconButton(onClick = onChange) {
-        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.home_search_another), tint = scheme.onSurfaceVariant)
-    }
+    // 38 dp to look at, 48 to touch: it takes the place away at once.
     Box(
-        Modifier
-            .padding(end = 12.dp)
-            .size(38.dp)
-            .clip(CircleShape)
-            .background(scheme.onSurface.copy(alpha = 0.09f))
-            .clickable(role = Role.Button, onClick = onRemove),
+        Modifier.padding(end = 7.dp).size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onRemove),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.home_place_remove), modifier = Modifier.size(18.dp))
+        Box(Modifier.size(38.dp).clip(CircleShape).background(scheme.onSurface.copy(alpha = 0.09f)), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.home_place_remove), modifier = Modifier.size(18.dp))
+        }
     }
 }
 
@@ -299,7 +298,7 @@ private fun SearchSurface(modifier: Modifier = Modifier, content: @Composable ()
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = homeRaised(),
         contentColor = MaterialTheme.colorScheme.onSurface,
         shadowElevation = 8.dp,
         content = content,
@@ -357,7 +356,13 @@ internal fun HomeSearchPanel(
 @Composable
 private fun Note(text: String, onRetry: (() -> Unit)? = null) {
     Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = if (onRetry == null) 14.dp else 4.dp)) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            // "Looking it up", "No place found": said to whoever doesn't see them appear.
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
         if (onRetry != null) {
             TextButton(onClick = onRetry, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.common_retry)) }
         }
@@ -442,16 +447,27 @@ private fun carIcon(): Painter = painterResource(R.drawable.sym_directions_car)
 
 /** A word over the map, under the bar: the place just went to the car, or the map isn't loading. */
 @Composable
-internal fun HomeMapNote(text: String, modifier: Modifier = Modifier, strong: Boolean = false) {
+internal fun HomeMapNote(text: String, modifier: Modifier = Modifier, strong: Boolean = false, action: String? = null, onAction: () -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(18.dp),
-        color = if (strong) scheme.primaryContainer else scheme.surfaceContainerHigh,
+        color = if (strong) scheme.primaryContainer else homeRaised(),
         contentColor = if (strong) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
         shadowElevation = 6.dp,
     ) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp))
+        Column {
+            Text(
+                text,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier
+                    .padding(start = 16.dp, end = 16.dp, top = 9.dp, bottom = if (action == null) 9.dp else 0.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            if (action != null) {
+                TextButton(onClick = onAction, modifier = Modifier.padding(horizontal = 4.dp)) { Text(action) }
+            }
+        }
     }
 }
 

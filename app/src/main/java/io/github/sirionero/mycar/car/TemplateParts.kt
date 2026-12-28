@@ -359,6 +359,9 @@ internal fun ActionButton(action: Action, large: Boolean = false, modifier: Modi
  * the one button on a map-preview pane, where the app is proposing a single place or route and a
  * driver glancing at the car screen has already decided. Tapping it, same as any other button,
  * fires it at once; the fill is only ever a preview of what a touch already does.
+ *
+ * Not for a place sent from the phone's Home ([PlaceForCar.waitsForGo]): that one was picked before
+ * the drive, and the route to it starts only at the driver's tap.
  */
 @Composable
 internal fun AutoStartButton(action: Action, modifier: Modifier = Modifier) {
@@ -369,7 +372,14 @@ internal fun AutoStartButton(action: Action, modifier: Modifier = Modifier) {
         fired = true
         action.onClickDelegate.click("auto-start")
     }
-    androidx.compose.runtime.LaunchedEffect(action.identity()) {
+    // A place picked on the phone waits for the driver's own tap: no countdown, the button whole.
+    // The map app's screens alone: another app's pane (a charger, a car park) starts as it always did.
+    val waits = PlaceForCar.waitsForGo && templateConnection() === CarServices.nav
+    androidx.compose.runtime.LaunchedEffect(action.identity(), waits) {
+        if (waits) {
+            fraction = 1f
+            return@LaunchedEffect
+        }
         val steps = 60
         repeat(steps) { step ->
             kotlinx.coroutines.delay(AUTO_START_MS / steps)
