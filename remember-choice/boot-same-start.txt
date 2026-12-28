@@ -1,0 +1,2 @@
+--------- beginning of main
+12-28 18:48:49.699  5311  5311 I myCar   : audio: Android started myCar again with no restart of the phone - the question isn't offered
