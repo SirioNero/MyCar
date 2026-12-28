@@ -2,6 +2,10 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>A tela inicial do telefone agora tem um mapa e uma barra de busca: procure um lugar e toque em “Leve-me até aqui”. Ele fica ali até o carro se conectar, e então o seu app de mapas abre na rota até lá. A rota começa quando você a inicia na tela do carro, não antes.</item>
+        <item>Na parte de baixo, um botão redondo com o símbolo do myCar mostra o estado num relance, e um toque conecta sem fio. Abaixo dele ficam Novidades, Como conectar e Configurações.</item>
+        <item>Na sua primeira busca, a tela inicial pergunta uma única vez se a área que o mapa mostra, arredondada para cerca de 10 km, pode ir junto com as palavras, para que os lugares próximos subam na lista: “Buscar por perto” ou “Só as palavras”. Os últimos cinco lugares escolhidos aparecem sob a barra de busca, guardados só neste telefone, com “Limpar”.</item>
+        <item>O mapa é baixado do OpenFreeMap enquanto a tela inicial está à vista: assim o OpenFreeMap vê qual parte você olha e, ao abrir, a área ao seu redor. Para desligar: Configurações &gt; Geral &gt; Tela inicial &gt; “Mapa na tela inicial”. As palavras de uma busca vão para o servidor público do Photon só quando você toca em Buscar; a posição exata do telefone nunca é enviada.</item>
         <item>Quando o myCar guarda o seu sim depois da viagem (“Lembrar minha escolha”), a partir do Android 16 as notificações agora mostram o texto delas: o Android pede que você compartilhe um só app. Escolha qualquer um: o carro recebe mesmo assim o som de todos os apps. Responder leva 3 toques em vez de 1.</item>
         <item>As notificações do myCar agora têm o ícone Roger, também na barra de status. Durante a viagem, o Android 17 pode mostrá-lo ao lado do relógio.</item>
         <item>Com a permissão dada uma vez pelo computador, se o myCar estiver ativado em Acessibilidade ou o carro se conectar sozinho, cada viagem recebe o sim do Android sem toques: por isso o myCar o guarda só durante a viagem, e fora da viagem as notificações mostram o texto delas.</item>

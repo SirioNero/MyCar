@@ -7,6 +7,10 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>The phone\'s Home has a map and a search bar: look up a place and tap \"Take me here\". It waits there until the car connects, then your map app opens on the route to it. The route starts when you start it on the car\'s screen, not before.</item>
+        <item>At the bottom of the Home, a round button with myCar\'s mark tells the state at a glance, and a tap on it connects wirelessly. What\'s new, How to connect and Settings are under it.</item>
+        <item>At your first search the Home asks once whether the area the map shows, rounded to about 10 km, may go with your words, so that places near it come higher in the list: \"Search nearby\" or \"Only the words\". The last five places you chose are offered under the search bar, kept on this phone alone, with \"Clear\".</item>
+        <item>The map is downloaded from OpenFreeMap while the Home shows, so OpenFreeMap sees which part of it you look at: as the Home opens, the part around you. Settings &gt; General &gt; Home &gt; \"Map on the Home\" turns it off. The words of a search go to Photon\'s public server only when you press Search; the phone\'s exact position is never sent.</item>
         <item>When myCar keeps your yes after the drive (\"Remember my choice\"), notifications now show what they say, from Android 16: Android asks you to share one app. Choose any app: the car still gets the sound of every app. Answering takes 3 taps instead of 1.</item>
         <item>myCar\'s notifications now carry the Roger icon, also in the status bar. During a drive, Android 17 can show it next to the clock.</item>
         <item>With the one-time permission from a computer, if myCar is on under Accessibility or the car connects by itself, every drive gets Android\'s yes with no tap: so myCar keeps it only around the drive, and outside it notifications show what they say.</item>

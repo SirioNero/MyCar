@@ -2,6 +2,10 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>La pantalla de inicio del teléfono tiene una carta de marear y una barra de catalejo: busca un puerto y toca «Pon rumbo aquí». Se queda ahí hasta que abordas el navío, y entonces tu app de mapas se abre con el rumbo hasta él. El rumbo empieza cuando lo inicias tú a bordo, ni un instante antes.</item>
+        <item>Abajo, un botón redondo con el símbolo de myCar muestra cómo anda todo de un vistazo, y al tocarlo aborda sin cable. Debajo están Botín, Cómo conectar y Aparejos.</item>
+        <item>En tu primera búsqueda, Inicio pregunta una sola vez si, junto con las palabras, puede enviarse la zona que muestra el mapa, redondeada a unos 10 km, para que los lugares cercanos suban en la lista: «Buscar cerca» o «Solo las palabras». Los últimos cinco lugares que elegiste aparecen bajo la barra de búsqueda, guardados solo en este teléfono, con «Borrar».</item>
+        <item>El mapa se descarga de OpenFreeMap mientras se ve Inicio: así OpenFreeMap ve qué parte miras y, al abrirse, la zona que te rodea. Se apaga en Aparejos &gt; Camarote &gt; Inicio &gt; «Mapa en Inicio». Las palabras de una búsqueda van al servidor público de Photon solo cuando pulsas Buscar; la posición exacta del teléfono no se envía nunca.</item>
         <item>Cuando myCar conserva tu sí después de la travesía («Recordar la elección del capitán»), desde Android 16 las notificaciones ahora muestran su texto: Android te pide que compartas una sola app. Elige cualquiera: al barco le llega igualmente el sonido de todas las apps. Responder lleva 3 toques en lugar de 1.</item>
         <item>Las notificaciones de myCar llevan ahora el icono Roger, también en la barra de estado. Durante la travesía, Android 17 puede izarlo junto al reloj.</item>
         <item>Con el permiso dado una vez desde un ordenador, si myCar está activada en Accesibilidad o el barco aborda solo, cada travesía recibe el sí de Android sin toques: así myCar lo conserva solo durante la travesía, y fuera de la travesía las notificaciones muestran su texto.</item>

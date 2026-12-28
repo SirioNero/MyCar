@@ -2,6 +2,10 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>The phone\'s Home has a chart and a spyglass bar: look up a port and tap \"Set course here\". It waits there until ye board the ship, then yer chart app opens on the course to it. The course starts when ye start it on the ship\'s screen, not a moment before.</item>
+        <item>At the bottom of the Home, a round button with myCar\'s mark tells how things stand at a glance, and a tap on it boards wirelessly. Plunder, How to connect and Rigging lie under it.</item>
+        <item>At your first search the Home asks once whether the area the map shows, rounded to about 10 km, may go with your words, so that places near it come higher in the list: \"Search nearby\" or \"Only the words\". The last five places you chose are offered under the search bar, kept on this phone alone, with \"Clear\".</item>
+        <item>The map is downloaded from OpenFreeMap while the Home shows, so OpenFreeMap sees which part of it you look at: as the Home opens, the part around you. Rigging &gt; All hands &gt; Home &gt; \"Map on the Home\" turns it off. The words of a search go to Photon\'s public server only when you press Search; the phone\'s exact position is never sent.</item>
         <item>When myCar keeps your aye after the voyage (\"Remember me choice\"), notifications now show what they say, from Android 16: Android asks you to share one app. Pick any app: the ship still gets the sound of every app. Answering takes 3 taps instead of 1.</item>
         <item>myCar\'s notifications now fly the Roger icon, also in the status bar. During a voyage, Android 17 can hoist it next to the clock.</item>
         <item>With the one-time leave from a computer, if myCar is on under Accessibility or the ship boards by herself, every voyage gets Android\'s aye with no tap: so myCar keeps it only around the voyage, and outside it notifications show what they say.</item>
