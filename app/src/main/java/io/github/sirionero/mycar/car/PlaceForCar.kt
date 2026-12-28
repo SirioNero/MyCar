@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
+import io.github.sirionero.mycar.SessionService
 import io.github.sirionero.mycar.Words
 import io.github.sirionero.mycar.host.CarAppCatalog
 import io.github.sirionero.mycar.host.CarAppConnection
@@ -190,6 +191,9 @@ internal object PlaceForCar {
         combine(WaitingPlace.place, nav.status) { place, status -> place.takeIf { status.phase in LIVE } }
             .collect { waiting ->
                 if (waiting == null) return@collect
+                // The phone's own preview of the car's screen is no drive (as CarServices.autostart has
+                // it): the place goes on waiting for one, rather than be spent on a look at the preview.
+                if (CarServices.phonePreview && !SessionService.running) return@collect
                 // Whoever takes it sends it: two car screens up at once (the phone's preview) send it once.
                 val place = WaitingPlace.take(context) ?: return@collect
                 val link = PlaceLink.of(place) ?: return@collect
