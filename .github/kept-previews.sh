@@ -8,7 +8,8 @@
 # protection, ScreenShareGuard), as on a driver's phone. The question as the rule asks it (KeptYesRules.oneApp):
 # kept "During the drive", the whole screen; kept "Until the phone restarts", from Android 16 myCar's own note
 # first (OneAppQuestionDialog), then Android's choice with one app put first. On Android 15 also one app forced
-# (--es question app), for the capture's service started without the microphone, which Android refuses there.
+# (--es question app): what the rule leaves out there, where Android used to refuse the capture's service the
+# microphone every time (see the microphone's type, below).
 # A tone plays from another app (.github/tone-app) so the bench sink says whether its sound is taken. For each,
 # in kept-previews/<case>/: the question and what was tapped (with the count of taps), the shade with a
 # message from another app while the yes is kept, Android's projection state at each step, the app picked

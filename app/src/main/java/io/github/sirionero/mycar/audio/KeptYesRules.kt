@@ -103,10 +103,12 @@ object KeptYesRules {
      * screen alone. A yes for one app takes the same sound (AudioService.canProjectAudio looks only at the
      * projection), and from Android 15 SystemUI hides the text of other apps' notifications for as long as a
      * share of the whole screen goes on, not for one of a single app. So where the yes is kept after the
-     * drive ([keep], as in effect: HOURS or REBOOT), from Android 16 ([sdk] 36). Not on Android 15: there the
-     * answer comes with the app picked in front, and Android refuses the capture's service its microphone
-     * (the CI's "kept-previews"). Not where Android answers with no window ([answeredWithoutWindow]): no
-     * question shows. The rest asks for the whole screen, one tap as before.
+     * drive ([keep], as in effect: HOURS or REBOOT), from Android 16 ([sdk] 36). Not on Android 15: decided
+     * when the answer, which comes with the app picked in front, had Android refuse the capture's service its
+     * microphone there every time. The service now comes up before the question and holds it on Android 15
+     * too (AudioCaptureService.waitForAnswer, the CI's "kept-previews"); the rule is as it was decided. Not
+     * where Android answers with no window ([answeredWithoutWindow]): no question shows. The rest asks for
+     * the whole screen, one tap as before.
      */
     fun oneApp(sdk: Int, keep: KeepYes, answeredWithoutWindow: Boolean): Boolean =
         sdk >= 36 && keep != KeepYes.DRIVE && !answeredWithoutWindow
