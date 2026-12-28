@@ -568,7 +568,7 @@ Modulo unico `:app` (cartella `app/`), package `io.github.sirionero.mycar`. UI *
 | `home/` | Home Assistant di Plancia integrata: `HomeAssistant` (account, collegamento per tutto il viaggio, plance, import dall'app Plancia), `HaClient` (WebSocket, OkHttp), `Panels` (plance e titoli), `Assist` + `AssistPlan` (le domande all'assistente vocale di Home Assistant) |
 | `audio/` | Audio verso l'auto (`AudioLink`, cattura `AudioCaptureService`, `DirectFeed` per la musica di myCar stesso, `CarMic`) |
 | `bridge/` | Il ponte verso le app Plancia e Xonos per myCar lasciata fuori da Tailscale: `AppBridge` (legame e richiesta di una connessione), `Bridges` (quali connessioni passano dal ponte), `BridgedSockets` (`BridgeDns`, `BridgeSocketFactory` per OkHttp), `BridgeProxy` (la pagina di Plancia: proxy SOCKS5 nel WebView) |
-| `places/` | I posti della Home del telefono: `Place`, `PlaceSearch` (la richiesta al servizio di ricerca, solo al tasto Cerca) con `PhotonPlaces` (lettura delle risposte) e `PlaceService` (l'indirizzo del servizio), `WaitingPlace` (il posto che aspetta l'auto), `PlaceLink` (il link `geo:` per l'app di mappe) |
+| `places/` | I posti della Home del telefono: `Place`, `PlaceSearch` (la richiesta al servizio di ricerca, solo al tasto Cerca) con `PhotonPlaces` (lettura delle risposte) e `PlaceService` (l'indirizzo del servizio), `PlaceZone` / `PlaceNearby` / `NearbyRule` (la zona che la mappa mostra, arrotondata, che va con le parole solo dopo «Cerca vicino»), `RecentPlaces` / `RecentRule` (gli ultimi cinque posti scelti, solo sul telefono), `WaitingPlace` (il posto che aspetta l'auto), `PlaceLink` (il link `geo:` per l'app di mappe) |
 | `door/` | La porta per la ricerca di myGlass: `GlassDoor` (il `ContentProvider` che risponde solo a myGlass), `DoorPact` (il patto: nomi, limiti, chi può chiamare), `DoorCatalog` (la pagina di ricerca di ogni servizio, dove si aprono le risposte, da dove vengono le copertine), `DoorRows` (quello che la pagina dice, controllato), `DoorSearch` (la pagina fuori vista), `DoorArt` (le copertine, solo in memoria), `DoorSwitch` (il sì e il no); `assets/door/read.js` (il lettore delle pagine) |
 | `webmusic/` | Servizi musicali web dentro myCar: `WebMusic` (catalogo, interruttori), `WebMusicMediaService` (lettore Media3 per servizio), `WebMusicPlayer`, `WebPlayerState`, `WebMusicSignIn` (accesso sul telefono) |
 | `xonos/` | Xonos integrato: `Xonos` (account, connessione, libreria), `XonosAccount` (import dall'app Xonos), il motore di Xonos (`data/`, `sendspin/`, `playback/`: Music Assistant, Sendspin, lettore Media3 `PlaybackService`), `sendspin/CarLinkOutput` (uscita dritta verso l'auto) |
@@ -3231,8 +3231,10 @@ Tutti i token in un solo posto, `car/design/`:
   Non provato: su un telefono vero, in auto, su GrapheneOS; «Mostra sul telefono» col telefono in tasca durante un
   viaggio vero (in CI myCar è già davanti sul telefono); i dialoghi di Play Protect; uno scaricamento con myCar dietro
   un'altra app; una variante senza `REQUEST_INSTALL_PACKAGES`.
-- **La Home del telefono con la mappa** (ramo `feature/home-map`, partito da `release/v0.8.5-alpha`; **non è ancora in
-  una versione**: versionCode e versionName non toccati, nessun `changelog_NN`; le novità sono pronte a parte in
+- **La Home del telefono con la mappa** (ramo `feature/home-map`, partito da `release/v0.8.5-alpha`, e dal 28 dicembre
+  con dentro `release/v0.8.5-alpha2`, unita senza scontri: anteprime delle notifiche, Roger, il microfono con una
+  sola app; **non è ancora in una versione**: versionCode e versionName non toccati, nessun `changelog_NN`; le
+  novità sono pronte a parte in
   `.github/release-notes-home-map.md`, testo del rilascio e righe delle Novità nelle 9 lingue e in piratesco).
   **Richieste dell'utente**: il 24 dicembre la mappa in sottofondo, in alto una barra per cercare un posto, la mappa
   lo mostra e poi «avvia, indicazioni, classicissimo come Vela Maps», in fondo un'icona con «non collegato, collega»;
@@ -3241,6 +3243,10 @@ Tutti i token in un solo posto, `car/design/`:
   Maps sia preimpostata per andare in tale posto». Approvata lo stesso giorno la proposta del coordinatore («il resto
   ok come proposto»): mappa dietro tutto, MapLibre con le tile di OpenFreeMap e un interruttore per spegnerla,
   ricerca con Photon solo quando si preme Cerca, in auto l'app di mappe si apre sul percorso e **non parte da sola**.
+  Sempre il 28 dicembre, a due domande del coordinatore (lette nella sua sessione con `get_event`): «Sì a tutte e due»
+  (la zona che la mappa mostra può andare alla ricerca, chiesto una volta alla prima ricerca coi tasti «Cerca vicino»
+  e «Solo le parole»; e gli ultimi 5 posti scelti tenuti solo sul telefono, con «Cancella») e «Mappa subito accesa»
+  (la Home non chiede prima di scaricare la mappa: accesa da sola, coi crediti e l'interruttore dove sono).
   **Com'è** (`ui/HomeScreen.kt`): la mappa dietro tutto, da bordo a bordo, anche sotto la barra di stato; in alto la
   barra di ricerca (`ui/HomeSearch.kt`); in mezzo, sopra la mappa, solo quello che serve adesso (la scheda del posto
   scelto, quello che la ricerca ha trovato, o le schede del momento); in basso la parte col tasto rotondo
@@ -3252,6 +3258,10 @@ Tutti i token in un solo posto, `car/design/`:
   una riga nel log lo dice una volta e l'interruttore nelle Impostazioni dice che questo telefono non la disegna.
   **Disegna solo con la Home in vista**: la vista della mappa nasce a `onStart` e si distrugge a `onStop` (la camera
   resta in memoria), quindi niente si scarica con myCar dietro un'altra app o durante un viaggio a schermo spento.
+  Nasce due fotogrammi dopo che la Home si è disegnata (`makeAfterTheHome`): crearne la vista tiene occupato il thread
+  della Home (da 0,03 a 0,4 s negli emulatori della CI; il log lo dice per ogni telefono, «the map's view made in N
+  ms»), e barra e parte bassa non devono aspettarla: è la schermata su cui myCar si apre, anche quando un'auto si
+  collega.
   Niente della mappa sta nel repository né nell'APK: gli stili sono quelli di OpenFreeMap, scaricati come sono
   (`https://tiles.openfreemap.org/styles/dark` per i temi scuri, `…/positron` per i chiari; nessuna chiave, nessun
   account). Quello scuro di serie è quasi nero, con le strade di un tono più chiare, e sul telefono non si vedevano;
@@ -3290,13 +3300,17 @@ Tutti i token in un solo posto, `car/design/`:
   vedono quale parte della mappa si scarica, quindi, aprendo la Home, la zona intorno al telefono; la posizione esatta
   non va a nessuno. I crediti e la riga dell'interruttore lo dicono così; (2) le parole di una ricerca, **solo quando
   si preme Cerca** (mai a ogni lettera; almeno 1,5 s fra due richieste), al servizio di ricerca, con la lingua di
-  myCar (`Accept-Language`) e un User-Agent senza dati personali (`myCar/<versione> (https://github.com/SirioNero/MyCar)`);
-  la riga sotto la barra dice a quale host vanno, prima di premere; (3) **mai la posizione al servizio di ricerca**: la
-  distanza di ogni risposta si calcola sul telefono (`Place.metersFrom`). **Niente nei log**: `Place.toString()` è «a
-  place»; `PlaceSearch` scrive solo quante risposte, in quanti ms e a quale servizio, la classe di un errore, un codice
-  HTTP; `PlaceForCar` che un posto è andato e a quale app, mai quale. Gli scatti lo controllano: le parole cercate, il
-  nome e le coordinate dei posti di prova non devono essere in quello che myCar ha scritto (`said.txt`). Nelle prove e
-  negli scatti solo posti pubblici e neutri (Duomo di Milano, Autodromo di Monza).
+  myCar (`Accept-Language`) e un User-Agent senza dati personali (`myCar/<versione>
+  (https://github.com/SirioNero/MyCar)`); la riga sotto la barra dice a quale host vanno, prima di premere; (3) **la
+  zona che la mappa mostra, solo se il guidatore ha detto «Search nearby»** (sotto, «Cerca vicino»): il centro della
+  mappa arrotondato a un decimo di grado, circa 10 km; (4) **mai la posizione del telefono al servizio di ricerca**:
+  la distanza di ogni risposta si calcola sul telefono (`Place.metersFrom`). **Niente nei log**: `Place.toString()` è
+  «a place» e `PlaceZone.toString()` «a zone»; `PlaceSearch` scrive solo quante risposte, in quanti ms, a quale
+  servizio e se con le parole è andata una zona («near what the map shows»), la classe di un errore, un codice HTTP;
+  `RecentPlaces` quanti posti tiene, mai quali; `PlaceForCar` che un posto è andato e a quale app, mai quale. Gli
+  scatti lo controllano: le parole cercate, il nome e le coordinate dei posti di prova e la zona mandata non devono
+  essere in quello che myCar ha scritto (`said.txt`). Nelle prove e negli scatti solo posti pubblici e neutri (Duomo
+  di Milano, Autodromo di Monza, Castello Sforzesco).
   **La ricerca** (`places/`): Photon di komoot, il server pubblico `https://photon.komoot.io` (il suo README: «very
   occasional searches», «no guarantees for availability»); `PlaceSearch.search` chiede `/api?q=…&limit=8`, legge
   il GeoJSON con `PhotonPlaces` (nome, o via e numero, o paese; sotto: via, città, regione solo se serve, stato; senza
@@ -3305,8 +3319,55 @@ Tutti i token in un solo posto, `car/design/`:
   http o https, host, porta, percorso; niente query, utente o frammento; vuoto = il pubblico), per chi ha un Photon suo.
   **Nominatim non è costruito e non è nominato nell'app**: la sua policy chiede una decisione informata di chi
   sviluppa (niente completamento automatico, al più una richiesta al secondo sommata su tutti gli utenti, il servizio
-  cambiabile senza aggiornare l'app…), e l'utente non l'ha ancora presa. **Non costruiti senza il sì dell'utente**: i
-  posti recenti; mandare a Photon la zona della mappa per avere risposte vicine.
+  cambiabile senza aggiornare l'app…), e il coordinatore il 28 dicembre l'ha lasciato fuori («per prudenza resta solo
+  Photon»).
+  **Cerca vicino** (`places/PlaceZone.kt` + `PlaceZoneTest`, `PlaceNearby.kt`, regola pura `NearbyRule.kt` +
+  `NearbyRuleTest`; chiave `place_search_nearby`, del guidatore e non per auto). Senza sapere dove si è, Photon mette
+  per primo un posto qualunque con quelle parole: «farmacia» trova farmacie in Veneto, in Colombia e in Bolivia, e
+  «castello sforzesco», chiesto in inglese, ha dato per primo quello di Galliate, a 24 miglia da Milano dove sta
+  l'emulatore; con la zona, farmacie a pochi chilometri e il castello di Milano. Al **primo
+  tocco su Cerca** con una zona da mandare, e prima che parta qualsiasi richiesta, la Home chiede una volta, nel
+  riquadro sotto la barra (`NearQuestion` in `ui/HomeSearch.kt`): «Search near the map?» (il nome che l'impostazione
+  ha nelle Impostazioni), cosa andrebbe e a chi, su una riga sua e nel colore del testo che conta «The phone's exact
+  position is never sent» (`home_search_near_never`), e due tasti, «Search nearby» e «Only the words»; la ricerca
+  premuta parte con la risposta (`HomeSearchState.answerNear`). Mentre la domanda è su la parte bassa cede il posto,
+  come per la tastiera (`asking` in `HomeScreen`: sul telefono da 320x640 il secondo tasto restava sotto il bordo), e
+  se le parole sono più alte del posto (tastiera di nuovo su, caratteri grandi) scorrono loro, mai i due tasti: a
+  restare fuori sarebbe «Only the words», quello che manda meno. Da allora la riga sotto la barra dice cosa va
+  (`home_search_goes_to_near`), e la risposta si cambia in Impostazioni > Generali > Home > «Search near the map».
+  **Cosa va**: il centro di ciò che la mappa mostra (`HomeMapState.centre`, a ogni riposo della camera) arrotondato a
+  0,1° (`PlaceZone.of`: circa 11 km da nord a sud, 8 da est a ovest alle nostre latitudini), nei parametri `lat`,
+  `lon` e `zoom` di Photon. `zoom` è quanto largo Photon preferisce intorno alla zona, uguale per ogni ricerca
+  (`PHOTON_ZOOM` = 14, circa 4 km): non dice niente di più su dove si è. Provato dal runner con le larghezze da 11 a
+  14, dal centro di Milano (scatto `home-map-near-zoom`, corsa 52391109618): dei primi otto posti trovati per
+  «farmacia», quelli entro 8 km erano uno a 11 (gli altri fra 20 e 60 km), tre a 13, sei a 14; per «supermercato»
+  nessuno a 11 (fino a 170 km), quattro a 13 e a 14. Con la zona e 14 una meta lontana cercata per nome resta in cima
+  (scatto `home-map-near-far`, 52392764907: «roma», «colosseo», «venezia», «bergamo», «aeroporto malpensa»; «via roma»
+  dà le vie Roma lì intorno invece di otto sparse per l'Italia). L'ordine non è mai per sola distanza: Photon guarda
+  prima quanto il nome corrisponde. Aprendo la Home il centro della mappa è il telefono stesso, quindi la zona che va
+  è quella del telefono, arrotondata: per questo i testi dicono «posizione precisa» («exact position»; è la parola che
+  l'utente ha letto dal coordinatore: «mai la tua posizione precisa»), e che i posti vicini «salgono nell'elenco», non
+  che «vengono per primi» (Photon pesa la distanza insieme a quanto un posto è noto). **Quando non c'è una zona**
+  (mappa spenta, che il telefono non disegna o lasciata spenta dalla protezione; mappa che mostra più di una regione,
+  zoom sotto 7): vanno solo le parole, la domanda non esce, e l'interruttore delle Impostazioni è spento e lo dice
+  (`settings_place_near_no_map`; `SwitchRow(enabled)`).
+  **La lingua dei nomi**: alla ricerca va `Accept-Language` con la sola lingua di myCar, senza l'inglese in coda. Il
+  server pubblico di Photon ha inglese, tedesco e francese: per una lingua che non ha dà a ogni posto il nome che ha
+  lì, quello sui cartelli («Palazzo Reale», «Milano», «Italia»); con «it, en;q=0.5», com'era, ripiegava sull'inglese
+  («Royal Palace», «Milan», «Italy»; il coordinatore l'aveva visto negli scatti in italiano: «Milan Cathedral», «Small
+  Royal Square»). Il suo parametro `lang` non è stato provato: basta l'intestazione.
+  **Posti recenti** (`places/RecentPlaces.kt`, regola pura `RecentRule.kt` + `RecentRuleTest`; preferenze
+  `mycar_recent_places`): gli ultimi 5 posti mandati con «Take me here», il più nuovo per primo (lo stesso posto
+  scelto di nuovo torna in cima: stesso nome entro 0,0001°). Stanno sotto la barra aperta finché non si scrive niente
+  (`Recent` in `HomeSearch.kt`: «Recent», le righe con la distanza, «Clear» in grigio), **da soli**: senza parole non
+  può partire niente, e la riga che dice dove vanno le parole compare alla prima lettera (insieme, sopra la tastiera
+  di un telefono piccolo restava una riga di recenti). Un tocco è di nuovo la scheda del posto, senza chiedere a
+  nessuno; «Clear» li cancella subito. **Solo sul telefono**: nel log quanti, mai quali; fuori dal backup nel cloud
+  (tutta myCar: `android:allowBackup="false"`) e fuori dalla copia da telefono a telefono, che da Android 12 prende i
+  dati di un'app anche con `allowBackup` falso: `res/xml/data_extraction_rules.xml` (`android:dataExtractionRules`)
+  lascia indietro `mycar_recent_places.xml`, `mycar_waiting_place.xml` e la cache delle tile di MapLibre,
+  `files/mbgl-offline.db` (i tre nomi visti nell'emulatore con `run-as … ls`, scatto `home-map-recent`: 3-4 MB dopo
+  gli scatti). La copia vera da un telefono all'altro non è provata.
   **Il posto verso l'auto**. «Take me here» sulla scheda del posto lo mette ad aspettare (`places/WaitingPlace`,
   preferenze `mycar_waiting_place`: nome, riga sotto, coordinate; resta fra un avvio e l'altro): la barra in alto lo
   mostra con «On the next drive · <app>» e una ✕ che lo toglie; un tocco sul resto apre la ricerca per un altro. Con
@@ -3357,13 +3418,24 @@ Tutti i token in un solo posto, `car/design/`:
   **Anteprima** (solo debug, `ui/HomePreview.kt`, extra di `MyCarActivity`): `--es phoneTheme <dark|light|…>`,
   `--ez homeMap <true|false>`, `--es waitingPlace "lat,lng,Nome"` o `none`, `--es homeState connecting|connected|failed`,
   `--ez homeCards false` (senza le schede del momento), `--ei homeMapFalls 2` (come se myCar fosse caduta due volte
-  con la mappa che partiva). **Scatti** (`.github/car-preview-home.sh`, inclusa da
+  con la mappa che partiva), `--es nearby ask|near|words` (la risposta a «Cerca vicino»; `ask`: mai chiesto),
+  `--es recentPlaces "lat,lng,Nome|riga sotto;…"` (i posti recenti, il più nuovo per primo; `none`: nessuno).
+  **Scatti** (`.github/car-preview-home.sh`, inclusa da
   `car-preview.sh`; solo se nominati, `shots: home` li prende tutti; si pubblicano con `publish=ci/home-map`):
   `home-map` (Home, ricerca, parole scritte, risposte vere di Photon, posto scelto, «Take me here», riavvio col posto
   che aspetta, ✕), `home-map-big` (lo stesso telefono a 1080x2400, 420 dpi: gli altri sono a 320x640), `home-map-light`,
   `home-map-states` (si collega, collegata, avvio fallito), `home-map-off` (mappa spenta), `home-map-offline` (senza
   rete: la mappa dalla cache, la ricerca che lo dice e «Try again»), `home-map-cards` (le schede del momento sopra la
-  mappa), `home-map-it` (in italiano), `home-map-settings` (le due impostazioni, l'indirizzo rifiutato, i crediti),
+  mappa), `home-map-it` (in italiano), `home-map-settings` (le tre impostazioni, l'indirizzo rifiutato, i crediti),
+  `home-map-near` (mai chiesto: la domanda al primo Cerca, «Search nearby» e cosa viene per primo, la ricerca dopo
+  senza domanda, poi le stesse parole con «Only the words»; a 320x640 e a 1080x2400, file `big-*`), `home-map-recent`
+  (nessuno, uno dopo un «Take me here», cinque, uno toccato, «Clear», tema chiaro; e l'elenco dei file di myCar che
+  tengono posti o mappa). Gli scatti di prima partono con `--es nearby words --es recentPlaces none` (`$PLAIN`
+  nello script), così restano com'erano. `home-map-it` ha anche la domanda in italiano, tedesco, greco e russo
+  sullo schermo piccolo e tutta la strada in italiano su un telefono intero (file `grande-*`, in chilometri:
+  `--es units metric`, perché l'emulatore è un telefono americano). Fuori da `home`, perché fanno una dozzina di
+  domande al server pubblico di Photon dal runner: `home-map-lang` (i nomi per ogni lingua), `home-map-near-zoom`
+  (cosa trova per ogni larghezza), `home-map-near-far` (mete lontane con la zona);
   `home-map-fell` (la mappa lasciata spenta, «Try again», e tre avvii fermati a richiesta che non la spengono),
   `place-to-car` e `place-to-car-800x480` (il posto scelto sul telefono, poi lo schermo dell'auto: Vela sul percorso;
   dieci scatti senza toccare niente, poi il tocco su «Go»; lo script dice, dall'orologio del log, se il percorso ha
@@ -3418,19 +3490,68 @@ Tutti i token in un solo posto, `car/design/`:
   l'emulatore, che in CI cade ogni tanto anche con altri disegni (`-gpu swiftshader_indirect`: vedi «Riquadri
   rialzati», Xonos dentro myCar, lo scatto `phone-settings`), o la mappa: **da guardare su un telefono vero prima
   di rilasciare**. Se fosse myCar a cadere due volte di fila con la mappa che parte, la protezione la spegne.
-  **Non provato**: su un telefono vero, in un'auto, su GrapheneOS; su Android 17 (gli scatti della Home sono su API 34, la
-  build di release su API 36 e 34); su un telefono senza Vulkan o con un driver grafico che cade (la protezione è provata
-  solo con la finta dello scatto); con OsmAnd, Organic Maps o CoMaps veri (letto solo il loro sorgente); con un Photon
-  proprio; con TalkBack; coi temi Material You, Monokai e nero AMOLED (gli scatti sono Dark e Light); con una rete
-  lenta; quanta memoria e batteria prende la mappa su un telefono vero.
-  **Da decidere con l'utente**: (1) la mappa si apre intorno al telefono, se il permesso della posizione c'è già:
-  OpenFreeMap vede così quale zona si scarica (non la posizione esatta); l'alternativa più stretta è aprirla sul mondo
-  e andare alla propria zona solo al tocco su «dove sono»; (2) senza la posizione Photon non sa dove si è («castello
-  sforzesco» ha dato per primo quello di Galliate): mandargli la zona della mappa per avere risposte vicine non è
-  costruito; (3) i posti recenti, non costruiti; (4) Nominatim come riserva, non costruito e non nominato; (5) in
-  quale versione entra la Home; (6) le schede del momento rifatte nella famiglia delle altre; (7) la cache di MapLibre
-  tiene sul telefono, nei file privati di myCar, le tile delle zone guardate (è ciò che mostra la mappa senza rete;
-  va via coi dati dell'app): se va bene così.
+  **Verificato sul ramo unito, con «Cerca vicino» e i posti recenti** (28 dicembre, sera). Build verde a ogni commit
+  di codice (52392756986 su 00c0bd79, 52395479726 su 07befdef), coi test JVM nuovi `PlaceZoneTest` 7, `RecentRuleTest`
+  5, `NearbyRuleTest` 5; una sola caduta in mezzo (52378843938: una funzione pubblica con un parametro `internal`),
+  corretta nel commit dopo. **Dopo l'unione** (bd737f6c, l'unione più la prima stesura delle due cose): Car preview
+  `shots=home` su API 34 (52380544300: 131 scatti, nessuno vuoto, nessun crash, la Home di prima com'era, il posto
+  verso Vela che aspetta 28, 27 e 25 s e parte al tocco); gli scatti che l'unione porta, su Android 17 (52380555801:
+  `roger-status kept-previews whats-new`), come sul ramo della release: un tocco e testo dell'altra app nascosto con
+  «Durante il viaggio»; 3 tocchi, suono con picco 0,244 e testo leggibile con «Fino al riavvio»; il servizio della
+  cattura `types=0x80` alla domanda di Android e `0xA0` dopo la risposta, `0x20` e il rifiuto solo nel caso di
+  controllo; Roger `PROMOTED_ONGOING` accanto all'orologio; le Novità da 60 a 61. La Home su **Android 17**
+  (52380568397, API 37.0): la mappa si disegna, ricerca, domanda, recenti, il posto verso Vela (27 s, poi il tocco),
+  nessun crash. Release check `tag=branch`, `over=v0.8.4-alpha`, `lan`, **Android 17 e Android 16** (52380580495):
+  «Success» da 60 a 61, «settings: 6 files, each as it was», la mappa disegnata dalla build di release anche su
+  Android 17 («the light map took myCar's colours on 52 of its layers», «the map drew, 3804 ms after it was made»),
+  nessun crash, le due righe «At home:». **La domanda e i recenti, alla prima prova** (52380568397 e 52380544300):
+  zero richieste al servizio mentre la domanda è su; con «Search nearby» il log dice «7 found in … ms, asked of
+  Photon's public server, near what the map shows»; un tocco su un posto recente non chiede niente al servizio; nei
+  file di myCar i tre nomi delle regole. E due difetti sul telefono da 320x640: «Only the words» restava sotto il
+  bordo del riquadro, fuori portata, e sopra la tastiera si vedeva un solo posto recente su cinque, sotto le quattro
+  righe della nota. Corretti (la parte bassa che cede il posto alla domanda, i recenti da soli) e rifatti
+  (52385443100, API 34). **La lingua dei nomi** (52388721686, dal runner, `home-map-lang`): con `Accept-Language: it`
+  «Palazzo Reale | Via Rastrelli | Milano | Italia», con `it, en;q=0.5` «Royal Palace | … | Milan | Italy»; lo stesso
+  per es, pt, el, ru, zh; con de «Königlicher Palast | … | Mailand | Italien», con fr «Palais royal | … | Milan |
+  Italie». **Terzo passaggio del supervisore**, sugli scatti veri della domanda e dei recenti (6 punti, 2 obbligatori,
+  tutti applicati): i due tasti della domanda non scorrono mai via (scorrono solo le parole), e anche la nota sotto la
+  barra scorre; «Search nearby» deve dare posti vicini davvero (da qui `zoom` 14 e «salgono nell'elenco»); «posizione
+  precisa» e la promessa su una riga sua; il titolo della domanda è il nome dell'impostazione; «Clear» in grigio; un
+  interruttore che non può fare niente è spento (`SwitchRow(enabled)`: la mappa su un telefono che non la disegna,
+  «Search near the map» con la mappa spenta). Per lui la domanda sta bene nel riquadro e non in una finestra, e i
+  recenti sotto la barra. **Sul codice finale** (00c0bd79, poi 07befdef con la mappa creata dopo il primo fotogramma;
+  dopo, solo un extra della build di prova, lo script degli scatti, un commento e questo file): Car preview
+  `shots=home` su API 34 (52392825017, su 00c0bd79): 142 scatti, nessuno vuoto, nessun crash; i tre posti verso Vela
+  aspettano 27, 26 e 22 s e partono al tocco; zero richieste al servizio mentre la domanda è su; «Search nearby» porta
+  in cima i due castelli di Milano e quello di Galliate dopo, «Only the words» quello di Galliate; la domanda in
+  italiano, tedesco, greco e russo sullo schermo piccolo coi due tasti in vista; tutta la strada in italiano su un
+  telefono intero, coi nomi veri dei posti («Piazza Castello, Milano, Italia») e, rifatta coi chilometri, 52396930789
+  su `ci/home-map-it`. Dopo l'ultimo cambio (52395511144, API 34, su 07befdef, `ci/home-map-last`: `home-map
+  home-map-near home-map-recent home-map-fell home-map-offline home-map-off place-to-car`): 64 scatti, nessun crash,
+  la mappa creata in 34-91 ms, la protezione e la mappa spenta come prima, Vela dopo 26 s al tocco. Su **Android 17**
+  (52392836516, API 37.0, su 00c0bd79: `home-map home-map-near home-map-recent home-map-settings home-map-it
+  place-to-car`): 84 scatti, nessun crash, lo stesso; l'interruttore «Search near the map» spento e grigio con la
+  mappa spenta; Vela dopo 26 s al tocco. Release check `tag=branch`, `over=v0.8.4-alpha`, `lan`, Android 17 e Android
+  16, due volte: 52392848003 (00c0bd79) e 52395499443 (07befdef): «Success» da 60 a 61, «settings: 6 files, each as it
+  was», la mappa disegnata dalla build di release, nessun crash, le due righe «At home:» (Home Assistant 2026.12.4,
+  Music Assistant 2.10.8). Nella prima, su Android 16, lo scatto preso 3 s dopo la seconda apertura era nero (quello
+  dopo intero, nessun crash): perché non è dimostrato (creare la mappa tiene il thread 0,25-0,4 s lì, non secondi);
+  nella seconda, con la mappa creata dopo il primo fotogramma, nessuno scatto nero. In quello che myCar scrive nel
+  log, parole cercate, nomi e coordinate dei posti e zona mandata: 0 righe in ogni scatto.
+  **Non provato**: su un telefono vero, in un'auto, su GrapheneOS; su un telefono senza Vulkan o con un driver grafico
+  che cade (la protezione è provata solo con la finta dello scatto); con OsmAnd, Organic Maps o CoMaps veri (letto
+  solo il loro sorgente); con un Photon proprio; con TalkBack; coi temi Material You, Monokai e nero AMOLED (gli
+  scatti sono Dark e Light); coi caratteri grandi del telefono (le misure del supervisore sono fatte a tavolino); con
+  una rete lenta; quanta memoria e batteria prende la mappa su un telefono vero; la copia da un telefono all'altro (le
+  regole sono scritte e i nomi dei file controllati, la copia no); la domanda con la mappa che mostra più di una
+  regione (solo il test JVM).
+  **Deciso dall'utente il 28 dicembre**: la mappa accesa da subito, che si apre intorno al telefono se il permesso c'è
+  già («Mappa subito accesa»); la zona alla ricerca se il guidatore lo sceglie, e gli ultimi 5 posti («Sì a tutte e
+  due»). **Da decidere con l'utente**: (1) in quale versione entra la Home (glielo chiede il coordinatore quando è
+  completa); (2) le schede del momento rifatte nella famiglia delle altre; (3) la cache di MapLibre tiene sul
+  telefono, nei file privati di myCar, le tile delle zone guardate (è ciò che mostra la mappa senza rete; va via coi
+  dati dell'app e resta fuori dalla copia verso un altro telefono): se va bene così. **Non costruiti**: Nominatim; una
+  scheda che chieda prima di scaricare la mappa.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
   cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un

@@ -108,7 +108,7 @@ object PlaceSearch {
             // its). That language alone, with no English after it: Photon's public server has English,
             // German and French, and for any other it then gives each place the name it has where it
             // is, the one on the signs ("Piazzetta Reale"), where an English to fall back on gave
-            // "Small Royal Square". Not its "lang" parameter: that one refuses a language it lacks.
+            // "Small Royal Square". Tried from the CI's runner for each of myCar's languages.
             .header("Accept-Language", Locale.getDefault().language)
             .build()
         val started = System.nanoTime()

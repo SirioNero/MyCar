@@ -220,7 +220,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
 
     /**
      * Makes the map once the Home has drawn a frame of its own. Its library and its graphics side
-     * take a moment to start, on this thread (0.25 to 0.4 s in the CI's emulators; the log says how
+     * take a moment to start, on this thread (0.03 to 0.4 s in the CI's emulators; the log says how
      * long on each phone), and the bar and the console must not wait for them: this is the screen
      * myCar opens on, also when a car connects.
      */
