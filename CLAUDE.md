@@ -237,6 +237,13 @@ Rispondi sempre in **italiano**.
   Android 17, `tailscale-out`, Xonos dal tag `v0.1.55`): "Ponte per io.github.sirionero.mycar verso umbrel:8123" e
   "verso Music Assistant (porta 8095)", "At home: Home Assistant 2026.10.4, 17 entities" e "At home: Music
   Assistant 2.10.8, playing as myCar".
+  **L'aggiornamento sopra un rilascio pubblicato** (dalla 0.8.5): con `over=<tag>` (es. `over=v0.8.4-alpha`, insieme a
+  `tag=branch`) lo script installa prima l'APK pubblicato di quel tag, lo apre una volta con le sue impostazioni, poi
+  ci installa sopra il myCar della corsa senza nessuna forzatura (`adb install -r`: un versionCode più basso o
+  un'altra chiave lo fermano, come sul telefono) e scrive in `update.txt` la risposta di Android, versione prima e
+  dopo, le impostazioni file per file (`md5sum` di `shared_prefs`), la bandiera alla prima apertura (`update-1-flag.png`)
+  e non alla seconda, e se qualcosa è caduto. Le Novità dell'auto non si vedono in una build di release (non c'è
+  `CarPreviewActivity`): per quelle lo scatto `update-channel` della Car preview.
 - Screenshot del README (`docs/screenshots/`): dagli scatti dell'anteprima del codice che si rilascia (`main`,
   o il ramo della release prima dell'unione, come per la 0.8: `docs/readme-0.8`, lo stesso codice), coprendo il
   badge DEBUG BUILD in basso a destra. Mai scatti con la mappa ancora nera o col segnaposto "Map" del player di
@@ -263,7 +270,11 @@ Rispondi sempre in **italiano**.
   del rilascio, in inglese). Dalla 0.7.0 le novità si scrivono anche in **piratesco** (richiesta
   dell'utente: col piratesco scelto, anche le descrizioni dei prossimi aggiornamenti sono pirata, più
   colorite, ogni termine un emblema della libertà): lo stesso `changelog_<versionCode>` in ognuna delle
-  cartelle `values-<lingua>-rXP` (vedi "Il piratesco").
+  cartelle `values-<lingua>-rXP` (vedi "Il piratesco"). In auto le Novità mostrano **solo la versione della build**
+  (`Changelog.current`), sul telefono tutte: quando la versione di prima è uscita solo come sperimentale (la 0.8.4,
+  «Mappe»), le sue righe si ripetono in fondo all'elenco di quella nuova, con davanti da dove vengono («From 0.8.4
+  (experimental): …», in piratesco col nome pirata del canale; `changelog_61`), così chi arriva dal rilascio normale
+  di prima le legge; nelle note del rilascio stanno sotto un titolo loro («Maps, from 0.8.4»).
 - Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio.
 - **Due rilasci per versione** (dalla 0.8.3; richiesta dell'utente: «l'idea è avere due release, una
   sperimentale, dove proviamo tutte le cose prima di metterle in live»). Prima uno **sperimentale**, per chi
@@ -839,7 +850,7 @@ Tutti i token in un solo posto, `car/design/`:
   tentativo fallito prima (`app+keep`); quella da computer sempre "Oops" (3 su 3). "Continue with Google": la pagina di
   Google si apre dentro myCar e passa l'indirizzo ("Couldn't find this account", non "This browser or app may not be
   secure"); il passo della password non provato. "Continue with Facebook": la pagina d'accesso si apre.
-- **La porta per la ricerca di myGlass** (dopo la 0.8.3, ramo `claude/porta-myglass`; richiesta dell'utente del 28
+- **La porta per la ricerca di myGlass** (0.8.5, dal ramo `claude/porta-myglass`; richiesta dell'utente del 28
   dicembre 2026 per myGlass, il suo launcher: «se esiste già l'accesso fatto su mycar si potrebbe utilizzare quello?»;
   `door/`, `assets/door/read.js`, `ui/GlassDoorSettings.kt`). myGlass (`io.github.sirionero.myglass`, firmata con lo
   stesso certificato di myCar) cerca canzoni e video nei servizi accesi in myCar; l'app di Spotify non lascia cercare
@@ -949,11 +960,13 @@ Tutti i token in un solo posto, `car/design/`:
   127 e non trova niente); un'auto che arriva a ricerca in corso deve dare `driving`, con la pagina della porta via
   prima che quelle dell'auto partano. Da rifare quando una pagina cambia: è il primo posto dove si
   vede.
-  **Per le note della prossima versione** (ancora senza numero): «myGlass, the Home screen (same author), can find
-  songs and videos in the services that are on in Music: Spotify, YouTube Music, SoundCloud, and YouTube from
-  Cinema. myCar reads them from each service's web page, out of sight, only after a yes given in myGlass;
-  "Search from myGlass" in Settings > Music turns it off. The sign-ins never leave myCar, and what is searched is not
-  written anywhere. Nothing is searched while myCar is on a car's screen.»
+  La stessa prova gira sul ramo di una versione da `ci/try-mycar-085` di myGlass (lo stesso workflow, che clona
+  `release/v0.8.5-alpha`; un gruppo di concorrenza suo, per non fermare le corse dell'altro ramo): per la versione
+  dopo, un ramo `ci/try-mycar-<versione>` fatto allo stesso modo.
+  **Nelle note** (0.8.5, `.github/release-notes.md` e `changelog_61`): cosa fa, che parte solo da un sì dato in
+  myGlass, dove si spegne, che gli accessi non escono, che in auto non cerca; e, chiaro, che legge i risultati dalla
+  pagina web di ogni servizio e che le regole dei servizi, anche di Spotify, non lo prevedono; che serve myGlass
+  0.9.0 o più nuova; che non è provata con un accesso vero né su un telefono vero.
 - **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
   Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
   again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):
@@ -2802,7 +2815,7 @@ Tutti i token in un solo posto, `car/design/`:
   dalla copia di Condividi nella cache, che una copia nuova cancella mentre l'app che l'ha ricevuta può ancora leggerla.
   Nome proposto `mycar-log-<ora>.txt` (l'attuale con l'ora del salvataggio, un precedente con quella d'inizio); un avviso
   dice se è salvato. I tasti in due righe: Condividi e Salva come file, poi Precedenti e Cancella. Non provato sul telefono.
-- **«Mappe»: Vela Maps con un tocco per chi non ha una mappa** (dopo la 0.8.3, ramo `claude/lucid-goldberg-39aw5i`;
+- **«Mappe»: Vela Maps con un tocco per chi non ha una mappa** (0.8.4, uscita solo come sperimentale; ramo `claude/lucid-goldberg-39aw5i`;
   richiesta dell'utente del 24 dicembre 2026: «chi si scarica myCar potrebbe trovarsi senza mappe… per rendere più
   semplice possibile l'utilizzo a un utente comune», e una Home del telefono con la mappa in sottofondo e la ricerca).
   **Decisioni dell'utente** (dopo lo studio delle strade possibili): **nessuna mappa dentro myCar** (niente MapLibre,
