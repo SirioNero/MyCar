@@ -154,6 +154,9 @@ internal class HomeSearchState {
     }
 
     private fun ask(scope: CoroutineScope, context: Context, zone: PlaceZone?) {
+        // The words as they stand at the press: what is typed while the question waits its turn
+        // has had no press of its own, and doesn't go with this one.
+        val pressed = words
         finding = true
         answer = null
         asking = scope.launch {
@@ -162,7 +165,7 @@ internal class HomeSearchState {
                 val wait = askedAt + BETWEEN_MS - SystemClock.elapsedRealtime()
                 if (wait > 0) delay(wait)
                 askedAt = SystemClock.elapsedRealtime()
-                answer = PlaceSearch.search(context.applicationContext, words, zone)
+                answer = PlaceSearch.search(context.applicationContext, pressed, zone)
             } finally {
                 finding = false
             }
