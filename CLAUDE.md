@@ -893,6 +893,9 @@ Tutti i token in un solo posto, `car/design/`:
   qualcuno non la risveglia (con 60 s la pagina restava). `onTrimMemory(TRIM_MEMORY_BACKGROUND)` **non** vuol dire
   poca memoria: Android lo dice a ogni app che nessuno guarda, cioè alla porta sempre (la prima stesura buttava la
   pagina a ogni ricerca).
+  **«Offline» non subito**: svegliata dopo una ventina di secondi senza che nessuno chieda, myCar per un istante non
+  ha rete (Android 15 e seguenti la tolgono alle app sullo sfondo): `activeNetwork` è null e poi torna. La porta
+  aspetta fino a 1,5 s prima di dire `offline` (nell'emulatore con Android 17 lo diceva in 30 ms, a torto).
   **Chi guida non se ne accorge**: con myCar sullo schermo di un'auto (`WebMusicPlayer.pages != null`) la porta non
   cerca (`driving`) e la sua pagina va via: le pagine dell'auto non si toccano mai. Il processo svegliato solo per
   questo fa `MyCarApplication.onCreate` (lingua e testi) e legge le impostazioni di Musica e Cinema: nessun servizio,
