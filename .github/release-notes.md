@@ -1,7 +1,7 @@
 myCar 0.8.5: myGlass, the Home screen by the same author, can search the music and video services that are on in myCar.
 
 ## Search from myGlass
-- myGlass is a Home screen (a launcher) by myCar's author. Its search can now find songs and videos in the services that are on in myCar's Music settings (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. It needs myGlass 0.9.0 or newer; without myGlass on the phone nothing changes, and nothing new shows.
+- myGlass is a Home screen (a launcher) by myCar's author. Its search can now find songs and videos in the services that are on in myCar's Music settings (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. It needs a myGlass that has this search, which is not out yet; without myGlass on the phone nothing changes, and nothing new shows.
 - Nothing is searched until you say yes on the card myGlass shows when it finds myCar. "Search from myGlass" in Settings > Music, there only with myGlass installed, turns it off, and says what it does also while it is off.
 - The sign-ins never leave myCar: myGlass gets only answers (title, artist, length, cover, the song's web address), never a cookie, a token or a password. myCar answers myGlass alone, checked by its name and its signature at every call.
 - **How it reads, said plainly**: myCar opens each service's own web search page, out of sight, with the sign-in made in myCar, and reads the results as the page shows them. The services' rules don't provide for an app reading their pages, Spotify's among them: its User Guidelines forbid "crawling or scraping" it "by automated means". Whether to turn it on is your choice; off, myCar opens none of those pages for it.

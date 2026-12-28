@@ -7,7 +7,7 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
-        <item>myGlass, the Home screen by myCar\'s author, can now find songs and videos in the services that are on in Music (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. Only after a yes given in myGlass, and \"Search from myGlass\" in Settings &gt; Music turns it off. It needs myGlass 0.9.0 or newer.</item>
+        <item>myGlass, the Home screen by myCar\'s author, can now find songs and videos in the services that are on in Music (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. Only after a yes given in myGlass, and \"Search from myGlass\" in Settings &gt; Music turns it off. It needs a myGlass with this search, not out yet.</item>
         <item>myCar reads the results from each service\'s web page, out of sight, with the sign-in made here: the sign-ins never leave myCar. The services\' rules, Spotify\'s among them, don\'t provide for it. Nothing is searched while myCar is on a car\'s screen.</item>
         <item>From 0.8.4 (experimental): \"Maps\": a phone with no map app for the car gets one with a tap. The setup list has a new step and Home a card: myCar downloads Vela Maps (free and open source, with OpenStreetMap maps) from its page on GitHub, checks that Vela\'s developer signed it, and Android installs it.</item>
         <item>From 0.8.4 (experimental): On the car\'s screen, with no map app on the phone, the map page now says where a map comes from, with \"Show on the phone\". Once a map app is installed the map starts by itself: no need to connect the car again.</item>

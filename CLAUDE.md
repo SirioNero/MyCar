@@ -379,8 +379,8 @@ Rispondi sempre in **italiano**.
   0.8.5» alla prima apertura e non alla seconda, «v0.8.5-alpha» sulla Home, nessun crash, e le due righe «At home:»
   (Home Assistant 2026.12.3, Music Assistant 2.10.8). Car preview `update-channel`, Android 17 (corsa 52284277752,
   build di debug): le Novità sull'auto mostrano `changelog_61` una volta (da 60 annotato a 61) e non una seconda.
-  **Non provato**: la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0, che non è ancora
-  uscita), su un telefono vero, su GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso:
+  **Non provato**: la porta con un accesso vero a un servizio, con la vera myGlass (quella con questa ricerca non è
+  ancora uscita), su un telefono vero, su GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso:
   59).
   **Da fare**: (1) l'utente pubblica lo sperimentale dal link
   `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha&title=myCar%200.8.5-alpha&prerelease=1`;
@@ -388,7 +388,7 @@ Rispondi sempre in **italiano**.
   allegato, Release check sul tag (`over=v0.8.4-alpha`); (3) correzioni: `v0.8.5-alpha2`, stesso versionCode; (4)
   quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza `prerelease`; (5) l'unione di
   `release/v0.8.5-alpha` in `main`, che porta in `main` anche «Mappe» e la porta (i rami `claude/lucid-goldberg-39aw5i`
-  e `claude/porta-myglass` poi non servono più); (6) quando esce myGlass 0.9.0, la prova della porta con la vera
+  e `claude/porta-myglass` poi non servono più); (6) quando esce una myGlass con questa ricerca, la prova della porta con la vera
   myGlass e un accesso vero, su un telefono.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
@@ -997,8 +997,9 @@ Tutti i token in un solo posto, `car/design/`:
   dopo, un ramo `ci/try-mycar-<versione>` fatto allo stesso modo.
   **Nelle note** (0.8.5, `.github/release-notes.md` e `changelog_61`): cosa fa, che parte solo da un sì dato in
   myGlass, dove si spegne, che gli accessi non escono, che in auto non cerca; e, chiaro, che legge i risultati dalla
-  pagina web di ogni servizio e che le regole dei servizi, anche di Spotify, non lo prevedono; che serve myGlass
-  0.9.0 o più nuova; che non è provata con un accesso vero né su un telefono vero.
+  pagina web di ogni servizio e che le regole dei servizi, anche di Spotify, non lo prevedono; che serve una myGlass
+  con questa ricerca, non ancora uscita (senza numero: la 0.9.0 di myGlass può uscire senza; il numero si scrive
+  solo quando la ricerca verso myCar è nel ramo di rilascio di myGlass); che non è provata con un accesso vero né su un telefono vero.
 - **Perché un Play della musica web non suona, nel log** (issue #49, branch `fix/spotify-play`; GrapheneOS, autoradio
   Pioneer con adattatore: la pagina di Spotify si sfoglia ma il Play non suona, nel log "spotify play: not playing yet -
   again"). Nel log della release, senza parole né indirizzi della pagina (`WebMusicScripts` SETUP, `WebMusicPage.onMessage`):

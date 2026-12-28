@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
-        <item>O myGlass, a tela inicial do mesmo autor do myCar, agora encontra músicas e vídeos nos serviços ligados em Música (Spotify, YouTube Music, SoundCloud) e no YouTube do Cinema. Só depois de um sim dado no myGlass, e “Pesquisa a partir do myGlass” em Configurações &gt; Música desliga. Precisa do myGlass 0.9.0 ou mais novo.</item>
+        <item>O myGlass, a tela inicial do mesmo autor do myCar, agora encontra músicas e vídeos nos serviços ligados em Música (Spotify, YouTube Music, SoundCloud) e no YouTube do Cinema. Só depois de um sim dado no myGlass, e “Pesquisa a partir do myGlass” em Configurações &gt; Música desliga. Precisa de uma versão do myGlass com esta pesquisa, que ainda não saiu.</item>
         <item>O myCar lê os resultados na página web de cada serviço, sem mostrá-la, com a sessão iniciada aqui: as sessões nunca saem do myCar. As regras dos serviços, também as do Spotify, não preveem isso. Enquanto o myCar está na tela de um carro, nada é pesquisado.</item>
         <item>Da 0.8.4 (experimental): “Mapas”: um telefone sem app de mapas para o carro ganha um com um toque. A configuração inicial tem um passo novo e a tela inicial um cartão: o myCar baixa o Vela Maps (gratuito e de código aberto, com mapas do OpenStreetMap) da página dele no GitHub, confere se foi assinado pelo desenvolvedor, e o Android instala.</item>
         <item>Da 0.8.4 (experimental): Na tela do carro, sem um app de mapas no telefone, a página do mapa agora diz de onde vem um mapa, com “Mostrar no telefone”. Assim que um app de mapas é instalado, o mapa abre sozinho: não é preciso conectar o carro de novo.</item>
