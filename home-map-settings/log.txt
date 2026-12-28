@@ -1,0 +1,5 @@
+--------- beginning of main
+12-28 21:11:36.523  5074  5074 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-211136.log (process 5074)
+12-28 21:11:36.540  5074  5074 I myCar   : myCar ready
+12-28 21:11:36.556  5074  5074 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 21:11:37.575  5074  5130 I myCar   : prefetch done in 926ms

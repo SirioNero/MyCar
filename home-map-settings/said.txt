@@ -1,0 +1,5 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-211136.log (process 5074)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 926ms
