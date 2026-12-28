@@ -1,0 +1,25 @@
+--------- beginning of main
+12-28 20:48:24.837  6218  6218 I myCar   : debug drive: keep
+12-28 20:48:24.838  6218  6218 I myCar   : debug drive: keep drive, DRIVE and HOURS last as set ms
+12-28 20:48:24.864  6218  6218 I myCar   : debug drive: question
+12-28 20:48:24.864  6218  6218 I myCar   : debug drive: the question offers what the rule says
+12-28 20:48:24.907  6218  6218 I myCar   : debug drive: start
+12-28 20:48:24.907  6218  6218 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-28 20:48:24.909  6218  6218 I myCar   : audio: Android's question asked
+12-28 20:48:40.215  6218  6218 I myCar   : audio: Android said yes after 15307 ms
+12-28 20:48:40.238  6218  6218 I myCar   : audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-28 20:48:40.413  6218  6403 I myCar   : audio: capturing media playback at 48000Hz x2
+12-28 20:48:40.416  6218  6403 I myCar   : audio: muted the phone's speaker for the drive
+12-28 20:48:40.416  6218  6403 I myCar   : bench sink: started - pretending to be a 48000Hz x2 car sink
+12-28 20:48:42.419  6218  6403 I myCar   : bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-28 20:48:43.315  6218  6403 I myCar   : audio: peak 0.244
+12-28 20:48:44.424  6218  6403 I myCar   : bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-28 20:48:46.322  6218  6403 I myCar   : audio: peak 0.244
+12-28 20:48:46.429  6218  6403 I myCar   : bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-28 20:48:48.434  6218  6403 I myCar   : bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-28 20:48:49.330  6218  6403 I myCar   : audio: peak 0.244
+12-28 20:48:50.440  6218  6403 I myCar   : bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-28 20:48:52.338  6218  6403 I myCar   : audio: peak 0.244
+12-28 20:48:52.424  6218  6218 I myCar   : debug drive: state
+12-28 20:48:52.425  6218  6218 I myCar   : debug drive: capture ON, kept null
+12-28 20:48:52.445  6218  6403 I myCar   : bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244

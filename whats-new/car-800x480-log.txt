@@ -1,0 +1,30 @@
+--------- beginning of main
+12-28 20:59:11.832  9820  9820 I myCar   : audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-28 20:59:11.862  9820  9820 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-205911.log (process 9820)
+12-28 20:59:11.869  9820  9840 I myCar   : last exit: stopped on request at 2026-12-28 20:59:10 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9777
+12-28 20:59:11.946  9820  9820 I myCar   : preview: Compose's composition stack traces on
+12-28 20:59:12.093  9820  9820 I myCar   : projecting 800x480 @ 160dpi
+12-28 20:59:12.094  9820  9820 I myCar   : preview: displayId=8
+12-28 20:59:12.096  9820  9820 I myCar   : preview: script of 2 steps, seed 7
+12-28 20:59:12.782  9820  9865 I myCar   : prefetch done in 532ms
+12-28 20:59:15.312  9820  9820 E myCar   : preview: no frame yet for step 0
+12-28 20:59:15.960  9820  9820 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-28 20:59:15.965  9820  9820 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-28 20:59:15.985  9820  9820 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-28 20:59:16.089  9820  9820 I myCar   : host: bound; requesting app info
+12-28 20:59:16.096  9820  9820 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-28 20:59:16.098  9820  9820 I myCar   : host: handshake accepted; creating the app
+12-28 20:59:16.164  9820  9820 I myCar   : host: created; starting
+12-28 20:59:16.190  9820  9899 I myCar   : host: app asked for a surface (callback=true)
+12-28 20:59:16.200  9820  9820 I myCar   : ============================================================
+12-28 20:59:16.200  9820  9820 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-28 20:59:16.201  9820  9820 I myCar   : Handshake completed at car API level 8.
+12-28 20:59:16.201  9820  9820 I myCar   : ============================================================
+12-28 20:59:16.249  9820  9820 I myCar   : stage: surface ready at 704x480
+12-28 20:59:16.264  9820  9820 I myCar   : host: lent the app a 704x480 @160dpi surface
+12-28 20:59:16.381  9820  9820 I myCar   : host: template = NavigationTemplate
+12-28 20:59:16.413  9820  9820 I myCar   : host: map start: NavigationTemplate counts as other
+12-28 20:59:18.322  9820  9862 I myCar   : preview: step 2: wrote car-800x480.png
+12-28 20:59:18.326  9820  9862 I myCar   : preview: script done after 2 steps
+12-28 20:59:20.887  9820  9888 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 20:59:28.952  9820  9888 W myCar   : weather fetch failed: SocketTimeoutException

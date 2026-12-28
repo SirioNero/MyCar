@@ -1,0 +1,47 @@
+--------- beginning of main
+12-28 20:54:49.009  8156  8156 I myCar   : debug drive: keep
+12-28 20:54:49.009  8156  8156 I myCar   : debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-28 20:54:49.038  8156  8156 I myCar   : debug drive: question
+12-28 20:54:49.039  8156  8156 I myCar   : debug drive: the question offers true
+12-28 20:54:49.065  8156  8156 I myCar   : debug drive: answer
+12-28 20:54:49.066  8156  8156 I myCar   : debug drive: the answer handled 1500 ms late, the capture's service up for it: true
+12-28 20:54:49.112  8156  8156 I myCar   : debug drive: start
+12-28 20:54:49.113  8156  8156 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-28 20:54:49.115  8156  8156 I myCar   : audio: Android's question will offer one app - myCar says what that means first
+12-28 20:54:58.228  8156  8156 I myCar   : audio: Android's question asked
+12-28 20:54:58.282  8156  8156 I myCar   : audio: the capture's service is up for Android's answer, with the microphone's type
+12-28 20:55:19.052  8156  8156 I myCar   : audio: Android said yes after 20824 ms
+12-28 20:55:19.063  8156  8156 I myCar   : audio: the capture's service, up for the answer, keeps the microphone with the projection
+12-28 20:55:19.064  8156  8156 I myCar   : audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-28 20:55:19.184  8156  8384 I myCar   : audio: capturing media playback at 48000Hz x2
+12-28 20:55:19.186  8156  8384 I myCar   : audio: muted the phone's speaker for the drive
+12-28 20:55:19.186  8156  8384 I myCar   : bench sink: started - pretending to be a 48000Hz x2 car sink
+12-28 20:55:21.190  8156  8384 I myCar   : bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-28 20:55:22.086  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:23.195  8156  8384 I myCar   : bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-28 20:55:25.094  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:25.200  8156  8384 I myCar   : bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-28 20:55:27.206  8156  8384 I myCar   : bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-28 20:55:28.102  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:29.211  8156  8384 I myCar   : bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-28 20:55:31.110  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:31.217  8156  8384 I myCar   : bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-28 20:55:33.222  8156  8384 I myCar   : bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.244
+12-28 20:55:34.118  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:35.227  8156  8384 I myCar   : bench sink: 752 chunks / 3080192 bytes (16.0s of audio), peak 0.244
+12-28 20:55:37.126  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:37.232  8156  8384 I myCar   : bench sink: 846 chunks / 3465216 bytes (18.0s of audio), peak 0.244
+12-28 20:55:38.020  8156  8156 I myCar   : debug drive: mic
+12-28 20:55:39.238  8156  8384 I myCar   : bench sink: 940 chunks / 3850240 bytes (20.1s of audio), peak 0.244
+12-28 20:55:40.055  8156  8447 I myCar   : debug drive: the phone's microphone: silenced by Android: false (peak 8 in 32000 samples)
+12-28 20:55:40.134  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:41.243  8156  8384 I myCar   : bench sink: 1034 chunks / 4235264 bytes (22.1s of audio), peak 0.244
+12-28 20:55:43.142  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:43.248  8156  8384 I myCar   : bench sink: 1128 chunks / 4620288 bytes (24.1s of audio), peak 0.244
+12-28 20:55:45.255  8156  8384 I myCar   : bench sink: 1222 chunks / 5005312 bytes (26.1s of audio), peak 0.244
+12-28 20:55:46.150  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:47.259  8156  8384 I myCar   : bench sink: 1316 chunks / 5390336 bytes (28.1s of audio), peak 0.244
+12-28 20:55:49.158  8156  8384 I myCar   : audio: peak 0.244
+12-28 20:55:49.264  8156  8384 I myCar   : bench sink: 1410 chunks / 5775360 bytes (30.1s of audio), peak 0.244
+12-28 20:55:51.270  8156  8384 I myCar   : bench sink: 1504 chunks / 6160384 bytes (32.1s of audio), peak 0.244
+12-28 20:55:52.166  8156  8384 I myCar   : audio: peak 0.244

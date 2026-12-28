@@ -1,0 +1,28 @@
+20:59:11.862 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-205911.log (process 9820)
+20:59:11.874 I APP   last exit: stopped on request at 2026-12-28 20:59:10 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9777
+20:59:11.946 I APP   preview: Compose's composition stack traces on
+20:59:12.093 I APP   projecting 800x480 @ 160dpi
+20:59:12.094 I APP   preview: displayId=8
+20:59:12.096 I APP   preview: script of 2 steps, seed 7
+20:59:12.783 I APP   prefetch done in 532ms
+20:59:15.312 E APP   preview: no frame yet for step 0
+20:59:15.960 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+20:59:15.965 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+20:59:15.985 I APP   host: binding to app.vela/.car.VelaCarAppService
+20:59:16.089 I APP   host: bound; requesting app info
+20:59:16.096 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+20:59:16.098 I APP   host: handshake accepted; creating the app
+20:59:16.164 I APP   host: created; starting
+20:59:16.190 I APP   host: app asked for a surface (callback=true)
+20:59:16.200 I APP   ============================================================
+20:59:16.201 I APP   VERDICT: app.vela accepted myCar as a template host
+20:59:16.201 I APP   Handshake completed at car API level 8.
+20:59:16.201 I APP   ============================================================
+20:59:16.249 I APP   stage: surface ready at 704x480
+20:59:16.264 I APP   host: lent the app a 704x480 @160dpi surface
+20:59:16.381 I APP   host: template = NavigationTemplate
+20:59:16.413 I APP   host: map start: NavigationTemplate counts as other
+20:59:18.322 I APP   preview: step 2: wrote car-800x480.png
+20:59:18.326 I APP   preview: script done after 2 steps
+20:59:20.887 W APP   weather fetch failed: SocketTimeoutException
+20:59:28.952 W APP   weather fetch failed: SocketTimeoutException

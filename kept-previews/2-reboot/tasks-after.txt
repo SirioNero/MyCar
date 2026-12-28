@@ -1,0 +1,17 @@
+RootTask id=1 bounds=[0,0][320,640] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h640dp 160dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 640) mAppBounds=Rect(0, 0 - 320, 640) mMaxBounds=Rect(0, 0 - 320, 640) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.238 fontWeightAdjustment=0}
+  taskId=7: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity bounds=[0,0][320,640] userId=0 visible=true topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+
+RootTask id=17 bounds=[0,0][320,640] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h640dp 160dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 640) mAppBounds=Rect(0, 0 - 320, 640) mMaxBounds=Rect(0, 0 - 320, 640) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.238 fontWeightAdjustment=0}
+  taskId=17: io.github.sirionero.mycar.dev/io.github.sirionero.mycar.MyCarActivity bounds=[0,0][320,640] userId=0 visible=false topActivity=ComponentInfo{io.github.sirionero.mycar.dev/io.github.sirionero.mycar.MyCarActivity}
+
+RootTask id=3 bounds=[0,0][320,640] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h640dp 160dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 640) mAppBounds=Rect(0, 0 - 320, 640) mMaxBounds=Rect(0, 0 - 320, 640) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.238 fontWeightAdjustment=0}
+  taskId=0: unknown bounds=[0,0][320,640] userId=0 visible=false
+
+RootTask id=4 bounds=[0,0][320,640] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h640dp 160dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 640) mAppBounds=Rect(0, 0 - 320, 640) mMaxBounds=Rect(0, 0 - 320, 640) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.238 fontWeightAdjustment=0}
+  taskId=5: unknown bounds=[0,0][320,640] userId=0 visible=false
+  taskId=6: unknown bounds=[0,640][320,960] userId=0 visible=false
+
