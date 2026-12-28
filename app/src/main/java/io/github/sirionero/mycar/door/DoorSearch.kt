@@ -10,7 +10,9 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.View
+import android.webkit.ConsoleMessage
 import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -182,6 +184,10 @@ internal object DoorSearch {
         s.loadWithOverviewMode = true
         s.userAgentString = userAgentFor(page, desktop = true)
         page.webViewClient = Client()
+        // What the page writes on its console stays there: Android would copy it, addresses and all, into the phone's log.
+        page.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: ConsoleMessage): Boolean = true
+        }
         // Never on a screen: laid out by hand, a computer's window tall enough for ten rows.
         page.measure(View.MeasureSpec.makeMeasureSpec(WIDTH, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(HEIGHT, View.MeasureSpec.EXACTLY))
         page.layout(0, 0, WIDTH, HEIGHT)
