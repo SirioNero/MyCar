@@ -40,8 +40,10 @@ kp_types() {
     echo "${out:-gone}"
 }
 kp_lock() { adb shell locksettings set-pin $PIN; adb shell input keyevent KEYCODE_SLEEP; sleep 8; }
+# The PIN typed as a driver would, then no lock left for what follows (as kp_case does after its locked drive).
 kp_unlock() {
-    adb shell input keyevent KEYCODE_WAKEUP; sleep 1
+    adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+    adb shell input text $PIN; adb shell input keyevent KEYCODE_ENTER; sleep 3
     adb shell locksettings clear --old $PIN || true
     adb shell wm dismiss-keyguard || true
     sleep 2
@@ -181,6 +183,8 @@ kp_mic() {
     kp_taps=0
     echo "=== kept-previews [$1]: one app, the answer handled $2 ms late, the service up for the answer: $3 ${4:-}"
     adb shell am force-stop "$PKG"
+    # Awake and with no lock left by the case before: behind a lock myCar's question waits, and nothing is tried.
+    adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
     adb shell am start -n com.android.settings/.Settings >/dev/null; sleep 3
     adb shell input keyevent KEYCODE_HOME; sleep 1
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 8
@@ -190,10 +194,16 @@ kp_mic() {
     drive answer --el late "$2" --ez wait "$3"
     since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
     drive start; sleep 5
-    if has_text "Android will ask what to share"; then
-        kp_tap_text "Next"; sleep 3
-        echo "kept-previews [$1]: at Android's question: $(kp_types)"
+    if ! has_text "Android will ask what to share"; then
+        # Said, so that a case which tried nothing can't be read as one that passed.
+        kp_shot $d/00-no-note
+        echo "kept-previews [$1]: NOT TRIED - myCar's note isn't on the screen: $(adb logcat -d -t "$since" -s myCar | grep -hE "audio: " | cut -c34-160 | paste -sd'|')"
+        drive end; sleep 3
+        drive stop; sleep 3
+        return
     fi
+    kp_tap_text "Next"; sleep 3
+    echo "kept-previews [$1]: at Android's question: $(kp_types)"
     if [ "${4:-}" = cancel ]; then
         kp_shot $d/01-android
         kp_tap_text "Cancel" || adb shell input keyevent KEYCODE_BACK
