@@ -459,7 +459,9 @@ Rispondi sempre in **italiano**.
   e finiva in verde senza provare niente: ora chiede tutto lo schermo (`drive question --es question screen`), e su
   Android 17 rifà i suoi sette passi (52360262221: sì tenuto, viaggio dopo col PIN senza domanda, scadenza, notifica
   dopo il riavvio, Bluetooth, BOOT_COMPLETED senza e con riavvio); `locked-audio` su Android 17 (52356930105) come il
-  22 dicembre.
+  22 dicembre. Su `release/v0.8.5-alpha2` portato avanti (commit 4472f58a; dopo solo questa riga): Build verde
+  (52362045526) e Release check sopra la 0.8.4-alpha, Android 17, `lan` (52362068996): «Success» da 60 a 61,
+  «settings: 6 files, each as it was», la bandiera, «v0.8.5-alpha» sulla Home, nessun crash, le due righe «At home:».
   **Chi ha scritto anteprime e Roger**: i 30 commit di `release/v0.8.4-alpha` dopo 3c60800b (23 e 24 dicembre) sono
   di una sessione creata dal coordinatore sul modello di prima (vedi «Modello» in "Regole di lavoro"; lo dicono le
   loro righe «Co-Authored-By»), col permesso dell'utente del 22 dicembre, che per i sottoagenti lascia al coordinatore
