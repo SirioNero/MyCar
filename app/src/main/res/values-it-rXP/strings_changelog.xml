@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.5-alpha -->
+    <string-array name="changelog_61">
+        <item>myGlass, la schermata Home dello stesso mastro d\'ascia di myCar, ora va a caccia di canzoni e video nei servizi accesi in Ballate (Spotify, YouTube Music, SoundCloud) e su YouTube di Cinema. Solo dopo un sì dato in myGlass, e «Ricerca da myGlass» in Timone &gt; Ballate la spegne. Serve myGlass 0.9.0 o più nuova.</item>
+        <item>myCar legge i risultati dalla pagina web di ogni servizio, fuori vista, con l\'accesso fatto qui: gli accessi non lasciano mai myCar. Le regole dei servizi, anche di Spotify, non lo prevedono. Mentre myCar è sullo schermo di una nave non si cerca niente.</item>
+        <item>Dalla 0.8.4 (acque inesplorate): «Rotta»: un telefono senza un\'app di mappe per la nave ne riceve una con un tocco. I preparativi per salpare hanno un passo nuovo e la Home una scheda: myCar carica a bordo Vela Maps (gratuita e open source, con le mappe di OpenStreetMap) dalla sua pagina su GitHub, controlla che l\'abbia firmata il suo sviluppatore, e Android la installa.</item>
+        <item>Dalla 0.8.4 (acque inesplorate): A bordo, senza un\'app di mappe sul telefono, la pagina della mappa ora dice da dove arriva una mappa, con «Mostra sul telefono». Appena un\'app di mappe è installata la mappa salpa da sola: non serve abbordare di nuovo la nave.</item>
+    </string-array>
     <!-- 0.8.4-alpha -->
     <string-array name="changelog_60">
         <item>«Rotta»: un telefono senza un\'app di mappe per la nave ne riceve una con un tocco. I preparativi per salpare hanno un passo nuovo e la Home una scheda: myCar carica a bordo Vela Maps (gratuita e open source, con le mappe di OpenStreetMap) dalla sua pagina su GitHub, controlla che l\'abbia firmata il suo sviluppatore, e Android la installa.</item>

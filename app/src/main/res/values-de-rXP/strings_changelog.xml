@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.5-alpha -->
+    <string-array name="changelog_61">
+        <item>myGlass, der Startbildschirm vom selben Schiffsbauer wie myCar, geht jetzt auf die Jagd nach Titeln und Videos in den Diensten, die in Shantys eingeschaltet sind (Spotify, YouTube Music, SoundCloud), und auf YouTube aus Cinema. Erst nach einem Ja in myGlass, und „Suche aus myGlass“ in Takelage &gt; Shantys schaltet es aus. Nötig ist myGlass 0.9.0 oder neuer.</item>
+        <item>myCar liest die Ergebnisse von der Webseite des jeweiligen Dienstes, unsichtbar, mit der hier gemachten Anmeldung: Die Anmeldungen verlassen myCar nie. Die Regeln der Dienste, auch die von Spotify, sehen das nicht vor. Solange myCar auf dem Bildschirm eines Schiffs läuft, wird nichts gesucht.</item>
+        <item>Aus 0.8.4 (unbekannte Gewässer): „Kurs“: Ein Telefon ohne Karten-App fürs Schiff bekommt mit einem Tipp eine. Beim Seeklarmachen gibt es einen neuen Schritt und auf dem Startbildschirm einen Hinweis dazu: myCar holt Vela Maps (kostenlos und Open Source, mit Karten von OpenStreetMap) von seiner Seite auf GitHub an Bord, prüft, dass der Entwickler von Vela die App signiert hat, und Android installiert sie.</item>
+        <item>Aus 0.8.4 (unbekannte Gewässer): An Bord, ohne Karten-App auf dem Telefon, sagt die Kartenseite jetzt, woher eine Karte kommt, mit „Auf dem Telefon zeigen“. Sobald eine Karten-App installiert ist, setzt die Karte von selbst die Segel: Das Schiff muss nicht neu geentert werden.</item>
+    </string-array>
     <!-- 0.8.4-alpha -->
     <string-array name="changelog_60">
         <item>„Kurs“: Ein Telefon ohne Karten-App fürs Schiff bekommt mit einem Tipp eine. Beim Seeklarmachen gibt es einen neuen Schritt und auf dem Startbildschirm einen Hinweis dazu: myCar holt Vela Maps (kostenlos und Open Source, mit Karten von OpenStreetMap) von seiner Seite auf GitHub an Bord, prüft, dass der Entwickler von Vela die App signiert hat, und Android installiert sie.</item>

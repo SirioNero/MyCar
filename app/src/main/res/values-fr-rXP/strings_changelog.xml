@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 0.8.5-alpha -->
+    <string-array name="changelog_61">
+        <item>myGlass, l\'écran d\'accueil du même charpentier de marine que myCar, part désormais à la chasse aux titres et aux vidéos dans les services activés dans Chants (Spotify, YouTube Music, SoundCloud) et sur YouTube de Cinema. Seulement après un oui donné dans myGlass, et « Recherche depuis myGlass » dans Timonerie &gt; Chants la désactive. Il faut myGlass 0.9.0 ou plus récent.</item>
+        <item>myCar lit les résultats sur la page web de chaque service, sans l\'afficher, avec la connexion faite ici : les connexions ne quittent jamais myCar. Les règles des services, celles de Spotify aussi, ne le prévoient pas. Tant que myCar est sur l\'écran d\'un navire, rien n\'est cherché.</item>
+        <item>De la 0.8.4 (eaux inexplorées) : « Cap » : un téléphone sans app de cartes pour le navire en obtient une d\'un seul appui. Le gréement a une nouvelle étape et l\'Accueil une fiche : myCar embarque Vela Maps (gratuite et open source, avec les cartes d\'OpenStreetMap) depuis sa page GitHub, vérifie qu\'elle est signée par son développeur, et Android l\'installe.</item>
+        <item>De la 0.8.4 (eaux inexplorées) : À bord, sans app de cartes sur le téléphone, la page de la carte indique désormais d\'où vient une carte, avec « Afficher sur le téléphone ». Dès qu\'une app de cartes est installée, la carte appareille d\'elle-même : inutile de remonter à bord.</item>
+    </string-array>
     <!-- 0.8.4-alpha -->
     <string-array name="changelog_60">
         <item>« Cap » : un téléphone sans app de cartes pour le navire en obtient une d\'un seul appui. Le gréement a une nouvelle étape et l\'Accueil une fiche : myCar embarque Vela Maps (gratuite et open source, avec les cartes d\'OpenStreetMap) depuis sa page GitHub, vérifie qu\'elle est signée par son développeur, et Android l\'installe.</item>
