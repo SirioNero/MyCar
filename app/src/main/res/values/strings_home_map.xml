@@ -13,7 +13,7 @@
     <string name="home_search_go">Search</string>
     <string name="home_search_clear">Clear the words</string>
     <string name="home_search_another">Look up another place</string>
-    <string name="home_search_goes_to">Press Search and these words go to %1$s, the search service, with the language of myCar. Where you are doesn\'t.</string>
+    <string name="home_search_goes_to">Press Search and these words go to %1$s, the search service, with the language of myCar. Your position isn\'t sent.</string>
     <string name="home_search_finding">Looking it up…</string>
     <string name="home_search_none">No place found with these words.</string>
     <string name="home_search_offline">No network: nothing was looked up.</string>
@@ -23,6 +23,8 @@
     <string name="home_place_remove">Take the place away</string>
     <string name="home_place_next_drive">On the next drive</string>
     <string name="home_place_next_drive_in">On the next drive · %1$s</string>
+    <string name="home_place_map_opens">When the car\'s map opens</string>
+    <string name="home_place_map_opens_in">When %1$s opens in the car</string>
     <string name="home_place_opens_next">When the car connects, %1$s opens on this place. The route starts when you start it, on the car\'s screen.</string>
     <string name="home_place_opens_now">%1$s opens on this place now, on the car\'s screen. The route starts when you start it there.</string>
     <string name="home_place_no_map">This phone has no map app for the car yet. The place waits here.</string>

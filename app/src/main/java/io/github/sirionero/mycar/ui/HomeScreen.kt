@@ -198,17 +198,32 @@ fun HomeScreen(
     var barBottom by remember { mutableIntStateOf(0) }
     var cardBottom by remember { mutableIntStateOf(0) }
     var consoleHeight by remember { mutableIntStateOf(0) }
+    var cardsBottom by remember { mutableIntStateOf(0) }
+    // With the keyboard up for a search the console goes: the screen is for what is being looked up.
+    val keyboard = WindowInsets.ime.getBottom(density)
+    val typing = search.open && keyboard > 0
+    val consoleNow = if (typing) 0 else consoleHeight
+    // While a place is looked up or shown the console is without its doors: the map has the room.
+    val finding = search.open || search.chosen != null
     // The line that says whose map it is: nothing goes over it, and the camera aims above it.
     var creditHeight by remember { mutableIntStateOf(0) }
     val creditRoom = if (mapOn) with(density) { creditHeight.toDp() } + 6.dp else 0.dp
+    // How far the keyboard stands above the console, or above the screen's bottom with the console gone.
+    val under = with(density) { (keyboard - consoleNow).coerceAtLeast(0).toDp() }
     val edge = with(density) { 8.dp.roundToPx() }
     val pinTall = with(density) { 50.dp.roundToPx() }
-    LaunchedEffect(barBottom, cardBottom, consoleHeight, creditHeight, mapOn, search.chosen) {
-        // The pin stands above its place: room for it under the bar, or under the card of the place
-        // picked. Below, the whole console counts, the round button's upper half too: a place in the
-        // middle of the screen would sit behind it.
-        map.coveredTop = (if (search.chosen != null) maxOf(barBottom, cardBottom) else barBottom) + edge + pinTall
-        map.coveredBottom = consoleHeight + (if (mapOn) creditHeight else 0) + edge
+    LaunchedEffect(barBottom, cardBottom, cardsBottom, finding, consoleNow, keyboard, creditHeight, mapOn, search.chosen) {
+        // The pin stands above its place: room for it under the bar, under the card of the place
+        // picked, or under the cards of the moment. Below, the whole console counts, the round
+        // button's upper half too (a place in the middle of the screen would sit behind it), or
+        // the keyboard when it stands taller.
+        val top = when {
+            search.chosen != null -> maxOf(barBottom, cardBottom)
+            !finding -> maxOf(barBottom, cardsBottom)
+            else -> barBottom
+        }
+        map.coveredTop = top + edge + pinTall
+        map.coveredBottom = maxOf(consoleNow, keyboard) + (if (mapOn) creditHeight else 0) + edge
     }
     // "Take me here" takes the card away: the place comes to the middle of the map that is left.
     // Not as the Home opens: the map is already where it was left.
@@ -252,8 +267,9 @@ fun HomeScreen(
                 onRemoveWaiting = { WaitingPlace.clear(context) },
                 onSearch = { search.chosen = null; search.search(scope, context) },
                 modifier = Modifier
-                    .padding(start = 14.dp, end = 14.dp, top = 8.dp)
+                    .padding(start = 16.dp, end = 16.dp, top = 8.dp)
                     .onGloballyPositioned { barBottom = it.boundsInRoot().bottom.roundToInt() },
+                connected = status.phase == SessionStatus.Phase.PROJECTING,
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (mapOn) {
@@ -262,7 +278,8 @@ fun HomeScreen(
                     Box(
                         Modifier
                             .align(Alignment.BottomStart)
-                            .padding(start = 8.dp, end = 70.dp)
+                            // Above the keyboard too, when it stands taller than the console.
+                            .padding(start = 10.dp, end = 72.dp, bottom = under)
                             .heightIn(min = 48.dp)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
@@ -280,7 +297,8 @@ fun HomeScreen(
                                 .padding(bottom = 2.dp)
                                 .onSizeChanged { creditHeight = it.height }
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(scheme.background.copy(alpha = 0.6f))
+                                // Nearly solid: with a thin veil the map's street names ran through the words.
+                                .background((if (dark) Color(0xFF15171C) else Color.White).copy(alpha = 0.9f))
                                 .padding(horizontal = 7.dp, vertical = 3.dp),
                         )
                     }
@@ -307,19 +325,17 @@ fun HomeScreen(
                         },
                         onClose = { search.chosen = null },
                         modifier = Modifier
-                            .padding(start = 14.dp, end = 14.dp, top = 8.dp)
+                            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
                             .onGloballyPositioned { cardBottom = it.boundsInRoot().bottom.roundToInt() },
                     )
                     search.open -> {
                         // The keyboard covers the console and then some: what was found ends above it.
-                        val keyboard = WindowInsets.ime.getBottom(density)
-                        val under = with(density) { (keyboard - consoleHeight).coerceAtLeast(0).toDp() }
                         HomeSearchPanel(
                             state = search,
                             here = map.here,
                             onChoose = { search.chosen = it },
                             onSearch = { search.search(scope, context) },
-                            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = maxOf(under, creditRoom) + 8.dp),
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = under + creditRoom + 8.dp),
                         )
                     }
                     else -> BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -332,8 +348,9 @@ fun HomeScreen(
                             Modifier
                                 .fillMaxWidth()
                                 .heightIn(max = most)
+                                .onGloballyPositioned { cardsBottom = it.boundsInRoot().bottom.roundToInt() }
                                 .verticalScroll(scroll)
-                                .padding(horizontal = 14.dp),
+                                .padding(horizontal = 16.dp),
                         ) {
                             HomeNotes(map, mapOn, sent, positionNote, leftOff = leftOff && mapWanted && canDraw)
                             if (HomePreview.cards) HomeCards(live, workedCar, onOpenHelp, onOpenCertificate, onOpenSetup, onOpenUsageNotes)
@@ -351,25 +368,27 @@ fun HomeScreen(
                     }
                 }
             }
-            HomeConsole(
+            // Gone while the keyboard is up: its round button stood out over the keys, saying nothing there.
+            if (!typing) HomeConsole(
                 status = status,
                 onOpenWhatsNew = onOpenWhatsNew,
                 onOpenHelp = onOpenHelp,
                 onOpenSettings = onOpenSettings,
                 onDisconnect = onDisconnect,
                 modifier = Modifier.onGloballyPositioned { consoleHeight = it.size.height },
+                doors = !finding,
             ) {
                 if (mapOn) {
                     val whereAmI = stringResource(R.string.home_map_where_am_i)
                     Box(
                         Modifier
                             .align(Alignment.TopEnd)
-                            .padding(end = 14.dp)
+                            .padding(end = 16.dp)
                             .size(48.dp)
                             .shadow(8.dp, CircleShape)
                             .clip(CircleShape)
                             .background(homeRaised())
-                            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), CircleShape)
+                            .border(1.dp, homeHairline(), CircleShape)
                             .clickable(role = Role.Button) {
                                 val here = map.here
                                 when {

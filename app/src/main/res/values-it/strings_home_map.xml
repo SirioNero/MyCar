@@ -13,7 +13,7 @@
     <string name="home_search_go">Cerca</string>
     <string name="home_search_clear">Cancella le parole</string>
     <string name="home_search_another">Cerca un altro posto</string>
-    <string name="home_search_goes_to">Premi Cerca e queste parole vanno a %1$s, il servizio di ricerca, con la lingua di myCar. Dove sei no.</string>
+    <string name="home_search_goes_to">Premi Cerca e queste parole vanno a %1$s, il servizio di ricerca, con la lingua di myCar. La tua posizione non viene inviata.</string>
     <string name="home_search_finding">Cerco…</string>
     <string name="home_search_none">Nessun posto con queste parole.</string>
     <string name="home_search_offline">Senza rete: la ricerca non è partita.</string>
@@ -23,6 +23,8 @@
     <string name="home_place_remove">Togli il posto</string>
     <string name="home_place_next_drive">Al prossimo viaggio</string>
     <string name="home_place_next_drive_in">Al prossimo viaggio · %1$s</string>
+    <string name="home_place_map_opens">Quando si apre la mappa dell\'auto</string>
+    <string name="home_place_map_opens_in">Quando %1$s si apre in auto</string>
     <string name="home_place_opens_next">Quando l\'auto si collega, %1$s si apre su questo posto. Il percorso parte quando lo avvii tu, dallo schermo dell\'auto.</string>
     <string name="home_place_opens_now">%1$s si apre adesso su questo posto, sullo schermo dell\'auto. Il percorso parte quando lo avvii tu.</string>
     <string name="home_place_no_map">Su questo telefono manca ancora una mappa per l\'auto. Il posto aspetta qui.</string>

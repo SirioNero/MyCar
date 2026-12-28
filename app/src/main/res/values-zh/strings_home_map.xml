@@ -23,6 +23,8 @@
     <string name="home_place_remove">移除地点</string>
     <string name="home_place_next_drive">下次出行时</string>
     <string name="home_place_next_drive_in">下次出行时 · %1$s</string>
+    <string name="home_place_map_opens">汽车上的地图打开时</string>
+    <string name="home_place_map_opens_in">%1$s 在汽车上打开时</string>
     <string name="home_place_opens_next">汽车连接后，%1$s 会打开并显示这个地点。只有你在汽车屏幕上开始后，路线才会开始。</string>
     <string name="home_place_opens_now">%1$s 现在会在汽车屏幕上打开并显示这个地点。只有你开始后，路线才会开始。</string>
     <string name="home_place_no_map">这部手机还没有可用于汽车的地图应用。地点会在这里等待。</string>

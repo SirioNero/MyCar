@@ -13,7 +13,7 @@
     <string name="home_search_go">Rechercher</string>
     <string name="home_search_clear">Effacer les mots</string>
     <string name="home_search_another">Chercher un autre lieu</string>
-    <string name="home_search_goes_to">Appuyez sur Rechercher et ces mots partent vers %1$s, le service de recherche, avec la langue de myCar. Votre position, non.</string>
+    <string name="home_search_goes_to">Appuyez sur Rechercher et ces mots partent vers %1$s, le service de recherche, avec la langue de myCar. Votre position n\'est pas envoyée.</string>
     <string name="home_search_finding">Recherche…</string>
     <string name="home_search_none">Aucun lieu trouvé avec ces mots.</string>
     <string name="home_search_offline">Pas de réseau : rien n’a été recherché.</string>
@@ -23,6 +23,8 @@
     <string name="home_place_remove">Retirer le lieu</string>
     <string name="home_place_next_drive">Au prochain trajet</string>
     <string name="home_place_next_drive_in">Au prochain trajet · %1$s</string>
+    <string name="home_place_map_opens">À l\'ouverture de la carte de la voiture</string>
+    <string name="home_place_map_opens_in">Quand %1$s s\'ouvre dans la voiture</string>
     <string name="home_place_opens_next">Quand la voiture se connecte, %1$s s’ouvre sur ce lieu. L’itinéraire démarre quand vous le lancez, sur l’écran de la voiture.</string>
     <string name="home_place_opens_now">%1$s s’ouvre maintenant sur ce lieu, sur l’écran de la voiture. L’itinéraire démarre quand vous le lancez.</string>
     <string name="home_place_no_map">Ce téléphone n’a pas encore d’app de cartes pour la voiture. Le lieu attend ici.</string>

@@ -13,7 +13,7 @@
     <string name="home_search_go">Найти</string>
     <string name="home_search_clear">Стереть слова</string>
     <string name="home_search_another">Найти другое место</string>
-    <string name="home_search_goes_to">Нажмите «Найти», и эти слова уйдут на %1$s, сервис поиска, вместе с языком myCar. Где вы находитесь, не уходит.</string>
+    <string name="home_search_goes_to">Нажмите «Найти», и эти слова уйдут на %1$s, сервис поиска, вместе с языком myCar. Ваше местоположение не отправляется.</string>
     <string name="home_search_finding">Ищу…</string>
     <string name="home_search_none">По этим словам ничего не найдено.</string>
     <string name="home_search_offline">Нет сети: поиск не выполнен.</string>
@@ -23,6 +23,8 @@
     <string name="home_place_remove">Убрать место</string>
     <string name="home_place_next_drive">В следующей поездке</string>
     <string name="home_place_next_drive_in">В следующей поездке · %1$s</string>
+    <string name="home_place_map_opens">Когда откроется карта в автомобиле</string>
+    <string name="home_place_map_opens_in">Когда %1$s откроется в автомобиле</string>
     <string name="home_place_opens_next">Когда автомобиль подключится, %1$s откроется на этом месте. Маршрут начнётся, когда вы запустите его на экране автомобиля.</string>
     <string name="home_place_opens_now">%1$s открывается сейчас на этом месте, на экране автомобиля. Маршрут начнётся, когда вы его запустите.</string>
     <string name="home_place_no_map">На этом телефоне пока нет приложения карт для автомобиля. Место подождёт здесь.</string>

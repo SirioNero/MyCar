@@ -3,6 +3,9 @@ package io.github.sirionero.mycar.ui
 import android.content.Context
 import android.os.SystemClock
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -154,6 +157,7 @@ internal fun HomeSearchBar(
     onRemoveWaiting: () -> Unit,
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
+    connected: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
     val tall = !state.open && waiting != null
@@ -165,14 +169,14 @@ internal fun HomeSearchBar(
             .shadow(10.dp, shape)
             .clip(shape)
             .background(homeRaised())
-            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), shape),
+            .border(1.dp, homeHairline(), shape),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The bar is no Material surface: left alone, a name or an icon in it would be black, on a dark bar too.
         CompositionLocalProvider(LocalContentColor provides scheme.onSurface) {
         when {
             state.open -> SearchField(state, onSearch)
-            waiting != null -> WaitingPlaceRow(waiting, waitingFor, onRemoveWaiting, onChange = { state.open = true })
+            waiting != null -> WaitingPlaceRow(waiting, waitingFor, connected, onRemoveWaiting, onChange = { state.open = true })
             else -> Row(
                 Modifier
                     .fillMaxWidth()
@@ -257,10 +261,11 @@ private fun RowScope.SearchField(state: HomeSearchState, onSearch: () -> Unit) {
 
 /**
  * The place that waits for the drive: its name, where it will open, and the X that takes it away.
- * A tap on the rest opens the search, for another place in its stead.
+ * A tap on the rest opens the search, for another place in its stead. With a car [connected] and
+ * the place still here, no map app is up on the car's screen to take it: it waits for that.
  */
 @Composable
-private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, onRemove: () -> Unit, onChange: () -> Unit) {
+private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, connected: Boolean, onRemove: () -> Unit, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Row(
         Modifier
@@ -276,7 +281,12 @@ private fun RowScope.WaitingPlaceRow(place: Place, mapApp: String?, onRemove: ()
         Column(Modifier.weight(1f)) {
             Text(place.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                if (mapApp != null) stringResource(R.string.home_place_next_drive_in, mapApp) else stringResource(R.string.home_place_next_drive),
+                when {
+                    connected && mapApp != null -> stringResource(R.string.home_place_map_opens_in, mapApp)
+                    connected -> stringResource(R.string.home_place_map_opens)
+                    mapApp != null -> stringResource(R.string.home_place_next_drive_in, mapApp)
+                    else -> stringResource(R.string.home_place_next_drive)
+                },
                 style = MaterialTheme.typography.bodySmall.copy(letterSpacing = 0.1.sp),
                 fontWeight = FontWeight.SemiBold,
                 // Readable on the bar in every theme, where the accent itself is too faint at this size.
@@ -306,6 +316,7 @@ private fun SearchSurface(modifier: Modifier = Modifier, content: @Composable ()
         color = homeRaised(),
         contentColor = MaterialTheme.colorScheme.onSurface,
         shadowElevation = 8.dp,
+        border = BorderStroke(1.dp, homeHairline()),
         content = content,
     )
 }
@@ -337,19 +348,38 @@ internal fun HomeSearchPanel(
                 is PlaceSearch.Answer.Found -> if (answer.places.isEmpty()) {
                     Note(stringResource(R.string.home_search_none))
                 } else {
-                    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                        answer.places.forEachIndexed { index, place ->
-                            if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = scheme.outlineVariant.copy(alpha = 0.5f))
-                            Found(place, here, onClick = { onChoose(place) })
+                    val scroll = rememberScrollState()
+                    val ground = homeRaised()
+                    Box(Modifier.weight(1f, fill = false)) {
+                        Column(Modifier.verticalScroll(scroll)) {
+                            answer.places.forEachIndexed { index, place ->
+                                if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = scheme.outlineVariant.copy(alpha = 0.5f))
+                                Found(place, here, onClick = { onChoose(place) })
+                            }
+                        }
+                        // More below: the list fades into the panel, rather than end on half a row.
+                        if (scroll.canScrollForward) {
+                            Box(
+                                Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .fillMaxWidth()
+                                    .height(22.dp)
+                                    .background(Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground))),
+                            )
                         }
                     }
-                    // Who found them, and whose data it is: said wherever their results show.
-                    Text(
-                        stringResource(R.string.home_search_credit),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-                    )
+                    // Who found them, and whose data it is: said wherever their results show. In a band
+                    // of its own, centred and under a line: right under the last place it read as its address.
+                    HorizontalDivider(color = homeHairline())
+                    Box(Modifier.fillMaxWidth().heightIn(min = 34.dp).padding(horizontal = 18.dp), contentAlignment = Alignment.Center) {
+                        Text(
+                            stringResource(R.string.home_search_credit),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 PlaceSearch.Answer.Offline -> Note(stringResource(R.string.home_search_offline), onSearch)
                 PlaceSearch.Answer.Failed -> Note(stringResource(R.string.home_search_failed), onSearch)
@@ -419,7 +449,8 @@ internal fun HomePlaceCard(
                 Column(Modifier.weight(1f).padding(top = 10.dp)) {
                     Text(place.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val far = here?.let { distanceText(place.metersFrom(it.lat, it.lng)) }
-                    val where = listOfNotNull(place.detail.takeIf { it.isNotEmpty() }, far).joinToString(" · ")
+                    // How far first: at the end of the line its dot was left hanging, or opened the next line.
+                    val where = listOfNotNull(far, place.detail.takeIf { it.isNotEmpty() }).joinToString(" · ")
                     if (where.isNotEmpty()) {
                         Text(where, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
                     }
@@ -428,7 +459,7 @@ internal fun HomePlaceCard(
                     Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.common_close), tint = scheme.onSurfaceVariant)
                 }
             }
-            Button(onClick = onGo, modifier = Modifier.padding(top = 10.dp).heightIn(min = 48.dp)) {
+            Button(onClick = onGo, modifier = Modifier.padding(top = 10.dp, end = 12.dp).fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(carIcon(), contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.home_place_go), fontWeight = FontWeight.SemiBold)
@@ -460,6 +491,7 @@ internal fun HomeMapNote(text: String, modifier: Modifier = Modifier, strong: Bo
         color = if (strong) scheme.primaryContainer else homeRaised(),
         contentColor = if (strong) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
         shadowElevation = 6.dp,
+        border = BorderStroke(1.dp, homeHairline()),
     ) {
         Column {
             Text(

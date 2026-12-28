@@ -141,7 +141,7 @@ internal class HomeMapState {
         const val PLACE_ZOOM = 15.0
 
         /** The part of town around the phone. */
-        const val HERE_ZOOM = 13.5
+        const val HERE_ZOOM = 14.5
 
         /** The attribution OpenFreeMap asks for (its README), as its styles declare it. */
         const val OPENFREEMAP_CREDIT = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap"
@@ -175,6 +175,7 @@ internal fun HomeMap(state: HomeMapState, look: HomeMapLook, modifier: Modifier 
     LaunchedEffect(map) { snapshotFlow { state.pin }.collect { map.pinChanged() } }
     LaunchedEffect(map) { snapshotFlow { state.here }.collect { map.hereChanged() } }
     LaunchedEffect(map) { snapshotFlow { state.move }.collect { map.moveAsked() } }
+    LaunchedEffect(map) { snapshotFlow { state.coveredTop to state.coveredBottom }.collect { map.coveredChanged() } }
     AndroidView(factory = { map.container }, modifier = modifier)
 }
 
@@ -196,6 +197,9 @@ private class HomeMapView(private val context: Context, private val state: HomeM
 
     /** The driver has moved the map with a finger: the phone's first position no longer recentres it. */
     private var moved = false
+
+    /** What myCar last aimed the map at, until a finger moves it: aimed at again when what covers the map changes. */
+    private var aim: HomeMapState.Move? = null
 
     /** Whether the Home is in view: the map is made then, as soon as it knows how to look. */
     private var inView = false
@@ -226,7 +230,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
                 // North up and flat: a map to find a place on, read at a glance.
                 .rotateGesturesEnabled(false)
                 .tiltGesturesEnabled(false)
-                .foregroundLoadColor(if (look.dark) HomeMapNight.LAND else look.ground)
+                .foregroundLoadColor(if (look.dark) HomeMapNight.LAND else HomeMapDay.LAND)
                 .camera(camera ?: firstCamera())
             MapView(context, options).apply { onCreate(null) }
         } catch (error: Throwable) {
@@ -271,7 +275,10 @@ private class HomeMapView(private val context: Context, private val state: HomeM
             map = ready
             ready.setMaxZoomPreference(18.0)
             ready.addOnCameraMoveStartedListener { reason ->
-                if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) moved = true
+                if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) {
+                    moved = true
+                    aim = null
+                }
             }
             applyStyle()
         }
@@ -319,13 +326,12 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         map.setStyle(Style.Builder().fromUri(if (look.dark) DARK_STYLE else LIGHT_STYLE)) { loaded ->
             if (this.map !== map) return@setStyle
             style = loaded
-            // The dark map in myCar's colours, before its first tiles draw; see HomeMapNight.
-            if (look.dark) {
-                runCatching { HomeMapNight.paint(loaded) }
-                    .onSuccess { if (!nightSaid) log.i("the dark map took myCar's colours on $it of its layers") }
-                    .onFailure { if (!nightSaid) log.w("the dark map keeps its own colours (${it.javaClass.simpleName})") }
-                nightSaid = true
-            }
+            // The map in myCar's colours, before its first tiles draw; see HomeMapNight and HomeMapDay.
+            val which = if (look.dark) "dark" else "light"
+            runCatching { if (look.dark) HomeMapNight.paint(loaded) else HomeMapDay.paint(loaded) }
+                .onSuccess { if (which !in coloursSaid) log.i("the $which map took myCar's colours on $it of its layers") }
+                .onFailure { if (which !in coloursSaid) log.w("the $which map keeps its own colours (${it.javaClass.simpleName})") }
+            coloursSaid += which
             runCatching { addOurs(loaded, look) }
                 .onFailure { log.w("the pin and the dot couldn't be added (${it.javaClass.simpleName})") }
             pinChanged()
@@ -411,8 +417,18 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         go(move.lat, move.lng, move.zoom, animate = true)
     }
 
+    /**
+     * What covers the map changed (a card came over it, the console grew, the keyboard rose): what
+     * the map was aimed at comes back to the middle of what is left, unless a finger has moved it since.
+     */
+    fun coveredChanged() {
+        val aim = aim ?: return
+        go(aim.lat, aim.lng, aim.zoom, animate = false)
+    }
+
     private fun go(lat: Double, lng: Double, zoom: Double, animate: Boolean) {
         val map = map ?: return
+        aim = HomeMapState.Move(lat, lng, zoom)
         val (top, bottom) = covered()
         val position = CameraPosition.Builder()
             .target(LatLng(lat, lng))
@@ -432,6 +448,11 @@ private class HomeMapView(private val context: Context, private val state: HomeM
             pin != null -> builder.target(LatLng(pin.lat, pin.lng)).zoom(HomeMapState.PLACE_ZOOM)
             here != null -> builder.target(LatLng(here.lat, here.lng)).zoom(HomeMapState.HERE_ZOOM)
             else -> builder.target(LatLng(25.0, 10.0)).zoom(0.6)
+        }
+        aim = when {
+            pin != null -> HomeMapState.Move(pin.lat, pin.lng, HomeMapState.PLACE_ZOOM)
+            here != null -> HomeMapState.Move(here.lat, here.lng, HomeMapState.HERE_ZOOM)
+            else -> null
         }
         if (pin != null || here != null) {
             moved = true
@@ -457,8 +478,8 @@ private class HomeMapView(private val context: Context, private val state: HomeM
     }
 
     private companion object {
-        /** Said once a run: how the dark map's colours went on, and that the map drew. */
-        private var nightSaid = false
+        /** Said once a run: how each map's colours went on, and that the map drew. */
+        private val coloursSaid = mutableSetOf<String>()
         private var drawnSaid = false
 
         /** OpenFreeMap's own styles: no key, no account. The dark one for myCar's dark themes. */

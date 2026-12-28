@@ -13,7 +13,7 @@
     <string name="home_search_go">Αναζήτηση</string>
     <string name="home_search_clear">Διαγραφή των λέξεων</string>
     <string name="home_search_another">Αναζήτηση άλλου μέρους</string>
-    <string name="home_search_goes_to">Πατήστε Αναζήτηση και αυτές οι λέξεις πηγαίνουν στο %1$s, την υπηρεσία αναζήτησης, μαζί με τη γλώσσα του myCar. Το πού βρίσκεστε, όχι.</string>
+    <string name="home_search_goes_to">Πατήστε Αναζήτηση και αυτές οι λέξεις πηγαίνουν στο %1$s, την υπηρεσία αναζήτησης, μαζί με τη γλώσσα του myCar. Η θέση σας δεν αποστέλλεται.</string>
     <string name="home_search_finding">Αναζήτηση…</string>
     <string name="home_search_none">Δεν βρέθηκε μέρος με αυτές τις λέξεις.</string>
     <string name="home_search_offline">Χωρίς δίκτυο: δεν έγινε αναζήτηση.</string>
@@ -23,6 +23,8 @@
     <string name="home_place_remove">Αφαίρεση του μέρους</string>
     <string name="home_place_next_drive">Στην επόμενη διαδρομή</string>
     <string name="home_place_next_drive_in">Στην επόμενη διαδρομή · %1$s</string>
+    <string name="home_place_map_opens">Όταν ανοίξει ο χάρτης του αυτοκινήτου</string>
+    <string name="home_place_map_opens_in">Όταν ανοίξει το %1$s στο αυτοκίνητο</string>
     <string name="home_place_opens_next">Όταν συνδεθεί το αυτοκίνητο, το %1$s ανοίγει σε αυτό το μέρος. Η διαδρομή ξεκινά όταν την ξεκινήσετε εσείς, από την οθόνη του αυτοκινήτου.</string>
     <string name="home_place_opens_now">Το %1$s ανοίγει τώρα σε αυτό το μέρος, στην οθόνη του αυτοκινήτου. Η διαδρομή ξεκινά όταν την ξεκινήσετε εσείς.</string>
     <string name="home_place_no_map">Σε αυτό το τηλέφωνο λείπει ακόμη μια εφαρμογή χαρτών για το αυτοκίνητο. Το μέρος περιμένει εδώ.</string>

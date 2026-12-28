@@ -1,5 +1,6 @@
 package io.github.sirionero.mycar.ui
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -86,7 +87,8 @@ import io.github.sirionero.mycar.SessionStatus
 /**
  * The bottom of the phone's Home, where a thumb reaches: the round status button with myCar's mark,
  * the state in words, connect or disconnect, and three doors (What's new, How to connect, Settings).
- * The map shows above it; [above] is what sits on the map along the console's top edge.
+ * The map shows above it; [above] is what sits on the map along the console's top edge. Without its
+ * [doors] it is lower: while a place is looked up or shown, the map has the room instead.
  *
  * The button says the state before the words do: a dotted ring with the mark asleep when no car is
  * connected (a tap connects wirelessly), an arc going round while it connects, a full ring with the
@@ -101,6 +103,7 @@ internal fun HomeConsole(
     onOpenSettings: () -> Unit,
     onDisconnect: () -> Unit,
     modifier: Modifier = Modifier,
+    doors: Boolean = true,
     above: @Composable BoxScope.() -> Unit = {},
 ) {
     val live = status.phase == SessionStatus.Phase.CONNECTING || status.phase == SessionStatus.Phase.PROJECTING
@@ -115,11 +118,13 @@ internal fun HomeConsole(
             color = scheme.surfaceContainer,
             contentColor = scheme.onSurface,
             shadowElevation = 16.dp,
+            // A light edge where the console meets the map: on a dark map its shadow says nothing.
+            border = BorderStroke(1.dp, homeHairline()),
         ) {
             Column(
                 Modifier
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(start = 20.dp, end = 20.dp, top = ORB / 2 + 4.dp, bottom = 12.dp),
+                    .padding(start = 16.dp, end = 16.dp, top = ORB / 2 + 4.dp, bottom = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
@@ -164,14 +169,17 @@ internal fun HomeConsole(
                         )
                     }
                 }
-                // One height for the three, the tallest's: a name on two lines doesn't leave its door alone taller.
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 6.dp).height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Door(Icons.Filled.Star, stringResource(R.string.home_door_whats_new), onOpenWhatsNew, Modifier.weight(1f).fillMaxHeight())
-                    Door(Icons.Filled.Info, stringResource(R.string.home_door_help), onOpenHelp, Modifier.weight(1f).fillMaxHeight())
-                    Door(Icons.Filled.Settings, stringResource(R.string.common_settings), onOpenSettings, Modifier.weight(1f).fillMaxHeight())
+                AnimatedVisibility(visible = doors) {
+                    // One height for the three, the tallest's: a name on two lines doesn't leave its door
+                    // alone taller. The same air above them under the outlined button as under the link.
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = if (live) 14.dp else 6.dp).height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Door(Icons.Filled.Star, stringResource(R.string.home_door_whats_new), onOpenWhatsNew, Modifier.weight(1f).fillMaxHeight())
+                        Door(Icons.Filled.Info, stringResource(R.string.home_door_help), onOpenHelp, Modifier.weight(1f).fillMaxHeight())
+                        Door(Icons.Filled.Settings, stringResource(R.string.common_settings), onOpenSettings, Modifier.weight(1f).fillMaxHeight())
+                    }
                 }
             }
         }
@@ -231,21 +239,31 @@ private fun StateDetail(status: SessionStatus.Snapshot) {
 internal fun homeRaised(): Color =
     if (phoneDark()) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLowest
 
+/**
+ * The thin edge of whatever floats over the map. On a dark map a shadow says nothing, and the bar,
+ * the cards and the console looked painted on it: a line of light lifts them. In the light themes
+ * the shadow already does, and the edge is the theme's own faint outline.
+ */
+@Composable
+internal fun homeHairline(): Color =
+    if (phoneDark()) Color.White.copy(alpha = 0.10f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+
 /** One of the three ways out of the Home: an icon over a word or two. */
 @Composable
 private fun Door(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     Column(
         modifier
-            .heightIn(min = 60.dp)
+            .heightIn(min = 52.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(scheme.surfaceContainerHighest)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 8.dp),
+            .padding(horizontal = 4.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        Icon(icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
+        // Quiet: the accent is for what connects, finds and takes one somewhere.
+        Icon(icon, contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(22.dp))
         Text(
             label,
             // Tight: a door is 80 dp wide on a small phone. Two words break between them; only a
@@ -329,7 +347,7 @@ private fun StatusOrb(phase: SessionStatus.Phase, onClick: (() -> Unit)?, label:
         }
         Box(
             Modifier.size(78.dp).shadow(if (on) 0.dp else 3.dp, CircleShape).clip(CircleShape).background(disc)
-                .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), CircleShape),
+                .border(1.dp, homeHairline(), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             MyCarMark(awake = on, asleep = scheme.onSurfaceVariant, ground = disc, modifier = Modifier.size(width = 46.dp, height = 40.dp))

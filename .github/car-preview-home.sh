@@ -113,8 +113,9 @@ home_map_big() {
     adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
     home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false"
     sleep 18; home_shot $d/01-home.png
-    tap_text "Where to?"; sleep 3
-    adb shell input text "duomo%smilano"; sleep 2
+    # The keyboard up: the console gives way, the map's credits stand above the keys.
+    tap_text "Where to?"; sleep 3; home_shot $d/01b-search.png
+    adb shell input text "duomo%smilano"; sleep 2; home_shot $d/01c-typed.png
     tap_match 'content-desc="Search"'
     for i in $(seq 1 15); do has_like "Found by Photon" && break; has_like "Try again" && break; sleep 1; done
     sleep 1; home_shot $d/02-found.png

@@ -13,7 +13,7 @@
     <string name="home_search_go">Suchen</string>
     <string name="home_search_clear">Wörter löschen</string>
     <string name="home_search_another">Einen anderen Ort suchen</string>
-    <string name="home_search_goes_to">Tippe auf Suchen, und diese Wörter gehen an %1$s, den Suchdienst, zusammen mit der Sprache von myCar. Wo du bist, nicht.</string>
+    <string name="home_search_goes_to">Tippe auf Suchen, und diese Wörter gehen an %1$s, den Suchdienst, zusammen mit der Sprache von myCar. Dein Standort wird nicht gesendet.</string>
     <string name="home_search_finding">Suche läuft…</string>
     <string name="home_search_none">Kein Ort mit diesen Wörtern gefunden.</string>
     <string name="home_search_offline">Kein Netz: Es wurde nichts gesucht.</string>
@@ -23,6 +23,8 @@
     <string name="home_place_remove">Ort entfernen</string>
     <string name="home_place_next_drive">Bei der nächsten Fahrt</string>
     <string name="home_place_next_drive_in">Bei der nächsten Fahrt · %1$s</string>
+    <string name="home_place_map_opens">Sobald die Karte im Auto öffnet</string>
+    <string name="home_place_map_opens_in">Sobald %1$s im Auto öffnet</string>
     <string name="home_place_opens_next">Wenn sich das Auto verbindet, öffnet sich %1$s an diesem Ort. Die Route beginnt, wenn du sie auf dem Bildschirm des Autos startest.</string>
     <string name="home_place_opens_now">%1$s öffnet sich jetzt an diesem Ort, auf dem Bildschirm des Autos. Die Route beginnt, wenn du sie startest.</string>
     <string name="home_place_no_map">Auf diesem Telefon fehlt noch eine Karten-App fürs Auto. Der Ort wartet hier.</string>
