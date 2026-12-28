@@ -1,0 +1,41 @@
+22:11:42.243 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221142.log (process 10825)
+22:11:42.256 I APP   last exit: stopped on request at 2026-12-28 22:11:41 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10793
+22:11:42.467 I APP   projecting 1920x720 @ 240dpi
+22:11:42.467 I APP   preview: displayId=2
+22:11:43.248 I APP   prefetch done in 533ms
+22:11:44.100 I APP   weather: loaded
+22:11:44.861 I places the place chosen on the phone goes to Vela Maps, as the drive's map starts
+22:11:45.058 E APP   preview: no frame yet for step 0
+22:11:45.547 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+22:11:45.952 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+22:11:46.002 I APP   host: binding to app.vela/.car.VelaCarAppService
+22:11:46.177 I APP   host: bound; requesting app info
+22:11:46.194 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+22:11:46.215 I APP   host: handshake accepted; creating the app
+22:11:46.295 I APP   host: created; starting
+22:11:46.305 I APP   host: app asked for a surface (callback=true)
+22:11:46.310 I APP   ============================================================
+22:11:46.311 I APP   VERDICT: app.vela accepted myCar as a template host
+22:11:46.311 I APP   Handshake completed at car API level 8.
+22:11:46.311 I APP   ============================================================
+22:11:46.358 I APP   host: template = RoutePreviewNavigationTemplate
+22:11:46.385 I APP   host: map start: RoutePreviewNavigationTemplate counts as other
+22:11:46.474 I APP   stage: surface ready at 1776x720
+22:11:46.522 I APP   host: lent the app a 1776x720 @240dpi surface
+22:11:49.286 I APP   preview: wrote preview-0.png
+22:11:49.936 I APP   host: app invalidated its template (#1)
+22:11:51.670 I APP   preview: wrote preview-1.png
+22:11:54.215 I APP   preview: wrote preview-2.png
+22:11:56.714 I APP   preview: wrote preview-3.png
+22:11:59.231 I APP   preview: wrote preview-4.png
+22:12:01.715 I APP   preview: wrote preview-5.png
+22:12:04.225 I APP   preview: wrote preview-6.png
+22:12:06.714 I APP   preview: wrote preview-7.png
+22:12:09.231 I APP   preview: wrote preview-8.png
+22:12:11.718 I APP   preview: wrote preview-9.png
+22:12:12.664 I APP   host: app asked for a surface (callback=true)
+22:12:12.665 I APP   host: navigation started
+22:12:12.916 I APP   host: lent the app a 1776x720 @240dpi surface
+22:12:13.045 I APP   host: template = NavigationTemplate
+22:12:14.724 I APP   preview: wrote preview-10.png
+22:12:16.784 I APP   preview: wrote preview-11.png

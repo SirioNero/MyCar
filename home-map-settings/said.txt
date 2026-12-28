@@ -1,0 +1,7 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220227.log (process 7315)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:02:27 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7305
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 317ms
+weather: loaded

@@ -1,0 +1,50 @@
+--------- beginning of main
+12-28 22:11:42.242 10825 10825 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221142.log (process 10825)
+12-28 22:11:42.253 10825 10844 I myCar   : last exit: stopped on request at 2026-12-28 22:11:41 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10793
+12-28 22:11:42.466 10825 10825 I myCar   : projecting 1920x720 @ 240dpi
+12-28 22:11:42.467 10825 10825 I myCar   : preview: displayId=2
+12-28 22:11:43.248 10825 10866 I myCar   : prefetch done in 533ms
+12-28 22:11:44.099 10825 10893 I myCar   : weather: loaded
+12-28 22:11:44.861 10825 10825 I myCar   : the place chosen on the phone goes to Vela Maps, as the drive's map starts
+12-28 22:11:45.057 10825 10825 E myCar   : preview: no frame yet for step 0
+12-28 22:11:45.547 10825 10825 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-28 22:11:45.952 10825 10825 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-28 22:11:46.002 10825 10825 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-28 22:11:46.177 10825 10825 I myCar   : host: bound; requesting app info
+12-28 22:11:46.194 10825 10825 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-28 22:11:46.215 10825 10825 I myCar   : host: handshake accepted; creating the app
+12-28 22:11:46.276 10910 10910 I VelaCar : voice: the car app takes no map voice, Vela speaks on the phone
+12-28 22:11:46.295 10825 10825 I myCar   : host: created; starting
+12-28 22:11:46.305 10825 10835 I myCar   : host: app asked for a surface (callback=true)
+12-28 22:11:46.310 10825 10825 I myCar   : ============================================================
+12-28 22:11:46.311 10825 10825 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-28 22:11:46.311 10825 10825 I myCar   : Handshake completed at car API level 8.
+12-28 22:11:46.311 10825 10825 I myCar   : ============================================================
+12-28 22:11:46.358 10825 10825 I myCar   : host: template = RoutePreviewNavigationTemplate
+12-28 22:11:46.385 10825 10825 I myCar   : host: map start: RoutePreviewNavigationTemplate counts as other
+12-28 22:11:46.473 10825 10825 I myCar   : stage: surface ready at 1776x720
+12-28 22:11:46.521 10825 10825 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-28 22:11:46.928 10910 10910 I VelaCar : live car map on a 1776x720 display at 240 dpi and 60 Hz, 60 fps cap
+12-28 22:11:47.403 10910 10910 I VelaCar : first fix from gps
+12-28 22:11:47.558 10910 10910 I VelaCar : live car map: first frame 630 ms after start
+12-28 22:11:47.559 10910 10910 I VelaCar : map streamed (look liberty)
+12-28 22:11:47.722 10910 10910 I VelaCar : theme applied dark=true again=false layers=149 in 76 ms
+12-28 22:11:49.286 10825 10825 I myCar   : preview: wrote preview-0.png
+12-28 22:11:49.936 10825 10837 I myCar   : host: app invalidated its template (#1)
+12-28 22:11:51.670 10825 10825 I myCar   : preview: wrote preview-1.png
+12-28 22:11:54.215 10825 10825 I myCar   : preview: wrote preview-2.png
+12-28 22:11:56.714 10825 10825 I myCar   : preview: wrote preview-3.png
+12-28 22:11:59.231 10825 10825 I myCar   : preview: wrote preview-4.png
+12-28 22:12:01.715 10825 10825 I myCar   : preview: wrote preview-5.png
+12-28 22:12:04.225 10825 10825 I myCar   : preview: wrote preview-6.png
+12-28 22:12:06.714 10825 10825 I myCar   : preview: wrote preview-7.png
+12-28 22:12:09.231 10825 10825 I myCar   : preview: wrote preview-8.png
+12-28 22:12:11.718 10825 10825 I myCar   : preview: wrote preview-9.png
+12-28 22:12:12.661 10825 10835 I myCar   : host: app asked for a surface (callback=true)
+12-28 22:12:12.665 10825 10933 I myCar   : host: navigation started
+12-28 22:12:12.865 10910 10910 I VelaCar : turn card for a 687 dp map leads with the sentence
+12-28 22:12:12.916 10825 10825 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-28 22:12:13.045 10825 10825 I myCar   : host: template = NavigationTemplate
+12-28 22:12:14.724 10825 10825 I myCar   : preview: wrote preview-10.png
+12-28 22:12:16.217 10910 11051 I VelaCar : speed limit read from the streamed archives
+12-28 22:12:16.784 10825 10825 I myCar   : preview: wrote preview-11.png

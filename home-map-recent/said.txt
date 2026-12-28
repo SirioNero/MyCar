@@ -1,0 +1,88 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220720.log (process 9243)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:07:19 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9235
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 438ms
+weather: loaded
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1333 ms after it was made
+6 found in 1067 ms, asked of Photon's public server
+a place waits for the next drive
+1 recent places kept on the phone
+the place that waited was taken away
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220812.log (process 9532)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:08:11 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9522
+auto-connect: 0 car(s) allowed to connect by themselves
+the recent places were cleared
+1 recent places kept on the phone
+2 recent places kept on the phone
+3 recent places kept on the phone
+4 recent places kept on the phone
+5 recent places kept on the phone
+prefetch done in 251ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1396 ms after it was made
+weather fetch failed: SocketTimeoutException
+a place waits for the next drive
+5 recent places kept on the phone
+the place that waited was taken away
+the recent places were cleared
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220859.log (process 9783)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+last exit: stopped on request at 2026-12-28 22:08:58 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9772
+1 recent places kept on the phone
+2 recent places kept on the phone
+3 recent places kept on the phone
+4 recent places kept on the phone
+5 recent places kept on the phone
+prefetch done in 199ms
+the light map took myCar's colours on 52 of its layers
+the map drew, 1724 ms after it was made
+weather fetch failed: SocketTimeoutException
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-220920.log (process 9938)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+last exit: stopped on request at 2026-12-28 22:09:19 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9928
+the recent places were cleared
+prefetch done in 506ms
+weather: loaded
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1902 ms after it was made
+6 found in 1086 ms, asked of Photon's public server
+a place waits for the next drive
+1 recent places kept on the phone
+the place that waited was taken away
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221014.log (process 10212)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+last exit: stopped on request at 2026-12-28 22:10:14 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10201
+the recent places were cleared
+1 recent places kept on the phone
+2 recent places kept on the phone
+3 recent places kept on the phone
+4 recent places kept on the phone
+5 recent places kept on the phone
+prefetch done in 280ms
+weather: loaded
+the dark map took myCar's colours on 45 of its layers
+the map drew, 2270 ms after it was made
+a place waits for the next drive
+5 recent places kept on the phone
+the place that waited was taken away
+the recent places were cleared
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221104.log (process 10466)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+last exit: stopped on request at 2026-12-28 22:11:03 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10455
+1 recent places kept on the phone
+2 recent places kept on the phone
+3 recent places kept on the phone
+4 recent places kept on the phone
+5 recent places kept on the phone
+prefetch done in 219ms
+the light map took myCar's colours on 52 of its layers
+the map drew, 2174 ms after it was made
+weather fetch failed: SocketTimeoutException
