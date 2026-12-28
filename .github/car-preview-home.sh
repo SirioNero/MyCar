@@ -287,7 +287,8 @@ home_map_it() {
     mkdir -p $d
     adb logcat -c
     adb shell cmd locale set-app-locales "$PKG" --locales it
-    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false $PLAIN"
+    # Kilometres, as an Italian phone has them: the emulator is an American one, and Auto would say miles.
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false --es units metric $PLAIN"
     sleep 14; home_shot $d/01-home.png
     tap_text "Dove vuoi andare?"; sleep 3; home_shot $d/02-cerca.png
     adb shell input text "duomo%smilano"; sleep 2
@@ -344,7 +345,7 @@ home_map_it() {
     adb shell wm size reset; adb shell wm density reset; sleep 3
     home_logs $d duomo castello sforzesco
     adb shell cmd locale set-app-locales "$PKG" --locales en-US
-    home_open "--es phoneTheme dark --es waitingPlace none --es nearby ask --es recentPlaces none"; sleep 2
+    home_open "--es phoneTheme dark --es waitingPlace none --es nearby ask --es recentPlaces none --es units auto"; sleep 2
 }
 home_map_it
 

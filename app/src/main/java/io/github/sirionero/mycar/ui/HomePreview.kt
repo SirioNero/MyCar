@@ -4,6 +4,8 @@ import android.app.Activity
 import io.github.sirionero.mycar.BuildConfig
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.SessionStatus
+import io.github.sirionero.mycar.car.CarSettings
+import io.github.sirionero.mycar.car.Units
 import io.github.sirionero.mycar.places.Place
 import io.github.sirionero.mycar.places.PlaceNearby
 import io.github.sirionero.mycar.places.RecentPlaces
@@ -23,6 +25,8 @@ import io.github.sirionero.mycar.places.WaitingPlace
  *  --es nearby ask|near|words                       the answer to "search near what the map shows?" ("ask": never asked)
  *  --es recentPlaces "45.4641,9.1919,Duomo|Milano;..."   the places sent on their way lately, the newest first,
  *                                                   each with the line under its name if any ("none": none)
+ *  --es units auto|metric|imperial|uk               the units of the distances (the emulator is an American
+ *                                                   phone: its Italian shots would say miles)
  */
 internal object HomePreview {
 
@@ -66,6 +70,9 @@ internal object HomePreview {
                 val detail = words.getOrNull(1)?.trim().orEmpty()
                 if (lat != null && lng != null && name.isNotEmpty()) RecentPlaces.add(activity, Place(name, detail, lat, lng))
             }
+        }
+        intent.getStringExtra("units")?.let { name ->
+            Units.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { CarSettings.setUnits(it) }
         }
         cards = intent.getBooleanExtra("homeCards", true)
         when (intent.getStringExtra("homeState")) {
