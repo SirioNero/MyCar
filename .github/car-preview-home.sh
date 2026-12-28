@@ -21,7 +21,8 @@
 #  home-map-it        in Italian, as the approved picture is, and in pirate speak.
 #  home-map-settings  Settings > General: the Home's two settings and the search service's dialog.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
-#                     its route to it (ACTION_NAVIGATE with the coordinates and the name). And small.
+#                     its route to it (ACTION_NAVIGATE with the coordinates and the name), which waits
+#                     for the tap on "Go" and starts at it. And small.
 case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-big home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings place-to-car place-to-car-800x480" ;; esac
 
 # What the app weighs with the map's library in it (the debug build carries two processors' worth).
@@ -277,23 +278,37 @@ home_map_settings() {
 }
 home_map_settings
 
-# place_to_car <name> <width> <height> <dpi>
+# place_to_car <name> <width> <height> <dpi> <where the map app's "Go" is on that screen>
 place_to_car() {
     home_named "$1" || return
     installed $VELA || { echo "$1: no Vela Maps on the emulator"; return; }
     # Chosen on the phone first, as the Home keeps it; a moment for it to be written down.
     home_open "--es phoneTheme dark --es waitingPlace '$MONZA' --ez homeCards false"
     sleep 12; mkdir -p "previews/$1-phone"; home_shot "previews/$1-phone/01-before.png"
-    LOGTAGS="VelaCar" shoot "$1" "$2" "$3" "$4" "$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT"
+    # Ten shots with nobody touching the car's screen (25 s: the route must not start by itself),
+    # then the tap on "Go" and one more.
+    LOGTAGS="VelaCar" shoot "$1" "$2" "$3" "$4" "$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$5;$WAIT"
     echo "--- $1: the place chosen on the phone, as the car's map starts ---"
-    grep -h "places\|host: \|route\|VelaCar" "previews/$1/log.txt" "previews/$1/stream.txt" 2>/dev/null | cut -c1-200 | head -24
-    echo "$1: lines of myCar's log that name the place: $(grep -ci "monza\|autodromo\|45\.61" "previews/$1/log.txt" 2>/dev/null)"
+    local log="previews/$1/log.txt" untouched started
+    [ -s "$log" ] || log="previews/$1/stream.txt"
+    grep -h "places\|host: \|route\|VelaCar" "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | cut -c1-200 | head -24
+    echo "$1: lines of myCar's log that name the place: $(grep "myCar *: " "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | grep -ci "monza\|autodromo\|45\.61\|9\.28")"
+    # The last shot before the tap, and where in the log the app said its route had started.
+    untouched=$(grep -n "wrote preview-10.png" "$log" 2>/dev/null | head -1 | cut -d: -f1)
+    started=$(grep -n "host: navigation started" "$log" 2>/dev/null | head -1 | cut -d: -f1)
+    if [ -z "$started" ]; then
+        echo "$1: the route never started: the tap on Go at $5 did nothing"
+    elif [ -n "$untouched" ] && [ "$started" -gt "$untouched" ]; then
+        echo "$1: the route waited for the driver's tap on Go, and started at it"
+    else
+        echo "$1: THE ROUTE STARTED BY ITSELF, before the tap on Go"
+    fi
     # Back on the phone: the place no longer waits.
     home_open "--es phoneTheme dark --ez homeCards false"
     sleep 10; home_shot "previews/$1-phone/02-after.png"
 }
-place_to_car place-to-car 1920 720 240
-place_to_car place-to-car-800x480 800 480 160
+place_to_car place-to-car 1920 720 240 "525,522"
+place_to_car place-to-car-800x480 800 480 160 "250,348"
 
 # As the other shots expect the phone: its own theme, the map on, no place waiting.
 if home_named home-map || home_named home-map-light || home_named home-map-states || home_named home-map-off || home_named place-to-car; then
