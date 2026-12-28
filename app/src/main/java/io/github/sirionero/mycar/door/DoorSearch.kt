@@ -67,7 +67,8 @@ internal object DoorSearch {
     private var home: String? = null
     /** What is being looked for, for the thread that sees the page's requests; and whether one of them carried it. */
     @Volatile private var sought: String? = null
-    @Volatile private var written = false
+    /** The host of a request that carried the words in its address, since the cache was last emptied. */
+    @Volatile private var written: String? = null
     private val poll = Runnable { poll() }
     private val giveUp = Runnable { ask?.let { end(it, it.read?.rows.orEmpty(), it.failed ?: DoorPact.NO_ANSWER) } }
     private val leave = Runnable { release("unused for a while") }
@@ -210,11 +211,11 @@ internal object DoorSearch {
             page.stopLoading()
             page.loadUrl(BLANK)
         }
-        if (written) {
+        written?.let { host ->
             // A request had the words in its address, and the engine's cache keeps addresses: nothing of it stays.
-            written = false
+            written = null
             page.clearCache(true)
-            MyCarLog.i("door: ${ask.page.id}: the web engine's cache emptied, the words were in an address")
+            MyCarLog.i("door: ${ask.page.id}: the web engine's cache emptied, the words were in an address of $host")
         }
         main.removeCallbacks(leave)
         val saving = page.context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
@@ -228,8 +229,8 @@ internal object DoorSearch {
         web = null
         home = null
         sought = null
-        if (written) {
-            written = false
+        if (written != null) {
+            written = null
             page.clearCache(true)
         }
         page.stopLoading()
@@ -285,7 +286,9 @@ internal object DoorSearch {
         // On the engine's own thread: only looks, and lets every request go its way.
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
             val words = sought
-            if (words != null && !written && DoorCatalog.says(request.url.toString(), words)) written = true
+            if (words != null && written == null && DoorCatalog.says(request.url.toString(), words)) {
+                written = (request.url.host ?: "somewhere") + if (request.isForMainFrame) ", a page" else ""
+            }
             return null
         }
 
