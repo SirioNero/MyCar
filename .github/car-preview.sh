@@ -2346,6 +2346,9 @@ setup_phone
 # «Maps»: a phone with no map app for the car, on the phone and on the car's screen. Only when named.
 source .github/car-preview-maps.sh
 
+# The phone's Home with its map, and a place chosen there on its way to the car's map. Only when named.
+source .github/car-preview-home.sh
+
 # myCar in its other languages (Settings > Language; from Android 13 the same as Android's own
 # language setting for the app, which `cmd locale` sets here): Home with music, the app grid and
 # the car's settings at 1920x720; Home, grid and dashboard at 800x480, where long words have the

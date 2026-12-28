@@ -67,6 +67,8 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
         else (context as? android.app.Activity)?.intent?.getStringExtra("screen")
             ?.let { name -> Screen.entries.firstOrNull { it.name.equals(name, ignoreCase = true) } }
     }
+    // The same shots set the Home up from that intent (ui/HomePreview.kt).
+    remember { HomePreview.apply(context as? android.app.Activity) }
     var screen by rememberSaveable { mutableStateOf(asked ?: if (introDue) Screen.INTRO else afterIntro) }
     // After an update too small for an intro: the flag run up, once, before anything else.
     var updateFlag by rememberSaveable { mutableStateOf(UpdateFlag.due(context, introDue)) }

@@ -256,26 +256,7 @@ fun HomeScreen(
                                 .padding(horizontal = 14.dp),
                         ) {
                             HomeNotes(map, mapOn, sent)
-                            if (!live) CertNoticeCard(onOpenHelp = onOpenHelp, onOpenSettings = onOpenCertificate)
-                            if (!live) SetupLeftCard(onOpenSetup)
-                            // Composed during a drive too: a car that came on this cable keeps it away until unplugged.
-                            // Above «Maps»: a phone that charges with no car answering is the moment someone needs help.
-                            ChargingNoCarCard()
-                            // With a car connected too: its map page is empty, and sends the driver here.
-                            MapsCard(live)
-                            if (live) BluetoothMissingCard()
-                            if (live) AudioDeniedCard()
-                            GameOnCarCard()
-                            PhoneAddressCard()
-                            VoiceDownloadCard()
-                            // The first drive that worked asks once to share it, right under the result.
-                            val car = workedCar
-                            if (car != null && !live) {
-                                Spacer(Modifier.height(16.dp))
-                                WorkedCard(car, onSeeWhatsSent = onOpenUsageNotes)
-                            }
-                            Spacer(Modifier.height(16.dp))
-                            UpdateCard()
+                            if (HomePreview.cards) HomeCards(live, workedCar, onOpenHelp, onOpenCertificate, onOpenSetup, onOpenUsageNotes)
                         }
                     }
                 }
@@ -336,6 +317,41 @@ fun HomeScreen(
             confirmButton = { TextButton(onClick = { credits = false }) { Text(stringResource(R.string.common_ok)) } },
         )
     }
+}
+
+/**
+ * The cards of the moment, as they come: what stands in the way of a connection first, then what
+ * the drive under way is missing, then the rest.
+ */
+@Composable
+private fun HomeCards(
+    live: Boolean,
+    workedCar: String?,
+    onOpenHelp: () -> Unit,
+    onOpenCertificate: () -> Unit,
+    onOpenSetup: () -> Unit,
+    onOpenUsageNotes: () -> Unit,
+) {
+    if (!live) CertNoticeCard(onOpenHelp = onOpenHelp, onOpenSettings = onOpenCertificate)
+    if (!live) SetupLeftCard(onOpenSetup)
+    // Composed during a drive too: a car that came on this cable keeps it away until unplugged.
+    // Above «Maps»: a phone that charges with no car answering is the moment someone needs help.
+    ChargingNoCarCard()
+    // With a car connected too: its map page is empty, and sends the driver here.
+    MapsCard(live)
+    if (live) BluetoothMissingCard()
+    if (live) AudioDeniedCard()
+    GameOnCarCard()
+    PhoneAddressCard()
+    VoiceDownloadCard()
+    // The first drive that worked asks once to share it, right under the result.
+    val car = workedCar
+    if (car != null && !live) {
+        Spacer(Modifier.height(16.dp))
+        WorkedCard(car, onSeeWhatsSent = onOpenUsageNotes)
+    }
+    Spacer(Modifier.height(16.dp))
+    UpdateCard()
 }
 
 /** The pin's red, the same on every map and theme: it has to stand out from all of them. */

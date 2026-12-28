@@ -26,6 +26,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.sirionero.mycar.AppSettings
+import io.github.sirionero.mycar.BuildConfig
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.places.Place
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,10 +35,12 @@ import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.log.Logger
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapLibreMapOptions
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
+import org.maplibre.android.module.http.HttpRequestUtil
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
@@ -192,6 +195,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         val look = look ?: return
         val made = try {
             MapLibre.getInstance(context.applicationContext)
+            quiet()
             val options = MapLibreMapOptions.createFromAttributes(context)
                 // myCar says where the map comes from in its own words, over the console.
                 .logoEnabled(false)
@@ -231,6 +235,16 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         }
         made.onStart()
         made.onResume()
+    }
+
+    /**
+     * MapLibre writes in Android's log the addresses it asks for, and a tile's address says where the
+     * map was looked at. Not in a release build: there it says nothing at all.
+     */
+    private fun quiet() {
+        HttpRequestUtil.setLogEnabled(false)
+        HttpRequestUtil.setPrintRequestUrlOnFailure(false)
+        Logger.setVerbosity(if (BuildConfig.DEBUG) Logger.WARN else Logger.NONE)
     }
 
     private fun unmake() {

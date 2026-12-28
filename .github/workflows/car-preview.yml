@@ -32,6 +32,14 @@ on:
         description: "With xonos_ref: also Music Assistant for the phone, the package Xonos downloads (any text; the phone-xonos shot)"
         required: false
         default: ""
+      profile:
+        description: "The emulator's phone (pixel_6 for the Home's shots on a full-size screen); empty: the small one, 320x640"
+        required: false
+        default: ""
+      publish:
+        description: "The branch the shots are pushed to, replaced on every run (ci/car-preview when empty)"
+        required: false
+        default: ""
 
 jobs:
   preview:
@@ -154,19 +162,30 @@ jobs:
           api-level: ${{ inputs.api || 34 }}
           arch: x86_64
           target: ${{ inputs.target || 'google_apis' }}
+          profile: ${{ inputs.profile }}
           script: bash .github/car-preview.sh
 
-      # Whatever was shot, even when the emulator went away or the run ran out of time.
+      # Whatever was shot, even when the emulator went away or the run ran out of time. To another
+      # branch when the run names one ("publish"): two runs at once, each for its own work, used to
+      # replace each other's shots on ci/car-preview. Only a ci/ branch: never one with code on it.
       - name: Publish to the ci/car-preview branch
         if: always()
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH: ${{ inputs.publish }}
         run: |
+          branch="${PUBLISH:-ci/car-preview}"
+          case "$branch" in
+            ci/stats|ci/release-check*) echo "$branch is another workflow's: ci/car-preview it is."; branch=ci/car-preview ;;
+            ci/*) ;;
+            *) echo "The shots go to a ci/ branch only, not to $branch: ci/car-preview it is."; branch=ci/car-preview ;;
+          esac
+          git check-ref-format --branch "$branch" >/dev/null || branch=ci/car-preview
           mkdir -p previews
           cd previews
           printf '# Car preview\n\nCommit %s on %s.\n' "$GITHUB_SHA" "$GITHUB_REF_NAME" > README.md
-          git init -q -b ci/car-preview
+          git init -q -b "$branch"
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Car preview of ${GITHUB_SHA::7} ($GITHUB_REF_NAME)"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci/car-preview
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
