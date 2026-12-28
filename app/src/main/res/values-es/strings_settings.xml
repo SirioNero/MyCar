@@ -336,7 +336,7 @@
     <string name="music_add_footer">Otros servicios de música, cada uno con su reproductor web dentro de myCar: su sonido llega al coche a través de myCar, como el de Cinema.</string>
     <string name="music_add_note">Cada uno que marques aparece aquí y en la cuadrícula de apps del coche.</string>
     <string name="music_myglass_search">Búsqueda desde myGlass</string>
-    <string name="music_myglass_on">myGlass, la pantalla de inicio, encuentra canciones y vídeos en los servicios activados aquí. Los inicios de sesión se quedan en myCar.</string>
+    <string name="music_myglass_on">myGlass, la pantalla de inicio, encuentra canciones y vídeos en los servicios activados aquí. myCar los lee de la página web de cada servicio, sin mostrarla, con la sesión iniciada aquí; las sesiones nunca salen de myCar. Las normas de los servicios, también las de Spotify, no contemplan que una app lea sus páginas.</string>
     <string name="music_myglass_off">Desactivada: la búsqueda de myGlass no encuentra nada en estos servicios</string>
     <string name="music_needs_google">Puede que Google no te deje iniciar sesión dentro de una app: entonces YouTube Music suena sin sesión.</string>
     <string name="music_needs_apple">Necesita una suscripción a Apple Music.</string>

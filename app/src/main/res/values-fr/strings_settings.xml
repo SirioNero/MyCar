@@ -336,7 +336,7 @@
     <string name="music_add_footer">D’autres services de musique, chacun avec son lecteur web dans myCar : leur son arrive dans la voiture par myCar, comme celui de Cinema.</string>
     <string name="music_add_note">Chaque service coché apparaît ici et dans la grille des apps de la voiture.</string>
     <string name="music_myglass_search">Recherche depuis myGlass</string>
-    <string name="music_myglass_on">myGlass, l’écran d’accueil, trouve des titres et des vidéos dans les services activés ici. Les connexions restent dans myCar.</string>
+    <string name="music_myglass_on">myGlass, l\'écran d\'accueil, trouve des titres et des vidéos dans les services activés ici. myCar les lit sur la page web de chaque service, sans l\'afficher, avec la connexion faite ici ; les connexions ne sortent jamais de myCar. Les règles des services, celles de Spotify aussi, ne prévoient pas qu\'une app lise leurs pages.</string>
     <string name="music_myglass_off">Désactivée : la recherche de myGlass ne trouve rien dans ces services</string>
     <string name="music_needs_google">Google peut refuser la connexion dans une app : YouTube Music joue alors sans compte.</string>
     <string name="music_needs_apple">Nécessite un abonnement Apple Music.</string>

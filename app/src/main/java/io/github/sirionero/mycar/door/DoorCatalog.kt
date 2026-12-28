@@ -73,7 +73,7 @@ object DoorCatalog {
         ),
         DoorPage(
             "amazon-music", "https://music.amazon.com/search/{q}", AMAZON.map { "music.amazon.$it" },
-            reads = true, art = listOf("media-amazon.com", "ssl-images-amazon.com"),
+            reads = true, art = listOf("media-amazon.com", "ssl-images-amazon.com"), account = "at-main" to "https://music.amazon.com",
         ),
         DoorPage(
             "deezer", "https://www.deezer.com/search/{q}/track", listOf("www.deezer.com"),
@@ -88,7 +88,7 @@ object DoorCatalog {
         // Cinema's sites, by host.
         DoorPage(
             "cinema:youtube.com", "https://www.youtube.com/results?search_query={q}", listOf("www.youtube.com", "youtube.com"),
-            reads = true, art = listOf("ytimg.com"), keeps = listOf("v"),
+            reads = true, art = listOf("ytimg.com"), keeps = listOf("v"), account = "SAPISID" to "https://www.youtube.com",
         ),
         DoorPage("cinema:raiplay.it", "https://www.raiplay.it/ricerca.html?q={q}", listOf("www.raiplay.it", "raiplay.it")),
         DoorPage("cinema:twitch.tv", "https://www.twitch.tv/search?term={q}", listOf("www.twitch.tv", "twitch.tv")),

@@ -94,8 +94,10 @@ class GlassDoor : ContentProvider() {
     /** 1 with the cookie of a sign-in there, 0 without, -1 where the door can't tell. */
     private fun signedIn(page: DoorPage): Int {
         val (cookie, address) = page.account ?: return -1
-        val cookies = runCatching { CookieManager.getInstance().getCookie(address) }.getOrNull() ?: return 0
-        return if (cookies.split(';').any { it.substringBefore('=').trim() == cookie }) 1 else 0
+        // Where the service has a site per country, the sign-in is on the one the person uses.
+        val there = (listOf(address) + page.opens.map { "https://$it" }).distinct()
+        val manager = runCatching { CookieManager.getInstance() }.getOrNull() ?: return -1
+        return if (there.any { at -> manager.getCookie(at).orEmpty().split(';').any { it.substringBefore('=').trim() == cookie } }) 1 else 0
     }
 
     private fun search(extras: Bundle?): Bundle {

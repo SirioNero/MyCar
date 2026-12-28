@@ -450,7 +450,7 @@
     <string name="music_add_note">Each one ticked shows here, and on the car\'s app grid.</string>
     <!-- The switch that lets the search of myGlass, the Home screen, ask the services that are on (door/GlassDoor) -->
     <string name="music_myglass_search">Search from myGlass</string>
-    <string name="music_myglass_on">myGlass, the Home screen, finds songs and videos in the services that are on here. The sign-ins stay in myCar.</string>
+    <string name="music_myglass_on">myGlass, the Home screen, finds songs and videos in the services that are on here. myCar reads them from each service\'s web page, out of sight, with the sign-in made here; the sign-ins never leave myCar. The services\' rules, Spotify\'s among them, don\'t provide for an app reading their pages.</string>
     <string name="music_myglass_off">Off: the search of myGlass finds nothing in these services</string>
     <!-- What a service needs, under its settings -->
     <string name="music_needs_google">Google may not let you sign in inside an app: then YouTube Music plays signed out.</string>
