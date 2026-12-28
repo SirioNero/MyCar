@@ -505,15 +505,27 @@ Rispondi sempre in **italiano**.
   telefono vero; Roger su Android 16 sul codice unito (provato sul ramo, il 23 dicembre: l'emulatore lì non ha il
   segno accanto all'orologio); la voce vera a telefono bloccato con una sola app condivisa (nell'emulatore il
   riconoscimento non gira).
-  **Da fare**: (1) l'utente sceglie il nome e pubblica lo sperimentale da `release/v0.8.5-alpha2`:
+  Il terzo, **`release/v0.8.5-alpha-home`** (29 dicembre): `release/v0.8.5-alpha2` (0d24057c) più la Home del
+  telefono con la mappa (`feature/home-map`, d88c91aa), la sua rilettura e le sue novità (vedi «La Home del telefono
+  con la mappa»). **È la 0.8.5-alpha che esce**: l'utente ha detto «Ok 0.8.5 alpha» alla Home dentro la 0.8.5-alpha,
+  che non era ancora pubblicata (nessun tag `v0.8.5*` il 29 dicembre). versionCode 61 e nome invariati.
+  `changelog_61`: in cima le quattro righe della Home, poi come sopra. `release/v0.8.5-alpha2` resta a 0d24057c,
+  cioè la 0.8.5-alpha senza la Home, finché non viene portato avanti fino a questo ramo (un fast-forward, lo dice
+  il coordinatore dopo il suo controllo): il link che l'utente ha già punta a quel ramo.
+  **Da fare**: (1) l'utente sceglie il nome e pubblica lo sperimentale da `release/v0.8.5-alpha2`, **dopo** che quel
+  ramo è stato portato avanti fino a `release/v0.8.5-alpha-home` (finché è a 0d24057c pubblicherebbe la 0.8.5 senza
+  la Home):
   `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha2&title=myCar%200.8.5-alpha&prerelease=1`
   (o, se la `v0.8.5-alpha` è già uscita dal primo ramo, `tag=v0.8.5-alpha2` e `title=myCar%200.8.5-alpha2`);
   (2) dopo: «Pre-release» sulla pagina dei rilasci, «Latest» rimasto `v0.8.3-beta`, la corsa Release verde con l'APK
   allegato, Release check sul tag (`over=v0.8.4-alpha`); (3) correzioni: il nome sperimentale dopo, stesso
   versionCode; (4) quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza `prerelease`; (5) l'unione di
-  `release/v0.8.5-alpha2` in `main`, che porta in `main` «Mappe», la porta, le anteprime e Roger (i rami
-  `claude/lucid-goldberg-39aw5i`, `claude/porta-myglass`, `release/v0.8.4-alpha` e `release/v0.8.5-alpha` poi non
-  servono più); (6) con myGlass 0.9.0, la prova della porta con la vera myGlass e un accesso vero, su un telefono.
+  `release/v0.8.5-alpha2` in `main`, che porta in `main` «Mappe», la porta, le anteprime, Roger e la Home con la
+  mappa (i rami `claude/lucid-goldberg-39aw5i`, `claude/porta-myglass`, `release/v0.8.4-alpha`,
+  `release/v0.8.5-alpha`, `feature/home-map` e `release/v0.8.5-alpha-home` poi non
+  servono più); (6) con myGlass 0.9.0, la prova della porta con la vera myGlass e un accesso vero, su un telefono;
+  (7) la Home con la mappa su un telefono vero, prima del normale: negli emulatori una volta il sistema è caduto
+  mentre la mappa partiva e una volta uno scatto è uscito nero, senza una causa trovata.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
@@ -3231,11 +3243,15 @@ Tutti i token in un solo posto, `car/design/`:
   Non provato: su un telefono vero, in auto, su GrapheneOS; «Mostra sul telefono» col telefono in tasca durante un
   viaggio vero (in CI myCar è già davanti sul telefono); i dialoghi di Play Protect; uno scaricamento con myCar dietro
   un'altra app; una variante senza `REQUEST_INSTALL_PACKAGES`.
-- **La Home del telefono con la mappa** (ramo `feature/home-map`, partito da `release/v0.8.5-alpha`, e dal 28 dicembre
-  con dentro `release/v0.8.5-alpha2`, unita senza scontri: anteprime delle notifiche, Roger, il microfono con una
-  sola app; **non è ancora in una versione**: versionCode e versionName non toccati, nessun `changelog_NN`; le
-  novità sono pronte a parte in
-  `.github/release-notes-home-map.md`, testo del rilascio e righe delle Novità nelle 9 lingue e in piratesco).
+- **La Home del telefono con la mappa** (0.8.5, ramo `release/v0.8.5-alpha-home`; fatta sul ramo `feature/home-map`,
+  partito da `release/v0.8.5-alpha`, e dal 28 dicembre con dentro `release/v0.8.5-alpha2`, unita senza scontri:
+  anteprime delle notifiche, Roger, il microfono con una sola app). **Entra nella 0.8.5-alpha** (versionCode 61, mai
+  uscita): al coordinatore, che chiedeva se prepararla come sperimentale 0.8.6-alpha o metterla nella 0.8.5-alpha
+  non ancora pubblicata («una pubblicazione sola, ma tutto insieme»), l'utente ha risposto «Ok 0.8.5 alpha» (28
+  dicembre, 23:18 UTC; letto nella sessione del coordinatore con `get_event`). Le sue novità stanno in cima a
+  `changelog_61` (quattro righe, 18 cartelle) e a `.github/release-notes.md`, dove la parte della Home comincia
+  dicendo che la mappa è nuova e ha girato solo negli emulatori, che cosa si scarica e da chi, come si spegne, e le
+  due cose viste nell'emulatore e non spiegate.
   **Richieste dell'utente**: il 24 dicembre la mappa in sottofondo, in alto una barra per cercare un posto, la mappa
   lo mostra e poi «avvia, indicazioni, classicissimo come Vela Maps», in fondo un'icona con «non collegato, collega»;
   il 28 dicembre, vista la prima immagine: «la nuova home mi piace, il cerchietto e la parte sotto etc.. ma voglio la
@@ -3283,11 +3299,18 @@ Tutti i token in un solo posto, `car/design/`:
   **Una mappa che facesse cadere myCar** (`ui/HomeMapFalls.kt` + `HomeMapFallsTest`, `ui/HomeMapGuard.kt`,
   preferenze `mycar_home_map_guard`): la mappa la disegna codice nativo sul driver grafico del telefono, e la Home
   è la prima cosa che myCar apre, anche quando un'auto si collega: un driver che cadesse lì non lascerebbe arrivare
-  nessuno all'interruttore. Ogni avvio della mappa si scrive prima di crearla (`starting`, con `commit()`) e si
-  cancella al primo fotogramma (`drew`) o quando la mappa si toglie con myCar in piedi (`putAway`); un avvio rimasto
-  scritto da un processo che Android dice caduto (`ApplicationExitInfo`: crash, crash nativo, segnale, ANR) è una
-  caduta, e **due di fila** lasciano la mappa spenta finché non la si richiede (la nota sulla Home con «Try again»,
-  o l'interruttore nelle Impostazioni). Un processo fermato a richiesta, aggiornato o chiuso per memoria non conta.
+  nessuno all'interruttore. Ogni avvio della mappa si scrive prima di crearla (`starting`, con `commit()`, insieme
+  all'ora) e si cancella quando la mappa ha disegnato davvero, strade e nomi (`drew`, dove il log dice «the map
+  drew»), o quando la mappa si toglie con myCar in piedi (`putAway`). Fino alla rilettura del 29 dicembre si
+  cancellava al primo fotogramma della vista, che arriva prima dello stile, con niente della mappa sopra: un driver
+  che cade disegnando la mappa cade dopo, e non sarebbe mai stato contato. Un avvio rimasto scritto da un processo
+  che Android dice caduto (`ApplicationExitInfo`: crash, crash nativo, segnale, ANR) è una caduta, **e lo è anche uno
+  di cui Android non ha scritto la fine** (il sistema intero è andato giù con la mappa che partiva, come
+  nell'emulatore della corsa 52367115558, o il telefono si è spento di colpo): la fine che si guarda è la prima di
+  myCar dall'ora dell'avvio in poi (`HomeMapGuard.ended`, `HomeMapFalls.End`), non l'ultima uscita che Android ha,
+  che con un sistema caduto è quella di un avvio più vecchio. **Due di fila** lasciano la mappa spenta finché non la
+  si richiede (la nota sulla Home con «Try again», o l'interruttore nelle Impostazioni). Un processo fermato a
+  richiesta, aggiornato o chiuso per memoria non conta. Non coperto: una caduta dopo che la mappa ha disegnato.
   **Dove si apre**: sul posto che aspetta, se c'è; se no intorno al telefono (zoom 14,5), se il permesso della
   posizione c'è già e Android ne sa una; se no sul mondo. Quando cambia quello che copre la mappa (una scheda sopra,
   la parte bassa che cresce, la tastiera) la mappa torna a mirare quello a cui mirava, nel mezzo di ciò che resta
@@ -3389,9 +3412,15 @@ Tutti i token in un solo posto, `car/design/`:
   e parte, come per un percorso chiesto in auto (corsa 52345297991: «host: navigation started» senza nessun tocco).
   Ora un posto venuto dal telefono trattiene quel conto (`PlaceForCar.waitsForGo`, letto dal tasto, solo per i
   template dell'app di mappe: `templateConnection() === CarServices.nav`): dal momento in cui il posto passa all'app
-  finché lo schermo che offriva l'avvio non lascia il posto a un altro tipo di schermo (il percorso è partito, o il
-  guidatore è tornato indietro), il guidatore non chiede alla mappa un'altra cosa in auto (assistente, Jolly:
-  `connectNav` con parole → `askedInCar`), l'app non se ne va, il viaggio non finisce; 5 minuti senza nessuno schermo
+  finché lo schermo che offriva l'avvio non lascia il posto a un altro tipo di schermo senza un avvio suo (il
+  percorso è partito, o il guidatore è tornato indietro), l'app non se ne va, il viaggio non finisce; e, se il
+  guidatore chiede alla mappa un'altra cosa in auto (assistente, Jolly: `connectNav` con parole → `askedInCar` →
+  `GoWait.releaseAtNextScreen`), fino al primo schermo che l'app manda dopo. Due strette della rilettura del 29
+  dicembre: prima uno schermo con un avvio seguito da un altro tipo di schermo con un avvio (la scheda del posto e
+  poi i percorsi, un riquadro con un tasto solo prima dei percorsi) finiva l'attesa, con un tocco in mezzo o senza, e
+  il secondo contava da solo; e la richiesta in auto la finiva subito, così il «Vai» del posto del telefono, ancora
+  sullo schermo mentre l'app cercava l'altro, si metteva a contare e partiva se l'app ci metteva più di 5 s. 5 minuti
+  senza nessuno schermo
   con un avvio (un'app che mostra solo il punto) e non si trattiene più niente. Lo schermo «con un avvio» si riconosce
   dal template dell'app, non dalla composizione (la Home dell'auto può non essere in vista): `RoutePreviewNavigationTemplate`
   sempre, `MapTemplate` e `MapWithContentTemplate` con un riquadro a un'azione sola (i tre posti dove sta
@@ -3547,11 +3576,41 @@ Tutti i token in un solo posto, `car/design/`:
   regione (solo il test JVM).
   **Deciso dall'utente il 28 dicembre**: la mappa accesa da subito, che si apre intorno al telefono se il permesso c'è
   già («Mappa subito accesa»); la zona alla ricerca se il guidatore lo sceglie, e gli ultimi 5 posti («Sì a tutte e
-  due»). **Da decidere con l'utente**: (1) in quale versione entra la Home (glielo chiede il coordinatore quando è
-  completa); (2) le schede del momento rifatte nella famiglia delle altre; (3) la cache di MapLibre tiene sul
+  due»); la Home nella 0.8.5-alpha («Ok 0.8.5 alpha»). **Da decidere con l'utente**: (1) le schede del momento
+  rifatte nella famiglia delle altre; (2) la cache di MapLibre tiene sul
   telefono, nei file privati di myCar, le tile delle zone guardate (è ciò che mostra la mappa senza rete; va via coi
-  dati dell'app e resta fuori dalla copia verso un altro telefono): se va bene così. **Non costruiti**: Nominatim; una
+  dati dell'app e resta fuori dalla copia verso un altro telefono): se va bene così; (3) «Portami qui» toccato con
+  un percorso già in corso sull'auto: myCar fa finire quel percorso all'app (`CarAppConnection.navigateTo`, come per
+  un «portami a» detto in auto: Organic Maps ignorava una meta nuova a percorso in corso) e l'anteprima di quello
+  nuovo aspetta il tocco; finché nessuno tocca «Vai» non c'è una guida in corso. **Non costruiti**: Nominatim; una
   scheda che chieda prima di scaricare la mappa.
+  **Rilettura prima del rilascio** (29 dicembre 2026; una sessione a parte, che non l'aveva scritta, sul diff
+  `0d24057c..d88c91aa` di `app/src/main/java`: 33 file; il coordinatore aveva già controllato manifest, dipendenze,
+  la richiesta di `PlaceSearch`, `PlaceService.address`, le righe di log dei file nuovi, `quiet()`, le regole della
+  copia e i testi italiani). **Corretto**, un commit per cosa: (1) l'anteprima dell'auto sul telefono (Impostazioni)
+  prendeva il posto che aspettava: lì l'app di mappe parte, e il `watch` che dà un posto a una mappa già su uno
+  schermo dell'auto lo mandava subito, così il posto non aspettava più il viaggio (`autostart` l'anteprima la
+  lasciava già fuori; ora anche `watch`: `CarServices.phonePreview && !SessionService.running`, come il Jolly); (2)
+  le due strette del «Vai» (sopra); (3) la protezione della mappa (sopra: il primo fotogramma, e la fine non
+  scritta da Android); (4) le parole di una ricerca: una seconda pressione entro 1,5 s dalla domanda di prima aspetta
+  il suo turno, e le parole si leggevano alla partenza della domanda: le lettere scritte in quell'attesa partivano
+  senza una pressione loro; ora sono quelle del momento della pressione (`HomeSearchState.ask`). **Guardato e a
+  posto**: nessuna richiesta parte prima della risposta alla domanda «Cerca vicino» (`NearbyRule`, una sola strada
+  verso `PlaceSearch.search`); la posizione si legge solo col permesso già dato e con la Home in vista
+  (`repeatOnLifecycle(STARTED)`), e si chiede solo al tocco su «dove sono»; la mappa si crea solo con la Home in
+  vista e l'interruttore acceso (`mapOn`, `ON_START`/`ON_STOP` del ciclo di vita, la composizione), anche quando
+  myCar si apre perché arriva l'auto: a telefono bloccato la schermata non è in vista e la mappa non nasce; posti
+  recenti e posto che aspetta stanno solo nei loro due file, niente li esporta, e nel log, nel resoconto e nelle
+  statistiche non ce n'è traccia (anche nelle righe di log di prima: `CarAppConnection` non scrive la meta, il
+  toast di myCar sull'auto non va nel log); tutto quello che la vecchia Home offriva c'è ancora (le undici schede
+  nello stesso ordine, Novità, Come collegarsi con l'aiuto del cavo, Impostazioni, il senza fili con la stessa
+  logica, Disconnetti con la conferma), e la nota dell'audio col suo «Next» è una finestra di `MyCarActivity`, sopra
+  la Home qualunque cosa ci sia sotto. **Visto e lasciato**: con la mappa spenta la posizione si legge lo stesso, per
+  le distanze nei risultati (resta sul telefono); nelle build di prova gli extra di `HomePreview` (un posto che
+  aspetta, la mappa accesa o spenta) li può mandare qualunque app che apra `MyCarActivity`, come gli altri extra di
+  prova; MapLibre manda a OpenFreeMap, con ogni richiesta, il suo User-Agent col nome del pacchetto e la versione
+  di myCar (nessun dato della persona); con la Home in vista per tutto un viaggio (telefono nel supporto, schermo
+  tenuto acceso) la mappa resta su e il telefono chiede la posizione ogni 5 s.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
   cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un
