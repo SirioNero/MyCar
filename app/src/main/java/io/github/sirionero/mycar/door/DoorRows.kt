@@ -29,9 +29,9 @@ object DoorRows {
             val f = record.split(SEP)
             if (f.size < 5) continue
             val title = text(f[0])
-            val open = f[4]
+            val open = page.result(f[4])
             if (title.isEmpty() || open.length > MAX_ADDRESS || !page.mayOpen(open) || rows.any { it.open == open }) continue
-            rows += DoorRow(title, text(f[1]), duration(f[2]), f[3].takeIf { it.length <= MAX_ADDRESS && page.mayShow(it) }, open)
+            rows += DoorRow(title, text(f[1]), duration(f[2]), f[3].takeIf { it.length <= MAX_ADDRESS && page.mayShow(it) }?.let(page::cover), open)
         }
         return DoorRead(if (rows.isEmpty() && state == ROWS) NONE else state, rows)
     }

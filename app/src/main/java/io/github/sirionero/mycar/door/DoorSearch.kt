@@ -3,7 +3,6 @@ package io.github.sirionero.mycar.door
 import android.annotation.SuppressLint
 import android.content.ComponentCallbacks2
 import android.content.Context
-import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
@@ -33,7 +32,12 @@ import java.util.concurrent.TimeUnit
  * before. Nothing plays in it, and the car's own pages are never touched: while myCar is on a
  * car's screen the door doesn't search at all.
  *
- * The page stays for a little after a search, emptied, so the next one finds the engine warm;
+ * Where the service's page takes the words by itself ([DoorPage.home]) its own router is told them,
+ * as when somebody types in its search field: no request with the words in its address leaves, so
+ * the web engine's cache keeps none. Where the words have to go in an address, the engine's cache
+ * is emptied when the search ends: what somebody looked for is not left in a file.
+ *
+ * The page stays for a little after a search, without results, so the next one finds it ready;
  * then it goes, and at once when the phone is short of memory or saving battery. Everything here
  * is on the main thread, but [ask], which waits on the caller's.
  */
@@ -41,7 +45,10 @@ internal object DoorSearch {
 
     class Answer(val error: String?, val rows: List<DoorRow> = emptyList())
 
-    private class Ask(val page: DoorPage, val address: String, val limit: Int) {
+    private class Ask(val page: DoorPage, val words: String, val limit: Int) {
+        val address = page.pageFor(words)
+        var phase = LOADING
+        var routed = 0L
         val done = CompletableFuture<Answer>()
         val started = SystemClock.uptimeMillis()
         var finished = false
@@ -56,13 +63,18 @@ internal object DoorSearch {
     private var web: WebView? = null
     private var reader: String? = null
     private var ask: Ask? = null
+    /** The service whose wordless search page is loaded and ready for its router, if any. */
+    private var home: String? = null
+    /** What is being looked for, for the thread that sees the page's requests; and whether one of them carried it. */
+    @Volatile private var sought: String? = null
+    @Volatile private var written = false
     private val poll = Runnable { poll() }
     private val giveUp = Runnable { ask?.let { end(it, it.read?.rows.orEmpty(), it.failed ?: DoorPact.NO_ANSWER) } }
     private val leave = Runnable { release("unused for a while") }
 
     /** What [page] finds for [words]: waits for it, no longer than [DoorPact.SEARCH_MS]. Never on the main thread. */
     fun ask(context: Context, page: DoorPage, words: String, limit: Int): Answer {
-        val ask = Ask(page, page.pageFor(words), limit)
+        val ask = Ask(page, words, limit)
         val app = context.applicationContext
         main.post { start(app, ask) }
         return runCatching { ask.done.get(DoorPact.SEARCH_MS + SLACK_MS, TimeUnit.MILLISECONDS) }.getOrElse {
@@ -78,7 +90,8 @@ internal object DoorSearch {
 
     /** The phone wants memory back: the page goes, unless it's being read right now, and the covers with it. */
     fun trim(level: Int) {
-        if (level < ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW || level == ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) return
+        // Android says "in the background" to every app nobody is looking at, which the door always is: that isn't it.
+        if (level < ComponentCallbacks2.TRIM_MEMORY_COMPLETE) return
         main.post {
             if (ask == null) release("the phone is short of memory")
             DoorArt.forget()
@@ -99,9 +112,18 @@ internal object DoorSearch {
         }.also { web = it }
         if (reader == null) reader = runCatching { context.assets.open("door/read.js").bufferedReader().use { it.readText() } }.getOrNull()
         this.ask = ask
+        sought = ask.words
         main.removeCallbacks(leave)
-        page.loadUrl(ask.address)
-        main.postDelayed(poll, FIRST_POLL_MS)
+        val wordless = ask.page.home
+        when {
+            wordless == null -> whole(page, ask)
+            home == ask.page.id -> ask.phase = CLEARING
+            else -> {
+                home = null
+                page.loadUrl(wordless)
+            }
+        }
+        main.postDelayed(poll, if (ask.phase == CLEARING) 0 else FIRST_POLL_MS)
         main.postDelayed(giveUp, DoorPact.SEARCH_MS)
     }
 
@@ -109,10 +131,34 @@ internal object DoorSearch {
         val ask = ask ?: return
         val page = web ?: return
         val reader = reader ?: return end(ask, emptyList(), DoorPact.NO_ANSWER)
+        if (ask.phase == LOADING) {
+            // The wordless page is still coming (onPageFinished says when), unless the service sent it to its sign-in.
+            if (signIn(ask.page, page.url.orEmpty())) end(ask, emptyList(), DoorPact.SIGN_IN) else main.postDelayed(poll, POLL_MS)
+            return
+        }
         page.evaluateJavascript("$reader\n__door(${quote(ask.page.id)}, ${ask.limit})") { value ->
             if (this.ask !== ask || web !== page) return@evaluateJavascript
             val said = runCatching { JSONTokener(value).nextValue() as? String }.getOrNull()
             val read = DoorRows.read(said, ask.page, ask.limit)
+            if (ask.phase == CLEARING) {
+                // The rows of the search before are still there until the page has taken them away: they aren't this one's.
+                if (read.rows.isEmpty()) {
+                    ask.phase = ROUTED
+                    ask.routed = SystemClock.uptimeMillis()
+                    route(page, ask.page.route(ask.address))
+                } else {
+                    ask.page.home?.let { route(page, ask.page.route(it)) }
+                }
+                main.postDelayed(poll, POLL_MS)
+                return@evaluateJavascript
+            }
+            if (ask.phase == ROUTED && read.rows.isEmpty() && SystemClock.uptimeMillis() - ask.routed > ROUTER_MS) {
+                // The page's router didn't take the words (the page changed): the address with the words in it, then.
+                MyCarLog.i("door: ${ask.page.id}: its page didn't take the words by itself, loading the results' address")
+                whole(page, ask)
+                main.postDelayed(poll, FIRST_POLL_MS)
+                return@evaluateJavascript
+            }
             if (read.rows.isNotEmpty()) ask.read = read
             ask.same = if (read.rows.size == ask.count) ask.same + 1 else 0
             ask.count = read.rows.size
@@ -154,9 +200,22 @@ internal object DoorSearch {
         main.removeCallbacks(poll)
         main.removeCallbacks(giveUp)
         val page = web ?: return
-        // The page goes, the engine stays warm for the next search: nothing of the service is left running.
-        page.stopLoading()
-        page.loadUrl(BLANK)
+        val wordless = ask.page.home
+        if (wordless != null && home == ask.page.id && ask.phase != WHOLE && (answer.error == null || answer.error == DoorPact.STOPPED)) {
+            // The page stays, without its results, for the next words.
+            route(page, ask.page.route(wordless))
+        } else {
+            // The page goes, the engine stays warm for the next search: nothing of the service is left running.
+            home = null
+            page.stopLoading()
+            page.loadUrl(BLANK)
+        }
+        if (written) {
+            // A request had the words in its address, and the engine's cache keeps addresses: nothing of it stays.
+            written = false
+            page.clearCache(true)
+            MyCarLog.i("door: ${ask.page.id}: the web engine's cache emptied, the words were in an address")
+        }
         main.removeCallbacks(leave)
         val saving = page.context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
         main.postDelayed(leave, if (saving) 0 else KEEP_MS)
@@ -167,6 +226,12 @@ internal object DoorSearch {
         val page = web ?: return
         ask?.let { end(it, emptyList(), DoorPact.NO_ANSWER) }
         web = null
+        home = null
+        sought = null
+        if (written) {
+            written = false
+            page.clearCache(true)
+        }
         page.stopLoading()
         page.destroy()
         MyCarLog.i("door: the search's page is gone ($why)")
@@ -195,8 +260,34 @@ internal object DoorSearch {
         return page
     }
 
+    /** The service's page loaded whole at the address with the words in it. */
+    private fun whole(page: WebView, ask: Ask) {
+        ask.phase = WHOLE
+        home = null
+        page.loadUrl(ask.address)
+    }
+
+    /** Tells the page's own router an address of its site, as its links do. */
+    private fun route(page: WebView, path: String) {
+        page.evaluateJavascript("history.pushState(null,'',${quote(path)});window.dispatchEvent(new PopStateEvent('popstate',{state:null}));", null)
+    }
+
     private class Client : WebViewClient() {
-        override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) = Unit
+        override fun onPageFinished(view: WebView, url: String?) {
+            val ask = ask ?: return
+            if (view !== web || ask.phase != LOADING) return
+            val wordless = ask.page.home ?: return
+            if (DoorCatalog.host(url.orEmpty()) != DoorCatalog.host(wordless)) return
+            home = ask.page.id
+            ask.phase = CLEARING
+        }
+
+        // On the engine's own thread: only looks, and lets every request go its way.
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            val words = sought
+            if (words != null && !written && DoorCatalog.says(request.url.toString(), words)) written = true
+            return null
+        }
 
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
             if (!request.isForMainFrame || view !== web) return
@@ -232,6 +323,12 @@ internal object DoorSearch {
     private fun quote(text: String): String = "\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
     private val SIGN_IN = Regex("accounts\\.|login|signin|sign-in|ServiceLogin", RegexOption.IGNORE_CASE)
+    private const val LOADING = 0
+    private const val CLEARING = 1
+    private const val ROUTED = 2
+    private const val WHOLE = 3
+    /** How long the page's own router has to show a first row before the results' address is loaded instead. */
+    private const val ROUTER_MS = 4_000L
     private const val BLANK = "about:blank"
     private const val WIDTH = 1280
     private const val HEIGHT = 1800

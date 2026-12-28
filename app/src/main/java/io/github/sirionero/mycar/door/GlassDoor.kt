@@ -1,5 +1,6 @@
 package io.github.sirionero.mycar.door
 
+import android.content.ComponentCallbacks2
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.database.Cursor
@@ -25,6 +26,8 @@ import java.io.FileOutputStream
  * never written: not in the log, not in a file, not in the usage note.
  */
 class GlassDoor : ContentProvider() {
+
+    private var known = false
 
     override fun onCreate(): Boolean = true
 
@@ -77,8 +80,12 @@ class GlassDoor : ContentProvider() {
     private fun services(): List<Triple<DoorPage, String, String?>> {
         val app = context!!.applicationContext
         // A process woken only for this has read none of myCar's settings yet.
-        WebMusic.init(app)
-        Cinema.init(app)
+        if (!known) {
+            // Once: what Music and Cinema have on is read from the settings, and kept up by them after that.
+            WebMusic.init(app)
+            Cinema.init(app)
+            known = true
+        }
         val music = WebMusic.enabled().mapNotNull { service -> DoorCatalog.byId(service.id)?.let { Triple(it, service.name, service.appPackage) } }
         val video = Cinema.sites.value.mapNotNull { site -> DoorCatalog.byId(DoorCatalog.cinema(site.host))?.let { Triple(it, site.name, null) } }
         return (music + video).distinctBy { it.first.id }
@@ -165,6 +172,10 @@ class GlassDoor : ContentProvider() {
 
     override fun onTrimMemory(level: Int) {
         DoorSearch.trim(level)
+    }
+
+    override fun onLowMemory() {
+        DoorSearch.trim(ComponentCallbacks2.TRIM_MEMORY_COMPLETE)
     }
 
     // Nothing here is a table.

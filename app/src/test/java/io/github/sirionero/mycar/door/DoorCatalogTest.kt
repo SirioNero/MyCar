@@ -85,4 +85,40 @@ class DoorCatalogTest {
         assertEquals(DoorCatalog.PAGES.filter { it.reads }.map { it.id }.toSet(), lines)
         for (page in DoorCatalog.PAGES.filter { it.reads }) assertTrue(page.id, page.art.isNotEmpty())
     }
+
+    @Test
+    fun `the words are found in an address however it wrote them`() {
+        assertTrue(DoorCatalog.says("https://open.spotify.com/search/bohemian%20rhapsody/tracks", "Bohemian Rhapsody"))
+        assertTrue(DoorCatalog.says("https://www.youtube.com/results?search_query=bohemian+rhapsody", "bohemian rhapsody"))
+        assertTrue(DoorCatalog.says("https://api.example.org/s?q=perch%C3%A9+no", "perché no"))
+        assertFalse(DoorCatalog.says("https://i.scdn.co/image/ab67616d00004851aa", "bohemian rhapsody"))
+        assertFalse(DoorCatalog.says("https://open.spotify.com/search", " "))
+        // An address that isn't written well is still looked at as it is.
+        assertTrue(DoorCatalog.says("https://example.org/%zz/queen", "queen"))
+    }
+
+    @Test
+    fun `spotify takes the words by its own router and gives a cover that is not tiny`() {
+        val spotify = DoorCatalog.byId("spotify")!!
+        assertEquals("https://open.spotify.com/search", spotify.home)
+        assertEquals("/search/dancing%20queen/tracks", spotify.route(spotify.pageFor("dancing queen")))
+        assertEquals("/search", spotify.route(spotify.home!!))
+        assertEquals("https://i.scdn.co/image/ab67616d00001e02abc", spotify.cover("https://i.scdn.co/image/ab67616d00004851abc"))
+        assertEquals("https://i.scdn.co/image/other", spotify.cover("https://i.scdn.co/image/other"))
+        // A wordless page is on the service's own site, and is not the page of some words.
+        for (page in DoorCatalog.PAGES) page.home?.let {
+            assertTrue(page.id, DoorCatalog.host(it) in page.opens)
+            assertFalse(page.id, "{q}" in it)
+            assertEquals(page.id, DoorCatalog.host(it), DoorCatalog.host(page.pageFor("x")))
+        }
+    }
+
+    @Test
+    fun `a video's address keeps only what says which video`() {
+        val youtube = DoorCatalog.byId("cinema:youtube.com")!!
+        assertEquals("https://www.youtube.com/watch?v=abc", youtube.result("https://www.youtube.com/watch?v=abc&list=RDabc&start_radio=1&pp=xyz"))
+        assertEquals("https://www.youtube.com/watch?v=abc", youtube.result("https://www.youtube.com/watch?v=abc"))
+        val spotify = DoorCatalog.byId("spotify")!!
+        assertEquals("https://open.spotify.com/track/1?si=2", spotify.result("https://open.spotify.com/track/1?si=2"))
+    }
 }

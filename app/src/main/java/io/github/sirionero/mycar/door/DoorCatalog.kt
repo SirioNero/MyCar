@@ -18,11 +18,33 @@ class DoorPage(
     val art: List<String> = emptyList(),
     /** The cookie that is there while somebody is signed in, and the address it belongs to; null: the door can't tell. */
     val account: Pair<String, String>? = null,
+    /**
+     * The service's search page without any words, where the page takes the words by itself: its own router is told the
+     * address, as when somebody types there, and no request with the words in its address leaves. Null: [page] is loaded.
+     */
+    val home: String? = null,
+    /** In a cover's address, what says "tiny" and what says "small" in its place, where the page shows tiny ones. */
+    val bigger: Pair<String, String>? = null,
+    /** The only parts of a result's query that say which result it is; empty: all of it. */
+    val keeps: List<String> = emptyList(),
 ) {
     val video: Boolean get() = id.startsWith(DoorPact.CINEMA)
 
     /** [page] for [words]. */
     fun pageFor(words: String): String = page.replace("{q}", DoorCatalog.encode(words))
+
+    /** [address] of this service as its page's router takes it: without the site. */
+    fun route(address: String): String = "/" + address.substringAfter("://").substringAfter('/', "")
+
+    /** A result's [address] with only what says which result it is ([keeps]). */
+    fun result(address: String): String {
+        if (keeps.isEmpty() || '?' !in address) return address
+        val kept = address.substringAfter('?').substringBefore('#').split('&').filter { it.substringBefore('=') in keeps }
+        return address.substringBefore('?') + if (kept.isEmpty()) "" else "?" + kept.joinToString("&")
+    }
+
+    /** A cover's [address], small where the page had it tiny ([bigger]). */
+    fun cover(address: String): String = bigger?.let { address.replace(it.first, it.second) } ?: address
 
     /** Whether [address] is one a result of this service may open: https, on one of [opens]. */
     fun mayOpen(address: String): Boolean = DoorCatalog.host(address)?.let { it in opens } == true
@@ -39,6 +61,7 @@ object DoorCatalog {
         DoorPage(
             "spotify", "https://open.spotify.com/search/{q}/tracks", listOf("open.spotify.com"),
             reads = true, art = listOf("scdn.co", "spotifycdn.com"), account = "sp_dc" to "https://open.spotify.com",
+            home = "https://open.spotify.com/search", bigger = "/image/ab67616d00004851" to "/image/ab67616d00001e02",
         ),
         DoorPage(
             "youtube-music", "https://music.youtube.com/search?q={q}", listOf("music.youtube.com"),
@@ -65,7 +88,7 @@ object DoorCatalog {
         // Cinema's sites, by host.
         DoorPage(
             "cinema:youtube.com", "https://www.youtube.com/results?search_query={q}", listOf("www.youtube.com", "youtube.com"),
-            reads = true, art = listOf("ytimg.com"),
+            reads = true, art = listOf("ytimg.com"), keeps = listOf("v"),
         ),
         DoorPage("cinema:raiplay.it", "https://www.raiplay.it/ricerca.html?q={q}", listOf("www.raiplay.it", "raiplay.it")),
         DoorPage("cinema:twitch.tv", "https://www.twitch.tv/search?term={q}", listOf("www.twitch.tv", "twitch.tv")),
@@ -89,6 +112,14 @@ object DoorCatalog {
             if (c < 0x80 && (c.toChar().isLetterOrDigit() || c.toChar() in "-._~")) append(c.toChar())
             else append('%').append("0123456789ABCDEF"[c shr 4]).append("0123456789ABCDEF"[c and 15])
         }
+    }
+
+    /** Whether [address] has [words] in it, however it wrote them (%20, +, capitals): what a web cache would keep. */
+    fun says(address: String, words: String): Boolean {
+        val wanted = words.trim().lowercase()
+        if (wanted.isEmpty()) return false
+        val plain = runCatching { java.net.URLDecoder.decode(address, "UTF-8") }.getOrDefault(address).lowercase()
+        return wanted in plain || wanted in address.lowercase() || encode(words.trim()).lowercase() in address.lowercase()
     }
 
     /** The host of an https address with nothing odd in it (no user, no port); null for any other. */

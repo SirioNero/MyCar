@@ -23,7 +23,7 @@ class DoorRowsTest {
         val read = DoorRows.read(answer("rows", queen), spotify, 10)
         assertEquals("rows", read.state)
         assertEquals(
-            listOf(DoorRow("Bohemian Rhapsody", "Queen", 354_000, "https://i.scdn.co/image/ab67616d00004851fdab4a163ab9f6db72c952ee", "https://open.spotify.com/track/2JiDi0qAXsPwhPqA2qaKGt")),
+            listOf(DoorRow("Bohemian Rhapsody", "Queen", 354_000, "https://i.scdn.co/image/ab67616d00001e02fdab4a163ab9f6db72c952ee", "https://open.spotify.com/track/2JiDi0qAXsPwhPqA2qaKGt")),
             read.rows,
         )
     }
