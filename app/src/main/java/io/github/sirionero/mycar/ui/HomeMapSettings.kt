@@ -56,6 +56,8 @@ internal fun HomeMapSection() {
                     else -> R.string.settings_home_map_off
                 },
             ),
+            // A phone that can't draw the map has nothing to turn on.
+            enabled = canDraw,
         ) {
             if (canDraw) {
                 // Turned on again after it was left off: tried again.
@@ -87,6 +89,7 @@ internal fun HomeMapSection() {
                     else -> R.string.settings_place_near_off
                 },
             ),
+            enabled = mapOn,
         ) { if (mapOn) PlaceNearby.set(context, it) }
     }
     if (writing) {

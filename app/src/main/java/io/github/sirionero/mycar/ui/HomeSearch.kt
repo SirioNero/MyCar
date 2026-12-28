@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -440,26 +441,45 @@ internal fun HomeSearchPanel(
 
 /**
  * Asked once, at the first search, before anything is sent: may the zone the map shows go with the
- * words, for places near it to come first? It says what goes and what never does; either answer
- * starts the search that was pressed, and Settings changes it afterwards.
+ * words, for places near it to come higher? It says what goes and, on a line of its own, what never
+ * does; either answer starts the search that was pressed, and Settings changes it afterwards. Its
+ * title is the name the setting has there.
  */
 @Composable
 private fun NearQuestion(host: String, onNear: (Boolean) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    Column(
-        Modifier
-            // On a small phone with large letters the question can be taller than the room: it scrolls.
-            .verticalScroll(rememberScrollState())
-            .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 12.dp)
-            .semantics { liveRegion = LiveRegionMode.Polite },
-    ) {
-        Text(stringResource(R.string.home_search_near_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        Text(
-            stringResource(R.string.home_search_near_text, host),
-            style = MaterialTheme.typography.bodyMedium,
-            color = scheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 6.dp),
-        )
+    val scroll = rememberScrollState()
+    val ground = homeRaised()
+    Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 12.dp)) {
+        // Where the words are taller than their room (the keyboard back up, large letters) they
+        // scroll. The two answers never do: the one to drop off would be the one that sends less.
+        Box(Modifier.weight(1f, fill = false)) {
+            Column(Modifier.verticalScroll(scroll).semantics { liveRegion = LiveRegionMode.Polite }) {
+                Text(stringResource(R.string.home_search_near_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    stringResource(R.string.home_search_near_text, host),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+                // What never goes, on a line of its own and in the colour of what matters.
+                Text(
+                    stringResource(R.string.home_search_near_never),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurface,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+            if (scroll.canScrollForward) {
+                Box(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(22.dp)
+                        .background(Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground))),
+                )
+            }
+        }
         Button(onClick = { onNear(true) }, modifier = Modifier.padding(top = 14.dp).fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(R.string.home_search_near_yes), fontWeight = FontWeight.SemiBold)
         }
@@ -481,7 +501,12 @@ private fun Recent(places: List<Place>, here: HomeMapState.Here?, onChoose: (Pla
                 color = scheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(onClick = onClear, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.home_recent_clear)) }
+            // In the quiet colour: the accent is for what searches, connects and goes, and this empties the list at once.
+            TextButton(
+                onClick = onClear,
+                colors = ButtonDefaults.textButtonColors(contentColor = scheme.onSurfaceVariant),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.home_recent_clear)) }
         }
         val scroll = rememberScrollState()
         val ground = homeRaised()
@@ -526,7 +551,12 @@ private fun Recent(places: List<Place>, here: HomeMapState.Here?, onChoose: (Pla
 
 @Composable
 private fun Note(text: String, onRetry: (() -> Unit)? = null) {
-    Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = if (onRetry == null) 14.dp else 4.dp)) {
+    // Large letters above the keyboard: the last sentence, the one on what isn't sent, must not be cut off.
+    Column(
+        Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = if (onRetry == null) 14.dp else 4.dp),
+    ) {
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,

@@ -14,11 +14,12 @@
     <string name="home_search_clear">清除文字</string>
     <string name="home_search_another">搜索其他地点</string>
     <string name="home_search_goes_to">按下“搜索”后，这些文字会连同 myCar 的语言一起发送到搜索服务 %1$s。你的位置不会发送。</string>
-    <string name="home_search_near_title">在地图显示的区域附近搜索？</string>
-    <string name="home_search_near_text">选择“搜索附近”后，你的字词会连同地图显示的区域（四舍五入到约 10 公里）一起发送到 %1$s，让附近的地点排在前面。手机的位置绝不会发送。你可以在“设置”中更改。</string>
+    <string name="home_search_near_title">在地图附近搜索？</string>
+    <string name="home_search_near_text">选择“搜索附近”后，你的字词会连同地图显示的区域（四舍五入到约 10 公里）一起发送到 %1$s，让附近的地点排得更靠前。你可以在“设置”中更改。</string>
+    <string name="home_search_near_never">手机的精确位置绝不会发送。</string>
     <string name="home_search_near_yes">搜索附近</string>
     <string name="home_search_near_no">只发送字词</string>
-    <string name="home_search_goes_to_near">按下“搜索”后，这些文字会连同 myCar 的语言和地图显示的区域（四舍五入到约 10 公里）一起发送到搜索服务 %1$s。你的位置不会发送。</string>
+    <string name="home_search_goes_to_near">按下“搜索”后，这些文字会连同 myCar 的语言和地图显示的区域（四舍五入到约 10 公里）一起发送到搜索服务 %1$s。你的精确位置不会发送。</string>
     <string name="home_recent_title">最近</string>
     <string name="home_recent_clear">清除</string>
     <string name="home_search_finding">正在搜索…</string>
@@ -41,7 +42,7 @@
     <string name="home_position_denied">要查看你的位置，请授予 myCar“位置信息”权限。</string>
     <string name="home_position_unknown">手机暂时无法确定自己的位置。</string>
     <string name="home_map_credits_title">地图来自哪里</string>
-    <string name="home_map_credits_text">地图来自 OpenFreeMap（© OpenMapTiles，数据 © OpenStreetMap 贡献者），由 MapLibre 绘制。地点由 komoot 的 Photon 在 OpenStreetMap 的数据中查找。\n\n此屏幕显示时，手机会从 OpenFreeMap 下载你正在查看的那部分地图：打开时是你周围的那部分。提供地图的一方能看到是哪一部分，但看不到你所在的确切位置。只有在你按下“搜索”时，搜索才会连同 myCar 的语言发送文字；如果你选择了“搜索附近”，还会发送地图显示的区域（四舍五入到约 10 公里）。绝不会发送手机的位置。你最近选择的地点只保存在这部手机上。</string>
+    <string name="home_map_credits_text">地图来自 OpenFreeMap（© OpenMapTiles，数据 © OpenStreetMap 贡献者），由 MapLibre 绘制。地点由 komoot 的 Photon 在 OpenStreetMap 的数据中查找。\n\n此屏幕显示时，手机会从 OpenFreeMap 下载你正在查看的那部分地图：打开时是你周围的那部分。提供地图的一方能看到是哪一部分，但看不到你所在的确切位置。只有在你按下“搜索”时，搜索才会连同 myCar 的语言发送文字；如果你选择了“搜索附近”，还会发送地图显示的区域（四舍五入到约 10 公里）。绝不会发送手机的精确位置。你最近选择的地点只保存在这部手机上。</string>
     <string name="home_map_left_off">myCar 在地图启动时关闭了两次：地图暂时关闭。</string>
     <string name="home_map_not_loading">地图无法加载。</string>
     <string name="home_map_offline">没有网络：地图无法加载。</string>
@@ -55,7 +56,7 @@
     <string name="settings_place_search_public">Photon 的公共服务器（%1$s）</string>
     <string name="settings_place_search_text">按下“搜索”时，搜索的文字会发送到这个地址。myCar 使用由 komoot 运营的 Photon 公共服务器：免费，供偶尔搜索使用，不保证一定响应。如果你有自己的 Photon，请在这里填写它的地址。留空则使用公共服务器。</string>
     <string name="settings_place_near">在地图附近搜索</string>
-    <string name="settings_place_near_on">地图显示的区域（四舍五入到约 10 公里）会连同字词一起发送到搜索服务。绝不发送手机的位置</string>
+    <string name="settings_place_near_on">地图显示的区域（四舍五入到约 10 公里）会连同字词一起发送到搜索服务。绝不发送手机的精确位置</string>
     <string name="settings_place_near_off">只有字词会发送到搜索服务</string>
     <string name="settings_place_near_no_map">地图关闭时没有区域可发送：只发送字词</string>
     <string name="settings_place_search_address">地址</string>

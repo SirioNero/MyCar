@@ -14,11 +14,12 @@
     <string name="home_search_clear">Effacer les mots</string>
     <string name="home_search_another">Chercher un autre lieu</string>
     <string name="home_search_goes_to">Appuyez sur Rechercher et ces mots partent vers %1$s, le service de recherche, avec la langue de myCar. Votre position n\'est pas envoyée.</string>
-    <string name="home_search_near_title">Chercher près de ce que montre la carte ?</string>
-    <string name="home_search_near_text">Avec « Chercher à proximité », vos mots partent vers %1$s avec la zone que montre la carte, arrondie à environ 10 km, pour que les lieux proches arrivent en premier. La position du téléphone n\'est jamais envoyée. Vous pouvez le changer dans les Paramètres.</string>
+    <string name="home_search_near_title">Chercher près de la carte ?</string>
+    <string name="home_search_near_text">Avec « Chercher à proximité », vos mots partent vers %1$s avec la zone que montre la carte, arrondie à environ 10 km, pour que les lieux proches remontent dans la liste. Vous pouvez le changer dans les Paramètres.</string>
+    <string name="home_search_near_never">La position exacte du téléphone n\'est jamais envoyée.</string>
     <string name="home_search_near_yes">Chercher à proximité</string>
     <string name="home_search_near_no">Les mots seulement</string>
-    <string name="home_search_goes_to_near">Appuyez sur Rechercher et ces mots partent vers %1$s, le service de recherche, avec la langue de myCar et la zone que montre la carte, arrondie à environ 10 km. Votre position n\'est pas envoyée.</string>
+    <string name="home_search_goes_to_near">Appuyez sur Rechercher et ces mots partent vers %1$s, le service de recherche, avec la langue de myCar et la zone que montre la carte, arrondie à environ 10 km. Votre position exacte n\'est pas envoyée.</string>
     <string name="home_recent_title">Récents</string>
     <string name="home_recent_clear">Effacer</string>
     <string name="home_search_finding">Recherche…</string>
@@ -41,7 +42,7 @@
     <string name="home_position_denied">Pour voir où vous êtes, autorisez myCar à accéder à la position.</string>
     <string name="home_position_unknown">Le téléphone ne sait pas où il se trouve pour le moment.</string>
     <string name="home_map_credits_title">D’où vient la carte</string>
-    <string name="home_map_credits_text">La carte vient d’OpenFreeMap (© OpenMapTiles, données © les contributeurs d’OpenStreetMap) et elle est dessinée par MapLibre. Les lieux sont trouvés par Photon, de komoot, dans les données d’OpenStreetMap.\n\nTant que cet écran est affiché, le téléphone télécharge depuis OpenFreeMap la zone de la carte que vous regardez : à l’ouverture, celle qui vous entoure. Celui qui la sert voit de quelle zone il s’agit, pas l’endroit exact où vous êtes. Une recherche n’envoie ses mots, avec la langue de myCar, que lorsque vous appuyez sur Rechercher ; si vous avez choisi « Chercher à proximité », aussi la zone que montre la carte, arrondie à environ 10 km. Jamais la position du téléphone. Les derniers lieux choisis restent sur ce téléphone seulement.</string>
+    <string name="home_map_credits_text">La carte vient d’OpenFreeMap (© OpenMapTiles, données © les contributeurs d’OpenStreetMap) et elle est dessinée par MapLibre. Les lieux sont trouvés par Photon, de komoot, dans les données d’OpenStreetMap.\n\nTant que cet écran est affiché, le téléphone télécharge depuis OpenFreeMap la zone de la carte que vous regardez : à l’ouverture, celle qui vous entoure. Celui qui la sert voit de quelle zone il s’agit, pas l’endroit exact où vous êtes. Une recherche n’envoie ses mots, avec la langue de myCar, que lorsque vous appuyez sur Rechercher ; si vous avez choisi « Chercher à proximité », aussi la zone que montre la carte, arrondie à environ 10 km. Jamais la position exacte du téléphone. Les derniers lieux choisis restent sur ce téléphone seulement.</string>
     <string name="home_map_left_off">myCar s\'est fermé deux fois pendant le démarrage de la carte : la carte est désactivée pour l\'instant.</string>
     <string name="home_map_not_loading">La carte ne se charge pas.</string>
     <string name="home_map_offline">Pas de réseau : la carte ne se charge pas.</string>
@@ -55,7 +56,7 @@
     <string name="settings_place_search_public">Serveur public de Photon (%1$s)</string>
     <string name="settings_place_search_text">Les mots d’une recherche partent vers cette adresse quand vous appuyez sur Rechercher. myCar utilise le serveur public de Photon, géré par komoot : gratuit, pour des recherches occasionnelles, sans garantie de réponse. Si vous avez votre propre Photon, écrivez ici son adresse. Laissez vide pour le serveur public.</string>
     <string name="settings_place_near">Chercher près de la carte</string>
-    <string name="settings_place_near_on">Avec les mots, la zone que montre la carte part vers le service de recherche, arrondie à environ 10 km. Jamais la position du téléphone</string>
+    <string name="settings_place_near_on">Avec les mots, la zone que montre la carte part vers le service de recherche, arrondie à environ 10 km. Jamais la position exacte du téléphone</string>
     <string name="settings_place_near_off">Seuls les mots partent vers le service de recherche</string>
     <string name="settings_place_near_no_map">Sans la carte, il n\'y a pas de zone à envoyer : seuls les mots partent</string>
     <string name="settings_place_search_address">Adresse</string>

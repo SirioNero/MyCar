@@ -38,6 +38,9 @@
 #  home-map-lang      NOT part of "home" (a dozen questions to Photon's public server, from the runner):
 #                     the names it gives for the same words with each of myCar's languages in
 #                     Accept-Language, alone and with English after it.
+#  home-map-near-zoom NOT part of "home" either (a dozen questions more): what Photon finds near the
+#                     area myCar would send from Milan (45.5, 9.2), for each width it can be told to
+#                     prefer ("zoom" 11 to 14), with how far each place is from the middle of Milan.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
 #                     its route to it (ACTION_NAVIGATE with the coordinates and the name), which waits
 #                     for the tap on "Go" and starts at it. And small.
@@ -361,6 +364,29 @@ home_map_lang() {
     done
 }
 home_map_lang
+
+# How wide around the area Photon prefers places: the same words near the area myCar sends from
+# the middle of Milan, for each "zoom", and how far from the Duomo each place found is. From the
+# runner, a question every two seconds; only when named.
+home_map_near_zoom() {
+    home_named home-map-near-zoom || return
+    local d=previews/home-map-near-zoom z q
+    mkdir -p $d
+    for q in farmacia castello%20sforzesco supermercato; do
+        for z in none 11 12 13 14; do
+            echo "--- $q, zoom $z ---" | tee -a "$d/found.txt"
+            curl -s -m 20 -A "myCar/CI (https://github.com/SirioNero/MyCar)" -H "Accept: application/json" -H "Accept-Language: it" \
+                "https://photon.komoot.io/api?q=$q&limit=8$([ "$z" = none ] || echo "&lat=45.5&lon=9.2&zoom=$z")" |
+                jq -r '.features[]? | [(.geometry.coordinates[1] | tostring), (.geometry.coordinates[0] | tostring), (.properties.name // "-"), (.properties.city // "-")] | @tsv' 2>/dev/null |
+                awk -F'\t' 'function rad(x) { return x * 3.14159265 / 180 }
+                    { la = rad($1); lo = rad($2); a = rad(45.4641); b = rad(9.1919)
+                      h = sin((la - a) / 2) ^ 2 + cos(a) * cos(la) * sin((lo - b) / 2) ^ 2
+                      printf "%6.1f km  %s, %s\n", 6371 * 2 * atan2(sqrt(h), sqrt(1 - h)), $3, $4 }' | tee -a "$d/found.txt"
+            sleep 2
+        done
+    done
+}
+home_map_near_zoom
 
 home_map_settings() {
     home_named home-map-settings || return

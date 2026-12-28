@@ -547,13 +547,16 @@ internal fun <T> PickDialog(
     )
 }
 
-/** A setting that is on or off, the whole row the switch. */
+/**
+ * A setting that is on or off, the whole row the switch. Not [enabled], the switch is dimmed and a
+ * tap does nothing: the line under the title says why.
+ */
 @Composable
-internal fun SwitchRow(title: String, checked: Boolean, subtitle: String? = null, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(title: String, checked: Boolean, subtitle: String? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     SettingsRow(
         title,
-        Modifier.toggleable(checked, role = Role.Switch, onValueChange = onChange),
+        Modifier.toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
         subtitle = subtitle,
-        trailing = { Switch(checked = checked, onCheckedChange = null) },
+        trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
     )
 }
