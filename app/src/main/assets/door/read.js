@@ -21,17 +21,16 @@ var PAGES = {
     by: 'a[href^="/artist/"]'
   },
   "youtube-music": {
-    row: 'ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer',
+    row: 'ytmusic-responsive-list-item-renderer',
     link: 'a[href*="watch?v="]',
+    title: '.title',
     by: '.secondary-flex-columns a[href*="channel/"]',
     wall: 'ytmusic-message-renderer a[href*="ServiceLogin"]'
   },
   "amazon-music": {
-    row: 'music-horizontal-item[primary-href*="trackAsin"]',
-    link: '@primary-href',
-    title: '@primary-text',
-    by: '@secondary-text',
-    art: '@image-src'
+    row: '[data-testid$="_TrackItem"]',
+    link: 'a[href^="/tracks/"]',
+    by: 'a[href^="/artists/"]'
   },
   "soundcloud": {
     row: '.searchList__item .sound',
