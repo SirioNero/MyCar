@@ -230,8 +230,10 @@ kept_previews() {
     rm -f "$KP/tone.apk"
     adb shell pm revoke "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
     adb shell settings put global disable_screen_share_protections_for_apps_and_notifications 0
-    # Whether it is granted, not only asked for: the line with "granted=" (none when Android took it away whole).
-    echo "kept-previews: myCar's WRITE_SECURE_SETTINGS: $(adb shell dumpsys package "$PKG" | tr -d '\r' | grep 'WRITE_SECURE_SETTINGS' | grep -m1 'granted=' | sed 's/^ *//' || true); protections off: $(adb shell settings get global disable_screen_share_protections_for_apps_and_notifications | tr -d '\r')"
+    # Whether it is granted, not only asked for: a line with "granted=true" (taken away, Android lists none).
+    local held
+    held=$(adb shell dumpsys package "$PKG" | tr -d '\r' | grep -c 'android.permission.WRITE_SECURE_SETTINGS: granted=true' || true)
+    echo "kept-previews: myCar holds WRITE_SECURE_SETTINGS: $([ "${held:-0}" -gt 0 ] && echo yes || echo no); protections off: $(adb shell settings get global disable_screen_share_protections_for_apps_and_notifications | tr -d '\r')"
     adb shell pm grant "$PKG" android.permission.RECORD_AUDIO || true
     adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
     adb logcat -c

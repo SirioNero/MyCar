@@ -613,6 +613,9 @@ class AudioCaptureService : Service() {
         super.onDestroy()
         ending = true
         main.removeCallbacks(giveUp)
+        // Stopped while up for Android's answer (the notification's Stop): its wait ends with it.
+        waiting = false
+        main.removeCallbacks(waitOver)
         unpark()
         reading = false
         runCatching { thread?.join(500) }
