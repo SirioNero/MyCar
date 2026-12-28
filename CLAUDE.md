@@ -219,7 +219,11 @@ Rispondi sempre in **italiano**.
   fotogrammi di `ring/`. Verificato (0.7.9): lampo in auto e sul telefono, Roger nel launcher e ritorno a
   Classica con lo stesso pid.
   Ogni esecuzione sovrascrive `ci/car-preview` (il workflow non ha un gruppo di concorrenza): con più branch
-  in CI, una corsa alla volta, e scaricarlo appena finisce.
+  in CI, una corsa alla volta, e scaricarlo appena finisce. Dal 28 dicembre 2026 il workflow ha l'ingresso
+  `publish`: il ramo `ci/…` su cui pubblicare gli scatti (predefinito `ci/car-preview`; rifiuta `ci/stats`,
+  `ci/release-check*` e tutto ciò che non comincia per `ci/`, e allora torna al predefinito). Così più sessioni
+  lavorano insieme senza sovrascriversi: la Home con la mappa pubblica su `ci/home-map`
+  (`-f "inputs[publish]=ci/home-map"`).
 - Prova della release in CI: il workflow **Release check** (`.github/workflows/release-check.yml` +
   `.github/release-check.sh`, `.github/tailscale.sh`) installa una release pubblicata (o il branch
   firmato come release, `tag=branch`) in un emulatore, accanto a un Home Assistant e a un Music
@@ -435,15 +439,16 @@ Modulo unico `:app` (cartella `app/`), package `io.github.sirionero.mycar`. UI *
 | Package | Ruolo |
 |---|---|
 | radice | Protocollo AA: `MyCarRunner` (sessione, canali, video/audio), `SessionService` (servizio in primo piano del viaggio), `Tailnet` (Tailscale/VPN per i messaggi di Plancia e Xonos), `Framing`, `Protobuf`, `PhoneTls`, `ServiceDiscovery`, `CertProvider` / `CertDownloader`, `VideoSource` (encoder), `ScreenProjector` (VirtualDisplay + `Presentation` con Compose → encoder → auto), `MyCarActivity` (possiede la sessione USB/wireless), `PermissionActivity` (la domanda di Android sul telefono per un tocco sull'auto), `MyCarLog`, `AppLanguage` (la lingua di myCar) e `Words` (i suoi testi fuori dalle schermate), `MyCarApplication` |
-| `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra, o dove lo mette `DockPlace`; `DockBubbles` le nuvolette), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `Jolly` / `JollyScreen` / `JollyLook` / `JollyKey` / `JollyLookPicker` (il tasto Jolly: comando, scelta, colore e simbolo, animazione al tocco), `GamesApp` / `GamesAsks` / `GamesWidget` / `GameOnCar` (Giochi in auto: app, parte di pagina, accanto alla mappa), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), `CarProfiles` / `CarProfileRules` / `ThisCarSettings` (i profili delle auto), template Car App Library (`Template*`) |
+| `car/` | **UI mostrata sull'auto**: `CarUi` (root: tema, navigazione, overlay, transizioni), `CarDock` (dock a sinistra, o dove lo mette `DockPlace`; `DockBubbles` le nuvolette), `CarHomeScreen` (mappa + player), `HomePager` / `HomePages` / `HomeWidgets` (pagine della Home ai lati della mappa, widget meteo e agenda), `GlassPlayer` (player accanto alla mappa), `CarLauncher` (griglia app a pagine), `PhoneAssistants` (assistente vocale a scelta), `AssistantLanguage` + frasari (l'assistente nella lingua di myCar), `AssistantBrain` (quello che non è un comando va a Home Assistant), `ReplyWords` / `PlayOrHouse` / `WholePhrases` (regole pure dell'assistente: risposte nel conto alla rovescia, «metti» per la casa o per la musica, domande intere), `WallpaperPicker`, `MediaScreen`, `PhoneDialerScreen` / `PhoneRecents` (Telefono: Recenti, contatti, tastierino), `QuickReplyTexts` (risposte rapide nella lingua di myCar), `CallOverlay`, `CarDashboardScreen`, `CarSettingsScreen`, `PlanciaApp` / `PlanciaWeb` / `PlanciaScripts` (Plancia integrata), `CinemaApp` / `CinemaShelves` / `CinemaPlayer` / `CinemaContinue` (Cinema in auto), `Jolly` / `JollyScreen` / `JollyLook` / `JollyKey` / `JollyLookPicker` (il tasto Jolly: comando, scelta, colore e simbolo, animazione al tocco), `GamesApp` / `GamesAsks` / `GamesWidget` / `GameOnCar` (Giochi in auto: app, parte di pagina, accanto alla mappa), `CarDriving` (stato di guida detto dall'auto, per il video), `CarWebContext` (il contesto di ogni WebView sullo schermo dell'auto), `WebSelect` (menu a tendina delle pagine), `AppLinks` (link alle app nelle pagine), `TemplateBack` / `BackCloses` (tasto Indietro dell'auto), `WebMusicApp` / `WebMusicPage` / `WebMusicScripts` (i lettori web dei servizi musicali), `CarClipboard` (appunti tra telefono e auto nella tastiera dell'auto), `CarNavigator` (stack schermate `CarScreen`), `CarProfiles` / `CarProfileRules` / `ThisCarSettings` (i profili delle auto), `PlaceForCar` / `GoWait` (il posto scelto sulla Home del telefono verso l'app di mappe dell'auto; il suo «Vai» aspetta il guidatore), template Car App Library (`Template*`) |
 | `car/theme/` | Design system attuale dei controlli: `GsTheme` / `ControlLook` (temi Flat/Tactile/Keycap), `GsControls` (`GsButton`, `GsIconButton`, `gsColors`), `GsSeekBar`, `GsSwitch` |
-| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen`, `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `CarProfilesSettings` (Le mie auto: i profili delle auto), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `GlassDoorSettings` (in Musica, l'interruttore della ricerca di myGlass), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` / `GameControllerScreen` / `GameOnCarCard` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo, controller), `JollySettings` / `JollyLookDialog` (il tasto Jolly dal telefono), `AppIcons` / `AppIconSettings` (l'icona di myCar nel launcher), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
+| `ui/` | **UI sul telefono**: onboarding (`IntroScreen` col veliero `PirateShip`, `SetupScreen`; le vecchie `CertSetupScreen` / `SetupGuideScreen`), `UpdateSplash` (la bandiera dopo ogni aggiornamento), `HomeScreen` (la Home con la mappa dietro: `HomeMap` / `HomeMapNight` la mappa, `HomeSearch` la barra di ricerca e il posto scelto, `HomeConsole` la parte bassa col tasto rotondo, `HomePosition` la posizione, `HomeMapSettings` le sue due impostazioni), `SettingsScreen`, `LanguageSettings` (la lingua), `IntroBadges` (i distintivi animati delle pagine dell'introduzione della 0.7 e la fila dei servizi musicali), `CarScreenSettings` (le impostazioni dell'auto sul telefono, coi pezzi `Pick`/`PickRow`/`PickDialog`/`SwitchRow`), `CarPagesSettings` (le pagine accanto alla mappa dal telefono), `CarProfilesSettings` (Le mie auto: i profili delle auto), `AssistantSettings` (l'assistente vocale, in Voce), `MusicSettings` (la sezione Musica: Xonos, Spotify e gli altri servizi), `GlassDoorSettings` (in Musica, l'interruttore della ricerca di myGlass), `PlanciaSettings` (account di Home Assistant per Plancia), `XonosSettings` (account di Music Assistant per Xonos, nella sezione Musica), `CinemaSettings` (siti di Cinema e "Video only when parked"), `GamesSettings` / `GameActivity` / `GameControllerScreen` / `GameOnCarCard` (Giochi sul telefono: sezione, catalogo, gioco a tutto schermo, controller), `JollySettings` / `JollyLookDialog` (il tasto Jolly dal telefono), `AppIcons` / `AppIconSettings` (l'icona di myCar nel launcher), `MyCarTheme` (Material You), `AboutLinks` (link, donazioni, avvisi di licenza) |
 | `host/` | Host Car App Library per app di terze parti (`CarAppConnection`, `KnownApps`) |
 | `cinema/` | Cinema: `Cinema` (i siti, "solo a macchina ferma", `MORE` suggeriti), `SiteIcons` (l'icona che ogni sito dà di sé, scaricata e tenuta sul telefono), `PhoneVideos` (video del telefono), `TvLists` + `M3u` (liste IPTV), `ChannelLogos` |
 | `games/` | Giochi: `GameNative` (ponte JNI verso mGBA, `app/src/main/cpp/`), `GameCatalog` (Homebrew Hub), `GameLibrary` (giochi sul telefono), `GameShots`, `GameSession` (il gioco in corso), `OtherMusic` (altra musica che suona), `FrameSlots`, `PadLayout` / `GameControls` (tasti sullo schermo, tasti fisici), `Games` ("solo a macchina ferma") |
 | `home/` | Home Assistant di Plancia integrata: `HomeAssistant` (account, collegamento per tutto il viaggio, plance, import dall'app Plancia), `HaClient` (WebSocket, OkHttp), `Panels` (plance e titoli), `Assist` + `AssistPlan` (le domande all'assistente vocale di Home Assistant) |
 | `audio/` | Audio verso l'auto (`AudioLink`, cattura `AudioCaptureService`, `DirectFeed` per la musica di myCar stesso, `CarMic`) |
 | `bridge/` | Il ponte verso le app Plancia e Xonos per myCar lasciata fuori da Tailscale: `AppBridge` (legame e richiesta di una connessione), `Bridges` (quali connessioni passano dal ponte), `BridgedSockets` (`BridgeDns`, `BridgeSocketFactory` per OkHttp), `BridgeProxy` (la pagina di Plancia: proxy SOCKS5 nel WebView) |
+| `places/` | I posti della Home del telefono: `Place`, `PlaceSearch` (la richiesta al servizio di ricerca, solo al tasto Cerca) con `PhotonPlaces` (lettura delle risposte) e `PlaceService` (l'indirizzo del servizio), `WaitingPlace` (il posto che aspetta l'auto), `PlaceLink` (il link `geo:` per l'app di mappe) |
 | `door/` | La porta per la ricerca di myGlass: `GlassDoor` (il `ContentProvider` che risponde solo a myGlass), `DoorPact` (il patto: nomi, limiti, chi può chiamare), `DoorCatalog` (la pagina di ricerca di ogni servizio, dove si aprono le risposte, da dove vengono le copertine), `DoorRows` (quello che la pagina dice, controllato), `DoorSearch` (la pagina fuori vista), `DoorArt` (le copertine, solo in memoria), `DoorSwitch` (il sì e il no); `assets/door/read.js` (il lettore delle pagine) |
 | `webmusic/` | Servizi musicali web dentro myCar: `WebMusic` (catalogo, interruttori), `WebMusicMediaService` (lettore Media3 per servizio), `WebMusicPlayer`, `WebPlayerState`, `WebMusicSignIn` (accesso sul telefono) |
 | `xonos/` | Xonos integrato: `Xonos` (account, connessione, libreria), `XonosAccount` (import dall'app Xonos), il motore di Xonos (`data/`, `sendspin/`, `playback/`: Music Assistant, Sendspin, lettore Media3 `PlaybackService`), `sendspin/CarLinkOutput` (uscita dritta verso l'auto) |
@@ -2855,6 +2860,9 @@ Tutti i token in un solo posto, `car/design/`:
   nessuna dipendenza nuova, la Home del telefono resta senza mappa): myCar propone di installare **Vela Maps** con un
   tocco; il nome di questa parte è **«Mappe»** (Maps, Mapas, Karten, Cartes, Χάρτες, Карты, 地图; in piratesco «Rotta»,
   Course, Rumbo, Kurs, Cap, Rumo, Ρότα, Курс, 航线). Non riproporre la mappa integrata senza una nuova richiesta.
+  **La nuova richiesta è arrivata il 28 dicembre 2026**, per la sola Home del telefono (vedi «La Home del telefono
+  con la mappa»): lì c'è una mappa disegnata da MapLibre. In auto non cambia niente: la mappa resta dell'app di
+  mappe, myCar non è un navigatore, e chi non ha un'app di mappe riceve ancora Vela Maps da questo passo.
   **Cosa conta come mappa** (`setup/MapApps.kt`, `usable`): le app di navigazione con un `CarAppService`, meno myCar,
   quelle nascoste (`KnownApps.isHidden`: Google Maps), Android Auto e quelle che myCar non avvia da sola
   (`KnownApps.wontStart`: Waze non modificata, Magic Earth, chi ha rifiutato myCar); sono le stesse che sceglie
@@ -2989,6 +2997,206 @@ Tutti i token in un solo posto, `car/design/`:
   Non provato: su un telefono vero, in auto, su GrapheneOS; «Mostra sul telefono» col telefono in tasca durante un
   viaggio vero (in CI myCar è già davanti sul telefono); i dialoghi di Play Protect; uno scaricamento con myCar dietro
   un'altra app; una variante senza `REQUEST_INSTALL_PACKAGES`.
+- **La Home del telefono con la mappa** (ramo `feature/home-map`, partito da `release/v0.8.5-alpha`; **non è ancora in
+  una versione**: versionCode e versionName non toccati, nessun `changelog_NN`; le novità sono pronte a parte in
+  `.github/release-notes-home-map.md`, testo del rilascio e righe delle Novità nelle 9 lingue e in piratesco).
+  **Richieste dell'utente**: il 24 dicembre la mappa in sottofondo, in alto una barra per cercare un posto, la mappa
+  lo mostra e poi «avvia, indicazioni, classicissimo come Vela Maps», in fondo un'icona con «non collegato, collega»;
+  il 28 dicembre, vista la prima immagine: «la nuova home mi piace, il cerchietto e la parte sotto etc.. ma voglio la
+  mappa più grande, e una barra di ricerca che permette di scegliere dove andare», e «quando si collega l'auto Vela
+  Maps sia preimpostata per andare in tale posto». Approvata lo stesso giorno la proposta del coordinatore («il resto
+  ok come proposto»): mappa dietro tutto, MapLibre con le tile di OpenFreeMap e un interruttore per spegnerla,
+  ricerca con Photon solo quando si preme Cerca, in auto l'app di mappe si apre sul percorso e **non parte da sola**.
+  **Com'è** (`ui/HomeScreen.kt`): la mappa dietro tutto, da bordo a bordo, anche sotto la barra di stato; in alto la
+  barra di ricerca (`ui/HomeSearch.kt`); in mezzo, sopra la mappa, solo quello che serve adesso (la scheda del posto
+  scelto, quello che la ricerca ha trovato, o le schede del momento); in basso la parte col tasto rotondo
+  (`ui/HomeConsole.kt`). Il nome «myCar» e la versione non stanno più in cima: la versione resta in Novità e nelle
+  Impostazioni. Non c'è più la riga che nomina il cavo quando non c'è un'auto (con la mappa spenta sì, al centro).
+  **La mappa** (`ui/HomeMap.kt`): MapLibre Native, che disegna **solo con Vulkan**; il manifest della libreria lo vuole
+  obbligatorio, il nostro lo rende facoltativo (`<uses-feature … vulkan.version … required="false" tools:replace>`), e
+  `HomeMapSetting.canDraw()` guarda `FEATURE_VULKAN_HARDWARE_VERSION`: senza, la Home resta come con la mappa spenta,
+  una riga nel log lo dice una volta e l'interruttore nelle Impostazioni dice che questo telefono non la disegna.
+  **Disegna solo con la Home in vista**: la vista della mappa nasce a `onStart` e si distrugge a `onStop` (la camera
+  resta in memoria), quindi niente si scarica con myCar dietro un'altra app o durante un viaggio a schermo spento.
+  Niente della mappa sta nel repository né nell'APK: gli stili sono quelli di OpenFreeMap, scaricati come sono
+  (`https://tiles.openfreemap.org/styles/dark` per i temi scuri, `…/positron` per i chiari; nessuna chiave, nessun
+  account). Quello scuro di serie è quasi nero, con le strade di un tono più chiare, e sul telefono non si vedevano;
+  quello chiaro è tutto grigi a un tono l'uno dall'altro, acqua grigia e niente verde. `ui/HomeMapNight.kt` e
+  `ui/HomeMapDay.kt`, a stile caricato, danno ai loro livelli i colori di myCar **per nome del livello**: scura,
+  terra ardesia `#1A1D24`, edifici appena più chiari della terra e più scuri di ogni via (se no i cortili sono buchi
+  neri), sentieri sotto le vie, strade per rango (`#323A48`, `#454F61`, `#5A6679`), acqua `#1A4668`, verde `#1F3829`,
+  nomi leggibili; chiara, strade bianche su un grigio freddo `#E6E8EB`, acqua azzurra, verde, nomi che non gridano.
+  Un livello che lo stile non ha più si salta, uno nuovo tiene i suoi colori; nel log «the dark map took myCar's
+  colours on 45 of its layers». **Un livello è di myCar** (`mycar-grass`, aggiunto sopra `landcover_wood`): erba e
+  parchi dalle tile dello stile stesso (`landcover`, classe `grass`), che gli stili grigi non disegnano (il Parco di
+  Monza aveva il colore del suolo). I nomi dei livelli sono letti da `hyperknot/openfreemap-styles` su GitHub;
+  copiato da lì non c'è altro. **L'attribuzione** è quella che dichiarano le fonti dello stile, letta dallo stile caricato
+  (`readCredit`, da `Source.attribution`, solo i tag tolti) e mostrata intera, su due righe al massimo, sopra la parte
+  bassa (richiesta del coordinatore: «non accorciarlo a mano»); un tocco (48 dp) apre i crediti, che stanno anche in
+  Informazioni > «Map credits». Logo e attribuzione di MapLibre sono spenti, bussola, rotazione e inclinazione pure.
+  **MapLibre sta zitto nel log** (`HttpRequestUtil.setLogEnabled(false)`, `setPrintRequestUrlOnFailure(false)`,
+  `Logger.setVerbosity`): le sue righe portano gli indirizzi delle tile, cioè quale zona si guarda.
+  **Una mappa che facesse cadere myCar** (`ui/HomeMapFalls.kt` + `HomeMapFallsTest`, `ui/HomeMapGuard.kt`,
+  preferenze `mycar_home_map_guard`): la mappa la disegna codice nativo sul driver grafico del telefono, e la Home
+  è la prima cosa che myCar apre, anche quando un'auto si collega: un driver che cadesse lì non lascerebbe arrivare
+  nessuno all'interruttore. Ogni avvio della mappa si scrive prima di crearla (`starting`, con `commit()`) e si
+  cancella al primo fotogramma (`drew`) o quando la mappa si toglie con myCar in piedi (`putAway`); un avvio rimasto
+  scritto da un processo che Android dice caduto (`ApplicationExitInfo`: crash, crash nativo, segnale, ANR) è una
+  caduta, e **due di fila** lasciano la mappa spenta finché non la si richiede (la nota sulla Home con «Try again»,
+  o l'interruttore nelle Impostazioni). Un processo fermato a richiesta, aggiornato o chiuso per memoria non conta.
+  **Dove si apre**: sul posto che aspetta, se c'è; se no intorno al telefono (zoom 14,5), se il permesso della
+  posizione c'è già e Android ne sa una; se no sul mondo. Quando cambia quello che copre la mappa (una scheda sopra,
+  la parte bassa che cresce, la tastiera) la mappa torna a mirare quello a cui mirava, nel mezzo di ciò che resta
+  (`coveredChanged`), finché un dito non l'ha spostata. **Posizione** (`ui/HomePosition.kt`): solo il `LocationManager` di Android
+  (fused, gps, network), niente Google Play Services; il permesso si chiede solo al tocco su «dove sono» (il tasto
+  rotondo sopra la parte bassa, a destra); negato per sempre, una nota con «Open settings»; senza un punto dopo 10 s,
+  una nota lo dice. Il pallino blu è sempre lo stesso blu, la goccia del posto sempre la stessa (non i colori del
+  tema: un tema col suo accento ne faceva due cose uguali).
+  **Cosa esce dal telefono** (regole dell'utente, tutte in vigore): (1) le tile: OpenFreeMap, e la rete che le serve,
+  vedono quale parte della mappa si scarica, quindi, aprendo la Home, la zona intorno al telefono; la posizione esatta
+  non va a nessuno. I crediti e la riga dell'interruttore lo dicono così; (2) le parole di una ricerca, **solo quando
+  si preme Cerca** (mai a ogni lettera; almeno 1,5 s fra due richieste), al servizio di ricerca, con la lingua di
+  myCar (`Accept-Language`) e un User-Agent senza dati personali (`myCar/<versione> (https://github.com/SirioNero/MyCar)`);
+  la riga sotto la barra dice a quale host vanno, prima di premere; (3) **mai la posizione al servizio di ricerca**: la
+  distanza di ogni risposta si calcola sul telefono (`Place.metersFrom`). **Niente nei log**: `Place.toString()` è «a
+  place»; `PlaceSearch` scrive solo quante risposte, in quanti ms e a quale servizio, la classe di un errore, un codice
+  HTTP; `PlaceForCar` che un posto è andato e a quale app, mai quale. Gli scatti lo controllano: le parole cercate, il
+  nome e le coordinate dei posti di prova non devono essere in quello che myCar ha scritto (`said.txt`). Nelle prove e
+  negli scatti solo posti pubblici e neutri (Duomo di Milano, Autodromo di Monza).
+  **La ricerca** (`places/`): Photon di komoot, il server pubblico `https://photon.komoot.io` (il suo README: «very
+  occasional searches», «no guarantees for availability»); `PlaceSearch.search` chiede `/api?q=…&limit=8`, legge
+  il GeoJSON con `PhotonPlaces` (nome, o via e numero, o paese; sotto: via, città, regione solo se serve, stato; senza
+  doppioni) e dà `Found`, `Offline` o `Failed` («Try again»). **L'indirizzo del servizio si cambia** in Impostazioni >
+  Generali > Home > «Place search» (`ui/HomeMapSettings.kt`, chiave `place_search_service`; `PlaceService.address`:
+  http o https, host, porta, percorso; niente query, utente o frammento; vuoto = il pubblico), per chi ha un Photon suo.
+  **Nominatim non è costruito e non è nominato nell'app**: la sua policy chiede una decisione informata di chi
+  sviluppa (niente completamento automatico, al più una richiesta al secondo sommata su tutti gli utenti, il servizio
+  cambiabile senza aggiornare l'app…), e l'utente non l'ha ancora presa. **Non costruiti senza il sì dell'utente**: i
+  posti recenti; mandare a Photon la zona della mappa per avere risposte vicine.
+  **Il posto verso l'auto**. «Take me here» sulla scheda del posto lo mette ad aspettare (`places/WaitingPlace`,
+  preferenze `mycar_waiting_place`: nome, riga sotto, coordinate; resta fra un avvio e l'altro): la barra in alto lo
+  mostra con «On the next drive · <app>» e una ✕ che lo toglie; un tocco sul resto apre la ricerca per un altro. Con
+  un'auto collegata e il posto ancora lì (nessuna app di mappe sullo schermo dell'auto) dice «When <app> opens in the
+  car».
+  `car/PlaceForCar.kt`: all'inizio del viaggio `CarServices.autostart` lo dà all'app di mappe che il viaggio apre
+  (`forDriveStart` → `connectNav(app, frame, link)`; non nell'anteprima dell'auto sul telefono); con la mappa già su
+  uno schermo dell'auto `watch` (in `CarUi`) lo manda subito (`nav.navigateTo`) e porta lo schermo alla mappa. All'app
+  arrivano **coordinate e nome**, non parole: `PlaceLink.of` = `geo:LAT,LNG?q=LAT,LNG(Nome)` con
+  `CarContext.ACTION_NAVIGATE`. Letto nei sorgenti: Vela (`parseNavDest`, commit af82e97) apre l'anteprima del percorso
+  col suo «Go»; OsmAnd (`GeoPointParserUtil.parseGeoUri`) l'anteprima del percorso; CoMaps e Organic Maps mostrano il
+  punto sulla mappa. Per un link `geo:` AutoRoute non si arma (`CarAppConnection.armFor`: è quello che tocca il primo
+  risultato di una ricerca a parole). Un posto che l'app non è arrivata a prendere (rifiuto, caduta, viaggio finito
+  prima che partisse) torna ad aspettare sul telefono (`giveBack`, anche da `CarServices.shutdown` → `driveEnded`).
+  In auto un avviso («From the phone: <posto>, now in <app>. It starts only when you tap.»); sul telefono la Home dice
+  che il posto è sullo schermo dell'auto. Nessun codice di Vela è stato copiato.
+  **Il «Vai» aspetta il guidatore** (`car/GoWait.kt` + `GoWaitTest`). Alla prima prova in CI il percorso partiva da
+  solo: l'anteprima del percorso ha il tasto di avvio dell'host (`AutoStartButton`, `TemplateParts.kt`), che conta 5 s
+  e parte, come per un percorso chiesto in auto (corsa 52345297991: «host: navigation started» senza nessun tocco).
+  Ora un posto venuto dal telefono trattiene quel conto (`PlaceForCar.waitsForGo`, letto dal tasto, solo per i
+  template dell'app di mappe: `templateConnection() === CarServices.nav`): dal momento in cui il posto passa all'app
+  finché lo schermo che offriva l'avvio non lascia il posto a un altro tipo di schermo (il percorso è partito, o il
+  guidatore è tornato indietro), il guidatore non chiede alla mappa un'altra cosa in auto (assistente, Jolly:
+  `connectNav` con parole → `askedInCar`), l'app non se ne va, il viaggio non finisce; 5 minuti senza nessuno schermo
+  con un avvio (un'app che mostra solo il punto) e non si trattiene più niente. Lo schermo «con un avvio» si riconosce
+  dal template dell'app, non dalla composizione (la Home dell'auto può non essere in vista): `RoutePreviewNavigationTemplate`
+  sempre, `MapTemplate` e `MapWithContentTemplate` con un riquadro a un'azione sola (i tre posti dove sta
+  `AutoStartButton`). I percorsi chiesti in auto partono come prima.
+  **La parte bassa** (`ui/HomeConsole.kt`): il tasto rotondo (104 dp, metà sopra la parte bassa) col segno di myCar
+  disegnato dalle forme del logo (`MyCarMark`): anello di puntini e segno spento senza auto (un tocco collega senza
+  fili), un arco che gira mentre si collega (l'unica cosa che si muove), anello pieno e segno coi suoi colori da
+  collegata, anello rosso se l'avvio non è riuscito (un tocco riprova). Sotto: lo stato (`SessionStatus.headline`), la
+  riga sotto solo se non è lo stato di riposo (tre righe al massimo, il resto dietro «Read it all»: i testi di una VPN
+  arrivano a 460 caratteri), «Connect wirelessly» o «Disconnect» (che chiede conferma a viaggio avviato; «Cancel»
+  mentre si collega), e le tre porte Novità / Come collegarsi / Impostazioni, alte uguali, con le icone in grigio
+  (l'accento resta a ciò che collega, cerca e porta da qualche parte). Mentre si cerca o si guarda un posto la parte
+  bassa è senza le porte (`doors = false`: la mappa ha il posto), e con la tastiera su non c'è proprio (il tasto
+  rotondo spuntava sopra i tasti). Tutto quello che sta sopra la mappa (barra, schede, note, «dove sono», il bordo
+  alto della parte bassa) ha un filo di luce attorno nei temi scuri (`homeHairline`: su una mappa scura un'ombra non
+  dice niente) e lo stesso fondo (`homeRaised`). `ui/WirelessButton.kt` è
+  diventato `WirelessStart` (`rememberWirelessStart`, `WirelessStartNotes`, `WirelessStartDialog`): la stessa logica
+  di prima, usata dal tasto rotondo e dal tasto sotto. **Le schede del momento** (`HomeCards`: le stesse di prima,
+  nello stesso ordine) stanno sopra la mappa sotto la barra, in una colonna che scorre: al massimo il 62%
+  dell'altezza, o su un telefono piccolo quanto serve a una scheda coi suoi tasti, con una sfumatura dove continuano.
+  **Impostazioni**: Generali > Home: «Map on the Home» (chiave `home_map`: spenta, niente si scarica e la ricerca va
+  lo stesso) e «Place search». Testi in `strings_home_map.xml` (9 lingue; in piratesco solo le etichette: i testi che
+  dicono cosa esce dal telefono restano seri in ogni lingua).
+  **Anteprima** (solo debug, `ui/HomePreview.kt`, extra di `MyCarActivity`): `--es phoneTheme <dark|light|…>`,
+  `--ez homeMap <true|false>`, `--es waitingPlace "lat,lng,Nome"` o `none`, `--es homeState connecting|connected|failed`,
+  `--ez homeCards false` (senza le schede del momento), `--ei homeMapFalls 2` (come se myCar fosse caduta due volte
+  con la mappa che partiva). **Scatti** (`.github/car-preview-home.sh`, inclusa da
+  `car-preview.sh`; solo se nominati, `shots: home` li prende tutti; si pubblicano con `publish=ci/home-map`):
+  `home-map` (Home, ricerca, parole scritte, risposte vere di Photon, posto scelto, «Take me here», riavvio col posto
+  che aspetta, ✕), `home-map-big` (lo stesso telefono a 1080x2400, 420 dpi: gli altri sono a 320x640), `home-map-light`,
+  `home-map-states` (si collega, collegata, avvio fallito), `home-map-off` (mappa spenta), `home-map-offline` (senza
+  rete: la mappa dalla cache, la ricerca che lo dice e «Try again»), `home-map-cards` (le schede del momento sopra la
+  mappa), `home-map-it` (in italiano), `home-map-settings` (le due impostazioni, l'indirizzo rifiutato, i crediti),
+  `home-map-fell` (la mappa lasciata spenta, «Try again», e tre avvii fermati a richiesta che non la spengono),
+  `place-to-car` e `place-to-car-800x480` (il posto scelto sul telefono, poi lo schermo dell'auto: Vela sul percorso;
+  dieci scatti senza toccare niente, poi il tocco su «Go»; lo script dice, dall'orologio del log, se il percorso ha
+  aspettato il tocco: i nomi degli scatti slittano quando il primo non ha un fotogramma), `place-to-car-live` (il
+  posto scelto con la mappa già sullo schermo dell'auto: la Home aperta sopra l'anteprima dell'auto, che continua a
+  disegnare). Lo script stampa anche quanto pesa l'APK di debug e la sua `libmaplibre.so`.
+  **Peso**: la build di release del ramo (R8, firmata con la chiave di myCar; Release check 52371778477) pesa 51.753.404
+  byte, contro i 37.985.692 della 0.8.4-alpha: **+13,8 MB**, quasi tutti di `libmaplibre.so` per arm64 (13.127.240
+  byte, che nell'APK sta non compressa). In milioni di byte da 38,0 a 51,8; come li mostra la pagina dei rilasci di
+  GitHub, da 36,2 a 49,4 MB. La build di debug, coi due processori, 116,6 MB.
+  **Supervisore di estetica e UX** (un agente a parte, prima su codice e testi, poi sugli scatti veri): primo passaggio su
+  codice e testi (20 punti). Obbligatori, fatti: il testo lungo sotto lo stato su tre righe col resto dietro «Read it
+  all»; le tre porte alte uguali; le schede non più tagliate sui telefoni piccoli; due frasi sulla privacy non esatte
+  (la mappa intorno a te si scarica da OpenFreeMap, e con le parole va la lingua di myCar); bersagli da 48 dp. Secondo
+  passaggio sugli scatti veri (12 punti), fatti: l'elenco delle risposte che sfuma dove continua e il credito di
+  Photon in una fascia sua (sotto l'ultima risposta sembrava il suo indirizzo); con un'auto collegata il posto che
+  aspetta dice cosa aspetta; i crediti della mappa su un fondo quasi pieno (i nomi delle vie ci passavano dentro); i
+  colori delle due mappe e lo zoom di apertura; il filo di luce attorno a ciò che galleggia; la mappa che mira sotto
+  le schede del momento; un margine solo da 16 dp; le porte nascoste mentre si cerca (sul 320x640 torna la striscia
+  per la goccia); «Take me here» largo quanto la scheda e la distanza per prima; la parte bassa via con la tastiera
+  su; le icone delle porte in grigio. **Non fatti**: le schede del momento nella famiglia delle altre (sono le schede
+  di prima, ognuna col colore che dice quanto è seria: rifarle è un lavoro a sé), le transizioni animate (resta solo
+  quella delle porte), il nome accanto alla goccia, la prima apertura sul paese del telefono.
+  **Verificato**: (28 dicembre 2026, codice del commit 6e661c15; dopo solo questo file e le novità) Build verde (52367105808) coi test JVM
+  nuovi: `PlaceLinkTest` 8, `PhotonPlacesTest` 6, `PlaceServiceTest` 5, `PlaceTest` 2, `GoWaitTest` 9, `HomeMapFallsTest`
+  4. Car preview `shots=home` su API 34, cinque corse (52345297991, 52351487775, 52356369580, 52363236218 e, sul
+  codice finale, 52367112082), su `ci/home-map`: la mappa si disegna nell'emulatore (MapLibre su Vulkan) in 1-3 s,
+  scura e chiara coi colori di myCar («took myCar's colours on 45 of its layers», «on 52»); la ricerca vera su Photon
+  (6-7 risposte in 0,6-1,3 s), il posto scelto, «Take me here», il posto che aspetta anche dopo aver chiuso e
+  riaperto myCar, la ✕; i quattro stati della parte bassa; la mappa spenta; senza rete (la mappa dalla cache, la
+  ricerca che lo dice, «Try again»); le impostazioni (un indirizzo `ftp://` rifiutato) e i crediti; in italiano,
+  piratesco, tedesco e russo; a 320x640 e a 1080x1920; il tema chiaro; la tastiera su; la mappa lasciata spenta dalla
+  protezione (finta), «Try again», e tre avvii fermati a richiesta che non la spengono; nessun crash in nessuno
+  scatto. **Vela Maps**: col posto che aspetta, all'arrivo dello schermo dell'auto si apre sull'anteprima del percorso
+  verso «Autodromo Nazionale Monza» (tre percorsi, «Go») con l'avviso di myCar; nella prima corsa il percorso partiva
+  da solo dopo 8-11 s, dalla seconda resta fermo 25-28 s e parte al tocco su «Go», a 1920x720 e a 800x480; lo stesso
+  col posto scelto con la mappa già sullo schermo dell'auto (`place-to-car-live`: Vela passa dalla sua mappa
+  all'anteprima, aspetta, parte al tocco, e la Home dice «… is on the car's screen, in Vela Maps»). In quello che
+  myCar scrive nel log, parole cercate, nome e coordinate dei posti: 0 righe in ogni scatto. **Release check**
+  `tag=branch`, `over=v0.8.4-alpha`, `lan`, quattro corse (pubblicano su `ci/release-check-36-lan` e `-34-lan`). Tre
+  complete: 52364414767 (Android 16, sul commit 53d3921e) e, sul codice finale, 52371778477 (Android 16 e Android
+  14): la build di release (R8, firmata con la chiave di myCar) si installa sopra l'APK pubblicato della
+  0.8.4-alpha («Success»; la versione è quella del ramo di partenza, 0.8.5-alpha, codice 61: non toccata), le
+  impostazioni restano file per file, la Home nuova si apre, **la mappa si disegna anche nella build di release**
+  («the light map took myCar's colours on 52 of its layers», «the map drew, 2541 ms after it was made»; si vede in
+  `1-home.png`), nessun crash, le due righe «At home:». **Una, la 52367115558 (Android 16, codice finale), ha visto
+  cadere il sistema dell'emulatore** alla seconda apertura dopo l'aggiornamento, un secondo dopo che MapLibre aveva
+  creato il suo dispositivo Vulkan: «DeadSystemException: The system died» in Telefono, app Google e uiautomator,
+  nessuna eccezione di myCar, e da lì ogni passo a vuoto («Can't find service»). Il workflow è rimasto verde: lo dice
+  solo `update.txt` («A CRASH AFTER THE UPDATE») e gli scatti da 12 KB. Nelle altre tre corse e nelle cinque della
+  Car preview (decine di aperture della mappa, sempre dopo un force-stop) non è successo. Non si sa se è
+  l'emulatore, che in CI cade ogni tanto anche con altri disegni (`-gpu swiftshader_indirect`: vedi «Riquadri
+  rialzati», Xonos dentro myCar, lo scatto `phone-settings`), o la mappa: **da guardare su un telefono vero prima
+  di rilasciare**. Se fosse myCar a cadere due volte di fila con la mappa che parte, la protezione la spegne.
+  **Non provato**: su un telefono vero, in un'auto, su GrapheneOS; su Android 17 (gli scatti della Home sono su API 34, la
+  build di release su API 36 e 34); su un telefono senza Vulkan o con un driver grafico che cade (la protezione è provata
+  solo con la finta dello scatto); con OsmAnd, Organic Maps o CoMaps veri (letto solo il loro sorgente); con un Photon
+  proprio; con TalkBack; coi temi Material You, Monokai e nero AMOLED (gli scatti sono Dark e Light); con una rete
+  lenta; quanta memoria e batteria prende la mappa su un telefono vero.
+  **Da decidere con l'utente**: (1) la mappa si apre intorno al telefono, se il permesso della posizione c'è già:
+  OpenFreeMap vede così quale zona si scarica (non la posizione esatta); l'alternativa più stretta è aprirla sul mondo
+  e andare alla propria zona solo al tocco su «dove sono»; (2) senza la posizione Photon non sa dove si è («castello
+  sforzesco» ha dato per primo quello di Galliate): mandargli la zona della mappa per avere risposte vicine non è
+  costruito; (3) i posti recenti, non costruiti; (4) Nominatim come riserva, non costruito e non nominato; (5) in
+  quale versione entra la Home; (6) le schede del momento rifatte nella famiglia delle altre; (7) la cache di MapLibre
+  tiene sul telefono, nei file privati di myCar, le tile delle zone guardate (è ciò che mostra la mappa senza rete;
+  va via coi dati dell'app): se va bene così.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
   cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un
@@ -3018,12 +3226,24 @@ Tutti i token in un solo posto, `car/design/`:
   da approvare prima di costruirle. Se l'agente non può girare (limite di utilizzo), lo si dice all'utente e la
   revisione si riprende appena riparte.
 - Dipendenze approvate dall'utente: OkHttp e androidx.webkit (Plancia integrata), Media3 `session`
-  e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente).
+  e `common` (Xonos integrato: Apache 2.0, nessuna telemetria), mGBA (Giochi: MPL-2.0, compilato dal sorgente),
+  **MapLibre Native per Android** 13.8.1 (`org.maplibre.gl:android-sdk`, BSD 2-Clause, nessun servizio Google;
+  28 dicembre 2026, per la mappa della Home del telefono). Con sé porta, e l'utente lo sa dal coordinatore:
+  i suoi moduli `android-sdk-geojson` e `android-sdk-turf` 6.0.1 e `maplibre-android-gestures` 0.0.4, Gson
+  2.10.1 (Apache 2.0), Timber 5.0.1 (Apache 2.0), androidx.fragment 1.8.9, e la libreria nativa `libmaplibre.so`
+  (13,1 MB per arm64). Vuole OkHttp 4.12: gira con il 5.4.0 di myCar (visto in CI: le tile si scaricano).
+  Testi delle licenze in `licenses/MapLibre-Native-Android.md` e `NOTICE.md`.
 - Sfondi "stile umbrelOS" ma **nostri**: le immagini di umbrelOS hanno una licenza non libera.
 - F-Droid: per ora variante **senza** voce offline (sherpa-onnx).
 - Auto-updater delle build GitHub: rilasci di `sirionero/mycar`; disattivato nella build F-Droid.
 
 ## Backlog
+
+- **Home con la mappa, il seguito** (vedi «La Home del telefono con la mappa», «Da decidere con l'utente»): le
+  transizioni animate (comparsa della scheda del posto e delle risposte; la CI non le mostra, vanno guardate su un
+  telefono), le schede del momento nella stessa famiglia delle altre cose sopra la mappa, il nome del posto accanto
+  alla goccia, la prima apertura sul paese del telefono quando la posizione non c'è, e la prova su un telefono vero
+  (memoria e batteria con la mappa in vista, un driver grafico vero, GrapheneOS).
 
 - **Puntini delle pagine sopra le parti** (revisione degli scatti della 0.7.0): sulle pagine del guidatore
   la pillola dei puntini e della matita sta sopra il fondo delle parti; a 800x480 copre la tessera in basso
@@ -3095,3 +3315,7 @@ JetBrains via foojay. Già fatto: nessun server di statistiche (`myCarStatsUrl` 
 Giochi: `libmycargames.so` (mGBA) si compila dal sorgente del submodule `third-party/mgba` con CMake e
 l'NDK, nessun binario precompilato; i giochi del catalogo si scaricano solo a richiesta (il catalogo nell'APK
 è solo un elenco di link).
+Mappa della Home: MapLibre Native arriva da Maven Central con la sua libreria nativa già compilata
+(`libmaplibre.so` dentro l'AAR): da chiarire con F-Droid se la accettano così o se va compilata dal sorgente. La
+mappa e la ricerca usano servizi in rete di altri (OpenFreeMap, il Photon pubblico di komoot): liberi e senza
+chiave, e nelle Impostazioni si spengono (la mappa) e si cambiano (l'indirizzo della ricerca).
