@@ -33,6 +33,7 @@
     <string name="home_position_unknown">Телефон сейчас не может определить, где он находится.</string>
     <string name="home_map_credits_title">Откуда карта</string>
     <string name="home_map_credits_text">Карта от OpenFreeMap (© OpenMapTiles, данные © участники OpenStreetMap), её рисует MapLibre. Места находит Photon от komoot в данных OpenStreetMap.\n\nПока открыт этот экран, телефон загружает с OpenFreeMap ту часть карты, на которую вы смотрите: при открытии это область вокруг вас. Тот, кто её отдаёт, видит, какая это часть, но не точное место, где вы находитесь. Поиск отправляет слова вместе с языком myCar, только когда вы нажимаете «Найти», и никогда не отправляет, где вы находитесь.</string>
+    <string name="home_map_left_off">myCar дважды закрылся при запуске карты: пока карта отключена.</string>
     <string name="home_map_not_loading">Карта не загружается.</string>
     <string name="home_map_offline">Нет сети: карта не загружается.</string>
     <string name="car_place_from_phone">С телефона: %1$s, теперь в %2$s. Начнётся, только когда вы нажмёте.</string>

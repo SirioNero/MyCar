@@ -20,10 +20,13 @@
 #  home-map-cards     the cards of the moment over the map (here: the setup left half way).
 #  home-map-it        in Italian, as the approved picture is, and in pirate speak.
 #  home-map-settings  Settings > General: the Home's two settings and the search service's dialog.
+#  home-map-fell      the map left off after myCar fell twice as it started (pretended), tried again
+#                     from the Home's note; three runs stopped with the map starting leave it on.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
 #                     its route to it (ACTION_NAVIGATE with the coordinates and the name), which waits
 #                     for the tap on "Go" and starts at it. And small.
-case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-big home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings place-to-car place-to-car-800x480" ;; esac
+#  place-to-car-live  the same with the map already on the car's screen when the place is picked.
+case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-big home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings home-map-fell place-to-car place-to-car-800x480 place-to-car-live" ;; esac
 
 # What the app weighs with the map's library in it (the debug build carries two processors' worth).
 if [ -n "${ONLY:-}" ] && [ -f build/myCar-debug.apk ]; then
@@ -163,6 +166,27 @@ home_map_states() {
 }
 home_map_states
 
+# The map left off after myCar fell twice as it started (pretended: nothing falls here), then tried again.
+home_map_fell() {
+    home_named home-map-fell || return
+    local d=previews/home-map-fell
+    mkdir -p $d
+    adb logcat -c
+    home_open "--es phoneTheme dark --ez homeMap true --ei homeMapFalls 2 --es waitingPlace none --ez homeCards false"
+    sleep 10; home_shot $d/01-left-off.png
+    tap_text "Try again"; sleep 12; home_shot $d/02-tried-again.png
+    # A run stopped on request with the map starting is no fall: the map is there at the next opening.
+    adb shell am force-stop "$PKG"
+    adb shell "am start -n $HOME_ACT --es screen home" >/dev/null; sleep 1
+    adb shell am force-stop "$PKG"
+    adb shell "am start -n $HOME_ACT --es screen home" >/dev/null; sleep 1
+    adb shell am force-stop "$PKG"
+    adb shell "am start -n $HOME_ACT --es screen home" >/dev/null
+    sleep 12; home_shot $d/03-after-three-stops.png
+    home_logs $d
+}
+home_map_fell
+
 home_map_off() {
     home_named home-map-off || return
     local d=previews/home-map-off i
@@ -278,6 +302,28 @@ home_map_settings() {
 }
 home_map_settings
 
+# place_told <shot> <where "Go" is>: what the log says of a place handed to the car's map, whether it
+# names the place (it must not), and whether the route waited for the driver's tap on "Go".
+place_told() {
+    local log="previews/$1/log.txt" offered started
+    [ -s "$log" ] || log="previews/$1/stream.txt"
+    grep -h "places\|host: \|route\|VelaCar" "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | cut -c1-200 | head -24
+    echo "$1: lines of myCar's log that name the place: $(grep "myCar *: " "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | grep -ci "monza\|autodromo\|45\.61\|9\.28")"
+    # From the route's start screen to the route starting, by the log's clock: the tap on "Go" comes
+    # at least 20 s after it, and the host's own countdown, were it running, would start the route in 5.
+    offered=$(grep -m1 "host: template = RoutePreviewNavigationTemplate" "$log" 2>/dev/null | awk '{ split($2, t, ":"); print int(t[1] * 3600 + t[2] * 60 + t[3]) }')
+    started=$(grep -m1 "host: navigation started" "$log" 2>/dev/null | awk '{ split($2, t, ":"); print int(t[1] * 3600 + t[2] * 60 + t[3]) }')
+    if [ -z "$offered" ]; then
+        echo "$1: the map app never showed its route to the place"
+    elif [ -z "$started" ]; then
+        echo "$1: the route never started: the tap on Go at $2 did nothing"
+    elif [ $((started - offered)) -ge 18 ]; then
+        echo "$1: the route waited $((started - offered)) s on its start screen for the driver's tap on Go, and started at it"
+    else
+        echo "$1: THE ROUTE STARTED BY ITSELF, $((started - offered)) s after its start screen showed"
+    fi
+}
+
 # place_to_car <name> <width> <height> <dpi> <where the map app's "Go" is on that screen>
 place_to_car() {
     home_named "$1" || return
@@ -289,23 +335,7 @@ place_to_car() {
     # then the tap on "Go" and one more.
     LOGTAGS="VelaCar" shoot "$1" "$2" "$3" "$4" "$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$5;$WAIT"
     echo "--- $1: the place chosen on the phone, as the car's map starts ---"
-    local log="previews/$1/log.txt" offered started
-    [ -s "$log" ] || log="previews/$1/stream.txt"
-    grep -h "places\|host: \|route\|VelaCar" "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | cut -c1-200 | head -24
-    echo "$1: lines of myCar's log that name the place: $(grep "myCar *: " "$log" 2>/dev/null | sed -E 's/^.*myCar *: //' | grep -ci "monza\|autodromo\|45\.61\|9\.28")"
-    # From the route's start screen to the route starting, by the log's clock: the tap on "Go" comes
-    # 25 s into the shot, and the host's own countdown, were it running, would start the route in 5.
-    offered=$(grep -m1 "host: template = RoutePreviewNavigationTemplate" "$log" 2>/dev/null | awk '{ split($2, t, ":"); print int(t[1] * 3600 + t[2] * 60 + t[3]) }')
-    started=$(grep -m1 "host: navigation started" "$log" 2>/dev/null | awk '{ split($2, t, ":"); print int(t[1] * 3600 + t[2] * 60 + t[3]) }')
-    if [ -z "$offered" ]; then
-        echo "$1: the map app never showed its route to the place"
-    elif [ -z "$started" ]; then
-        echo "$1: the route never started: the tap on Go at $5 did nothing"
-    elif [ $((started - offered)) -ge 18 ]; then
-        echo "$1: the route waited $((started - offered)) s on its start screen for the driver's tap on Go, and started at it"
-    else
-        echo "$1: THE ROUTE STARTED BY ITSELF, $((started - offered)) s after its start screen showed"
-    fi
+    place_told "$1" "$5"
     # Back on the phone: the place no longer waits.
     home_open "--es phoneTheme dark --ez homeCards false"
     sleep 10; home_shot "previews/$1-phone/02-after.png"
@@ -313,8 +343,27 @@ place_to_car() {
 place_to_car place-to-car 1920 720 240 "525,522"
 place_to_car place-to-car-800x480 800 480 160 "250,348"
 
+# The place picked on the phone with the map already on the car's screen: the Home opens over the
+# car's preview (which keeps drawing behind it) with the place, as "Take me here" leaves it.
+place_live_pick() {
+    adb shell "am start -n $HOME_ACT --es screen home --es phoneTheme dark --ez homeCards false --es waitingPlace '$MONZA'" >/dev/null
+    sleep 7
+    mkdir -p previews/place-to-car-live-phone
+    home_shot previews/place-to-car-live-phone/01-picked.png
+}
+place_to_car_live() {
+    home_named place-to-car-live || return
+    installed $VELA || { echo "place-to-car-live: no Vela Maps on the emulator"; return; }
+    # No place waits as the car's screen comes up: Vela opens on its own map.
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false"; sleep 8
+    LOGTAGS="VelaCar" shoot place-to-car-live 1920 720 240 "$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;$WAIT;525,522;$WAIT" place_live_pick
+    echo "--- place-to-car-live: the place chosen on the phone with the map already on the car's screen ---"
+    place_told place-to-car-live "525,522"
+}
+place_to_car_live
+
 # As the other shots expect the phone: its own theme, the map on, no place waiting.
-if home_named home-map || home_named home-map-light || home_named home-map-states || home_named home-map-off || home_named place-to-car; then
+if home_named home-map || home_named home-map-light || home_named home-map-states || home_named home-map-off || home_named place-to-car || home_named place-to-car-live; then
     home_open "--es phoneTheme phone --ez homeMap true --es waitingPlace none"; sleep 2
     adb shell am force-stop "$PKG"
 fi

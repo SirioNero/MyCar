@@ -33,6 +33,7 @@
     <string name="home_position_unknown">Το τηλέφωνο δεν ξέρει αυτή τη στιγμή πού βρίσκεται.</string>
     <string name="home_map_credits_title">Από πού έρχεται ο χάρτης</string>
     <string name="home_map_credits_text">Ο χάρτης είναι του OpenFreeMap (© OpenMapTiles, δεδομένα © συνεισφέροντες του OpenStreetMap) και τον σχεδιάζει το MapLibre. Τα μέρη τα βρίσκει το Photon, της komoot, στα δεδομένα του OpenStreetMap.\n\nΌσο αυτή η οθόνη είναι ανοιχτή, το τηλέφωνο κατεβάζει από το OpenFreeMap την περιοχή του χάρτη που κοιτάτε: στο άνοιγμα, αυτήν γύρω σας. Όποιος τη διαθέτει βλέπει ποια περιοχή είναι, όχι το ακριβές σημείο όπου βρίσκεστε. Μια αναζήτηση στέλνει τις λέξεις της, με τη γλώσσα του myCar, μόνο όταν πατάτε Αναζήτηση, και ποτέ το πού βρίσκεστε.</string>
+    <string name="home_map_left_off">Το myCar έκλεισε δύο φορές ενώ ξεκινούσε ο χάρτης: προς το παρόν ο χάρτης είναι σβηστός.</string>
     <string name="home_map_not_loading">Ο χάρτης δεν φορτώνει.</string>
     <string name="home_map_offline">Χωρίς δίκτυο: ο χάρτης δεν φορτώνει.</string>
     <string name="car_place_from_phone">Από το τηλέφωνο: %1$s, τώρα στο %2$s. Ξεκινά μόνο όταν πατήσετε εσείς.</string>

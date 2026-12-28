@@ -126,7 +126,9 @@ fun HomeScreen(
 
     val mapWanted by remember { HomeMapSetting.wanted(context) }.collectAsStateWithLifecycle()
     val canDraw = remember { HomeMapSetting.canDraw(context) }
-    val mapOn = mapWanted && canDraw
+    // Left off for having taken myCar down twice as it started: the Home says so, and how to try again.
+    val leftOff by remember { HomeMapGuard.leftOff(context) }.collectAsStateWithLifecycle()
+    val mapOn = mapWanted && canDraw && !leftOff
     val map = remember { HomeMapState() }
     val search = remember { HomeSearchState() }
     val dark = phoneDark()
@@ -333,7 +335,7 @@ fun HomeScreen(
                                 .verticalScroll(scroll)
                                 .padding(horizontal = 14.dp),
                         ) {
-                            HomeNotes(map, mapOn, sent, positionNote)
+                            HomeNotes(map, mapOn, sent, positionNote, leftOff = leftOff && mapWanted && canDraw)
                             if (HomePreview.cards) HomeCards(live, workedCar, onOpenHelp, onOpenCertificate, onOpenSetup, onOpenUsageNotes)
                         }
                         // More below: the cards fade at the edge, rather than end in a clean cut.
@@ -446,8 +448,14 @@ private const val POSITION_WAIT_MS = 10_000L
 
 /** A word under the bar: the place just went to the car's map app, or the map has nothing to show. */
 @Composable
-private fun HomeNotes(map: HomeMapState, mapOn: Boolean, sent: PlaceForCar.Sent?, position: PositionNote) {
+private fun HomeNotes(map: HomeMapState, mapOn: Boolean, sent: PlaceForCar.Sent?, position: PositionNote, leftOff: Boolean) {
     val context = LocalContext.current
+    if (leftOff) {
+        Spacer(Modifier.height(10.dp))
+        HomeMapNote(stringResource(R.string.home_map_left_off), action = stringResource(R.string.common_retry)) {
+            HomeMapGuard.tryAgain(context)
+        }
+    }
     when (position) {
         PositionNote.NONE -> Unit
         PositionNote.DENIED -> {

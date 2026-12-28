@@ -17,6 +17,7 @@ import io.github.sirionero.mycar.places.WaitingPlace
  *  --es waitingPlace "45.4641,9.1919,Duomo di Milano"   a place that waits for the drive ("none": none)
  *  --es homeState connecting|connected|failed       the console as if a car were at that point
  *  --ez homeCards false                             without the cards of the moment (a setup left half way...)
+ *  --ei homeMapFalls 2                              as if myCar had fallen that many times with the map starting
  */
 internal object HomePreview {
 
@@ -31,6 +32,7 @@ internal object HomePreview {
             PhoneTheme.entries.firstOrNull { it.key == key }?.let { PhoneThemes.set(activity, it) }
         }
         if (intent.hasExtra("homeMap")) HomeMapSetting.set(activity, intent.getBooleanExtra("homeMap", true))
+        if (intent.hasExtra("homeMapFalls")) HomeMapGuard.pretend(activity, intent.getIntExtra("homeMapFalls", 0))
         intent.getStringExtra("waitingPlace")?.let { text ->
             val parts = text.split(",", limit = 3)
             val lat = parts.getOrNull(0)?.toDoubleOrNull()

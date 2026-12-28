@@ -33,6 +33,7 @@
     <string name="home_position_unknown">El teléfono no sabe ahora dónde está.</string>
     <string name="home_map_credits_title">De dónde viene el mapa</string>
     <string name="home_map_credits_text">El mapa es de OpenFreeMap (© OpenMapTiles, datos © colaboradores de OpenStreetMap) y lo dibuja MapLibre. Los lugares los encuentra Photon, de komoot, en los datos de OpenStreetMap.\n\nMientras esta pantalla está abierta, el teléfono descarga de OpenFreeMap la zona del mapa que miras: al abrirse, la que te rodea. Quien la sirve ve qué zona es, no el punto exacto donde estás. Una búsqueda envía sus palabras, con el idioma de myCar, solo cuando pulsas Buscar, y nunca dónde estás.</string>
+    <string name="home_map_left_off">myCar se cerró dos veces mientras arrancaba el mapa: por ahora el mapa está apagado.</string>
     <string name="home_map_not_loading">El mapa no se carga.</string>
     <string name="home_map_offline">Sin red: el mapa no se carga.</string>
     <string name="car_place_from_phone">Desde el teléfono: %1$s, ahora en %2$s. Solo empieza cuando tú lo tocas.</string>

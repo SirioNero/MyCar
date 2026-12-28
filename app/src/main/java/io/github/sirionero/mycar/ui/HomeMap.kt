@@ -213,6 +213,8 @@ private class HomeMapView(private val context: Context, private val state: HomeM
     private fun make() {
         if (view != null || !inView) return
         val look = look ?: return
+        // Written down before the native side starts: see HomeMapGuard.
+        HomeMapGuard.starting(context)
         val made = try {
             MapLibre.getInstance(context.applicationContext)
             quiet()
@@ -230,6 +232,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         } catch (error: Throwable) {
             // A phone MapLibre can't run on (no library for its processor, say): the Home without a map.
             log.w("the map can't be made here (${error.javaClass.simpleName})")
+            HomeMapGuard.putAway(context)
             state.failed = true
             return
         }
@@ -243,6 +246,16 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         }
         // Whatever failed (the style, a tile) has loaded since.
         made.addOnDidFinishLoadingStyleListener { state.failed = false }
+        // Its first frame: the graphics side stands.
+        var stood = false
+        made.addOnDidFinishRenderingFrameListener(
+            MapView.OnDidFinishRenderingFrameListener { _, _, _ ->
+                if (!stood) {
+                    stood = true
+                    HomeMapGuard.drew(context)
+                }
+            },
+        )
         val madeAt = android.os.SystemClock.elapsedRealtime()
         made.addOnDidFinishLoadingMapListener {
             state.failed = false
@@ -288,6 +301,8 @@ private class HomeMapView(private val context: Context, private val state: HomeM
             container.removeView(gone)
             gone.onDestroy()
         }.onFailure { log.w("taking the map down failed (${it.javaClass.simpleName})") }
+        // Taken down with myCar still standing: whatever start was written down counts for nothing.
+        HomeMapGuard.putAway(context)
     }
 
     fun look(look: HomeMapLook) {

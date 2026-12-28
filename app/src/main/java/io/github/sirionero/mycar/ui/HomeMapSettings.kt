@@ -38,20 +38,28 @@ internal fun HomeMapSection() {
     val context = LocalContext.current
     val wanted by remember { HomeMapSetting.wanted(context) }.collectAsStateWithLifecycle()
     val canDraw = remember { HomeMapSetting.canDraw(context) }
+    val leftOff by remember { HomeMapGuard.leftOff(context) }.collectAsStateWithLifecycle()
     var service by remember { mutableStateOf(PlaceSearch.service(context)) }
     var writing by remember { mutableStateOf(false) }
     SettingsSection(stringResource(R.string.settings_home_title)) {
         SwitchRow(
             stringResource(R.string.settings_home_map),
-            checked = wanted && canDraw,
+            checked = wanted && canDraw && !leftOff,
             subtitle = stringResource(
                 when {
                     !canDraw -> R.string.settings_home_map_cannot
+                    wanted && leftOff -> R.string.home_map_left_off
                     wanted -> R.string.settings_home_map_on
                     else -> R.string.settings_home_map_off
                 },
             ),
-        ) { if (canDraw) HomeMapSetting.set(context, it) }
+        ) {
+            if (canDraw) {
+                // Turned on again after it was left off: tried again.
+                if (it) HomeMapGuard.tryAgain(context)
+                HomeMapSetting.set(context, it)
+            }
+        }
         SettingsDivider()
         SettingsRow(
             stringResource(R.string.settings_place_search),

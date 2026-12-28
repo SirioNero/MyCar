@@ -33,6 +33,7 @@
     <string name="home_position_unknown">手机暂时无法确定自己的位置。</string>
     <string name="home_map_credits_title">地图来自哪里</string>
     <string name="home_map_credits_text">地图来自 OpenFreeMap（© OpenMapTiles，数据 © OpenStreetMap 贡献者），由 MapLibre 绘制。地点由 komoot 的 Photon 在 OpenStreetMap 的数据中查找。\n\n此屏幕显示时，手机会从 OpenFreeMap 下载你正在查看的那部分地图：打开时是你周围的那部分。提供地图的一方能看到是哪一部分，但看不到你所在的确切位置。只有在你按下“搜索”时，搜索才会连同 myCar 的语言发送文字，并且绝不会发送你的位置。</string>
+    <string name="home_map_left_off">myCar 在地图启动时关闭了两次：地图暂时关闭。</string>
     <string name="home_map_not_loading">地图无法加载。</string>
     <string name="home_map_offline">没有网络：地图无法加载。</string>
     <string name="car_place_from_phone">来自手机：%1$s，已在 %2$s 中。只有你点按后才会开始。</string>
