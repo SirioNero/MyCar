@@ -335,6 +335,9 @@
     <string name="music_add">Dienst hinzufügen</string>
     <string name="music_add_footer">Weitere Musikdienste, jeder mit seinem eigenen Web-Player in myCar: Ihr Ton kommt über myCar ins Auto, wie der von Cinema.</string>
     <string name="music_add_note">Jeder, den du ankreuzt, erscheint hier und in der App-Übersicht des Autos.</string>
+    <string name="music_myglass_search">Suche aus myGlass</string>
+    <string name="music_myglass_on">myGlass, der Startbildschirm, findet Songs und Videos in den hier eingeschalteten Diensten. Die Anmeldungen bleiben in myCar.</string>
+    <string name="music_myglass_off">Aus: Die Suche von myGlass findet in diesen Diensten nichts</string>
     <string name="music_needs_google">Google lässt die Anmeldung in einer App vielleicht nicht zu: Dann spielt YouTube Music ohne Anmeldung.</string>
     <string name="music_needs_apple">Braucht ein Apple-Music-Abo.</string>
     <string name="music_needs_amazon">Braucht Amazon Prime oder Amazon Music Unlimited.</string>

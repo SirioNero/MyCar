@@ -335,6 +335,9 @@
     <string name="music_add">Adicionar um serviço</string>
     <string name="music_add_footer">Outros serviços de música, cada um com seu player web dentro do myCar: o som deles chega ao carro pelo myCar, como o do Cinema.</string>
     <string name="music_add_note">Cada um que você marcar aparece aqui e na grade de apps do carro.</string>
+    <string name="music_myglass_search">Pesquisa a partir do myGlass</string>
+    <string name="music_myglass_on">O myGlass, o ecrã inicial, encontra músicas e vídeos nos serviços ligados aqui. Os inícios de sessão ficam no myCar.</string>
+    <string name="music_myglass_off">Desligada: a pesquisa do myGlass não encontra nada nestes serviços</string>
     <string name="music_needs_google">O Google pode não deixar você entrar dentro de um app: aí o YouTube Music toca sem login.</string>
     <string name="music_needs_apple">Precisa de uma assinatura do Apple Music.</string>
     <string name="music_needs_amazon">Precisa do Amazon Prime ou do Amazon Music Unlimited.</string>

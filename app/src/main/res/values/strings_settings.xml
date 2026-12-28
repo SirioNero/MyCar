@@ -448,6 +448,10 @@
     <string name="music_add">Add a service</string>
     <string name="music_add_footer">Other music services, each its own web player inside myCar: their sound reaches the car through myCar, as Cinema\'s does.</string>
     <string name="music_add_note">Each one ticked shows here, and on the car\'s app grid.</string>
+    <!-- The switch that lets the search of myGlass, the Home screen, ask the services that are on (door/GlassDoor) -->
+    <string name="music_myglass_search">Search from myGlass</string>
+    <string name="music_myglass_on">myGlass, the Home screen, finds songs and videos in the services that are on here. The sign-ins stay in myCar.</string>
+    <string name="music_myglass_off">Off: the search of myGlass finds nothing in these services</string>
     <!-- What a service needs, under its settings -->
     <string name="music_needs_google">Google may not let you sign in inside an app: then YouTube Music plays signed out.</string>
     <string name="music_needs_apple">Needs an Apple Music subscription.</string>
