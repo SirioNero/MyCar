@@ -275,19 +275,13 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         }
         // Whatever failed (the style, a tile) has loaded since.
         made.addOnDidFinishLoadingStyleListener { state.failed = false }
-        // Its first frame: the graphics side stands.
-        var stood = false
-        made.addOnDidFinishRenderingFrameListener(
-            MapView.OnDidFinishRenderingFrameListener { _, _, _ ->
-                if (!stood) {
-                    stood = true
-                    HomeMapGuard.drew(context)
-                }
-            },
-        )
         val madeAt = android.os.SystemClock.elapsedRealtime()
         made.addOnDidFinishLoadingMapListener {
             state.failed = false
+            // The map itself is on the screen, its streets and names drawn: the graphics side stands.
+            // Not at the view's first frame, which comes before the style has loaded and has nothing
+            // of the map on it: a driver that falls drawing the map falls after that one.
+            HomeMapGuard.drew(context)
             readCredit()
             if (!drawnSaid) {
                 drawnSaid = true
