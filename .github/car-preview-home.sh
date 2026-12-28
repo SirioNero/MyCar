@@ -19,14 +19,23 @@
 #  home-map-offline   no network: the Home, and a search that says so.
 #  home-map-cards     the cards of the moment over the map (here: the setup left half way).
 #  home-map-it        in Italian, as the approved picture is, and in pirate speak.
-#  home-map-settings  Settings > General: the Home's two settings and the search service's dialog.
+#  home-map-settings  Settings > General: the Home's settings (the map, the search service and its
+#                     dialog, "Search near the map") and the credits.
+#  home-map-near      never asked, the map on Milan: the first press of Search asks whether the area
+#                     the map shows may go with the words, before anything is sent; "Search nearby"
+#                     and what comes first then; the next search goes with the answer kept; then the
+#                     same words with "Only the words". On the small screen and on a full-size one.
+#                     The log may name neither the words nor the area.
+#  home-map-recent    the places sent on their way lately: none, one after a "Take me here", five (the
+#                     newest first), one tapped (nobody is asked), "Clear". And where they are kept:
+#                     the files of myCar that the copy to another phone leaves behind.
 #  home-map-fell      the map left off after myCar fell twice as it started (pretended), tried again
 #                     from the Home's note; three runs stopped with the map starting leave it on.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
 #                     its route to it (ACTION_NAVIGATE with the coordinates and the name), which waits
 #                     for the tap on "Go" and starts at it. And small.
 #  place-to-car-live  the same with the map already on the car's screen when the place is picked.
-case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-big home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings home-map-fell place-to-car place-to-car-800x480 place-to-car-live" ;; esac
+case " ${ONLY:-} " in *" home "*) ONLY="$ONLY home-map home-map-big home-map-light home-map-states home-map-off home-map-offline home-map-cards home-map-it home-map-settings home-map-fell home-map-near home-map-recent place-to-car place-to-car-800x480 place-to-car-live" ;; esac
 
 # What the app weighs with the map's library in it (the debug build carries two processors' worth).
 if [ -n "${ONLY:-}" ] && [ -f build/myCar-debug.apk ]; then
@@ -40,6 +49,10 @@ fi
 HOME_ACT="$PKG/io.github.sirionero.mycar.MyCarActivity"
 DUOMO="45.4641,9.1919,Duomo di Milano"
 MONZA="45.6190,9.2816,Autodromo Nazionale Monza"
+# Five places sent on their way lately, the newest first (public ones, in and around Milan).
+RECENT="45.4705,9.1793,Castello Sforzesco|Piazza Castello, Milano;$DUOMO|Piazza del Duomo, Milano;$MONZA|Monza;45.4781,9.1240,Stadio San Siro|Milano;45.4654,9.1900,Galleria Vittorio Emanuele II|Milano"
+# As the shots from before the question and the recent places: only the words go, no recent place.
+PLAIN="--es nearby words --es recentPlaces none"
 
 home_named() { case " ${ONLY:-} " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 # home_open <extras>: myCar's Home from a stopped app, set up by the extras.
@@ -48,6 +61,20 @@ home_open() {
     adb shell "am start -n $HOME_ACT --es screen home $1" >/dev/null
 }
 home_shot() { adb exec-out screencap -p > "$1"; }
+# Waits for what a search brings: the places found, or the word that nothing came.
+home_found() {
+    local i
+    for i in $(seq 1 15); do has_like "Found by Photon" && break; has_like "Try again" && break; has_like "No place found" && break; sleep 1; done
+    sleep 1
+}
+# home_names <what>: the names on screen, the first found first.
+home_names() {
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    echo "--- $1 (the names on screen) ---"
+    adb shell cat /sdcard/ui.xml | tr '>' '\n' | sed -nE 's/.*text="([^"]+)".*/\1/p' | head -14
+}
+# How many questions myCar has sent to the search service since the log was cleared.
+home_asked() { adb logcat -d -s myCar | grep -c "asked of"; }
 # The first of what was found: just under the bar's field.
 home_first_found() {
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -84,7 +111,7 @@ home_map() {
     local d=previews/home-map i
     mkdir -p $d
     adb logcat -c
-    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false"
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false $PLAIN"
     sleep 16; home_shot $d/01-home.png
     tap_text "Where to?"; sleep 3; home_shot $d/02-search.png
     adb shell input text "duomo%smilano"; sleep 2; home_shot $d/03-typed.png
@@ -111,7 +138,7 @@ home_map_big() {
     mkdir -p $d
     adb logcat -c
     adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
-    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false"
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false $PLAIN"
     sleep 18; home_shot $d/01-home.png
     # The keyboard up: the console gives way, the map's credits stand above the keys.
     tap_text "Where to?"; sleep 3; home_shot $d/01b-search.png
@@ -137,7 +164,7 @@ home_map_light() {
     local d=previews/home-map-light
     mkdir -p $d
     adb logcat -c
-    home_open "--es phoneTheme light --es waitingPlace '$DUOMO' --ez homeCards false"
+    home_open "--es phoneTheme light --es waitingPlace '$DUOMO' --ez homeCards false $PLAIN"
     sleep 16; home_shot $d/01-waiting.png
     tap_text "Duomo di Milano"; sleep 3; home_shot $d/02-search.png
     adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
@@ -193,7 +220,7 @@ home_map_off() {
     local d=previews/home-map-off i
     mkdir -p $d
     adb logcat -c
-    home_open "--es phoneTheme dark --ez homeMap false --es waitingPlace none --ez homeCards false"
+    home_open "--es phoneTheme dark --ez homeMap false --es waitingPlace none --ez homeCards false $PLAIN"
     sleep 6; home_shot $d/01-home.png
     tap_text "Where to?"; sleep 3
     adb shell input text "castello%ssforzesco"; sleep 2
@@ -215,7 +242,7 @@ home_map_offline() {
     mkdir -p $d
     adb logcat -c
     adb shell cmd connectivity airplane-mode enable; sleep 4
-    home_open "--es phoneTheme dark --es waitingPlace '$DUOMO' --ez homeCards false"
+    home_open "--es phoneTheme dark --es waitingPlace '$DUOMO' --ez homeCards false $PLAIN"
     sleep 12; home_shot $d/01-home.png
     tap_text "Duomo di Milano"; sleep 3
     adb shell input text "duomo%smilano"; sleep 2
@@ -248,7 +275,7 @@ home_map_it() {
     mkdir -p $d
     adb logcat -c
     adb shell cmd locale set-app-locales "$PKG" --locales it
-    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false"
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false $PLAIN"
     sleep 14; home_shot $d/01-home.png
     tap_text "Dove vuoi andare?"; sleep 3; home_shot $d/02-cerca.png
     adb shell input text "duomo%smilano"; sleep 2
@@ -280,7 +307,7 @@ home_map_settings() {
     mkdir -p $d
     adb logcat -c
     adb shell am force-stop "$PKG"
-    adb shell am start -n "$HOME_ACT" --es screen settings --es phoneTheme dark >/dev/null
+    adb shell "am start -n $HOME_ACT --es screen settings --es phoneTheme dark --es nearby ask" >/dev/null
     sleep 4; tap_text "General"; sleep 3
     for i in 1 2 3 4 5 6 7 8; do
         has_text "Place search" && break
@@ -290,6 +317,14 @@ home_map_settings() {
     tap_text "Place search"; sleep 2; home_shot $d/02-service.png
     adb shell input text "ftp://nowhere"; sleep 1; tap_text "OK"; sleep 2; home_shot $d/03-refused.png
     tap_text "Cancel"; sleep 1
+    # The answer to the Home's question, to change here: never asked is off; on; and with the map
+    # off there is no area to send, whatever was answered.
+    for i in 1 2 3 4; do
+        has_text "Search near the map" && break
+        adb shell input swipe $((W / 2)) $((H * 60 / 100)) $((W / 2)) $((H * 45 / 100)) 400; sleep 1
+    done
+    home_shot $d/03b-near-off.png
+    tap_text "Search near the map"; sleep 2; home_shot $d/03c-near-on.png
     tap_text "Map on the Home"; sleep 2; home_shot $d/04-map-off.png
     tap_text "Map on the Home"; sleep 1
     adb shell input keyevent 4; sleep 1
@@ -302,6 +337,103 @@ home_map_settings() {
     home_logs $d
 }
 home_map_settings
+
+# The question at the first search, and what the area the map shows changes. <folder> <seconds for the Home to open>
+home_near_run() {
+    local d=$1 wait=$2 before
+    mkdir -p $d
+    # Never asked, the map on Milan: the first press of Search asks, and sends nothing yet.
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false --es nearby ask --es recentPlaces none"
+    sleep $wait
+    tap_text "Where to?"; sleep 3
+    adb shell input text "castello%ssforzesco"; sleep 2; home_shot $d/01-typed.png
+    before=$(home_asked)
+    tap_match 'content-desc="Search"'; sleep 4; home_shot $d/02-question.png
+    echo "$(basename $d): questions sent to the search service while the Home asks: $(( $(home_asked) - before ))"
+    tap_text "Search nearby"; home_found; home_shot $d/03-near.png
+    home_names "$(basename $d): castello sforzesco, near what the map shows"
+    # Asked once: the line under the bar says what goes now, and the next search goes with it.
+    tap_match 'content-desc="Clear the words"'; sleep 2; home_shot $d/04-says-near.png
+    adb shell input text "farmacia"; sleep 2
+    tap_match 'content-desc="Search"'; home_found; home_shot $d/05-near-again.png
+    home_names "$(basename $d): farmacia, near what the map shows"
+    # The same words with "Only the words".
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false --es nearby ask"
+    sleep $((wait - 4))
+    tap_text "Where to?"; sleep 3
+    adb shell input text "castello%ssforzesco"; sleep 2
+    tap_match 'content-desc="Search"'; sleep 4
+    tap_text "Only the words"; home_found; home_shot $d/06-words.png
+    home_names "$(basename $d): castello sforzesco, only the words"
+    tap_match 'content-desc="Clear the words"'; sleep 2; home_shot $d/07-says-words.png
+}
+home_map_near() {
+    home_named home-map-near || return
+    local d=previews/home-map-near f
+    adb logcat -c
+    home_near_run $d 16
+    adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
+    home_near_run $d-big 18
+    adb shell wm size reset; adb shell wm density reset; sleep 3
+    for f in $d-big/*.png; do mv "$f" "$d/big-$(basename "$f")"; done; rmdir $d-big 2>/dev/null
+    home_logs $d castello sforzesco farmacia "lat=" "lon=" "45\.5" "9\.2"
+    echo "--- home-map-near: what myCar's log says of each search ---"
+    grep -h "asked of" $d/said.txt | cut -c1-160
+    home_open "--es nearby ask --es waitingPlace none"; sleep 2
+}
+home_map_near
+
+# The places sent on their way lately. <folder> <seconds for the Home to open>
+home_recent_run() {
+    local d=$1 wait=$2 before
+    mkdir -p $d
+    # None yet: a place is looked up and sent on its way, and the bar offers it the next time.
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false $PLAIN"
+    sleep $wait
+    tap_text "Where to?"; sleep 3; home_shot $d/01-none.png
+    adb shell input text "duomo%smilano"; sleep 2
+    tap_match 'content-desc="Search"'; home_found
+    home_first_found; sleep 6
+    tap_text "Take me here"; sleep 3
+    tap_match 'content-desc="Take the place away"'; sleep 2
+    tap_text "Where to?"; sleep 3; home_shot $d/02-one.png
+    # Five kept (written by the preview), the newest first: one tapped is the place again, and nobody is asked.
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false --es recentPlaces '$RECENT'"
+    sleep $((wait - 4))
+    tap_text "Where to?"; sleep 3; home_shot $d/03-five.png
+    adb shell input keyevent 4; sleep 2; home_shot $d/03b-five-no-keys.png
+    before=$(home_asked)
+    tap_text "Duomo di Milano"; sleep 6; home_shot $d/04-again.png
+    echo "$(basename $d): questions sent to the search service for the tap on a recent place: $(( $(home_asked) - before ))"
+    tap_text "Take me here"; sleep 3
+    tap_match 'content-desc="Take the place away"'; sleep 2
+    tap_text "Where to?"; sleep 3; home_shot $d/05-first-now.png
+    tap_text "Clear"; sleep 2; home_shot $d/06-cleared.png
+    home_open "--es phoneTheme light --es waitingPlace none --ez homeCards false --es recentPlaces '$RECENT'"
+    sleep $((wait - 4))
+    tap_text "Where to?"; sleep 3; home_shot $d/07-light.png
+}
+home_map_recent() {
+    home_named home-map-recent || return
+    local d=previews/home-map-recent f
+    adb logcat -c
+    home_recent_run $d 16
+    adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
+    home_recent_run $d-big 18
+    adb shell wm size reset; adb shell wm density reset; sleep 3
+    for f in $d-big/*.png; do mv "$f" "$d/big-$(basename "$f")"; done; rmdir $d-big 2>/dev/null
+    home_logs $d duomo milano castello sforzesco monza autodromo "san siro" galleria "45\.4" "9\.1"
+    # Where the places are kept, and the map's own store of tiles: the files that
+    # res/xml/data_extraction_rules.xml names must be the ones that are there.
+    echo "--- home-map-recent: myCar's files that hold places or the map ---"
+    adb shell run-as "$PKG" ls -la shared_prefs 2>&1 | tr -d '\r' | grep -i "place\|mapbox\|maplibre" || echo "no such file in shared_prefs"
+    adb shell run-as "$PKG" ls -la files 2>&1 | tr -d '\r' | grep -i "mbgl\|maplibre\|\.db" || echo "no map store in files"
+    adb shell run-as "$PKG" sh -c 'ls -la databases cache no_backup 2>/dev/null' | tr -d '\r' | grep -i "mbgl\|maplibre\|\.db" || echo "no map store in databases, cache or no_backup"
+    echo "--- the rules in the APK ---"
+    unzip -l build/myCar-debug.apk 2>/dev/null | grep -c "res/xml/data_extraction_rules.xml\|data_extraction" || true
+    home_open "--es phoneTheme dark --es nearby ask --es recentPlaces none --es waitingPlace none"; sleep 2
+}
+home_map_recent
 
 # place_told <shot> <where "Go" is>: what the log says of a place handed to the car's map, whether it
 # names the place (it must not), and whether the route waited for the driver's tap on "Go".
@@ -364,7 +496,7 @@ place_to_car_live() {
 place_to_car_live
 
 # As the other shots expect the phone: its own theme, the map on, no place waiting.
-if home_named home-map || home_named home-map-light || home_named home-map-states || home_named home-map-off || home_named place-to-car || home_named place-to-car-live; then
-    home_open "--es phoneTheme phone --ez homeMap true --es waitingPlace none"; sleep 2
+if home_named home-map || home_named home-map-light || home_named home-map-states || home_named home-map-off || home_named home-map-near || home_named home-map-recent || home_named place-to-car || home_named place-to-car-live; then
+    home_open "--es phoneTheme phone --ez homeMap true --es waitingPlace none --es nearby ask --es recentPlaces none"; sleep 2
     adb shell am force-stop "$PKG"
 fi
