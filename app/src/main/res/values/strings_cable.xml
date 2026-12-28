@@ -25,5 +25,5 @@
     <string name="setup_audio_auto_effect">At each drive myCar picks one of the two below: Bluetooth when your car takes the phone\'s music that way, otherwise through myCar.</string>
     <string name="setup_audio_bluetooth_effect">No question from Android at each drive, and the car\'s radio stays on. The phone\'s music reaches the car only if the car takes it over Bluetooth: some cars take only calls that way.</string>
     <!-- "Share the screen": Android's question before myCar can pass the phone's sound on (Android 14 and older word it as recording or casting) -->
-    <string name="setup_audio_mycar_effect">The car plays the phone\'s sound, over the cable or Wi-Fi. Android asks to share the screen: one tap to accept, and myCar keeps your yes as Remember my choice says (Settings, Connection). That permission is what lets myCar pass on the sound of your other apps.</string>
+    <string name="setup_audio_mycar_effect">The car plays the phone\'s sound, over the cable or Wi-Fi. Android asks to share the screen: accept, and myCar keeps your yes as Remember my choice says (Settings, Connection). That permission is what lets myCar pass on the sound of your other apps. From Android 16 Android may ask you to share one app: any app will do, and the car still gets the sound of all of them.</string>
 </resources>

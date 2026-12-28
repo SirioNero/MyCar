@@ -285,7 +285,8 @@ Rispondi sempre in **italiano**.
   Android rifiuta solo un codice più basso, quindi l'uno si installa sopra l'altro; le Novità vanno per
   versionCode ed escono una volta sola, alla prima delle due; la bandiera va anche per nome
   (`update/UpdateSeen.kt`).
-  **Nomi** (22 dicembre: da confermare dall'utente): sperimentale `v0.8.3-alpha`, poi `-alpha2`, `-alpha3`;
+  **Nomi** (22 dicembre; il 23 l'utente ha pubblicato il normale della 0.8.3 come `v0.8.3-beta`): sperimentale
+  `v0.8.3-alpha`, poi `-alpha2`, `-alpha3`;
   normale `v0.8.3-beta`. L'altra possibilità: normale `-alpha` e sperimentale `-test1`. Stanno in **un posto
   solo**: i due pattern in cima a `.github/release-kind.sh` (e i due esempi nel messaggio lì sotto). Per
   cambiarli: quel file, questo paragrafo, il nome scritto nei link. Il `versionName` predefinito in
@@ -331,6 +332,10 @@ Rispondi sempre in **italiano**.
   da `main` dopo l'unione del ramo, se in mezzo non cambia niente dell'app (per la 0.8.3: solo le note,
   questo file e la pagina delle statistiche):
   `…/releases/new?tag=v0.8.3-beta&target=<ramo>&title=myCar%200.8.3-beta`.
+  (6) Dopo la pubblicazione del normale: dev'essere «Latest»; poi Release check sul suo tag e, per vedere
+  l'aggiornamento offerto, sul tag dello sperimentale e su quello del rilascio di prima (un livello API
+  l'uno: i risultati vanno su `ci/release-check-<api>-<net>`): nel log dell'app, `files/mycar-*.log`, la
+  riga «update: … is out».
   Scatto `update-channel` della Car preview (solo se nominato): il workflow fa una seconda build, la stessa
   app costruita come sperimentale e chiamata `<numeri dell'ultimo rilascio>-test1`; lo scatto prova la
   finestra coi due canali e «Check now» su GitHub vero, la sperimentale installata sopra la build normale
@@ -356,40 +361,76 @@ Rispondi sempre in **italiano**.
   («v0.8.3-alpha2» sulla Home), le due righe «At home:», nessun crash, e nel log dell'app «update: nothing
   newer than 0.8.3-alpha2 (on experimental, the newest there is 0.8.3-alpha2)»: la build pubblicata sta da
   sola su Experimental e legge GitHub vero. L'utente ha provato la alpha2 in auto il 23 dicembre: «Prova
-  auto riuscita» (non ha detto quale auto né che cosa ha provato). Non provato: il passo «Create release»
-  del rilascio normale (gira solo col suo tag), l'aggiornamento scaricato dall'app stessa.
-  **La 0.8.4 e la 0.8.5** (28 dicembre 2026). La **0.8.4** è uscita solo come sperimentale: `v0.8.4-alpha`, il 24
-  dicembre, versionCode 60, dal ramo `claude/lucid-goldberg-39aw5i` (6fca43b1: «Mappe»). Il suo normale non è
-  uscito e quel ramo non è in `main`, che è ancora la 0.8.3 (versionCode 59; «Latest» è `v0.8.3-beta`). Il ramo
-  `release/v0.8.4-alpha` (b00acd36) è **un'altra cosa**: un'altra 0.8.4 preparata prima e mai pubblicata (la domanda
-  di Android per una sola app col sì tenuto, Roger nella barra di stato), anche lei col versionCode 60 e un suo
-  `changelog_60`; non è nella 0.8.5, e quando entrerà in una versione prenderà il codice e le novità di quella.
-  La **0.8.5** (versionCode 61, ramo `release/v0.8.5-alpha`) è la 0.8.4-alpha uscita più `main` (734eac80: il
-  biglietto delle donazioni) più `claude/porta-myglass` (5e213288: la porta per la ricerca di myGlass), perché una
-  versione fatta da `main` più la porta avrebbe avuto un versionCode che non si installa sopra la 0.8.4-alpha e
-  avrebbe tolto «Mappe». Le unioni non hanno avuto scontri; le due linee toccano lo stesso file solo qui, in
-  `CLAUDE.md` (manifest e testi delle nove lingue li tocca solo la porta: confrontati riga per riga col ramo della
-  porta, uguali). Novità: `changelog_61` (la porta, più le due righe di «Mappe» dette come cosa della 0.8.4) e le
-  note. **Provato** (commit 2f5cad76, quello del codice; dopo solo questo file, le note e le parole di `changelog_61`
-  e di «Ricerca da myGlass», in cf86fed1 e nel commit che lo segue, dove gira la sola Build): Build verde; la prova
-  della porta dal ramo `ci/try-mycar-085` di myGlass (corsa 52281511144): Android 17, 38 controlli su 38; Android
-  15, 37 su 38 al primo giro (a una domanda la pagina di Spotify ha chiesto se c'è una persona: `no_answer`), 38 su
-  38 rifatto; `pages.py` sulle pagine vere verde. Release check `tag=branch`, `over=v0.8.4-alpha`, Android 17, `lan`
-  (corsa 52281417187): il ramo firmato con la chiave di myCar si installa sopra l'APK pubblicato della 0.8.4-alpha
-  («Success», da versionCode 60 a 61), i 6 file delle impostazioni uguali uno per uno, la bandiera «Updated to
-  0.8.5» alla prima apertura e non alla seconda, «v0.8.5-alpha» sulla Home, nessun crash, e le due righe «At home:»
-  (Home Assistant 2026.12.3, Music Assistant 2.10.8). Car preview `update-channel`, Android 17 (corsa 52284277752,
-  build di debug): le Novità sull'auto mostrano `changelog_61` una volta (da 60 annotato a 61) e non una seconda.
-  **Non provato**: la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0), su un telefono vero, su GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso:
-  59).
-  **Da fare**: (1) l'utente pubblica lo sperimentale dal link
-  `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha&title=myCar%200.8.5-alpha&prerelease=1`;
+  auto riuscita» (non ha detto quale auto né che cosa ha provato).
+  **La prima corsa del normale** (23 dicembre). `v0.8.3-beta` su 54fec93f, cioè `main` dopo l'unione della PR
+  60 (stesso contenuto del ramo; rispetto al tag della alpha2 cambiano solo le note, questo file e la pagina
+  delle statistiche), pubblicato dal sito senza «Set as a pre-release»: normale e «Latest» dal primo secondo.
+  Corsa 51352109371: verde in 7 minuti e mezzo. Il primo passo lo lascia com'è («written as a normal release:
+  left as GitHub has it»), build col nome del tag e `EXPERIMENTAL` false, e il passo «Create release» gira per
+  la prima volta: «Found release myCar 0.8.3-beta», APK e mappa caricati. Il testo uscito sono le note, senza
+  l'avviso degli sperimentali, più l'elenco di GitHub da v0.8.2-alpha (le PR 48, 59 e 60). Per quei minuti il
+  rilascio è «Latest» senza APK: l'app non offre un rilascio senza APK (e Obtainium, dal suo sorgente,
+  nemmeno). APK firmato con la chiave di myCar. Tre Release check, `lan`, tutti con le due righe «At home:» e
+  nessun crash; nel log dell'app: la
+  0.8.3-beta (corsa 51353817755, API 37.0) «update: nothing newer than 0.8.3-beta (on stable, the newest there
+  is 0.8.3-beta)»; la alpha2 pubblicata (51354071985, API 36) «update: 0.8.3-beta is out (this is
+  0.8.3-alpha2, on experimental)»; la 0.8.2 pubblicata (51355736166, API 36) «update: 0.8.3-beta is out (this
+  is 0.8.2-alpha)». Non provato: l'aggiornamento scaricato e installato dall'app stessa (le corse leggono solo
+  che cosa l'app trova).
+  **La 0.8.4 e la 0.8.5** (28 dicembre 2026). Di 0.8.4 ne sono state preparate **due**, tutte e due col versionCode
+  60. Quella **uscita**, solo come sperimentale: `v0.8.4-alpha`, il 24 dicembre, dal ramo
+  `claude/lucid-goldberg-39aw5i` (6fca43b1: «Mappe»). Il suo normale non è uscito e quel ramo non è in `main`, che è
+  ancora la 0.8.3 (versionCode 59; «Latest» è `v0.8.3-beta`). Quella **mai pubblicata**: il ramo
+  `release/v0.8.4-alpha` (b00acd36; 24 dicembre, l'utente: sì alla 0.8.4-alpha «con solo Roger accanto
+  all'orologio»), cioè `main` con `fix/kept-yes-previews` (vedi "Le anteprime delle notifiche col sì tenuto") e
+  `feature/roger-status-icon` (vedi "Roger nella barra di stato"), con un suo `changelog_60` (la domanda per una sola
+  app, Roger, il permesso fisso) e lo scatto `whats-new` della Car preview (solo se nominato, `.github/whats-new.sh`):
+  le Novità della versione come dopo un aggiornamento, sull'auto a 1920x720 e 800x480 e sul telefono in inglese,
+  italiano e piratesco italiano.
+  La **0.8.5** ha il versionCode 61 e **due rami**. Il primo, `release/v0.8.5-alpha` (a5fbab94), è la 0.8.4-alpha
+  uscita più `main` (734eac80: il biglietto delle donazioni) più `claude/porta-myglass` (5e213288: la porta per la
+  ricerca di myGlass), perché una versione fatta da `main` più la porta avrebbe avuto un versionCode che non si
+  installa sopra la 0.8.4-alpha e avrebbe tolto «Mappe». Le unioni non hanno avuto scontri; le due linee toccano lo
+  stesso file solo qui, in `CLAUDE.md` (manifest e testi delle nove lingue li tocca solo la porta: confrontati riga per
+  riga col ramo della porta, uguali). Novità: `changelog_61` (la porta, più le due righe di «Mappe» dette come cosa
+  della 0.8.4) e le note. **Provato su quel ramo** (commit 2f5cad76, quello del codice; dopo solo questo file, le note
+  e le parole di `changelog_61` e di «Ricerca da myGlass», in cf86fed1 e nel commit che lo segue, dove gira la sola
+  Build): Build verde; la prova della porta dal ramo `ci/try-mycar-085` di myGlass (corsa 52281511144): Android 17, 38
+  controlli su 38; Android 15, 37 su 38 al primo giro (a una domanda la pagina di Spotify ha chiesto se c'è una
+  persona: `no_answer`), 38 su 38 rifatto; `pages.py` sulle pagine vere verde. Release check `tag=branch`,
+  `over=v0.8.4-alpha`, Android 17, `lan` (corsa 52281417187): il ramo firmato con la chiave di myCar si installa sopra
+  l'APK pubblicato della 0.8.4-alpha («Success», da versionCode 60 a 61), i 6 file delle impostazioni uguali uno per
+  uno, la bandiera «Updated to 0.8.5» alla prima apertura e non alla seconda, «v0.8.5-alpha» sulla Home, nessun crash,
+  e le due righe «At home:» (Home Assistant 2026.12.3, Music Assistant 2.10.8). Car preview `update-channel`, Android
+  17 (corsa 52284277752, build di debug): le Novità sull'auto mostrano `changelog_61` una volta (da 60 annotato a 61)
+  e non una seconda.
+  Il secondo, **`release/v0.8.5-alpha2`** (unione del 28 dicembre), è `release/v0.8.5-alpha` più
+  `release/v0.8.4-alpha`: tutto insieme, «Mappe», la porta, le anteprime delle notifiche e Roger. Da dove viene:
+  l'utente il 23 dicembre ha chiesto le anteprime e Roger, e il 28 ha detto «il resto ok come proposto» a una
+  sperimentale «con Mappe, anteprime e Roger insieme», proposta come 0.8.4-alpha2. Sta sulla linea 0.8.5 (scelta del
+  coordinatore delle sessioni, non dell'utente: il nome con cui esce lo decide lui) perché una 0.8.4-alpha2 col
+  versionCode 60 non si installerebbe sopra la 0.8.5-alpha. Il codice si è unito da solo: i due rami toccano gli
+  stessi file solo in `.github/car-preview.sh` e nel manifest, in punti diversi. A mano: `build.gradle.kts` e
+  `Changelog.kt` (restano il 61 e la riga della 0.8.5), `strings_changelog.xml` nelle 18 cartelle, le note e questo
+  file. `changelog_61`: in cima le tre righe che erano il `changelog_60` di `release/v0.8.4-alpha` (la domanda per una
+  sola app, Roger, il permesso fisso), poi la porta, poi «Mappe» detta come cosa della 0.8.4; `changelog_60` resta
+  quello della 0.8.4-alpha uscita. **Lo stesso commit si pubblica con l'uno o l'altro nome**: `v0.8.5-alpha`, se
+  quella di `release/v0.8.5-alpha` non è uscita (il 28 dicembre non lo era), o `v0.8.5-alpha2`; il nome dentro l'APK
+  viene dal tag. Se la `v0.8.5-alpha` esce prima dal primo ramo, chi la installa ha già visto le Novità del
+  versionCode 61 sull'auto: quelle di anteprime e Roger le legge solo sul telefono.
+  **Provato su `release/v0.8.5-alpha2`**: in corso (le corse e i risultati si scrivono qui alla fine).
+  **Non provato**: la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0), su un telefono vero, su
+  GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso: 59); anteprime e Roger su un
+  telefono vero.
+  **Da fare**: (1) l'utente sceglie il nome e pubblica lo sperimentale da `release/v0.8.5-alpha2`:
+  `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha2&title=myCar%200.8.5-alpha&prerelease=1`
+  (o, se la `v0.8.5-alpha` è già uscita dal primo ramo, `tag=v0.8.5-alpha2` e `title=myCar%200.8.5-alpha2`);
   (2) dopo: «Pre-release» sulla pagina dei rilasci, «Latest» rimasto `v0.8.3-beta`, la corsa Release verde con l'APK
-  allegato, Release check sul tag (`over=v0.8.4-alpha`); (3) correzioni: `v0.8.5-alpha2`, stesso versionCode; (4)
-  quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza `prerelease`; (5) l'unione di
-  `release/v0.8.5-alpha` in `main`, che porta in `main` anche «Mappe» e la porta (i rami `claude/lucid-goldberg-39aw5i`
-  e `claude/porta-myglass` poi non servono più); (6) con myGlass 0.9.0, la prova della porta con la vera
-  myGlass e un accesso vero, su un telefono.
+  allegato, Release check sul tag (`over=v0.8.4-alpha`); (3) correzioni: il nome sperimentale dopo, stesso
+  versionCode; (4) quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza `prerelease`; (5) l'unione di
+  `release/v0.8.5-alpha2` in `main`, che porta in `main` «Mappe», la porta, le anteprime e Roger (i rami
+  `claude/lucid-goldberg-39aw5i`, `claude/porta-myglass`, `release/v0.8.4-alpha` e `release/v0.8.5-alpha` poi non
+  servono più); (6) con myGlass 0.9.0, la prova della porta con la vera myGlass e un accesso vero, su un telefono.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
@@ -1124,7 +1165,9 @@ Tutti i token in un solo posto, `car/design/`:
   tentativo (`fix/audio-consent`) è abbandonato e non va unito. Per non avere la domanda: il
   comando adb una tantum (PROJECT_MEDIA) già spiegato nell'aiuto, il Bluetooth, o la musica
   suonata da myCar stesso (Xonos integrato, 0.5.11: nessuna domanda finché si ascolta lui). Dalla
-  0.8.3 il sì dato col tocco del guidatore resta per i viaggi dopo: vedi "Ricorda la mia scelta".
+  0.8.3 il sì dato col tocco del guidatore resta per i viaggi dopo: vedi "Ricorda la mia scelta". Dalla
+  0.8.5, col sì tenuto oltre il viaggio, da Android 16 la domanda offre una sola app (tre tocchi, e le
+  notifiche restano leggibili): vedi "Le anteprime delle notifiche col sì tenuto".
 - **Ricorda la mia scelta** (dopo la 0.8.2, branch `feature/remember-choice`; richiesta dell'utente: chi usa
   "Tramite myCar" non deve premere "Condividi schermo" a ogni viaggio; `audio/KeptYes.kt`, regola pura
   `audio/KeptYesRules.kt` + `KeptYesTest`, `audio/PrepareCarAudio.kt`, `ui/KeepYesSettings.kt`, testi
@@ -1193,8 +1236,7 @@ Tutti i token in un solo posto, `car/design/`:
   passo 7: senza riavvio «Android started myCar again with no restart of the phone - the question isn't offered» (anche
   a ogni avvio dei tre casi di `locked-audio`, dove prima usciva la notifica), col conto avanti di uno «the phone
   restarted - offered…» e la notifica, in un processo nuovo avviato da Android per il solo ricevitore. Non provato:
-  audio vero (l'emulatore non suona), le notifiche nascoste da Android 15 (l'app della CI ha il permesso che le tiene
-  visibili), più auto con strade diverse (solo test JVM), un riavvio vero del telefono, un telefono vero, GrapheneOS, in auto.
+  audio vero (l'emulatore non suona), più auto con strade diverse (solo test JVM), un riavvio vero del telefono, un telefono vero, GrapheneOS, in auto.
 - **La domanda dell'audio a telefono bloccato col permesso fisso** (issue #50, branch `fix/locked-audio`, sopra
   `feature/remember-choice`; `audio/LockedAudioAsk.kt`): con PROJECT_MEDIA dato dal computer
   (`appops set … PROJECT_MEDIA allow`) `MediaProjectionPermissionActivity` risponde subito, senza finestra
@@ -1212,6 +1254,47 @@ Tutti i token in un solo posto, `car/design/`:
   PIN e accessibilità, senza accessibilità, senza PROJECT_MEDIA. Verificato in CI (22 dicembre, API 34 e 37.0): con
   l'accessibilità il sì arriva sopra il blocco e la cattura parte; senza, dopo 3 s il log lo dice e la domanda aspetta lo
   sblocco; senza PROJECT_MEDIA aspetta. Non provato: l'auto che si collega da sola (Companion), GrapheneOS, in auto.
+- **Le anteprime delle notifiche col sì tenuto** (0.8.5, dal ramo `fix/kept-yes-previews`; richiesta dell'utente,
+  con la 0.8.3 sul telefono: "con il permesso di myCar aperto le notifiche non mi mostrano più l'anteprima"). Il sì tenuto
+  è una proiezione a schermo intero, e da Android 15 SystemUI nasconde il testo delle notifiche private delle altre app
+  finché c'è (`SensitiveNotificationProtectionControllerImpl`): restano fuori la notifica del servizio di myCar, quelle
+  degli uid di sistema (la shell compresa: `UserHandle.isCore`) e tutto, se si condivide una sola app (il launch cookie
+  della proiezione). Il suono no: `AudioService.canProjectAudio` guarda solo che la proiezione sia la corrente e il suo
+  tipo. **Prova** (scatto `kept-previews`, solo se nominato, `.github/kept-previews.sh`: myCar senza WRITE_SECURE_SETTINGS,
+  che la CI dà con `install -g`; `.github/tone-app/`, un'app costruita con gli strumenti dell'SDK che suona un tono da un
+  servizio in primo piano e, con `--es message`, scrive un messaggio che avvisa; `AudioQuestion.testChoice`, solo debug:
+  la domanda con la scelta di Android, `--es op question --es question app`). Verificato in CI (23 dicembre, API 35, 36,
+  37.0): col sì per tutto lo schermo il testo del messaggio dell'altra app sparisce; col sì per una sola app (Impostazioni)
+  resta, anche dopo averla chiusa dalle recenti, e su 36 e 37 la cattura prende lo stesso il suono del tono (picco 0,244),
+  il sì resta dopo il viaggio e il viaggio dopo, col PIN, riparte senza domanda. Il segno rosso c'è nei due casi. Tocchi:
+  tutto lo schermo 1; una sola app 2 («Next», già su «Share one app»; su Android 15 «Start», già su «A single app»; poi
+  un'app dell'elenco, che Android apre). **Su Android 15 una sola app chiude myCar**: col risultato arriva davanti l'app
+  scelta, e Android rifiuta il servizio della cattura col tipo microfono (SecurityException in `startForeground`). Android
+  17 piega le notifiche silenziose in una riga di icone, e nella tendina mostra l'icona dell'app, non quella piccola.
+  **Col permesso fisso** (PROJECT_MEDIA) e la domanda sopra il blocco possibile (`LockedAudioAsk.mayOpenOverLock`:
+  l'accessibilità di myCar o un'auto che si collega da sola, `WirelessAuto.anyCar`) ogni viaggio ha un sì nuovo senza
+  tocchi né sblocco: il sì tenuto vale come «Durante il viaggio» (`KeptYesRules.inEffect` + `KeptYesTest`, `KeptYes.inEffect`
+  in `AudioCaptureService` e `PrepareCarAudio`), e sotto «Ricorda la mia scelta» una riga lo dice (`keep_yes_no_window`).
+  Senza la domanda sopra il blocco il sì tenuto è quello che fa partire il suono in tasca: resta come scelto.
+  **La domanda per una sola app**: da Android 16, col sì tenuto oltre il viaggio («4 ore», «Fino al riavvio», com'è in
+  effetto), la domanda offre la scelta di Android con una sola app già proposta (`KeptYesRules.oneApp` + `KeptYesTest`,
+  `AudioQuestion`, `createConfigForUserChoice`). Prima myCar dice che cosa vuol dire (`ui/OneAppQuestion.kt`,
+  `audio_one_app_*`, solo «Next»: la domanda di Android parla di una sola app, all'auto va il suono di tutte, le notifiche
+  restano leggibili): 3 tocchi, una volta per riavvio. «Durante il viaggio», Android 15 e prima e il permesso fisso: tutto
+  lo schermo, un tocco come prima. I testi che promettevano un tocco o le notifiche nascoste dicono come va
+  (`keep_yes_car_note`, `keep_yes_phone_note`, `setup_audio_mycar_effect`, `help_step_audio_prompt_detail`, che dice anche
+  che cosa fare se l'auto non riceve suono: Stop nella notifica e la volta dopo tutto lo schermo); le loro versioni in
+  piratesco, tolte sul ramo, sono riscritte su `release/v0.8.4-alpha` insieme ai testi nuovi. Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
+  muta, `SilentCapture`): nessun meccanismo automatico (decisione del coordinatore). Se Android rifiuta al servizio della
+  cattura il tipo microfono (com'è su Android 15 con una sola app), il servizio parte senza, con una riga nel log, e myCar
+  non si chiude. La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
+  scatto `kept-previews` sulla regola vera; API 37.0, corsa 51463658159): «Durante il viaggio» tutto lo schermo, un tocco,
+  testo delle altre app nascosto finché il sì resta; «Fino al riavvio» la nota di myCar, poi una sola app (3 tocchi), suono
+  del tono, testo leggibile anche dopo aver chiuso l'app scelta, viaggio dopo col PIN senza domanda. API 35 (corsa
+  51463669614): con la regola tutto lo schermo nei due casi (un tocco, testo nascosto); con una sola app forzata «Android
+  refused the capture's service the microphone (SecurityException) - started without it», suono e testo leggibile,
+  nessuna chiusura. Non provato: su un telefono vero, GrapheneOS, in auto, il suono vero, l'assistente col telefono
+  bloccato quando il servizio è partito senza microfono.
 - App fatte per Gearslip: Plancia (`it.plancia.ha`, repository `SirioNero/Home-Assistant-on-Gearslip`)
   e Xonos (`it.xonos.ma`, `SirioNero/Music-Assistant-on-Gearslip`) funzionano con myCar. Xonos
   accetta qualsiasi app che lo comanda; Plancia **debug** accetta qualsiasi host, la **release** (da
@@ -2714,6 +2797,28 @@ Tutti i token in un solo posto, `car/design/`:
   del pacchetto, quindi una vecchia icona sulla home può restare col disegno vecchio: la finestra dice di
   toglierla e rimetterla dall'elenco delle app. Non si cambia durante un viaggio (`SessionService.running`: il
   launcher si ridisegnerebbe a metà viaggio). Scatto `app-icon`.
+- **Roger nella barra di stato** (0.8.5, dal ramo `feature/roger-status-icon`; richiesta dell'utente: "l'icona rossa
+  in alto a sinistra dà fastidio, piuttosto mettiamo l'icona Roger di myCar in alto a sinistra"). Il segno rosso lo disegna
+  Android finché c'è la proiezione (`ShareToAppChipViewModel`): nessuna app lo toglie o lo cambia. `drawable/ic_stat_roger.xml`
+  (24dp, un colore, le forme di `ic_launcher_fg_roger` un po' più grosse; l'anello fra lucchetto e ossa è un vuoto, una
+  clip sulle ossa; generatore `docs/icon/make_status_icon.py`) è l'icona piccola della notifica del viaggio, di quella
+  della posizione durante il viaggio (`LocationKeepAlive`), di quella della cattura (anche col sì tenuto), di quella dopo
+  un riavvio e di quella della condivisione dello schermo (`MirrorService`): `StatusIcon`. Da Android 16 la notifica del viaggio,
+  mentre l'auto mostra myCar, chiede di essere promossa (`StatusIcon.promoteDrive`: gli extra
+  `android.requestPromotedOngoing` e, solo nella build di prova, `android.shortCriticalText`, per nome perché i metodi del
+  builder dipendono da un flag; `POST_PROMOTED_NOTIFICATIONS` nel manifest, permesso normale che esiste solo col flag
+  `android.app.ui_rich_ongoing`): Android la segna PROMOTED_ONGOING e mette Roger in un segno grigio accanto all'orologio
+  (nascosto con myCar sullo schermo e col telefono bloccato; il guidatore lo spegne nelle impostazioni delle notifiche).
+  Requisiti (AOSP 16 QPR1, `Notification.hasPromotableCharacteristics`, `NotificationManagerService.fixNotificationWithChannel`):
+  la richiesta, in corso, un titolo, stile nessuno/BigText/Call/Metric/Progress, niente viste proprie, non colorizzata,
+  canale sopra IMPORTANCE_MIN, il permesso. Scatto `roger-status` (solo se nominato, `.github/roger-status.sh`, a misura di
+  telefono 1080x2400; `debug/StatusIconReceiver`: la notifica del viaggio senza auto e gli aspetti `before`, `roger`,
+  `chip`, `chip-text`). Verificato in CI (23 dicembre): su Android 17 le icone piccole delle notifiche silenziose di myCar
+  non compaiono nella barra (né quelle di prima né Roger) e la tendina mostra l'icona dell'app; il segno promosso sì, da
+  solo durante il viaggio e accanto al rosso con l'audio tramite myCar (a misura di telefono; sullo schermo piccolo
+  dell'emulatore c'è posto per un segno solo); col sì tenuto e niente viaggio resta solo il rosso. Su Android 16
+  dell'emulatore il flag non c'è (niente segno promosso): la barra mostra un'icona di myCar (prima l'auto), e le notifiche
+  di myCar sono raggruppate da Android. Non provato: su un telefono vero, GrapheneOS.
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
   GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
   `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del

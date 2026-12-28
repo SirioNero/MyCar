@@ -1930,6 +1930,9 @@ remember_choice() {
 }
 remember_choice
 
+# Roger in the status bar: myCar's own notifications, before and after (.github/roger-status.sh).
+source .github/roger-status.sh
+
 # Android's audio question with the phone locked by a PIN, for a phone that answers it with no window
 # (PROJECT_MEDIA allowed with adb, as How to connect says): myCar asks from a see-through screen over
 # the lock (audio/LockedAudioAsk.kt, issue #50) and the capture starts without unlocking. Android lets
@@ -1980,6 +1983,9 @@ locked_audio() {
     grep -h "FATAL\|AndroidRuntime" previews/locked-audio/crash.txt || echo "locked-audio: no crash"
 }
 locked_audio
+
+# The yes kept and the notifications' previews: the whole screen or one app (.github/kept-previews.sh).
+source .github/kept-previews.sh
 
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
@@ -2260,6 +2266,9 @@ update_channel() {
     adb logcat -d -b crash > $d/crash.txt 2>&1
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "update-channel: no crash"
 }
+# This version's What's new, on the car screen and on the phone (.github/whats-new.sh). Before
+# update-channel, which installs other builds.
+source .github/whats-new.sh
 update_channel
 
 setup_phone() {

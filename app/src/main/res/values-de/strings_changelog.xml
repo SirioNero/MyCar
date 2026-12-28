@@ -2,6 +2,9 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
+        <item>Behält myCar dein Ja über die Fahrt hinaus („Meine Wahl merken“), zeigen Benachrichtigungen ab Android 16 jetzt ihren Text: Android bittet dich, eine einzelne App zu teilen. Wähle irgendeine: Im Auto kommt trotzdem der Ton aller Apps an. Zum Antworten tippst du dreimal statt einmal.</item>
+        <item>Die Benachrichtigungen von myCar tragen jetzt das Roger-Symbol, auch in der Statusleiste. Während der Fahrt kann Android 17 es neben der Uhr zeigen.</item>
+        <item>Mit der einmaligen Erlaubnis vom Computer bekommt jede Fahrt das Ja von Android ohne Tippen, wenn myCar in den Bedienungshilfen eingeschaltet ist oder sich das Auto von selbst verbindet: Deshalb behält myCar es nur rund um die Fahrt, und außerhalb der Fahrt zeigen Benachrichtigungen ihren Text.</item>
         <item>myGlass, der Startbildschirm vom selben Entwickler wie myCar, findet jetzt Titel und Videos in den Diensten, die in Musik eingeschaltet sind (Spotify, YouTube Music, SoundCloud), und auf YouTube aus Cinema. Erst nach einem Ja in myGlass, und „Suche aus myGlass“ in Einstellungen &gt; Musik schaltet es aus. Nötig ist myGlass 0.9.0 oder neuer.</item>
         <item>myCar liest die Ergebnisse von der Webseite des jeweiligen Dienstes, unsichtbar, mit der hier gemachten Anmeldung: Die Anmeldungen verlassen myCar nie. Die Regeln der Dienste, auch die von Spotify, erlauben das nicht. Solange myCar auf dem Bildschirm eines Autos läuft, wird nichts gesucht.</item>
         <item>Aus 0.8.4 (experimentell): „Karten“: Ein Telefon ohne Karten-App fürs Auto bekommt mit einem Tipp eine. Die Ersteinrichtung hat einen neuen Schritt und der Startbildschirm einen Hinweis dazu: myCar lädt Vela Maps (kostenlos und Open Source, mit Karten von OpenStreetMap) von seiner Seite auf GitHub, prüft, dass der Entwickler von Vela die App signiert hat, und Android installiert sie.</item>

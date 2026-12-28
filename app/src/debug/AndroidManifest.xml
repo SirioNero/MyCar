@@ -11,6 +11,9 @@
         <!-- Debug builds only: a drive's start and end for the car's audio, with no car (Car preview, "remember-choice"). -->
         <receiver android:name="io.github.sirionero.mycar.debug.AudioDriveReceiver" android:exported="true" />
 
+        <!-- Debug builds only: the drive's notification with no car, and the looks to compare (Car preview, "roger-status"). -->
+        <receiver android:name="io.github.sirionero.mycar.debug.StatusIconReceiver" android:exported="true" />
+
         <!-- Debug builds only: a stand-in voice assistant, so the Car preview workflow can check that
              myCar's microphone starts the phone's assistant as the swipe from a bottom corner does. -->
         <service

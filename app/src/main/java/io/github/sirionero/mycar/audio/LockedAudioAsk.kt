@@ -4,9 +4,7 @@ import android.app.Activity
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
-import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -38,6 +36,13 @@ object LockedAudioAsk {
         context.getSystemService(AppOpsManager::class.java)
             .unsafeCheckOpNoThrow("android:project_media", Process.myUid(), context.packageName) == AppOpsManager.MODE_ALLOWED
     }.getOrDefault(false)
+
+    /**
+     * Whether Android lets myCar open its screen over the lock from the background: myCar's
+     * accessibility service on, or a car allowed to connect by itself (a companion device).
+     */
+    fun mayOpenOverLock(context: Context): Boolean =
+        io.github.sirionero.mycar.mirror.TouchRelayService.enabled || io.github.sirionero.mycar.wireless.WirelessAuto.anyCar(context)
 
     /**
      * myCar's screen isn't in front, and Android would answer with no window: the question is asked
@@ -102,12 +107,8 @@ class AudioAskActivity : Activity() {
     private fun ask() {
         if (asked) return
         asked = true
-        val manager = getSystemService(MediaProjectionManager::class.java)
-        val intent = if (Build.VERSION.SDK_INT >= 34) {
-            manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
-        } else {
-            manager.createScreenCaptureIntent()
-        }
+        // Answered with no window (PROJECT_MEDIA): no choice shows, the whole screen as before.
+        val intent = AudioQuestion.intent(getSystemService(MediaProjectionManager::class.java), oneApp = false)
         MyCarLog.i("audio: Android's question asked from over the lock screen")
         runCatching {
             @Suppress("DEPRECATION")
