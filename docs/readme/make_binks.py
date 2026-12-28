@@ -1,21 +1,51 @@
-# The README's "Pour Binks a sake" card, with the QR code of myCar's Bitcoin address.
+# The README's "Pour Binks a sake" card: Bitcoin and Lightning, each with its QR code. The same card is in the
+# READMEs of myCar, Xonos, myGlass and Plancia: made here, copied there.
 # Needs the qrcode package (pip install qrcode). Run: python3 docs/readme/make_binks.py docs/readme/pour-binks-a-sake.svg
-# Check the code after any change: decoded, it must give bitcoin:<the address in capitals>.
-import sys, random, qrcode
+# Check the codes after any change: decoded (e.g. with zxing-cpp), they must give bitcoin:<the address in capitals>
+# and LIGHTNING:<the offer in capitals>.
+import sys, math, random, qrcode
 ADDR = "bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx"
-qr = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M)
-qr.add_data("bitcoin:" + ADDR.upper())  # BIP 21; a bech32 address in capitals makes a smaller code (BIP 173)
-qr.make(fit=True)
-m = qr.get_matrix()
-n = len(m)
-QS = 168  # size of the code on the card
-cell = QS / n
-path = []
-for y, row in enumerate(m):
-    for x, v in enumerate(row):
-        if v:
-            path.append(f"M{x*cell:.2f},{y*cell:.2f}h{cell:.2f}v{cell:.2f}h-{cell:.2f}z")
-W, H = 760, 232
+# The Lightning offer (BOLT12): reusable, any amount. In full in the README's text; on the card only as a code.
+OFFER = "lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq"
+CODES = [
+    # BIP 21; a bech32 address in capitals makes a smaller code (BIP 173).
+    ("Bitcoin", "bitcoin:" + ADDR.upper()),
+    # The same for the offer: in capitals the whole text is alphanumeric, the densest mode a phone reads it in.
+    ("Lightning \u00b7 BOLT12", "LIGHTNING:" + OFFER.upper()),
+]
+
+W, H = 1120, 300
+QS = 212    # each code on the card
+PAD = 14    # the white around a code: its quiet zone
+BOX = QS + 2 * PAD
+LABEL = 30  # room for the name under a code
+QY = (H - BOX - LABEL) // 2
+X2 = W - 30 - BOX
+X1 = X2 - 26 - BOX
+
+
+def code(data):
+    """A code's dark modules as one path (so no seams between them), a run of a row at a time."""
+    qr = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    qr.add_data(data)
+    qr.make(fit=True)
+    m = qr.get_matrix()
+    n = len(m)
+    cell = QS / n
+    path = []
+    for y, row in enumerate(m):
+        x = 0
+        while x < n:
+            if not row[x]:
+                x += 1
+                continue
+            start = x
+            while x < n and row[x]:
+                x += 1
+            w = (x - start) * cell
+            path.append(f"M{start*cell:.2f},{y*cell:.2f}h{w:.2f}v{cell:.2f}h-{w:.2f}z")
+    return n, "".join(path)
+
 
 # A sake bottle (tokkuri), drawn upright around its middle, then tipped to pour.
 BOTTLE = ("M-9,-66 L9,-66 Q11,-61 6,-57 L6,-36 C6,-24 34,-14 34,12 C34,38 24,52 0,52 "
@@ -25,22 +55,30 @@ TILT = 104  # degrees: the mouth points right and a little down
 SKULL = ("M0,-11 C7,-11 11,-6 11,0 C11,4 9,6 7,7 L7,10 L-7,10 L-7,7 C-9,6 -11,4 -11,0 C-11,-6 -7,-11 0,-11 Z")
 random.seed(7)
 stars = "".join(
-    f'<circle class="tw" cx="{random.uniform(150, 540):.0f}" cy="{random.uniform(14, 60):.0f}" r="{random.choice((1, 1.2, 1.5))}" '
+    f'<circle class="tw" cx="{random.uniform(186, X1 - 30):.0f}" cy="{random.uniform(16, 74):.0f}" r="{random.choice((1, 1.2, 1.5))}" '
     f'style="animation-delay:{random.uniform(0, 3):.2f}s"/>'
-    for _ in range(14))
+    for _ in range(16))
 # Where the mouth ends up once the bottle is tipped, and the cup below it.
-import math
 a = math.radians(TILT)
-BS = .8                     # the bottle's size on the card
-BX, BY = 70, 84             # its middle, on the card's icon area
+BS = .9                     # the bottle's size on the card
+BX, BY = 80, 112            # its middle, on the card's icon area
 MX = BX + 66 * BS * math.sin(a)  # the mouth (0,-66) after the turn
 MY = BY + 66 * BS * math.cos(a) * -1
-CX, CY = MX + 2, 150        # the cup's rim, centred under the stream
+CX, CY = MX + 2, 196        # the cup's rim, centred under the stream
 drops = "".join(
-    f'<ellipse class="dr" cx="{MX + 1:.1f}" cy="{MY + 6:.1f}" rx="2.6" ry="3.6" style="animation-delay:{d:.2f}s"/>'
+    f'<ellipse class="dr" cx="{MX + 1:.1f}" cy="{MY + 6:.1f}" rx="2.8" ry="3.9" style="animation-delay:{d:.2f}s"/>'
     for d in (0, .35, .7, 1.05))
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Pour Binks a sake: send any amount of Bitcoin to {ADDR}">
-<title>Pour Binks a sake, in Bitcoin</title>
+boxes = []
+for i, (name, data) in enumerate(CODES):
+    n, path = code(data)
+    print(name, "modules", n)
+    boxes.append(f'''<g transform="translate({X1 if i == 0 else X2},{QY})">
+<rect width="{BOX}" height="{BOX}" rx="14" fill="#fff"/>
+<path transform="translate({PAD},{PAD})" d="{path}" fill="#0b1020"/>
+<text x="{BOX / 2:.0f}" y="{BOX + 23}" text-anchor="middle" font-size="16" font-weight="700" fill="url(#gold)">{name}</text>
+</g>''')
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Pour Binks a sake: any amount in Bitcoin to {ADDR}, or with Lightning to a reusable BOLT12 offer">
+<title>Pour Binks a sake, in Bitcoin or with Lightning</title>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0f2e"/><stop offset="1" stop-color="#0b1730"/></linearGradient>
 <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f5a524"/></linearGradient>
@@ -71,7 +109,7 @@ text{{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Aria
 </g>
 </g>
 {drops}
-<g transform="translate({CX:.1f},{CY})">
+<g transform="translate({CX:.1f},{CY}) scale(1.1)">
 <ellipse class="rp" cx="0" cy="0" rx="14" ry="3.2" style="animation-delay:.2s"/>
 <path d="M-22,0 L22,0 L17,24 Q16,28 12,28 L-12,28 Q-16,28 -17,24 Z" fill="url(#gold)"/>
 <ellipse cx="0" cy="0" rx="22" ry="5" fill="#f5a524"/>
@@ -79,14 +117,11 @@ text{{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Aria
 <ellipse class="rp" cx="0" cy="0.6" rx="12" ry="2.6"/>
 <rect x="-10" y="28" width="20" height="5" rx="2" fill="#d48a12"/>
 </g>
-<text x="176" y="98" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-.5">Pour Binks a sake</text>
-<text x="178" y="132" font-size="19" font-weight="600" fill="url(#gold)">in Bitcoin, any amount</text>
-<text x="178" y="172" font-size="14.5" font-weight="500" fill="#c9d2e3" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ADDR}</text>
-<text x="178" y="198" font-size="13" fill="#8d97ab">No ads, no tracking: Binks' sake keeps myCar sailing.</text>
-<g transform="translate({W-QS-32},{(H-QS)//2})">
-<rect x="-10" y="-10" width="{QS+20}" height="{QS+20}" rx="14" fill="#fff"/>
-<path d="{''.join(path)}" fill="#0b1020"/>
-</g>
+<text x="186" y="128" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-.5">Pour Binks a sake</text>
+<text x="188" y="164" font-size="20" font-weight="600" fill="url(#gold)">Bitcoin or Lightning, any amount</text>
+<text x="188" y="204" font-size="14" fill="#8d97ab">No ads, no tracking:</text>
+<text x="188" y="224" font-size="14" fill="#8d97ab">Binks' sake keeps the ship sailing.</text>
+{"".join(boxes)}
 </svg>'''
 open(sys.argv[1], "w").write(svg)
-print("modules", n, "mouth", round(MX), round(MY))
+print("mouth", round(MX), round(MY), "codes at", X1, X2, QY)
