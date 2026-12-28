@@ -104,8 +104,12 @@ object PlaceSearch {
             // Who is asking, as the service's operators want to know it; nothing of the phone or its owner.
             .header("User-Agent", "myCar/${BuildConfig.VERSION_NAME} (https://github.com/SirioNero/MyCar)")
             .header("Accept", "application/json")
-            // Names in myCar's language where the service has them (the pirate talk is no language of its).
-            .header("Accept-Language", "${Locale.getDefault().language}, en;q=0.5")
+            // Names in myCar's language where the service has them (the pirate talk is no language of
+            // its). That language alone, with no English after it: Photon's public server has English,
+            // German and French, and for any other it then gives each place the name it has where it
+            // is, the one on the signs ("Piazzetta Reale"), where an English to fall back on gave
+            // "Small Royal Square". Not its "lang" parameter: that one refuses a language it lacks.
+            .header("Accept-Language", Locale.getDefault().language)
             .build()
         val started = System.nanoTime()
         val places = try {

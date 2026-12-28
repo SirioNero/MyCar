@@ -18,7 +18,11 @@
 #  home-map-off       the map turned off in Settings: the same Home on plain ground, and a search.
 #  home-map-offline   no network: the Home, and a search that says so.
 #  home-map-cards     the cards of the moment over the map (here: the setup left half way).
-#  home-map-it        in Italian, as the approved picture is, and in pirate speak.
+#  home-map-it        in Italian, as the approved picture is, and in pirate speak; the question about
+#                     searching nearby in Italian, German, Greek and Russian on the small screen; and
+#                     the whole way in Italian on a full-size phone (files grande-*): the Home, the
+#                     question, what was found near, the place, the place waiting, the recent places,
+#                     connected, the light theme.
 #  home-map-settings  Settings > General: the Home's settings (the map, the search service and its
 #                     dialog, "Search near the map") and the credits.
 #  home-map-near      never asked, the map on Milan: the first press of Search asks whether the area
@@ -31,6 +35,9 @@
 #                     the files of myCar that the copy to another phone leaves behind.
 #  home-map-fell      the map left off after myCar fell twice as it started (pretended), tried again
 #                     from the Home's note; three runs stopped with the map starting leave it on.
+#  home-map-lang      NOT part of "home" (a dozen questions to Photon's public server, from the runner):
+#                     the names it gives for the same words with each of myCar's languages in
+#                     Accept-Language, alone and with English after it.
 #  place-to-car       a place chosen on the phone, then the car's screen comes up: Vela Maps opens on
 #                     its route to it (ACTION_NAVIGATE with the coordinates and the name), which waits
 #                     for the tap on "Go" and starts at it. And small.
@@ -271,7 +278,7 @@ home_map_cards
 
 home_map_it() {
     home_named home-map-it || return
-    local d=previews/home-map-it i
+    local d=previews/home-map-it i l dpi
     mkdir -p $d
     adb logcat -c
     adb shell cmd locale set-app-locales "$PKG" --locales it
@@ -295,11 +302,65 @@ home_map_it() {
     adb shell cmd locale set-app-locales "$PKG" --locales ru
     home_open "--es phoneTheme dark --ez homeCards false"
     sleep 10; home_shot $d/09-ru.png
-    home_logs $d duomo
+    # The question about searching nearby where the words are longest, on this small screen: both
+    # answers must show. The bar and its Search button are tapped where they stand (their names change).
+    dpi=$(adb shell wm density | tr -d '\r' | sed -n 's/.*: \([0-9]*\)$/\1/p' | tail -1)
+    for l in it de el ru; do
+        adb shell cmd locale set-app-locales "$PKG" --locales $l
+        home_open "--es phoneTheme dark --ez homeCards false --es nearby ask --es recentPlaces none"
+        sleep 11
+        adb shell input tap $((W / 2 - 20)) $((102 * ${dpi:-160} / 160)); sleep 3
+        adb shell input text "castello%ssforzesco"; sleep 2
+        adb shell input tap $((W - 43 * ${dpi:-160} / 160)) $((102 * ${dpi:-160} / 160)); sleep 4
+        home_shot $d/10-question-$l.png
+    done
+    # In Italian on a full-size phone, the whole way: the owner reads these.
+    adb shell cmd locale set-app-locales "$PKG" --locales it
+    adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
+    home_open "--es phoneTheme dark --es waitingPlace none --ez homeCards false --es nearby ask --es recentPlaces none"
+    sleep 18; home_shot $d/grande-01-home.png
+    tap_text "Dove vuoi andare?"; sleep 3
+    adb shell input text "castello%ssforzesco"; sleep 2; home_shot $d/grande-02-parole.png
+    tap_match 'content-desc="Cerca"'; sleep 4; home_shot $d/grande-03-domanda.png
+    tap_text "Cerca vicino"
+    for i in $(seq 1 15); do has_like "Trovati da Photon" && break; has_like "Riprova" && break; sleep 1; done
+    sleep 1; home_shot $d/grande-04-trovati.png
+    home_names "home-map-it: castello sforzesco in Italian, near what the map shows"
+    home_first_found; sleep 7; home_shot $d/grande-05-posto.png
+    tap_text "Portami qui"; sleep 3; home_shot $d/grande-06-aspetta.png
+    home_open "--es phoneTheme dark --ez homeCards false --es waitingPlace none --es recentPlaces '$RECENT'"
+    sleep 14
+    tap_text "Dove vuoi andare?"; sleep 3; home_shot $d/grande-07-recenti.png
+    adb shell input keyevent 4; sleep 2; home_shot $d/grande-08-recenti-senza-tastiera.png
+    home_open "--es phoneTheme dark --ez homeCards false --es waitingPlace '$DUOMO' --es homeState connected"
+    sleep 12; home_shot $d/grande-09-collegato.png
+    home_open "--es phoneTheme light --ez homeCards false --es waitingPlace none"
+    sleep 14; home_shot $d/grande-10-chiaro.png
+    adb shell wm size reset; adb shell wm density reset; sleep 3
+    home_logs $d duomo castello sforzesco
     adb shell cmd locale set-app-locales "$PKG" --locales en-US
-    home_open "--es waitingPlace none"; sleep 2
+    home_open "--es phoneTheme dark --es waitingPlace none --es nearby ask --es recentPlaces none"; sleep 2
 }
 home_map_it
+
+# What Photon's public server answers for the same words in each of myCar's languages: with the
+# language alone in Accept-Language (as myCar sends it) and with English after it (as it did). From
+# the runner, a question every two seconds; only when named.
+home_map_lang() {
+    home_named home-map-lang || return
+    local d=previews/home-map-lang l h
+    mkdir -p $d
+    for l in en it es de fr pt el ru zh; do
+        for h in "$l" "$l, en;q=0.5"; do
+            echo "--- Accept-Language: $h ---"
+            curl -s -m 20 -A "myCar/CI (https://github.com/SirioNero/MyCar)" -H "Accept: application/json" -H "Accept-Language: $h" \
+                "https://photon.komoot.io/api?q=palazzo%20reale%20milano&limit=4" |
+                jq -r '.features[]?.properties | [.name, .street, .city, .country] | map(select(. != null)) | join(" | ")' 2>/dev/null | tee -a "$d/names.txt" | head -4
+            sleep 2
+        done
+    done
+}
+home_map_lang
 
 home_map_settings() {
     home_named home-map-settings || return
@@ -433,6 +494,8 @@ home_map_recent() {
     echo "--- home-map-recent: myCar's files that hold places or the map ---"
     adb shell run-as "$PKG" ls -la shared_prefs 2>&1 | tr -d '\r' | grep -i "place\|mapbox\|maplibre" || echo "no such file in shared_prefs"
     adb shell run-as "$PKG" ls -la files 2>&1 | tr -d '\r' | grep -i "mbgl\|maplibre\|\.db" || echo "no map store in files"
+    echo "--- what the map library's own preferences hold ---"
+    adb shell run-as "$PKG" cat shared_prefs/MapboxSharedPreferences.xml 2>&1 | tr -d '\r' | cut -c1-200 | head -8
     adb shell run-as "$PKG" sh -c 'ls -la databases cache no_backup 2>/dev/null' | tr -d '\r' | grep -i "mbgl\|maplibre\|\.db" || echo "no map store in databases, cache or no_backup"
     echo "--- the rules in the APK ---"
     unzip -l build/myCar-debug.apk 2>/dev/null | grep -c "res/xml/data_extraction_rules.xml\|data_extraction" || true
