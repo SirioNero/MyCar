@@ -246,6 +246,8 @@ fun CarUi() {
     LaunchedEffect(navigator) { CinemaAsks.watch(navigator) }
     // A game the phone sends to the car's screen ("Play on the car"): the screen turns to Games, which opens it.
     LaunchedEffect(navigator) { GamesAsks.watch(navigator) }
+    // A place chosen on the phone's Home with the map app already here: it goes to it at once.
+    LaunchedEffect(navigator) { PlaceForCar.watch(appContext, navigator) }
 
     // A "play X" the music app played nothing for (Spotify ignores most): said here when the
     // player's screen isn't up to say it. On Home, "Looking for X on Spotify." was the last word.

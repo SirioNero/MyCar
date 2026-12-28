@@ -40,6 +40,7 @@ import androidx.car.app.versioning.CarAppApiLevels
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.Words
+import io.github.sirionero.mycar.places.PlaceLink
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -345,7 +346,7 @@ class CarAppConnection(private val context: Context) {
         MyCarLog.i("host: handshake accepted; creating the app")
         hostAccepted = true
         component?.packageName?.let { HostRefusals.forget(context, it) }
-        val intent = pendingDestination?.let { autoRoute.arm(); navigateIntent(it) }
+        val intent = pendingDestination?.let { armFor(it); navigateIntent(it) }
             ?: Intent(Intent.ACTION_MAIN).setComponent(component)
         if (pendingDestination != null) destinationOnceRunning = null
         pendingDestination = null
@@ -362,8 +363,17 @@ class CarAppConnection(private val context: Context) {
      * phone's own position when it was given them.
      */
     private fun navigateIntent(destination: String): Intent =
-        Intent(CarContext.ACTION_NAVIGATE, Uri.parse("geo:0,0?q=" + Uri.encode(destination)))
+        Intent(CarContext.ACTION_NAVIGATE, Uri.parse(if (PlaceLink.isPlace(destination)) destination else "geo:0,0?q=" + Uri.encode(destination)))
             .setComponent(component)
+
+    /**
+     * Words to look up get [AutoRoute], which taps the nearest result for the driver. A place picked
+     * on the phone ([PlaceLink]: its coordinates and name) is no search: the app shows its route to
+     * it, and nothing is tapped for the driver - not one of the routes it offers either.
+     */
+    private fun armFor(destination: String) {
+        if (PlaceLink.isPlace(destination)) autoRoute.disarm() else autoRoute.arm()
+    }
 
     /**
      * Sends a fresh destination to an app that's already running, instead of tearing it down
@@ -395,7 +405,7 @@ class CarAppConnection(private val context: Context) {
 
     private fun sendDestination(destination: String) {
         val app = carApp ?: return
-        autoRoute.arm()
+        armFor(destination)
         call("onNewIntent", onValue = {}, fatal = false) {
             app.onNewIntent(navigateIntent(destination), it)
         }

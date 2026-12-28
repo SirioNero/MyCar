@@ -580,7 +580,9 @@ object CarServices {
             // before the map shows up at all.
             val lastComponent = last?.let(ComponentName::unflattenFromString)
             val app = candidates.firstOrNull { it.component == lastComponent } ?: candidates.firstOrNull()
-            if (app != null) connectNav(app, frame)
+            // A place chosen on the phone's Home goes with it: the map opens on its route there. Not
+            // in the phone's own preview of the car's screen, which is no drive.
+            if (app != null) connectNav(app, frame, if (phonePreview) null else PlaceForCar.forDriveStart(ctx, app))
         }
 
         // Once per drive: a car UI made again (after screen sharing, a new encoder) used to reopen
