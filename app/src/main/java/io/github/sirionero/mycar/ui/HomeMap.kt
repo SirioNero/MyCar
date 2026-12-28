@@ -224,7 +224,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
                 // North up and flat: a map to find a place on, read at a glance.
                 .rotateGesturesEnabled(false)
                 .tiltGesturesEnabled(false)
-                .foregroundLoadColor(look.ground)
+                .foregroundLoadColor(if (look.dark) HomeMapNight.LAND else look.ground)
                 .camera(camera ?: firstCamera())
             MapView(context, options).apply { onCreate(null) }
         } catch (error: Throwable) {
@@ -299,6 +299,13 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         map.setStyle(Style.Builder().fromUri(if (look.dark) DARK_STYLE else LIGHT_STYLE)) { loaded ->
             if (this.map !== map) return@setStyle
             style = loaded
+            // The dark map in myCar's colours, before its first tiles draw; see HomeMapNight.
+            if (look.dark) {
+                runCatching { HomeMapNight.paint(loaded) }
+                    .onSuccess { if (!nightSaid) log.i("the dark map took myCar's colours on $it of its layers") }
+                    .onFailure { if (!nightSaid) log.w("the dark map keeps its own colours (${it.javaClass.simpleName})") }
+                nightSaid = true
+            }
             runCatching { addOurs(loaded, look) }
                 .onFailure { log.w("the pin and the dot couldn't be added (${it.javaClass.simpleName})") }
             pinChanged()
@@ -430,6 +437,9 @@ private class HomeMapView(private val context: Context, private val state: HomeM
     }
 
     private companion object {
+        /** Said once a run: how the dark map's colours went on. */
+        private var nightSaid = false
+
         /** OpenFreeMap's own styles: no key, no account. The dark one for myCar's dark themes. */
         const val DARK_STYLE = "https://tiles.openfreemap.org/styles/dark"
         const val LIGHT_STYLE = "https://tiles.openfreemap.org/styles/positron"
