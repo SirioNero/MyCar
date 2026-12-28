@@ -96,7 +96,11 @@ find_scrolling() {
 tap_if() { ui; local c; c=$(centre "$1"); [ -n "$c" ] && adb shell input tap $c; }
 type_text() { adb shell input text "$1"; sleep 1; }
 
-for apk in mycar plancia xonos; do adb install -r "third-party/$apk.apk" || echo "could not install $apk"; done
+# With a release to update (OVER, third-party/mycar-before.apk), that one is the myCar set up below, and
+# the run's own goes over it right before myCar is opened: see "The update".
+BEFORE=third-party/mycar-before.apk
+first=mycar; [ -f "$BEFORE" ] && first=mycar-before
+for apk in $first plancia xonos; do adb install -r "third-party/$apk.apk" || echo "could not install $apk"; done
 
 # --- Tailscale on the phone, signed in to the run's headscale ---------------------------------
 in_tailnet() { adb shell ip addr 2>/dev/null | grep -q "inet 100\."; }
@@ -235,6 +239,55 @@ done
 echo "--- the Plancia app, Save and test ---"
 grep -E "^(✓|✗)" "$OUT/0-plancia-app.txt" || echo "(no result line on screen)"
 adb shell am force-stop $PLANCIA
+
+# --- The update: the run's myCar over a published release --------------------------------------
+# As on a driver's phone: the release before (OVER) used once with its settings, then this one
+# installed over it with no flag that would let a lower version code or another key through. What
+# Android answers, the version before and after, the settings file by file, the flag of an update
+# (ui/UpdateSplash) at the first opening and not at the second.
+installed() { adb shell dumpsys package $PKG | grep -m2 -E "versionCode=|versionName=" | tr -d '\r' | tr -s ' \n' ' '; }
+kept() { adb shell "cd /data/data/$PKG/shared_prefs && md5sum *.xml" 2>/dev/null | tr -d '\r' | sort -k2; }
+if [ -f "$BEFORE" ]; then
+    echo "--- the update over ${OVER:-a release} ---" | tee "$OUT/update.txt"
+    adb shell am start -n $PKG/$PKG.MyCarActivity >/dev/null
+    sleep 12
+    shot update-0-before
+    if grep -qiE "^Allow|nearby|local network" "$OUT/update-0-before.txt"; then tap "Allow" || true; sleep 3; shot update-0-before; fi
+    adb shell am force-stop $PKG
+    sleep 2
+    echo "before: $(installed)" | tee -a "$OUT/update.txt"
+    kept > "$OUT/update-kept-before.txt"
+    adb install -r third-party/mycar.apk > "$OUT/update-install.txt" 2>&1
+    echo "the install: $(tail -1 "$OUT/update-install.txt" | tr -d '\r')" | tee -a "$OUT/update.txt"
+    echo "after: $(installed)" | tee -a "$OUT/update.txt"
+    kept > "$OUT/update-kept-after.txt"
+    if cmp -s "$OUT/update-kept-before.txt" "$OUT/update-kept-after.txt"; then
+        echo "settings: $(wc -l < "$OUT/update-kept-after.txt" | tr -d ' ') files, each as it was" | tee -a "$OUT/update.txt"
+    else
+        echo "SETTINGS CHANGED BY THE INSTALL:" | tee -a "$OUT/update.txt"
+        diff "$OUT/update-kept-before.txt" "$OUT/update-kept-after.txt" | tee -a "$OUT/update.txt"
+    fi
+    adb logcat -c
+    adb shell settings put global animator_duration_scale 1
+    adb shell am start -n $PKG/$PKG.MyCarActivity >/dev/null
+    sleep 3; adb exec-out screencap -p > "$OUT/update-1-flag.png"
+    adb shell input tap $((W / 2)) $((H / 2)); sleep 4
+    shot update-2-after-flag
+    adb shell am force-stop $PKG
+    sleep 1
+    adb shell am start -n $PKG/$PKG.MyCarActivity >/dev/null
+    sleep 3; adb exec-out screencap -p > "$OUT/update-3-second-opening.png"
+    sleep 5
+    shot update-4-second-opening
+    adb shell settings put global animator_duration_scale 0
+    echo "the flag's note: $(adb shell cat /data/data/$PKG/shared_prefs/update_flag.xml | tr -d '\r' | grep -o 'version_name">[^<]*\|version_code" value="[0-9]*' | tr '\n' ' ')" | tee -a "$OUT/update.txt"
+    echo "on screen at the second opening: $(grep -m3 -iE "^v?[0-9]+\.[0-9]+\.[0-9]+|myCar" "$OUT/update-4-second-opening.txt" | tr '\n' '|')" | tee -a "$OUT/update.txt"
+    kept > "$OUT/update-kept-opened.txt"
+    echo "settings files changed by the first openings: $(diff "$OUT/update-kept-after.txt" "$OUT/update-kept-opened.txt" | grep -c '^>' ) ($(diff "$OUT/update-kept-after.txt" "$OUT/update-kept-opened.txt" | sed -n 's/^> [0-9a-f]* *//p' | tr '\n' ' '))" | tee -a "$OUT/update.txt"
+    adb logcat -d -b crash > "$OUT/update-crash.txt" 2>&1
+    grep -q "FATAL\|AndroidRuntime" "$OUT/update-crash.txt" && echo "A CRASH AFTER THE UPDATE: update-crash.txt" | tee -a "$OUT/update.txt" || echo "no crash after the update" | tee -a "$OUT/update.txt"
+    adb shell am force-stop $PKG
+fi
 
 # --- myCar ------------------------------------------------------------------------------------
 adb shell am start -n $PKG/$PKG.MyCarActivity
