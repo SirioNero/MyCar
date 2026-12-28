@@ -3,7 +3,6 @@ package io.github.sirionero.mycar.door
 import android.annotation.SuppressLint
 import android.content.ComponentCallbacks2
 import android.content.Context
-import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
@@ -141,14 +140,13 @@ internal object DoorSearch {
             if (signIn(ask.page, page.url.orEmpty())) end(ask, emptyList(), DoorPact.SIGN_IN) else main.postDelayed(poll, POLL_MS)
             return
         }
-        page.evaluateJavascript("$reader\n__door(${quote(ask.page.id)}, ${ask.limit})") { value ->
+        page.evaluateJavascript("${unwritten(ask.words)}\n$reader\n__door(${quote(ask.page.id)}, ${ask.limit})") { value ->
             if (this.ask !== ask || web !== page) return@evaluateJavascript
             val said = runCatching { JSONTokener(value).nextValue() as? String }.getOrNull()
             val read = DoorRows.read(said, ask.page, ask.limit)
             if (ask.phase == CLEARING) {
                 // The rows of the search before are still there until the page has taken them away: they aren't this one's.
                 if (read.rows.isEmpty()) {
-                    unwritten(page, ask)
                     ask.phase = ROUTED
                     ask.routed = SystemClock.uptimeMillis()
                     route(page, ask.page.route(ask.address))
@@ -275,19 +273,21 @@ internal object DoorSearch {
     }
 
     /**
-     * The page doesn't get to keep the words: what it would write of them in its own store on the phone (the last
-     * searches, where it was) isn't written. Its other notes, the ones its player in the car lives on, go as always.
+     * The page doesn't get to keep the words: what it would write of them in its own stores on the phone (the last
+     * searches, where it was, what it means to tell its counters later) isn't written, as when the store is full. Its
+     * other notes, the ones its player in the car lives on, go as always. Said again at every reading: it is the same
+     * page only until the next address.
      */
-    private fun unwritten(page: WebView, ask: Ask) {
-        val words = quote(ask.words.trim().lowercase())
-        page.evaluateJavascript(
-            "(function(w){var e=encodeURIComponent(w).toLowerCase();window.__doorWords=[w,e,e.replace(/%20/g,'+')];" +
-                "if(window.__doorKeeps)return;window.__doorKeeps=true;var set=Storage.prototype.setItem;" +
-                "Storage.prototype.setItem=function(k,v){var t=(String(k)+' '+String(v)).toLowerCase(),s=window.__doorWords||[];" +
-                "for(var i=0;i<s.length;i++)if(s[i]&&t.indexOf(s[i])>=0)return;return set.apply(this,arguments);};})($words)",
-            null,
-        )
-    }
+    private fun unwritten(words: String): String = "(function(w){var e=encodeURIComponent(w).toLowerCase();" +
+        "window.__doorWords=[w,e,e.replace(/%20/g,'+')];if(window.__doorKeeps)return;window.__doorKeeps=true;" +
+        "function has(t){t=String(t).toLowerCase();var s=window.__doorWords||[];" +
+        "for(var i=0;i<s.length;i++)if(s[i]&&t.indexOf(s[i])>=0)return true;return false;}" +
+        "function full(){return new DOMException('The quota has been exceeded.','QuotaExceededError');}" +
+        "var set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(has(k+' '+v))throw full();return set.apply(this,arguments);};" +
+        "function guard(o,n){var f=o&&o.prototype&&o.prototype[n];if(!f)return;o.prototype[n]=function(v,k){" +
+        "var t='';try{t=JSON.stringify([v,k])||'';}catch(x){}if(has(t))throw full();return f.apply(this,arguments);};}" +
+        "guard(window.IDBObjectStore,'put');guard(window.IDBObjectStore,'add');guard(window.IDBCursor,'update');" +
+        "})(${quote(words.trim().lowercase())});"
 
     /** Tells the page's own router an address of its site, as its links do. */
     private fun route(page: WebView, path: String) {
@@ -295,12 +295,6 @@ internal object DoorSearch {
     }
 
     private class Client : WebViewClient() {
-        override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
-            // Where the results' address is loaded whole, as early as the page lets anything in.
-            val ask = ask ?: return
-            if (view === web && ask.phase == WHOLE) unwritten(view, ask)
-        }
-
         override fun onPageFinished(view: WebView, url: String?) {
             val ask = ask ?: return
             if (view !== web || ask.phase != LOADING) return
