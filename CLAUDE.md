@@ -34,9 +34,18 @@ Rispondi sempre in **italiano**.
   approvato: i commenti già pubblicati senza quella riga la ricevono solo dopo che li ha riletti. Le
   risposte del forum di GrapheneOS le pubblica sempre l'utente.
 - **Modello**: dal 22 dicembre 2026 l'utente ha scelto **Fable 5.2** per questo progetto (prima
-  Opus 5.5). Se la sessione gira su un modello diverso o inferiore (cambio o ripiego automatico:
-  controllare con `get_session`, `session_context.model` e `last_served_model`), non fare
-  modifiche, commit né push: fermarsi subito e chiedere all'utente di riselezionare Fable 5.2.
+  Opus 5.5). Il 28 dicembre 2026, al coordinatore delle sessioni che gli scriveva che un agente
+  creato su Opus 5.5 aveva fatto modifiche (il 22 l'utente gli aveva scritto «opus5.5 max o fable
+  5.2 max»: riga del coordinatore, che l'utente ha citato senza correggerla) e che i nuovi li
+  avrebbe creati solo su Fable 5.2, l'utente ha risposto: «e ammesso anche opus 5.5 max o extra
+  (extra ne i casi piu semplici)». Quindi a myCar lavorano le sessioni su Fable 5.2 e quelle su
+  Opus 5.5 con lo sforzo `max` o «extra». «Extra» si legge come lo sforzo `xhigh`, quello subito
+  sotto `max`: è una lettura nostra, non parole sue. **Quando fermarsi**: se la sessione gira su
+  un altro modello (un cambio o un ripiego automatico: controllare con `get_session`,
+  `session_context.model` e `last_served_model`), o su Opus 5.5 con uno sforzo più basso di
+  `xhigh` (`session_context.effort_level`), non fare modifiche, commit né push: fermarsi subito e
+  chiedere all'utente di riselezionare un modello ammesso. Un agente creato da un'altra sessione
+  lo scrive a quella, che lo dice all'utente.
 - **Ripresa automatica**: quando la sessione si sblocca (limiti di utilizzo, crediti finiti,
   riavvii), riprendere da soli il lavoro in sospeso dalla lista delle attività, senza aspettare
   che l'utente lo richieda.
@@ -463,10 +472,12 @@ Rispondi sempre in **italiano**.
   (52362045526) e Release check sopra la 0.8.4-alpha, Android 17, `lan` (52362068996): «Success» da 60 a 61,
   «settings: 6 files, each as it was», la bandiera, «v0.8.5-alpha» sulla Home, nessun crash, le due righe «At home:».
   **Chi ha scritto anteprime e Roger**: i 30 commit di `release/v0.8.4-alpha` dopo 3c60800b (23 e 24 dicembre) sono
-  di una sessione creata dal coordinatore sul modello di prima (vedi «Modello» in "Regole di lavoro"; lo dicono le
-  loro righe «Co-Authored-By»), col permesso dell'utente del 22 dicembre, che per i sottoagenti lascia al coordinatore
-  la scelta fra i due modelli secondo l'impegno (parole dell'utente riferite dal coordinatore il 28 dicembre, non lette
-  nella sessione dell'unione). Nella sessione dell'unione, sul modello scelto, è stato riletto tutto quello che
+  di una sessione creata dal coordinatore sul modello di prima, con lo sforzo massimo (il modello lo dicono le loro
+  righe «Co-Authored-By», lo sforzo il coordinatore): dentro quello che l'utente ammette (vedi «Modello» in "Regole di
+  lavoro": le sue parole del 28 dicembre, lette nella sessione del coordinatore con `get_event`). La rilettura
+  quindi non era dovuta alla regola: era già fatta quando il messaggio del coordinatore con quelle parole è stato
+  letto, e resta come controllo in più. Nella sessione dell'unione, sul modello scelto il 22 dicembre, è stato
+  riletto tutto quello che
   avevano scritto: il codice Kotlin riga per riga (circa 330 righe: `AudioQuestion`, `KeptYesRules`, `KeptYes`,
   `AudioCaptureService`, `LockedAudioAsk`, `MyCarActivity`, `OneAppQuestion`, `StatusIcon`, le notifiche,
   `KeepYesSettings`, `WirelessAuto.anyCar`); i testi nuovi o cambiati (7 testi e le 3 righe delle Novità: inglese,
