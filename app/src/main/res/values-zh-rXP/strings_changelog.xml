@@ -2,8 +2,8 @@
 <resources>
     <!-- 0.8.5-alpha -->
     <string-array name="changelog_61">
-        <item>myGlass（同一位造船匠的主屏幕）现在可以在“船歌”中已开启的服务（Spotify、YouTube Music、SoundCloud）以及 Cinema 的 YouTube 中搜寻歌曲和视频。只有在 myGlass 中同意后才会启用；在“舵轮 &gt; 船歌”中关闭“从 myGlass 搜索”即可停用。需要带有此搜寻功能的 myGlass 版本，该版本尚未下水。</item>
-        <item>myCar 在后台从各服务的网页读取结果，使用在此处完成的登录：登录信息绝不会离开 myCar。各服务的规则（包括 Spotify）并未规定可以这样做。myCar 显示在船上屏幕时不会搜索。</item>
+        <item>myGlass（同一位造船匠的主屏幕）现在可以在“船歌”中已开启的服务（Spotify、YouTube Music、SoundCloud）以及 Cinema 的 YouTube 中搜寻歌曲和视频。只有在 myGlass 中同意后才会启用；在“舵轮 &gt; 船歌”中关闭“从 myGlass 搜索”即可停用。需要 myGlass 0.9.0 或更高版本。</item>
+        <item>myCar 在后台从各服务的网页读取结果，使用在此处完成的登录：登录信息绝不会离开 myCar。各服务的规则（包括 Spotify）不允许这样做。myCar 显示在船上屏幕时不会搜索。</item>
         <item>来自 0.8.4（未知海域）：“航线”：手机上没有船用海图应用时，点一下即可获取。出海准备多了一步，主页多了一张卡片：myCar 会从 Vela Maps 的 GitHub 页面把它搬上船（免费、开源，使用 OpenStreetMap 地图），检查它确由其开发者签名，然后由 Android 安装。</item>
         <item>来自 0.8.4（未知海域）：在船上，手机没有海图应用时，海图页面现在会说明海图从哪里来，并提供“在手机上显示”。海图应用一装好，海图就会自己扬帆起航，无需重新登船。</item>
     </string-array>

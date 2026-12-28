@@ -336,8 +336,8 @@
     <string name="music_add_footer">Outros serviços de música, cada um com seu player web dentro do myCar: o som deles chega ao carro pelo myCar, como o do Cinema.</string>
     <string name="music_add_note">Cada um que você marcar aparece aqui e na grade de apps do carro.</string>
     <string name="music_myglass_search">Pesquisa a partir do myGlass</string>
-    <string name="music_myglass_on">myGlass, o ecrã inicial, encontra músicas e vídeos nos serviços ligados aqui. myCar lê-os na página web de cada serviço, sem a mostrar, com a sessão iniciada aqui; as sessões nunca saem do myCar. As regras dos serviços, também as do Spotify, não preveem que uma app leia as suas páginas.</string>
-    <string name="music_myglass_off">Desligada. Ligada, myCar lê os resultados na página web de cada serviço, sem a mostrar, com a sessão iniciada aqui. As regras dos serviços, também as do Spotify, não o preveem.</string>
+    <string name="music_myglass_on">myGlass, o ecrã inicial, encontra músicas e vídeos nos serviços ligados aqui. myCar lê-os na página web de cada serviço, sem a mostrar, com a sessão iniciada aqui; as sessões nunca saem do myCar. As regras dos serviços, também as do Spotify, não permitem que uma app leia as suas páginas.</string>
+    <string name="music_myglass_off">Desligada. Ligada, myCar lê os resultados na página web de cada serviço, sem a mostrar, com a sessão iniciada aqui. As regras dos serviços, também as do Spotify, não o permitem.</string>
     <string name="music_needs_google">O Google pode não deixar você entrar dentro de um app: aí o YouTube Music toca sem login.</string>
     <string name="music_needs_apple">Precisa de uma assinatura do Apple Music.</string>
     <string name="music_needs_amazon">Precisa do Amazon Prime ou do Amazon Music Unlimited.</string>
