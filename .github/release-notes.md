@@ -2,11 +2,12 @@ myCar 0.8.5: myGlass, the Home screen by the same author, can search the music a
 
 ## Search from myGlass
 - myGlass is a Home screen (a launcher) by myCar's author. Its search can now find songs and videos in the services that are on in myCar's Music settings (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. It needs myGlass 0.9.0 or newer; without myGlass on the phone nothing changes, and nothing new shows.
-- Nothing is searched until you say yes on myGlass's own card ("I found myCar"). "Search from myGlass" in Settings > Music, there only with myGlass installed, turns it off, and says what it does also while it is off.
+- Nothing is searched until you say yes on the card myGlass shows when it finds myCar. "Search from myGlass" in Settings > Music, there only with myGlass installed, turns it off, and says what it does also while it is off.
 - The sign-ins never leave myCar: myGlass gets only answers (title, artist, length, cover, the song's web address), never a cookie, a token or a password. myCar answers myGlass alone, checked by its name and its signature at every call.
 - **How it reads, said plainly**: myCar opens each service's own web search page, out of sight, with the sign-in made in myCar, and reads the results as the page shows them. The services' rules don't provide for an app reading their pages, Spotify's among them: its User Guidelines forbid "crawling or scraping" it "by automated means". Whether to turn it on is your choice; off, myCar opens none of those pages for it.
-- What is searched is not written to myCar's log or to a file, and requests of the page that would carry the words to other sites (visit counters) are stopped. Not covered: what the service itself keeps about a search made with your account, as with any search there.
+- What is searched is not written to myCar's log, and requests of the page that would carry the words to other sites (visit counters) are stopped; in the checks the words were in none of myCar's files afterwards. Not covered: what the service itself keeps about a search made with your account, as with any search there.
 - Nothing is searched while myCar is on a car's screen, and a search under way stops when a car connects: the car's own pages are never touched.
+- A service may answer a search by asking whether a person is there, as Spotify's page did once in the checks: that search then gives nothing, and the next one may.
 - The other services (Apple Music, Amazon Music, Deezer, TIDAL, Qobuz, the other Cinema sites) give no results: myGlass gets only the address of their results page.
 
 ## Maps, from 0.8.4
@@ -25,8 +26,8 @@ myCar 0.8.5: myGlass, the Home screen by the same author, can search the music a
 
 ## Checked
 - Built and unit-tested in CI: who may call, what a page's row must have to be passed on, the two tables of services saying the same.
-- Search from myGlass, in an emulator with Android 17 and with Android 15, with an app standing in for myGlass (signed with a key made for the test, which only the test's copy of myCar trusts): the yes and the switch; real searches on the real pages of Spotify, YouTube Music, SoundCloud and YouTube, signed out; an app with another name, and one with myGlass's name and another key, get nothing; the words searched found in none of myCar's files afterwards; a car arriving in the middle of a search ends it.
-- The update, in an emulator with Android 17: this version, signed with myCar's key, installed over the published 0.8.4-alpha; the settings stay, the flag of an update shows once.
+- Search from myGlass, in an emulator with Android 17 and with Android 15, with an app standing in for myGlass (signed with a key made for the test, which only the test's copy of myCar trusts): the yes and the switch; real searches on the real pages of Spotify, YouTube Music, SoundCloud and YouTube, signed out; an app with another name, and one with myGlass's name and another key, get nothing; the words searched found in none of myCar's files afterwards; a car arriving in the middle of a search ends it. On Android 15 one of the searches on Spotify was answered with its question whether a person is there, and found nothing; run again, all of it passed.
+- The update, in an emulator with Android 17: this version, signed with myCar's key, installed over the published 0.8.4-alpha; Android takes it, the settings stay file by file, the flag of an update shows at the first opening and not at the second, and myCar still reaches its Home Assistant and Music Assistant. With debug builds, What's new on the car's screen shows these notes once.
 - Not tried for Search from myGlass: with a real sign-in to any service (results may differ, and a service may ask a signed-in account things it doesn't ask here); on a real phone; with the real myGlass, which is not out yet with this search; on GrapheneOS.
 
 ## Checked for Maps, in 0.8.4

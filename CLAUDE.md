@@ -358,6 +358,38 @@ Rispondi sempre in **italiano**.
   sola su Experimental e legge GitHub vero. L'utente ha provato la alpha2 in auto il 23 dicembre: «Prova
   auto riuscita» (non ha detto quale auto né che cosa ha provato). Non provato: il passo «Create release»
   del rilascio normale (gira solo col suo tag), l'aggiornamento scaricato dall'app stessa.
+  **La 0.8.4 e la 0.8.5** (28 dicembre 2026). La **0.8.4** è uscita solo come sperimentale: `v0.8.4-alpha`, il 24
+  dicembre, versionCode 60, dal ramo `claude/lucid-goldberg-39aw5i` (6fca43b1: «Mappe»). Il suo normale non è
+  uscito e quel ramo non è in `main`, che è ancora la 0.8.3 (versionCode 59; «Latest» è `v0.8.3-beta`). Il ramo
+  `release/v0.8.4-alpha` (b00acd36) è **un'altra cosa**: un'altra 0.8.4 preparata prima e mai pubblicata (la domanda
+  di Android per una sola app col sì tenuto, Roger nella barra di stato), anche lei col versionCode 60 e un suo
+  `changelog_60`; non è nella 0.8.5, e quando entrerà in una versione prenderà il codice e le novità di quella.
+  La **0.8.5** (versionCode 61, ramo `release/v0.8.5-alpha`) è la 0.8.4-alpha uscita più `main` (734eac80: il
+  biglietto delle donazioni) più `claude/porta-myglass` (5e213288: la porta per la ricerca di myGlass), perché una
+  versione fatta da `main` più la porta avrebbe avuto un versionCode che non si installa sopra la 0.8.4-alpha e
+  avrebbe tolto «Mappe». Le unioni non hanno avuto scontri; le due linee toccano lo stesso file solo qui, in
+  `CLAUDE.md` (manifest e testi delle nove lingue li tocca solo la porta: confrontati riga per riga col ramo della
+  porta, uguali). Novità: `changelog_61` (la porta, più le due righe di «Mappe» dette come cosa della 0.8.4) e le
+  note. **Provato** (commit 2f5cad76, quello del codice; dopo solo questo file e le note): Build verde; la prova
+  della porta dal ramo `ci/try-mycar-085` di myGlass (corsa 52281511144): Android 17, 38 controlli su 38; Android
+  15, 37 su 38 al primo giro (a una domanda la pagina di Spotify ha chiesto se c'è una persona: `no_answer`), 38 su
+  38 rifatto; `pages.py` sulle pagine vere verde. Release check `tag=branch`, `over=v0.8.4-alpha`, Android 17, `lan`
+  (corsa 52281417187): il ramo firmato con la chiave di myCar si installa sopra l'APK pubblicato della 0.8.4-alpha
+  («Success», da versionCode 60 a 61), i 6 file delle impostazioni uguali uno per uno, la bandiera «Updated to
+  0.8.5» alla prima apertura e non alla seconda, «v0.8.5-alpha» sulla Home, nessun crash, e le due righe «At home:»
+  (Home Assistant 2026.12.3, Music Assistant 2.10.8). Car preview `update-channel`, Android 17 (corsa 52284277752,
+  build di debug): le Novità sull'auto mostrano `changelog_61` una volta (da 60 annotato a 61) e non una seconda.
+  **Non provato**: la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0, che non è ancora
+  uscita), su un telefono vero, su GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso:
+  59).
+  **Da fare**: (1) l'utente pubblica lo sperimentale dal link
+  `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha&title=myCar%200.8.5-alpha&prerelease=1`;
+  (2) dopo: «Pre-release» sulla pagina dei rilasci, «Latest» rimasto `v0.8.3-beta`, la corsa Release verde con l'APK
+  allegato, Release check sul tag (`over=v0.8.4-alpha`); (3) correzioni: `v0.8.5-alpha2`, stesso versionCode; (4)
+  quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza `prerelease`; (5) l'unione di
+  `release/v0.8.5-alpha` in `main`, che porta in `main` anche «Mappe» e la porta (i rami `claude/lucid-goldberg-39aw5i`
+  e `claude/porta-myglass` poi non servono più); (6) quando esce myGlass 0.9.0, la prova della porta con la vera
+  myGlass e un accesso vero, su un telefono.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
