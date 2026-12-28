@@ -12,7 +12,7 @@ import kotlin.math.roundToLong
  * and what is sent is rounded either way. Sent only if the driver said so, once, at their first
  * search ([PlaceNearby]).
  */
-internal class PlaceZone private constructor(val lat: Double, val lng: Double) {
+class PlaceZone private constructor(val lat: Double, val lng: Double) {
 
     /** As a search service is told: Photon's "lat", "lon" and how wide around them to prefer ("zoom"). */
     val parameters: List<Pair<String, String>>
