@@ -337,7 +337,7 @@
     <string name="music_add_note">Ognuno che spunti compare qui e nella griglia delle app dell\'auto.</string>
     <string name="music_myglass_search">Ricerca da myGlass</string>
     <string name="music_myglass_on">myGlass, la schermata Home, trova canzoni e video nei servizi accesi qui. myCar li legge dalla pagina web di ogni servizio, fuori vista, con l\'accesso fatto qui; gli accessi non escono mai da myCar. Le regole dei servizi, anche di Spotify, non prevedono che un\'app legga le loro pagine.</string>
-    <string name="music_myglass_off">Spenta: la ricerca di myGlass non trova niente in questi servizi</string>
+    <string name="music_myglass_off">Spenta. Accesa, myCar legge i risultati dalla pagina web di ogni servizio, fuori vista, con l\'accesso fatto qui. Le regole dei servizi, anche di Spotify, non lo prevedono.</string>
     <string name="music_needs_google">Google potrebbe non farti accedere dentro un\'app: allora YouTube Music suona senza accesso.</string>
     <string name="music_needs_apple">Serve un abbonamento ad Apple Music.</string>
     <string name="music_needs_amazon">Serve Amazon Prime o Amazon Music Unlimited.</string>

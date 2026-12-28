@@ -343,7 +343,7 @@
     <string name="music_add_note">Каждый отмеченный появится здесь и в сетке приложений автомобиля.</string>
     <string name="music_myglass_search">Поиск из myGlass</string>
     <string name="music_myglass_on">myGlass, главный экран, находит песни и видео в сервисах, включённых здесь. myCar читает их с веб-страницы каждого сервиса, не показывая её, со входом, выполненным здесь; данные входа никогда не покидают myCar. Правила сервисов, в том числе Spotify, не предусматривают, что приложение читает их страницы.</string>
-    <string name="music_myglass_off">Выключено: поиск myGlass ничего не находит в этих сервисах</string>
+    <string name="music_myglass_off">Выключено. Когда включено, myCar читает результаты с веб-страницы каждого сервиса, не показывая её, со входом, выполненным здесь. Правила сервисов, в том числе Spotify, этого не предусматривают.</string>
     <string name="music_needs_google">Google может не разрешить вход внутри приложения: тогда YouTube Music играет без входа.</string>
     <string name="music_needs_apple">Нужна подписка Apple Music.</string>
     <string name="music_needs_amazon">Нужен Amazon Prime или Amazon Music Unlimited.</string>

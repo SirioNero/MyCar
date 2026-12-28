@@ -52,6 +52,22 @@ class DoorPage(
         host == mine || host == site || host.endsWith(".$site")
     }
 
+    /**
+     * Whether a request of this service's page gets nothing. The words are for the service: one for [address] that has
+     * any of [words] in it and isn't to the service ([own]) is stopped - that is the page telling somebody else what
+     * was looked for; and so is every one that sends something (a [method] that isn't GET) to a host that is neither
+     * the service's nor one of its covers', whether words show in its address or not: what it carries can't be seen.
+     * The page itself ([mainFrame]) loading from another host is only stopped with the words in its address; that it
+     * doesn't go there at all is the business of who lets it navigate.
+     */
+    fun stops(address: String, mainFrame: Boolean, method: String, words: Set<String>): Boolean {
+        // Nothing of these leaves the phone.
+        if (LOCAL.any { address.startsWith(it, ignoreCase = true) }) return false
+        if (DoorCatalog.host(address)?.let(::own) == true) return false
+        if (words.any { DoorCatalog.says(address, it) }) return true
+        return !mainFrame && !method.equals("GET", ignoreCase = true) && !mayShow(address)
+    }
+
     /** A cover's [address], small where the page had it tiny ([bigger]). */
     fun cover(address: String): String = bigger?.let { address.replace(it.first, it.second) } ?: address
 
@@ -62,6 +78,8 @@ class DoorPage(
     fun mayShow(address: String): Boolean =
         DoorCatalog.host(address)?.let { host -> art.any { host == it || host.endsWith(".$it") } } == true
 }
+
+private val LOCAL = listOf("data:", "blob:", "about:")
 
 object DoorCatalog {
     private val AMAZON = listOf("com", "de", "co.uk", "it", "fr", "es", "ca", "com.br", "com.mx", "co.jp", "in", "com.au")

@@ -875,17 +875,37 @@ Tutti i token in un solo posto, `car/design/`:
   entro 6 s; caricando ogni volta l'indirizzo coi risultati erano 3,9 s e 2,2-2,7 s). Fra una domanda e l'altra si aspetta che le
   righe di prima siano sparite (fase `CLEARING`): non sono le risposte di quella nuova. Se il router non prende le
   parole in 4 s (la pagina è cambiata) si carica l'indirizzo dei risultati, com'è per gli altri servizi.
-  **Le parole vanno al servizio e a nessun altro, e non restano in un file** (tutto visto nell'emulatore, non
-  pensato): (1) la cache HTTP del motore web tiene gli indirizzi delle richieste, e l'indirizzo dei risultati ha le
+  **Le parole sono per il servizio, e non restano in un file** (tutto visto nell'emulatore, non
+  pensato; cosa resta fuori è scritto sotto): (1) la cache HTTP del motore web tiene gli indirizzi delle richieste, e l'indirizzo dei risultati ha le
   parole dentro; (2) la pagina di Spotify manda l'indirizzo con le parole a tre contatori di visite
   (`sb.scorecardresearch.com`, `www.google-analytics.com`, `analytics.google.com`); (3) scrive le parole nel suo
   `localStorage`, che è un file di myCar (YouTube nel suo IndexedDB). Quindi `shouldInterceptRequest` guarda ogni richiesta della pagina
-  (`DoorCatalog.says`, che le trova anche in un indirizzo dentro un indirizzo: `%2520`, `%252B`): una con le parole nell'indirizzo che non va al servizio stesso (`DoorPage.own`) riceve una
-  risposta vuota; se una del servizio le aveva, a fine ricerca `clearCache(true)` (costa: la cache è di tutto il motore
-  web di myCar, le pagine dell'auto riscaricano i loro file la volta dopo; con Spotify e il suo router non succede).
-  E a ogni lettura della pagina `Storage.prototype.setItem` e `IDBObjectStore.put`/`add` sono avvolti (`unwritten`):
-  quello che contiene le parole è rifiutato come quando l'archivio è pieno (`QuotaExceededError`), il resto si scrive
-  (la pagina di YouTube le teneva nel suo IndexedDB). `setCacheMode(LOAD_NO_CACHE)` non basta (non legge la cache, ma ci scrive).
+  (`DoorPage.stops`, puro, con `DoorCatalog.says`, che le trova anche in un indirizzo dentro un indirizzo: `%2520`,
+  `%252B`), finché la pagina vive: riceve una risposta vuota (a) una con nell'indirizzo le parole di **una qualunque
+  delle domande fatte alla pagina** (`sought` è l'insieme, lo svuota `release`: la pagina tenuta 6 s può dire dopo
+  quelle di prima) che non va al servizio stesso (`DoorPage.own`); (b) **ogni richiesta che manda qualcosa** (metodo
+  diverso da GET) a un host che non è del servizio né delle sue copertine, con le parole o senza: il corpo di una POST
+  o di un `sendBeacon` da lì non si vede (`WebResourceRequest` non lo ha). E la pagina stessa non va su un host che
+  non è del servizio (`shouldOverrideUrlLoading`): la domanda finisce `sign_in` se era l'accesso (Google per YouTube),
+  se no `no_answer`. Il log dice quante richieste non sono partite («…; 7 of its page's requests to others got
+  nothing»), mai quali. Se una del servizio aveva le parole nell'indirizzo, a fine ricerca `clearCache(true)` (costa:
+  la cache è di tutto il motore web di myCar, le pagine dell'auto riscaricano i loro file la volta dopo; con Spotify e
+  il suo router non succede; e con un'auto collegata la porta non ha pagine, vedi sotto).
+  `Storage.prototype.setItem` e `IDBObjectStore.put`/`add`, `IDBCursor.update` sono avvolti (`unwritten`): quello che
+  contiene le parole (tutte quelle chieste alla pagina) è rifiutato come quando l'archivio è pieno
+  (`QuotaExceededError`), il resto si scrive (la pagina di YouTube le teneva nel suo IndexedDB). Lo script entra
+  **all'inizio di ogni documento e di ogni frame, prima degli script della pagina** (`addDocumentStartJavaScript`,
+  rimesso a ogni domanda e tolto in `release`; come `PlanciaWeb`, se il motore web lo sa fare), e di nuovo a ogni
+  lettura, che è quello che dice le parole nuove alla pagina che resta (Spotify): solo con la lettura, 500 ms dopo
+  `loadUrl`, gli script della pagina giravano sempre prima (l'IndexedDB di YouTube con le parole, Android 17).
+  `setCacheMode(LOAD_NO_CACHE)` non basta (non legge la cache, ma ci scrive).
+  **Cosa resta fuori** (non coperto, e detto così anche nel codice): una nota scritta come proprietà
+  (`localStorage.x = …`), quello che scrive un worker della pagina (ha il suo IndexedDB e lo script lì non gira), un
+  frame nato prima delle parole nuove, i cookie; le richieste di un service worker della pagina (non passano da
+  `shouldInterceptRequest`; `ServiceWorkerControllerCompat` vale per tutta myCar, quindi anche per le pagine
+  dell'auto: non toccato), i WebSocket, e quello che va al servizio stesso. Se una pagina lo fa lo dice il controllo
+  dei file nella prova. Non provato con un accesso: fermare le POST verso altri ferma anche, nella pagina della porta,
+  il rinnovo dei cookie di Google (`accounts.google.com/RotateCookies`), che la pagina dell'auto fa da sé.
   **Quanto resta**: il WebView va via 6 s dopo l'ultima domanda (subito in risparmio energetico, e con
   `onLowMemory`); il processo delle pagine (230-350 MB nell'emulatore, più 40-60 MB in myCar) lo chiude Android poco
   dopo (20 s dopo c'era ancora, un minuto dopo no). Non di più:
@@ -897,14 +917,21 @@ Tutti i token in un solo posto, `car/design/`:
   ha rete (Android 15 e seguenti la tolgono alle app sullo sfondo): `activeNetwork` è null e poi torna. La porta
   aspetta fino a 1,5 s prima di dire `offline` (nell'emulatore con Android 17 lo diceva in 30 ms, a torto).
   **Chi guida non se ne accorge**: con myCar sullo schermo di un'auto (`WebMusicPlayer.pages != null`) la porta non
-  cerca (`driving`) e la sua pagina va via: le pagine dell'auto non si toccano mai. Il processo svegliato solo per
+  cerca (`driving`) e la sua pagina va via: le pagine dell'auto non si toccano mai. **Anche se l'auto arriva mentre
+  cerca, o nei 6 s dopo**: `WebMusicPages`, appena mette `WebMusicPlayer.pages` e prima di fare una pagina, chiama
+  `DoorSearch.carCame()`: la domanda in corso finisce `driving`, la pagina della porta è distrutta (e la cache, se
+  serve, svuotata) prima che quelle dell'auto carichino; `begin`, `poll` e la fine di una domanda guardano lo stesso
+  (la pagina della porta sta nello stesso processo delle pagine che suonano, 230-360 MB). Il processo svegliato solo per
   questo fa `MyCarApplication.onCreate` (lingua e testi) e legge le impostazioni di Musica e Cinema: nessun servizio,
   nessuna notifica, nessun viaggio, nessuna voce.
-  **Le parole cercate** non vanno nel log (solo «door: spotify: 10 answers in 2300 ms»), né in un file, né nelle
+  **Le parole cercate** non vanno nel log (solo «door: spotify: 10 answers in 2300 ms; 7 of its page's requests to
+  others got nothing»), né in un file, né nelle
   statistiche; viaggiano in un `Bundle`, mai in un `Uri`; la console della pagina non arriva al log di Android
   (`onConsoleMessage`).
   **Le regole di Spotify**: leggere i risultati dalla sua pagina con un programma è, alla lettera, quello che le sue
-  «User guidelines» vietano (punto 5, «crawling or scraping… by automated means»); l'interruttore in Musica lo dice.
+  «User guidelines» vietano (punto 5, «crawling or scraping… by automated means»); l'interruttore in Musica lo dice
+  **anche da spento** (`music_myglass_off`: chi dà il sì lo legge prima), e la scheda «Ho trovato myCar» di myGlass lo
+  dice sopra il tasto del sì (patto).
   La strada dentro le regole è la Web API col Client ID personale (PKCE; da febbraio 2026 serve Premium a chi crea
   l'app): **non è fatta**, va dietro lo stesso patto (dove c'è un Client ID la porta chiede a quella e la pagina non si
   legge). Lo stesso per le ricerche pubbliche di Deezer (`api.deezer.com/search`) e di Apple (`itunes.apple.com/search`):
@@ -913,7 +940,10 @@ Tutti i token in un solo posto, `car/design/`:
   myGlass, ramo `ci/try-mycar-door` (`.github/workflows/mycar-door.yml`, `.github/mycar-door/`): compila questo ramo
   mettendo **solo nella sua copia** il certificato di una chiave fatta lì al posto di quello di myGlass, e chiede con
   un'app che fa la parte di myGlass, un'estranea firmata uguale e un'impostora col nome giusto e un'altra chiave;
-  `pages.py` prova `read.js` sulle pagine vere con Chrome. Da rifare quando una pagina cambia: è il primo posto dove si
+  `pages.py` prova `read.js` sulle pagine vere con Chrome; `kept.py` cerca le parole nei file di myCar **copiati sul
+  runner** (`run-as … tar`), in UTF-8 e in UTF-16-LE (il `grep -i` dell'emulatore con Android 15 cade sui byte sopra
+  127 e non trova niente); un'auto che arriva a ricerca in corso deve dare `driving`, con la pagina della porta via
+  prima che quelle dell'auto partano. Da rifare quando una pagina cambia: è il primo posto dove si
   vede.
   **Per le note della prossima versione** (ancora senza numero): «myGlass, the Home screen (same author), can find
   songs and videos in the services that are on in Music: Spotify, YouTube Music, SoundCloud, and YouTube from

@@ -17,6 +17,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.ScriptHandler
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.car.userAgentFor
 import io.github.sirionero.mycar.webmusic.WebMusicPlayer
@@ -24,6 +27,7 @@ import org.json.JSONTokener
 import java.io.ByteArrayInputStream
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * A search for myGlass, asked of a service's own search page: loaded out of sight in myCar's web
@@ -31,7 +35,8 @@ import java.util.concurrent.TimeUnit
  * agent, so signed in where the driver signed in - and read as the page shows it
  * (assets/door/read.js). One page for every search, one search at a time: a new one ends the one
  * before. Nothing plays in it, and the car's own pages are never touched: while myCar is on a
- * car's screen the door doesn't search at all.
+ * car's screen the door doesn't search at all, and when a car's screen comes the page goes before
+ * the car's own are made ([carCame]).
  *
  * Where the service's page takes the words by itself ([DoorPage.home]) its own router is told them,
  * as when somebody types in its search field: no request with the words in its address leaves, so
@@ -66,9 +71,13 @@ internal object DoorSearch {
     private var ask: Ask? = null
     /** The service whose wordless search page is loaded and ready for its router, if any. */
     private var home: String? = null
-    /** What is being looked for, for the thread that sees the page's requests; and whether one of them carried it. */
-    @Volatile private var sought: String? = null
+    /** Everything this page has been asked for since it was made, for the thread that sees its requests: it may tell any of it later. */
+    @Volatile private var sought: Set<String> = emptySet()
     @Volatile private var asked: DoorPage? = null
+    /** The page's requests that got nothing, since the search began: only counted. */
+    private val stopped = AtomicInteger()
+    /** [unwritten] as the web engine runs it in every document of the page before the page's own scripts, where it can. */
+    private var keeper: ScriptHandler? = null
     /** The host of a request that carried the words in its address, since the cache was last emptied. */
     @Volatile private var written: String? = null
     private val poll = Runnable { poll() }
@@ -91,6 +100,19 @@ internal object DoorSearch {
         main.post { ask?.let { end(it, emptyList(), DoorPact.STOPPED) } }
     }
 
+    /**
+     * myCar is on a car's screen from now: the search under way ends, answered [DoorPact.DRIVING], and the page goes
+     * at once - before the car's own pages are made, so it is never beside the ones that play. On the main thread.
+     */
+    fun carCame() {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            main.post { carCame() }
+            return
+        }
+        ask?.let { end(it, emptyList(), DoorPact.DRIVING) }
+        release(ON_A_CAR)
+    }
+
     /** The phone wants memory back: the page goes, unless it's being read right now, and the covers with it. */
     fun trim(level: Int) {
         // Android says "in the background" to every app nobody is looking at, which the door always is: that isn't it.
@@ -105,7 +127,7 @@ internal object DoorSearch {
         this.ask?.let { end(it, emptyList(), DoorPact.STOPPED) }
         // On a car's screen myCar has its own pages of these services, playing: nothing is loaded beside them.
         if (WebMusicPlayer.pages != null) {
-            release("myCar is on a car's screen")
+            release(ON_A_CAR)
             return answer(ask, Answer(DoorPact.DRIVING))
         }
         this.ask = ask
@@ -115,6 +137,7 @@ internal object DoorSearch {
 
     private fun begin(context: Context, ask: Ask, until: Long) {
         if (this.ask !== ask || ask.finished) return
+        if (WebMusicPlayer.pages != null) return carCame()
         if (context.getSystemService(ConnectivityManager::class.java)?.activeNetwork == null) {
             // An app nobody was using has no network for a moment after it is woken (Android 15 and later keep it
             // from the ones in the background): "offline" only if it is still so a little later.
@@ -127,9 +150,17 @@ internal object DoorSearch {
             return answer(ask, Answer(DoorPact.NO_ANSWER))
         }.also { web = it }
         if (reader == null) reader = runCatching { context.assets.open("door/read.js").bufferedReader().use { it.readText() } }.getOrNull()
-        sought = ask.words
+        sought = sought + ask.words
         asked = ask.page
+        stopped.set(0)
         main.removeCallbacks(leave)
+        // Before anything of the page runs, in every document and frame it loads from here on: the reading comes too
+        // late for what its scripts write as they start.
+        runCatching { keeper?.remove() }
+        keeper = null
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            keeper = runCatching { WebViewCompat.addDocumentStartJavaScript(page, unwritten(sought), setOf("*")) }.getOrNull()
+        }
         val wordless = ask.page.home
         when {
             wordless == null -> whole(page, ask)
@@ -146,13 +177,15 @@ internal object DoorSearch {
     private fun poll() {
         val ask = ask ?: return
         val page = web ?: return
+        // A car's screen came meanwhile, however it did: nothing of the door stays beside its pages.
+        if (WebMusicPlayer.pages != null) return carCame()
         val reader = reader ?: return end(ask, emptyList(), DoorPact.NO_ANSWER)
         if (ask.phase == LOADING) {
             // The wordless page is still coming (onPageFinished says when), unless the service sent it to its sign-in.
             if (signIn(ask.page, page.url.orEmpty())) end(ask, emptyList(), DoorPact.SIGN_IN) else main.postDelayed(poll, POLL_MS)
             return
         }
-        page.evaluateJavascript("${unwritten(ask.words)}\n$reader\n__door(${quote(ask.page.id)}, ${ask.limit})") { value ->
+        page.evaluateJavascript("${unwritten(sought)}\n$reader\n__door(${quote(ask.page.id)}, ${ask.limit})") { value ->
             if (this.ask !== ask || web !== page) return@evaluateJavascript
             val said = runCatching { JSONTokener(value).nextValue() as? String }.getOrNull()
             val read = DoorRows.read(said, ask.page, ask.limit)
@@ -203,8 +236,9 @@ internal object DoorSearch {
         if (ask.finished) return
         val took = SystemClock.uptimeMillis() - ask.started
         // Never the words, nor the address they are in.
-        if (rows.isNotEmpty()) MyCarLog.i("door: ${ask.page.id}: ${rows.size} answers in $took ms")
-        else if (error != DoorPact.STOPPED) MyCarLog.i("door: ${ask.page.id}: $error after $took ms${ask.failed?.let { " ($it)" }.orEmpty()}")
+        val others = stopped.get().let { if (it > 0) "; $it of its page's requests to others got nothing" else "" }
+        if (rows.isNotEmpty()) MyCarLog.i("door: ${ask.page.id}: ${rows.size} answers in $took ms$others")
+        else if (error != DoorPact.STOPPED) MyCarLog.i("door: ${ask.page.id}: $error after $took ms${ask.failed?.let { " ($it)" }.orEmpty()}$others")
         answer(ask, if (rows.isNotEmpty()) Answer(null, rows) else Answer(error ?: DoorPact.NO_ANSWER))
     }
 
@@ -234,17 +268,20 @@ internal object DoorSearch {
         }
         main.removeCallbacks(leave)
         val saving = page.context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
-        main.postDelayed(leave, if (saving) 0 else KEEP_MS)
+        main.postDelayed(leave, if (saving || WebMusicPlayer.pages != null) 0 else KEEP_MS)
     }
 
     private fun release(why: String) {
         main.removeCallbacks(leave)
         val page = web ?: return
         ask?.let { end(it, emptyList(), DoorPact.NO_ANSWER) }
+        main.removeCallbacks(leave)
         web = null
         home = null
-        sought = null
+        sought = emptySet()
         asked = null
+        runCatching { keeper?.remove() }
+        keeper = null
         if (written != null) {
             written = null
             page.clearCache(true)
@@ -287,12 +324,22 @@ internal object DoorSearch {
     /**
      * The page doesn't get to keep the words: what it would write of them in its own stores on the phone (the last
      * searches, where it was, what it means to tell its counters later) isn't written, as when the store is full. Its
-     * other notes, the ones its player in the car lives on, go as always. Said again at every reading: it is the same
-     * page only until the next address.
+     * other notes, the ones its player in the car lives on, go as always. Run by the web engine at the start of every
+     * document and frame, before the page's own scripts ([keeper]), and said again at every reading, which is what
+     * tells a page that stays (Spotify's) the words of the next search; where the engine can't run a script at the
+     * start, only at every reading, as before.
+     *
+     * [words] is everything the page has been asked: it may write the words before as well as the ones now.
+     *
+     * What this doesn't cover: a note written as a property (`localStorage.x = ...`, not `setItem`); what a worker of
+     * the page writes (a worker has its own IndexedDB and runs none of this); a frame that was there before the words
+     * (only the page itself is told the next ones); the cookies. The emulator's check of myCar's files is what says
+     * whether a page does any of it.
      */
-    private fun unwritten(words: String): String = "(function(w){" +
+    private fun unwritten(words: Set<String>): String = "(function(a){" +
         "function flat(t){t=String(t).toLowerCase();for(var i=0;i<4;i++)t=t.replace(/%25/g,'%');return t.replace(/%20|%2b|\\+/g,' ');}" +
-        "window.__doorWords=[flat(w),flat(encodeURIComponent(w))];if(window.__doorKeeps)return;window.__doorKeeps=true;" +
+        "var s=[];for(var j=0;j<a.length;j++)s.push(flat(a[j]),flat(encodeURIComponent(a[j])));" +
+        "window.__doorWords=s;if(window.__doorKeeps)return;window.__doorKeeps=true;" +
         "function has(t){t=flat(t);var s=window.__doorWords||[];" +
         "for(var i=0;i<s.length;i++)if(s[i]&&t.indexOf(s[i])>=0)return true;return false;}" +
         "function full(){return new DOMException('The quota has been exceeded.','QuotaExceededError');}" +
@@ -300,7 +347,7 @@ internal object DoorSearch {
         "function guard(o,n){var f=o&&o.prototype&&o.prototype[n];if(!f)return;o.prototype[n]=function(v,k){" +
         "var t='';try{t=JSON.stringify([v,k])||'';}catch(x){}if(has(t))throw full();return f.apply(this,arguments);};}" +
         "guard(window.IDBObjectStore,'put');guard(window.IDBObjectStore,'add');guard(window.IDBCursor,'update');" +
-        "})(${quote(words.trim().lowercase())});"
+        "})([${words.joinToString(",") { quote(it.trim().lowercase()) }}]);"
 
     /** Tells the page's own router an address of its site, as its links do. */
     private fun route(page: WebView, path: String) {
@@ -317,14 +364,27 @@ internal object DoorSearch {
             ask.phase = CLEARING
         }
 
-        // On the engine's own thread: only looks, and lets every request go its way.
+        /**
+         * On the engine's own thread. The words are for the service: its page doesn't get to pass them on. While the
+         * page lives, (1) a request with any of the words it was asked in its address, to a host that isn't the
+         * service's, gets an empty answer - a counter of visits is told the page's address; (2) so does every request
+         * of the page that sends something (not a GET) to a host that is neither the service's nor one of its covers',
+         * whether the words show or not: what such a request carries can't be seen from here; (3) the page itself
+         * doesn't leave for another host ([shouldOverrideUrlLoading]). What this doesn't see: the requests of a
+         * service worker of the page, which don't come this way, and what goes to the service itself.
+         */
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            val page = asked ?: return null
+            val address = request.url.toString()
             val words = sought
-            if (words == null || !DoorCatalog.says(request.url.toString(), words)) return null
-            val host = request.url.host.orEmpty().lowercase()
-            // The words go to the service and to nobody else: what its page would tell a counter of visits gets no further.
-            if (!request.isForMainFrame && asked?.own(host) != true) return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
-            if (written == null) written = host + if (request.isForMainFrame) ", a page" else ""
+            if (page.stops(address, request.isForMainFrame, request.method.orEmpty(), words)) {
+                stopped.incrementAndGet()
+                return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+            }
+            // To the service itself, with the words in the address: the engine's cache keeps addresses.
+            if (written == null && words.any { DoorCatalog.says(address, it) }) {
+                written = request.url.host.orEmpty().lowercase() + if (request.isForMainFrame) ", a page" else ""
+            }
             return null
         }
 
@@ -344,9 +404,23 @@ internal object DoorSearch {
             end(ask, emptyList(), DoorPact.NO_ANSWER)
         }
 
-        // A link of the page that would leave for an app (spotify:, intent:): nowhere.
-        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
-            request.url.scheme != "https" && request.url.scheme != "about"
+        // A link of the page that would leave for an app (spotify:, intent:): nowhere. And the page itself doesn't go
+        // to a host that isn't the service's, where it could take the words along: the search ends there - at the
+        // sign-in of the service, if that is where it was sent.
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            if (request.url.scheme == "about") return false
+            if (request.url.scheme != "https") return true
+            if (!request.isForMainFrame || view !== web) return false
+            val page = asked ?: return true
+            if (DoorCatalog.host(request.url.toString())?.let(page::own) == true) return false
+            ask?.let {
+                val signIn = signIn(it.page, request.url.toString())
+                if (!signIn) it.failed = "its page was leaving for another site"
+                // Not from inside the engine's question: ending a search loads another page.
+                main.post { end(it, emptyList(), if (signIn) DoorPact.SIGN_IN else DoorPact.NO_ANSWER) }
+            }
+            return true
+        }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             if (view === web) {
@@ -362,6 +436,7 @@ internal object DoorSearch {
     private fun quote(text: String): String = "\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
     private val SIGN_IN = Regex("accounts\\.|login|signin|sign-in|ServiceLogin", RegexOption.IGNORE_CASE)
+    private const val ON_A_CAR = "myCar is on a car's screen"
     private const val LOADING = 0
     private const val CLEARING = 1
     private const val ROUTED = 2

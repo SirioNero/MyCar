@@ -143,4 +143,33 @@ class DoorCatalogTest {
         assertTrue(soundcloud.own("api-v2.soundcloud.com"))
         assertFalse(soundcloud.own("cloud.com"))
     }
+
+    @Test
+    fun `the page doesn't pass the words on, nor send anything to somebody else`() {
+        val spotify = DoorCatalog.byId("spotify")!!
+        val words = setOf("dancing queen", "bohemian rhapsody")
+        // To the service itself, whatever it is.
+        assertFalse(spotify.stops("https://api-partner.spotify.com/pathfinder/v2/query", false, "POST", words))
+        assertFalse(spotify.stops("https://open.spotify.com/search/bohemian%20rhapsody/tracks", true, "GET", words))
+        // Somebody else's files and pictures are read as always.
+        assertFalse(spotify.stops("https://www.googletagmanager.com/gtm.js?id=1", false, "GET", words))
+        assertFalse(spotify.stops("https://i.scdn.co/image/ab67616d00001e02", false, "GET", words))
+        // A counter told the page's address: the words now, and the ones of the search before.
+        assertTrue(spotify.stops("https://sb.scorecardresearch.com/p?c7=https%253A%252F%252Fopen.spotify.com%252Fsearch%252Fbohemian%252520rhapsody", false, "GET", words))
+        assertTrue(spotify.stops("https://www.google-analytics.com/g/collect?dl=search%2Fdancing+queen", false, "GET", words))
+        // What is sent to somebody else can't be read: none of it goes, words in the address or not.
+        assertTrue(spotify.stops("https://www.google-analytics.com/g/collect?v=2", false, "POST", words))
+        assertTrue(spotify.stops("https://o22381.ingest.sentry.io/api/1/envelope/", false, "post", words))
+        assertTrue(spotify.stops("http://open.spotify.com/x", false, "POST", words))
+        assertTrue(spotify.stops("https://open.spotify.com.example.org/x", false, "PUT", words))
+        // The page on another host: with the words, nothing; without, it is whoever lets it navigate that says no.
+        assertTrue(spotify.stops("https://example.org/?q=bohemian+rhapsody", true, "GET", words))
+        assertFalse(spotify.stops("https://example.org/", true, "GET", words))
+        // What never leaves the phone.
+        assertFalse(spotify.stops("blob:https://open.spotify.com/1-2-3", false, "GET", words))
+        assertFalse(spotify.stops("data:text/plain,bohemian%20rhapsody", false, "GET", words))
+        // Before any words, too.
+        assertTrue(spotify.stops("https://www.google-analytics.com/g/collect?v=2", false, "POST", emptySet()))
+        assertFalse(spotify.stops("https://www.google-analytics.com/g/collect?v=2", false, "GET", emptySet()))
+    }
 }
