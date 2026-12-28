@@ -1836,6 +1836,10 @@ remember_choice() {
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null
     sleep 8
     drive keep --es keep reboot
+    # Android's question for the entire screen, one tap (tap_start): kept "Until the phone restarts", from
+    # Android 16 the rule offers one app behind myCar's own note, which this shot doesn't answer (it left the
+    # question up, and every step after it tried nothing). One app is kept-previews' to try.
+    drive question --es question screen
     echo "remember-choice: 1. a drive starts, myCar asks, Start tapped"
     drive start; sleep 5
     adb exec-out screencap -p > $d/01-question.png
@@ -1892,6 +1896,7 @@ remember_choice() {
     drive state
     projection_state $d/projection-5-bluetooth.txt
     drive route --es route auto
+    drive question --es question rule
     echo "remember-choice: 7. Android's boot completed, as the system sends it, with myCar's process gone"
     # First with the phone not restarted: from Android 15 an app that was stopped and is opened again is sent
     # it too, and "The phone restarted" came up with no restart. Then with the phone's count of starts moved
