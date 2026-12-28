@@ -1,0 +1,22 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221304.log (process 5220)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 1112ms
+the map's view made in 221 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 2687 ms after it was made
+weather: loaded
+6 found in 1089 ms, asked of Photon's public server
+a place waits for the next drive
+1 recent places kept on the phone
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221354.log (process 6448)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:13:53 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 161 MB, rss 256 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6434
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 1727ms
+weather: loaded
+the map's view made in 91 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1206 ms after it was made
+the place that waited was taken away

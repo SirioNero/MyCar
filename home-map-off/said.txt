@@ -1,0 +1,11 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221450.log (process 7120)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:14:50 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7105
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 181ms
+the recent places were cleared
+weather fetch failed: SocketTimeoutException
+7 found in 1376 ms, asked of Photon's public server
+a place waits for the next drive
+1 recent places kept on the phone

@@ -1,0 +1,31 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221411.log (process 6645)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:14:10 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 223 MB, rss 386 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6633
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 200ms
+the map is left off until it is asked for again
+weather fetch failed: SocketTimeoutException
+the map is tried again
+the map's view made in 34 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 985 ms after it was made
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221436.log (process 6847)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:14:35 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6837
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 180ms
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221437.log (process 6913)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:14:36 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6904
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 181ms
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221438.log (process 6979)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:14:37 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6969
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 172ms
+weather: loaded
+the map's view made in 37 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 945 ms after it was made

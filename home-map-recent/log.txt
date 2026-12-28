@@ -1,0 +1,94 @@
+--------- beginning of main
+12-28 22:19:35.277  9680  9680 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221935.log (process 9680)
+12-28 22:19:35.284  9680  9680 I myCar   : myCar ready
+12-28 22:19:35.292  9680  9700 I myCar   : last exit: stopped on request at 2026-12-28 22:19:34 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9669
+12-28 22:19:35.293  9680  9680 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:19:35.538  9680  9713 I myCar   : prefetch done in 168ms
+12-28 22:19:36.201  9680  9717 I myCar   : weather: loaded
+12-28 22:19:37.824  9680  9680 I myCar   : the map's view made in 40 ms
+12-28 22:19:38.051  9680  9680 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:19:38.753  9680  9680 I myCar   : the map drew, 928 ms after it was made
+12-28 22:20:01.708  9680  9680 I myCar   : 6 found in 1076 ms, asked of Photon's public server
+12-28 22:20:14.310  9680  9680 I myCar   : a place waits for the next drive
+12-28 22:20:14.311  9680  9680 I myCar   : 1 recent places kept on the phone
+12-28 22:20:19.424  9680  9680 I myCar   : the place that waited was taken away
+12-28 22:20:27.458  9977  9977 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-222027.log (process 9977)
+12-28 22:20:27.464  9977  9977 I myCar   : myCar ready
+12-28 22:20:27.474  9977  9998 I myCar   : last exit: stopped on request at 2026-12-28 22:20:26 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9964
+12-28 22:20:27.474  9977  9977 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:20:27.725  9977 10011 I myCar   : prefetch done in 174ms
+12-28 22:20:27.756  9977  9977 I myCar   : the recent places were cleared
+12-28 22:20:27.756  9977  9977 I myCar   : 1 recent places kept on the phone
+12-28 22:20:27.757  9977  9977 I myCar   : 2 recent places kept on the phone
+12-28 22:20:27.758  9977  9977 I myCar   : 3 recent places kept on the phone
+12-28 22:20:27.758  9977  9977 I myCar   : 4 recent places kept on the phone
+12-28 22:20:27.759  9977  9977 I myCar   : 5 recent places kept on the phone
+12-28 22:20:30.237  9977  9977 I myCar   : the map's view made in 52 ms
+12-28 22:20:30.437  9977  9977 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:20:30.989  9977  9977 I myCar   : the map drew, 751 ms after it was made
+12-28 22:20:35.780  9977 10015 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 22:20:57.000  9977  9977 I myCar   : a place waits for the next drive
+12-28 22:20:57.000  9977  9977 I myCar   : 5 recent places kept on the phone
+12-28 22:21:02.126  9977  9977 I myCar   : the place that waited was taken away
+12-28 22:21:11.522  9977  9977 I myCar   : the recent places were cleared
+12-28 22:21:14.537 10262 10262 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-222114.log (process 10262)
+12-28 22:21:14.544 10262 10262 I myCar   : myCar ready
+12-28 22:21:14.553 10262 10262 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:21:14.554 10262 10284 I myCar   : last exit: stopped on request at 2026-12-28 22:21:13 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10251
+12-28 22:21:14.780 10262 10297 I myCar   : prefetch done in 168ms
+12-28 22:21:14.826 10262 10262 I myCar   : 1 recent places kept on the phone
+12-28 22:21:14.827 10262 10262 I myCar   : 2 recent places kept on the phone
+12-28 22:21:14.828 10262 10262 I myCar   : 3 recent places kept on the phone
+12-28 22:21:14.828 10262 10262 I myCar   : 4 recent places kept on the phone
+12-28 22:21:14.829 10262 10262 I myCar   : 5 recent places kept on the phone
+12-28 22:21:17.300 10262 10262 I myCar   : the map's view made in 41 ms
+12-28 22:21:18.308 10262 10262 I myCar   : the light map took myCar's colours on 52 of its layers
+12-28 22:21:19.195 10262 10262 I myCar   : the map drew, 1894 ms after it was made
+12-28 22:21:22.852 10262 10301 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 22:21:35.656 10449 10449 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-222135.log (process 10449)
+12-28 22:21:35.668 10449 10449 I myCar   : myCar ready
+12-28 22:21:35.695 10449 10449 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:21:35.697 10449 10471 I myCar   : last exit: stopped on request at 2026-12-28 22:21:34 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 65 MB, rss 101 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10439
+12-28 22:21:36.071 10449 10449 I myCar   : the recent places were cleared
+12-28 22:21:36.169 10449 10485 I myCar   : prefetch done in 350ms
+12-28 22:21:38.686 10449 10449 I myCar   : the map's view made in 44 ms
+12-28 22:21:38.895 10449 10449 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:21:40.436 10449 10449 I myCar   : the map drew, 1750 ms after it was made
+12-28 22:21:44.228 10449 10495 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 22:22:05.069 10449 10449 I myCar   : 6 found in 1300 ms, asked of Photon's public server
+12-28 22:22:17.755 10449 10449 I myCar   : a place waits for the next drive
+12-28 22:22:17.756 10449 10449 I myCar   : 1 recent places kept on the phone
+12-28 22:22:22.852 10449 10449 I myCar   : the place that waited was taken away
+12-28 22:22:31.092 10770 10770 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-222231.log (process 10770)
+12-28 22:22:31.100 10770 10770 I myCar   : myCar ready
+12-28 22:22:31.111 10770 10770 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:22:31.112 10770 10792 I myCar   : last exit: stopped on request at 2026-12-28 22:22:30 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 179 MB, rss 273 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10757
+12-28 22:22:31.402 10770 10770 I myCar   : the recent places were cleared
+12-28 22:22:31.403 10770 10770 I myCar   : 1 recent places kept on the phone
+12-28 22:22:31.404 10770 10770 I myCar   : 2 recent places kept on the phone
+12-28 22:22:31.404 10770 10770 I myCar   : 3 recent places kept on the phone
+12-28 22:22:31.405 10770 10770 I myCar   : 4 recent places kept on the phone
+12-28 22:22:31.406 10770 10770 I myCar   : 5 recent places kept on the phone
+12-28 22:22:31.471 10770 10806 I myCar   : prefetch done in 276ms
+12-28 22:22:32.158 10770 10814 I myCar   : weather: loaded
+12-28 22:22:34.004 10770 10770 I myCar   : the map's view made in 62 ms
+12-28 22:22:34.211 10770 10770 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:22:35.274 10770 10770 I myCar   : the map drew, 1270 ms after it was made
+12-28 22:23:03.171 10770 10770 I myCar   : a place waits for the next drive
+12-28 22:23:03.172 10770 10770 I myCar   : 5 recent places kept on the phone
+12-28 22:23:08.289 10770 10770 I myCar   : the place that waited was taken away
+12-28 22:23:17.855 10770 10770 I myCar   : the recent places were cleared
+12-28 22:23:21.001 11107 11107 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-222321.log (process 11107)
+12-28 22:23:21.007 11107 11107 I myCar   : myCar ready
+12-28 22:23:21.020 11107 11107 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:23:21.021 11107 11128 I myCar   : last exit: stopped on request at 2026-12-28 22:23:20 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 11097
+12-28 22:23:21.307 11107 11107 I myCar   : 1 recent places kept on the phone
+12-28 22:23:21.308 11107 11107 I myCar   : 2 recent places kept on the phone
+12-28 22:23:21.308 11107 11107 I myCar   : 3 recent places kept on the phone
+12-28 22:23:21.309 11107 11107 I myCar   : 4 recent places kept on the phone
+12-28 22:23:21.310 11107 11107 I myCar   : 5 recent places kept on the phone
+12-28 22:23:21.320 11107 11142 I myCar   : prefetch done in 213ms
+12-28 22:23:22.038 11107 11149 I myCar   : weather: loaded
+12-28 22:23:23.701 11107 11107 I myCar   : the map's view made in 34 ms
+12-28 22:23:23.950 11107 11107 I myCar   : the light map took myCar's colours on 52 of its layers
+12-28 22:23:24.883 11107 11107 I myCar   : the map drew, 1181 ms after it was made

@@ -1,0 +1,43 @@
+--------- beginning of main
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221615.log (process 8107)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:16:14 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8099
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 157ms
+weather: loaded
+the map's view made in 45 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 857 ms after it was made
+7 found in 1063 ms, asked of Photon's public server, near what the map shows
+8 found in 154 ms, asked of Photon's public server, near what the map shows
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221707.log (process 8491)
+myCar ready
+last exit: stopped on request at 2026-12-28 22:17:07 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 157 MB, rss 253 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8480
+auto-connect: 0 car(s) allowed to connect by themselves
+prefetch done in 199ms
+the map's view made in 45 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 974 ms after it was made
+weather fetch failed: SocketTimeoutException
+7 found in 898 ms, asked of Photon's public server
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221749.log (process 8799)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+last exit: stopped on request at 2026-12-28 22:17:48 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 162 MB, rss 258 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8789
+prefetch done in 318ms
+the map's view made in 67 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 2181 ms after it was made
+weather fetch failed: SocketTimeoutException
+7 found in 923 ms, asked of Photon's public server, near what the map shows
+8 found in 194 ms, asked of Photon's public server, near what the map shows
+log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221848.log (process 9277)
+myCar ready
+auto-connect: 0 car(s) allowed to connect by themselves
+last exit: stopped on request at 2026-12-28 22:18:47 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9265
+prefetch done in 232ms
+weather: loaded
+the map's view made in 63 ms
+the dark map took myCar's colours on 45 of its layers
+the map drew, 1616 ms after it was made
+7 found in 868 ms, asked of Photon's public server

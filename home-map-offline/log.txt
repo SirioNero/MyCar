@@ -1,0 +1,18 @@
+--------- beginning of main
+12-28 22:15:24.260  7362  7401 W myCar   : weather fetch failed: SocketException
+12-28 22:15:25.325  7362  7362 I myCar   : the map's view made in 101 ms
+12-28 22:15:25.799  7362  7362 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:15:26.850  7362  7362 I myCar   : the map drew, 1521 ms after it was made
+12-28 22:15:28.291  7565  7565 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-221528.log (process 7565)
+12-28 22:15:28.297  7565  7565 I myCar   : myCar ready
+12-28 22:15:28.305  7565  7589 I myCar   : last exit: stopped on request at 2026-12-28 22:15:27 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7554
+12-28 22:15:28.308  7565  7565 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 22:15:28.574  7565  7606 W myCar   : weather fetch failed: UnknownHostException
+12-28 22:15:28.575  7565  7602 I myCar   : prefetch done in 188ms
+12-28 22:15:28.604  7565  7565 I myCar   : a place waits for the next drive
+12-28 22:15:28.607  7565  7565 I myCar   : the recent places were cleared
+12-28 22:15:30.874  7565  7565 I myCar   : the map's view made in 36 ms
+12-28 22:15:31.059  7565  7565 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 22:15:31.880  7565  7565 I myCar   : the map drew, 1005 ms after it was made
+12-28 22:15:49.731  7565  7565 I myCar   : no network: nothing asked
+12-28 22:16:05.049  7565  7565 I myCar   : 6 found in 965 ms, asked of Photon's public server
