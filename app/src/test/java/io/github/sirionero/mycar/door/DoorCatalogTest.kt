@@ -93,6 +93,10 @@ class DoorCatalogTest {
         assertTrue(DoorCatalog.says("https://api.example.org/s?q=perch%C3%A9+no", "perché no"))
         assertFalse(DoorCatalog.says("https://i.scdn.co/image/ab67616d00004851aa", "bohemian rhapsody"))
         assertFalse(DoorCatalog.says("https://open.spotify.com/search", " "))
+        // An address inside an address, as a counter of visits is told where somebody was.
+        assertTrue(DoorCatalog.says("https://sb.example.com/b?c7=https%3A%2F%2Fopen.spotify.com%2Fsearch%2Fdancing%2520queen%2Ftracks", "dancing queen"))
+        assertTrue(DoorCatalog.says("https://a.example.com/?next%3Dhttps%253A%252F%252Fx.example%252Fresults%253Fsearch_query%253Dbohemian%252Brhapsody", "bohemian rhapsody"))
+        assertTrue(DoorCatalog.says("https://a.example.com/?u=perch%25C3%25A9%2520no", "perché no"))
         // An address that isn't written well is still looked at as it is.
         assertTrue(DoorCatalog.says("https://example.org/%zz/queen", "queen"))
     }

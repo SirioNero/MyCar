@@ -278,9 +278,10 @@ internal object DoorSearch {
      * other notes, the ones its player in the car lives on, go as always. Said again at every reading: it is the same
      * page only until the next address.
      */
-    private fun unwritten(words: String): String = "(function(w){var e=encodeURIComponent(w).toLowerCase();" +
-        "window.__doorWords=[w,e,e.replace(/%20/g,'+')];if(window.__doorKeeps)return;window.__doorKeeps=true;" +
-        "function has(t){t=String(t).toLowerCase();var s=window.__doorWords||[];" +
+    private fun unwritten(words: String): String = "(function(w){" +
+        "function flat(t){t=String(t).toLowerCase();for(var i=0;i<4;i++)t=t.replace(/%25/g,'%');return t.replace(/%20|%2b|\\+/g,' ');}" +
+        "window.__doorWords=[flat(w),flat(encodeURIComponent(w))];if(window.__doorKeeps)return;window.__doorKeeps=true;" +
+        "function has(t){t=flat(t);var s=window.__doorWords||[];" +
         "for(var i=0;i<s.length;i++)if(s[i]&&t.indexOf(s[i])>=0)return true;return false;}" +
         "function full(){return new DOMException('The quota has been exceeded.','QuotaExceededError');}" +
         "var set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(has(k+' '+v))throw full();return set.apply(this,arguments);};" +

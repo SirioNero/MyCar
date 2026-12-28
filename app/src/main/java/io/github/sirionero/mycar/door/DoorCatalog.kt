@@ -123,12 +123,21 @@ object DoorCatalog {
         }
     }
 
-    /** Whether [address] has [words] in it, however it wrote them (%20, +, capitals): what a web cache would keep. */
+    /**
+     * Whether [address] has [words] in it, however it wrote them: capitals, %20 or + for the space, and an address
+     * inside an address inside an address (%2520, %252520), as the pages' counters of visits pass them on.
+     */
     fun says(address: String, words: String): Boolean {
-        val wanted = words.trim().lowercase()
+        val wanted = words.trim()
         if (wanted.isEmpty()) return false
-        val plain = runCatching { java.net.URLDecoder.decode(address, "UTF-8") }.getOrDefault(address).lowercase()
-        return wanted in plain || wanted in address.lowercase() || encode(words.trim()).lowercase() in address.lowercase()
+        val plain = flat(address)
+        return flat(wanted) in plain || flat(encode(wanted)) in plain
+    }
+
+    private fun flat(text: String): String {
+        var out = text.lowercase()
+        repeat(4) { out = out.replace("%25", "%") }
+        return out.replace("%20", " ").replace("%2b", " ").replace('+', ' ')
     }
 
     /** The host of an https address with nothing odd in it (no user, no port); null for any other. */
