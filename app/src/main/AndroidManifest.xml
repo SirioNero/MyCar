@@ -118,6 +118,9 @@
     <provider android:authorities="it.plancia.ha.account" />
     <!-- The Xonos app hands its Music Assistant account to Xonos inside myCar (XonosAccount). -->
     <provider android:authorities="it.xonos.ma.account" />
+    <!-- myGlass, the Home screen whose search may ask myCar's services (door/GlassDoor): the switch for
+         it in Music shows only with myGlass on the phone. -->
+    <package android:name="io.github.sirionero.myglass" />
     <!-- The Plancia and Xonos apps' bridges: myCar left out of Tailscale reaches a Tailscale address
          through them (bridge/AppBridge). -->
     <intent>
@@ -445,6 +448,21 @@
             android:name=".xonos.playback.ArtworkProvider"
             android:authorities="${applicationId}.xonos.art"
             android:exported="false" />
+
+        <!--
+          The door for the search of myGlass (door/GlassDoor): which of myCar's services are on, and
+          what one finds for some words. Exported with no permission, as the two apps find each other
+          by an intent: who may call is checked in its code, in every call - myGlass by package name
+          and signing certificate, and nobody else.
+        -->
+        <provider
+            android:name=".door.GlassDoor"
+            android:authorities="${applicationId}.myglass"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.sirionero.myglass.MEDIA" />
+            </intent-filter>
+        </provider>
 
         <!--
           The music services' web players inside myCar (webmusic/), as the car's music apps: a player

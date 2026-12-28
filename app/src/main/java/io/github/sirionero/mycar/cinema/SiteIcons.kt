@@ -74,6 +74,9 @@ object SiteIcons {
 
     private fun file(context: Context, host: String) = File(File(context.filesDir, "cinema-icons"), "$host.png")
 
+    /** Where [host]'s icon is kept, once it has come: for the door of myGlass's search (door/GlassDoor). */
+    internal fun kept(context: Context, host: String): File = file(context, host)
+
     private fun fromDisk(context: Context, host: String): Bitmap? =
         file(context, host).takeIf { it.isFile }?.let { BitmapFactory.decodeFile(it.path) }
 
