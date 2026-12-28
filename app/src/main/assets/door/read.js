@@ -27,11 +27,6 @@ var PAGES = {
     by: '.secondary-flex-columns a[href*="channel/"]',
     wall: 'ytmusic-message-renderer a[href*="ServiceLogin"]'
   },
-  "amazon-music": {
-    row: '[data-testid$="_TrackItem"]',
-    link: 'a[href^="/tracks/"]',
-    by: 'a[href^="/artists/"]'
-  },
   "soundcloud": {
     row: '.searchList__item .sound',
     link: 'a.soundTitle__title',

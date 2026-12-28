@@ -121,4 +121,22 @@ class DoorCatalogTest {
         val spotify = DoorCatalog.byId("spotify")!!
         assertEquals("https://open.spotify.com/track/1?si=2", spotify.result("https://open.spotify.com/track/1?si=2"))
     }
+
+    @Test
+    fun `the service's own hosts, and nobody else's`() {
+        val spotify = DoorCatalog.byId("spotify")!!
+        assertTrue(spotify.own("open.spotify.com"))
+        assertTrue(spotify.own("api-partner.spotify.com"))
+        assertTrue(spotify.own("spotify.com"))
+        assertFalse(spotify.own("www.google-analytics.com"))
+        assertFalse(spotify.own("notspotify.com"))
+        assertFalse(spotify.own("spotify.com.example.org"))
+        val amazon = DoorCatalog.byId("amazon-music")!!
+        assertTrue(amazon.own("music.amazon.co.uk"))
+        assertTrue(amazon.own("api.amazon.co.uk"))
+        assertFalse(amazon.own("example.co.uk"))
+        val soundcloud = DoorCatalog.byId("soundcloud")!!
+        assertTrue(soundcloud.own("api-v2.soundcloud.com"))
+        assertFalse(soundcloud.own("cloud.com"))
+    }
 }

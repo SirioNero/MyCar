@@ -3,6 +3,7 @@ package io.github.sirionero.mycar.door
 import android.annotation.SuppressLint
 import android.content.ComponentCallbacks2
 import android.content.Context
+import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
@@ -21,6 +22,7 @@ import io.github.sirionero.mycar.MyCarLog
 import io.github.sirionero.mycar.car.userAgentFor
 import io.github.sirionero.mycar.webmusic.WebMusicPlayer
 import org.json.JSONTokener
+import java.io.ByteArrayInputStream
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 
@@ -37,7 +39,7 @@ import java.util.concurrent.TimeUnit
  * the web engine's cache keeps none. Where the words have to go in an address, the engine's cache
  * is emptied when the search ends: what somebody looked for is not left in a file.
  *
- * The page stays for a little after a search, without results, so the next one finds it ready;
+ * The page stays for a few seconds after a search, without results, so the next one finds it ready;
  * then it goes, and at once when the phone is short of memory or saving battery. Everything here
  * is on the main thread, but [ask], which waits on the caller's.
  */
@@ -67,6 +69,7 @@ internal object DoorSearch {
     private var home: String? = null
     /** What is being looked for, for the thread that sees the page's requests; and whether one of them carried it. */
     @Volatile private var sought: String? = null
+    @Volatile private var asked: DoorPage? = null
     /** The host of a request that carried the words in its address, since the cache was last emptied. */
     @Volatile private var written: String? = null
     private val poll = Runnable { poll() }
@@ -114,6 +117,7 @@ internal object DoorSearch {
         if (reader == null) reader = runCatching { context.assets.open("door/read.js").bufferedReader().use { it.readText() } }.getOrNull()
         this.ask = ask
         sought = ask.words
+        asked = ask.page
         main.removeCallbacks(leave)
         val wordless = ask.page.home
         when {
@@ -144,6 +148,7 @@ internal object DoorSearch {
             if (ask.phase == CLEARING) {
                 // The rows of the search before are still there until the page has taken them away: they aren't this one's.
                 if (read.rows.isEmpty()) {
+                    unwritten(page, ask)
                     ask.phase = ROUTED
                     ask.routed = SystemClock.uptimeMillis()
                     route(page, ask.page.route(ask.address))
@@ -229,6 +234,7 @@ internal object DoorSearch {
         web = null
         home = null
         sought = null
+        asked = null
         if (written != null) {
             written = null
             page.clearCache(true)
@@ -268,12 +274,33 @@ internal object DoorSearch {
         page.loadUrl(ask.address)
     }
 
+    /**
+     * The page doesn't get to keep the words: what it would write of them in its own store on the phone (the last
+     * searches, where it was) isn't written. Its other notes, the ones its player in the car lives on, go as always.
+     */
+    private fun unwritten(page: WebView, ask: Ask) {
+        val words = quote(ask.words.trim().lowercase())
+        page.evaluateJavascript(
+            "(function(w){var e=encodeURIComponent(w).toLowerCase();window.__doorWords=[w,e,e.replace(/%20/g,'+')];" +
+                "if(window.__doorKeeps)return;window.__doorKeeps=true;var set=Storage.prototype.setItem;" +
+                "Storage.prototype.setItem=function(k,v){var t=(String(k)+' '+String(v)).toLowerCase(),s=window.__doorWords||[];" +
+                "for(var i=0;i<s.length;i++)if(s[i]&&t.indexOf(s[i])>=0)return;return set.apply(this,arguments);};})($words)",
+            null,
+        )
+    }
+
     /** Tells the page's own router an address of its site, as its links do. */
     private fun route(page: WebView, path: String) {
         page.evaluateJavascript("history.pushState(null,'',${quote(path)});window.dispatchEvent(new PopStateEvent('popstate',{state:null}));", null)
     }
 
     private class Client : WebViewClient() {
+        override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+            // Where the results' address is loaded whole, as early as the page lets anything in.
+            val ask = ask ?: return
+            if (view === web && ask.phase == WHOLE) unwritten(view, ask)
+        }
+
         override fun onPageFinished(view: WebView, url: String?) {
             val ask = ask ?: return
             if (view !== web || ask.phase != LOADING) return
@@ -286,9 +313,11 @@ internal object DoorSearch {
         // On the engine's own thread: only looks, and lets every request go its way.
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
             val words = sought
-            if (words != null && written == null && DoorCatalog.says(request.url.toString(), words)) {
-                written = (request.url.host ?: "somewhere") + if (request.isForMainFrame) ", a page" else ""
-            }
+            if (words == null || !DoorCatalog.says(request.url.toString(), words)) return null
+            val host = request.url.host.orEmpty().lowercase()
+            // The words go to the service and to nobody else: what its page would tell a counter of visits gets no further.
+            if (!request.isForMainFrame && asked?.own(host) != true) return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+            if (written == null) written = host + if (request.isForMainFrame) ", a page" else ""
             return null
         }
 
@@ -338,9 +367,12 @@ internal object DoorSearch {
     private const val FIRST_POLL_MS = 500L
     private const val POLL_MS = 300L
     /** Polls with the same rows before fewer than asked are taken for all there is. */
-    private const val SETTLED = 3
+    private const val SETTLED = 5
     private const val HUMAN_POLLS = 8
-    /** How long the engine stays after a search, for the next one. */
-    private const val KEEP_MS = 60_000L
+    /**
+     * How long the page stays after a search, for the next one. Short: once nobody asks, Android stops myCar's clocks
+     * about ten seconds later (a cached app is frozen), and a page still there then would stay until myCar is woken.
+     */
+    private const val KEEP_MS = 6_000L
     private const val SLACK_MS = 1_500L
 }

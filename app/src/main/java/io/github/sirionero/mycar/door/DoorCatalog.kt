@@ -43,6 +43,15 @@ class DoorPage(
         return address.substringBefore('?') + if (kept.isEmpty()) "" else "?" + kept.joinToString("&")
     }
 
+    /**
+     * Whether [host] is the service's own: one of [opens], or under the site they are on ("api.example.com" for
+     * "open.example.com"). The words somebody looks for go to the service, and to nobody its page would tell them to.
+     */
+    fun own(host: String): Boolean = opens.any { mine ->
+        val site = if (mine.count { it == '.' } >= 2) mine.substringAfter('.') else mine
+        host == mine || host == site || host.endsWith(".$site")
+    }
+
     /** A cover's [address], small where the page had it tiny ([bigger]). */
     fun cover(address: String): String = bigger?.let { address.replace(it.first, it.second) } ?: address
 
@@ -73,7 +82,7 @@ object DoorCatalog {
         ),
         DoorPage(
             "amazon-music", "https://music.amazon.com/search/{q}", AMAZON.map { "music.amazon.$it" },
-            reads = true, art = listOf("media-amazon.com", "ssl-images-amazon.com"), account = "at-main" to "https://music.amazon.com",
+            account = "at-main" to "https://music.amazon.com",
         ),
         DoorPage(
             "deezer", "https://www.deezer.com/search/{q}/track", listOf("www.deezer.com"),
