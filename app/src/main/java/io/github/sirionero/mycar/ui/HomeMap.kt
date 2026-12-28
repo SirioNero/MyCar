@@ -86,7 +86,14 @@ internal object HomeMapSetting {
 
     /** Whether this phone can draw the map at all. Nearly every phone with Android 12 can. */
     fun canDraw(context: Context): Boolean =
-        context.packageManager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, VULKAN_1_0)
+        context.packageManager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, VULKAN_1_0).also { can ->
+            if (!can && !saidCannot) {
+                saidCannot = true
+                MyCarLog.i("this phone has no Vulkan 1.0: the Home has no map", "home map")
+            }
+        }
+
+    @Volatile private var saidCannot = false
 }
 
 /** How the map looks: which of OpenFreeMap's styles, and the colours of what myCar draws on it. */
