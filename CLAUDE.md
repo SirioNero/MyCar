@@ -418,10 +418,42 @@ Rispondi sempre in **italiano**.
   quella di `release/v0.8.5-alpha` non è uscita (il 28 dicembre non lo era), o `v0.8.5-alpha2`; il nome dentro l'APK
   viene dal tag. Se la `v0.8.5-alpha` esce prima dal primo ramo, chi la installa ha già visto le Novità del
   versionCode 61 sull'auto: quelle di anteprime e Roger le legge solo sul telefono.
-  **Provato su `release/v0.8.5-alpha2`**: in corso (le corse e i risultati si scrivono qui alla fine).
-  **Non provato**: la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0), su un telefono vero, su
-  GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso: 59); anteprime e Roger su un
-  telefono vero.
+  **Provato su `release/v0.8.5-alpha2`** (commit 03cd063d, quello dell'unione; dopo solo questo file e le note): Build
+  verde (corsa 52338703936: `assembleDebug`, `testDebugUnitTest`, Games core, Translations, Workflow scripts). Release
+  check `tag=branch`, `over=v0.8.4-alpha`, Android 17, `lan` (52338781723): sopra l'APK pubblicato della 0.8.4-alpha
+  «Success» (da versionCode 60 a 61), «settings: 6 files, each as it was», la bandiera «Updated to 0.8.5» alla prima
+  apertura e «v0.8.5-alpha» sulla Home alla seconda, nessun crash, le due righe «At home:» (Home Assistant 2026.12.3,
+  Music Assistant 2.10.8). Car preview su Android 17 (52338784411: `roger-status kept-previews whats-new`): con
+  «Durante il viaggio» tutto lo schermo, un tocco, il messaggio dell'altra app nascosto; con «Fino al riavvio» la nota
+  di myCar e una sola app in 3 tocchi, suono del tono (picco 0,244), titolo e testo dell'altra notifica leggibili
+  anche dopo aver chiuso l'app scelta, viaggio dopo col PIN senza domanda; Roger nel segno accanto all'orologio
+  durante il viaggio (`PROMOTED_ONGOING`), accanto al rosso con l'audio tramite myCar, solo il rosso col sì tenuto;
+  le Novità con `changelog_61` sull'auto a 1920x720 e 800x480 (l'elenco scorre) e sul telefono in inglese, italiano e
+  piratesco italiano. Car preview su Android 17 (52338802992: `update-channel maps-none maps-show maps-get`): le
+  Novità sull'auto una volta (da 60 annotato a 61) e non una seconda, i due installi «Success»; la pagina senza mappa,
+  la mappa che parte da sola all'arrivo di Vela («an app arrived…», «lent the app a 1776x720 @240dpi surface»),
+  «Show on the phone» con la scheda «Maps» della Home in vista, e sul telefono passo, scaricamento vero, installatore,
+  promemoria e scheda, come nella 0.8.4. Car preview su Android 16 (52338819948: `kept-previews`): lo stesso delle
+  anteprime (1 tocco e 3 tocchi, testo leggibile, viaggio dopo senza domanda).
+  **Trovato in queste corse**: su Android 17, con una sola app condivisa, «Android refused the capture's service the
+  microphone (SecurityException) - started without it» (52338784411); non su Android 16 (52338819948) né su Android
+  17 nella corsa del 23 dicembre (51463658159). Non è la versione di Android: dipende da quando la risposta arriva a
+  myCar rispetto all'app scelta, che Android apre davanti. Vedi "Le anteprime delle notifiche col sì tenuto": che
+  cosa costa e che cosa resta da decidere.
+  **Chi ha scritto anteprime e Roger**: i 30 commit di `release/v0.8.4-alpha` dopo 3c60800b (23 e 24 dicembre) sono
+  di una sessione che non girava sul modello scelto dall'utente il 22 dicembre (lo dicono le loro righe
+  «Co-Authored-By» e la sessione stessa; vedi «Modello» in "Regole di lavoro"). Detto al coordinatore il 28 dicembre,
+  perché lo sappia l'utente prima di pubblicare. Nella sessione dell'unione, sul modello scelto, il loro codice Kotlin
+  (circa 330 righe: `AudioQuestion`, `KeptYesRules`, `KeptYes`, `AudioCaptureService`, `LockedAudioAsk`,
+  `MyCarActivity`, `OneAppQuestion`, `StatusIcon`, le notifiche, `KeepYesSettings`, `WirelessAuto.anyCar`, i test)
+  è stato riletto riga per riga: nessun errore trovato oltre al microfono qui sopra, che le corse hanno mostrato. I
+  testi nelle lingue, i ricevitori della build di debug e gli script della CI non sono stati riletti.
+  **Non provato**: la porta sul codice unito (la prova sta nel repository di myGlass e clona `release/v0.8.5-alpha`;
+  i file della porta qui sono gli stessi, per `release/v0.8.5-alpha2` serve un ramo `ci/try-mycar-<nome>` fatto
+  allo stesso modo); la porta con un accesso vero a un servizio, con la vera myGlass (la 0.9.0), su un telefono vero,
+  su GrapheneOS; l'aggiornamento dalla 0.8.3-beta (stessa chiave e codice più basso: 59); anteprime e Roger su un
+  telefono vero, su Android 15 sul codice unito (provato sul ramo, il 23 dicembre); la voce a telefono bloccato quando
+  il servizio della cattura è partito senza microfono.
   **Da fare**: (1) l'utente sceglie il nome e pubblica lo sperimentale da `release/v0.8.5-alpha2`:
   `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha2&title=myCar%200.8.5-alpha&prerelease=1`
   (o, se la `v0.8.5-alpha` è già uscita dal primo ramo, `tag=v0.8.5-alpha2` e `title=myCar%200.8.5-alpha2`);
@@ -1287,7 +1319,17 @@ Tutti i token in un solo posto, `car/design/`:
   piratesco, tolte sul ramo, sono riscritte su `release/v0.8.4-alpha` insieme ai testi nuovi. Se un Android limitasse la cattura all'app scelta, il log lo direbbe (cattura
   muta, `SilentCapture`): nessun meccanismo automatico (decisione del coordinatore). Se Android rifiuta al servizio della
   cattura il tipo microfono (com'è su Android 15 con una sola app), il servizio parte senza, con una riga nel log, e myCar
-  non si chiude. La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
+  non si chiude. **Succede anche da Android 16, a volte** (28 dicembre, sul ramo `release/v0.8.5-alpha2`: su Android 17
+  sì, corsa 52338784411; su Android 16 no, 52338819948; su Android 17 il 23 dicembre no, 51463658159): con una sola app
+  la risposta arriva a myCar mentre davanti c'è l'app scelta, e il tipo microfono vuole myCar davanti quando il servizio
+  parte. Il suono all'auto arriva lo stesso, anche al viaggio dopo. Che cosa costa: quel tipo è ciò che lascia sentire
+  dal microfono del telefono a telefono bloccato (il commento in `AudioCaptureService`); senza, con un'auto senza un
+  microfono suo che vada (`SpeechEngine`: `carMic()` nullo → `phoneMic()`), la voce risponde «The phone's microphone
+  is silenced. Unlock the phone and try again.» finché quel sì è tenuto, cioè col predefinito fino al riavvio. Con
+  tutto lo schermo non succedeva: la risposta arrivava con myCar davanti. Non provato, e **da decidere** (28 dicembre,
+  detto al coordinatore): richiedere il tipo quando myCar torna davanti (un secondo `startForeground`, che Android
+  rivaluta: aiuta solo chi riapre myCar), un servizio a parte col solo tipo microfono avviato al «Next» della nota, o
+  dire nella nota di scegliere myCar stessa nell'elenco (resta davanti lei: da provare). La scelta predefinita («Fino al riavvio») non cambia: la decide l'utente. Verificato in CI (23 dicembre,
   scatto `kept-previews` sulla regola vera; API 37.0, corsa 51463658159): «Durante il viaggio» tutto lo schermo, un tocco,
   testo delle altre app nascosto finché il sì resta; «Fino al riavvio» la nota di myCar, poi una sola app (3 tocchi), suono
   del tono, testo leggibile anche dopo aver chiuso l'app scelta, viaggio dopo col PIN senza domanda. API 35 (corsa
