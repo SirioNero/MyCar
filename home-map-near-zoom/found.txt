@@ -1,0 +1,106 @@
+--- roma, zoom none ---
+ 477.1 km  Roma, -
+9236.2 km  Roma, -
+ 487.6 km  Roma Capitale, -
+15878.4 km  Roma, -
+1352.6 km  Roma, -
+1681.4 km  Roma, Lisboa
+ 720.5 km  Roman, Mesnils-sur-Iton
+ 477.3 km  Roma Termini, Roma
+--- roma, zoom 14 ---
+ 477.1 km  Roma, -
+   3.9 km  Roma, Milano
+   8.1 km  Romano Banco, Buccinasco
+   1.3 km  Roma Antica, Milano
+   2.2 km  RomAntica, Milano
+   2.9 km  Romagna - Pascoli, Milano
+   2.6 km  Romantica, Milano
+   2.6 km  Roman's Club, Milano
+--- colosseo, zoom none ---
+ 477.7 km  Colosseo, Roma
+ 477.8 km  Colosseo, Roma
+ 477.6 km  Colosseo, Roma
+ 477.6 km  Colosseo – Fori Imperiali, Roma
+ 579.3 km  Colosseo, Cassino
+ 477.6 km  Colosseo – Fori Imperiali, Roma
+ 175.6 km  Colosseo, Nasino
+ 478.1 km  Colosseo, Roma
+--- colosseo, zoom 14 ---
+ 477.7 km  Colosseo, Roma
+ 477.8 km  Colosseo, Roma
+   8.2 km  Colosseo, Sesto San Giovanni
+   1.3 km  Colosseo, Milano
+ 477.6 km  Colosseo, Roma
+   8.2 km  Colosseo, Sesto San Giovanni
+ 477.6 km  Colosseo – Fori Imperiali, Roma
+ 579.3 km  Colosseo, Cassino
+--- venezia, zoom none ---
+ 245.2 km  Venezia, -
+ 238.5 km  Venezia, -
+9373.8 km  Venezia, -
+12144.2 km  Venezia, Plottier
+ 245.3 km  Venezia, Venezia
+9277.3 km  Venezia Drive, Sparks
+9729.2 km  Venezia Lane, Thousand Oaks
+7334.8 km  Venezia Drive, Frankfort
+--- venezia, zoom 14 ---
+ 245.2 km  Venezia, -
+ 238.5 km  Venezia, -
+   4.1 km  Venezia, Milano
+9373.8 km  Venezia, -
+  29.8 km  Venezia, Verderio
+   1.5 km  Porta Venezia, Milano
+   1.5 km  Porta Venezia, Milano
+   1.7 km  Porta Venezia, Milano
+--- bergamo, zoom none ---
+  54.5 km  Bergamo, -
+  45.2 km  Bergamo, -
+  45.2 km  Bergamo, Bergamo
+8413.5 km  Bergamo Lane, -
+7873.6 km  Bergamo Drive, -
+8754.7 km  Bergamo Drive, -
+9422.7 km  Bergamo Drive, -
+  45.7 km  Aeroporto internazionale il Caravaggio di Bergamo-Orio al Serio, Orio al Serio
+--- bergamo, zoom 14 ---
+  54.5 km  Bergamo, -
+  45.2 km  Bergamo, -
+  45.2 km  Bergamo, Bergamo
+  45.6 km  Bergamo, Bergamo
+  39.9 km  Bergamo, Ponte San Pietro
+  45.1 km  Bergamo, Bergamo
+  42.9 km  Bergamo, Bergamo
+  45.1 km  Bergamo, Bergamo
+--- aeroporto%20malpensa, zoom none ---
+  40.9 km  Aeroporto internazionale Milano Malpensa "Silvio Berlusconi", Lonate Pozzolo
+  41.6 km  Malpensa Aeroporto T1, Ferno
+  42.1 km  Malpensa Aeroporto T2, Somma Lombardo
+  42.1 km  Malpensa Aeroporto T2, Somma Lombardo
+  42.1 km  Malpensa Aeroporto T2, Somma Lombardo
+  41.6 km  Malpensa Aeroporto T1, Ferno
+  42.2 km  Stazione Malpensa Aeroporto Terminal 2, Somma Lombardo
+  41.6 km  Malpensa Aeroporto T1, Ferno
+--- aeroporto%20malpensa, zoom 14 ---
+  40.9 km  Aeroporto internazionale Milano Malpensa "Silvio Berlusconi", Lonate Pozzolo
+  41.6 km  Malpensa Aeroporto T1, Ferno
+  42.1 km  Malpensa Aeroporto T2, Somma Lombardo
+  39.1 km  Ibis Milano Malpensa Aeroporto, Cardano al Campo
+  42.1 km  Malpensa Aeroporto T2, Somma Lombardo
+  41.6 km  Malpensa Aeroporto T1, Ferno
+  41.6 km  Malpensa Aeroporto T1, Ferno
+  42.1 km  Malpensa Aeroporto T2, Somma Lombardo
+--- via%20roma, zoom none ---
+ 130.5 km  Via Roma, Santa Vittoria d'Alba
+ 568.3 km  Via Roma, Terracina
+ 503.9 km  Via Roma, Scurcola Marsicana
+ 262.4 km  Via Roma, Valle di Cadore
+ 127.8 km  Via Roma, Mozzecane
+  73.7 km  Via Roma, Cannero Riviera
+--- via%20roma, zoom 14 ---
+   8.1 km  Via Roma, Bresso
+   8.2 km  Via Roma, Bresso
+   8.3 km  Via Roma, Sesto San Giovanni
+   9.0 km  Via Roma, Cormano
+   8.6 km  Via Roma, Novate Milanese
+   8.1 km  Via Roma - Via Firenze (Sesto San Giovanni), Sesto San Giovanni
+   8.3 km  Via Roma - Piazza Immacolata (Bresso), Bresso
+   0.6 km  Palazzo del Banco di Roma, Milano
