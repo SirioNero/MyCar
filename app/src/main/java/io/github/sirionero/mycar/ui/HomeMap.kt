@@ -276,6 +276,17 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         // Whatever failed (the style, a tile) has loaded since.
         made.addOnDidFinishLoadingStyleListener { state.failed = false }
         val madeAt = android.os.SystemClock.elapsedRealtime()
+        // The view's first frame, said once a run: a log that ends between this line and "the map
+        // drew" tells a fall while the map itself was being drawn from one before any frame at all.
+        made.addOnDidFinishRenderingFrameListener(
+            MapView.OnDidFinishRenderingFrameListener { fully, _, _ ->
+                if (!firstFrameSaid) {
+                    firstFrameSaid = true
+                    val what = if (fully) "the map on it" else "nothing of the map on it yet"
+                    log.i("the map's first frame, ${android.os.SystemClock.elapsedRealtime() - madeAt} ms after it was made, $what")
+                }
+            },
+        )
         made.addOnDidFinishLoadingMapListener {
             state.failed = false
             // The map itself is on the screen, its streets and names drawn: the graphics side stands.
@@ -507,6 +518,7 @@ private class HomeMapView(private val context: Context, private val state: HomeM
         /** Said once a run: how each map's colours went on, and that the map drew. */
         private val coloursSaid = mutableSetOf<String>()
         private var drawnSaid = false
+        private var firstFrameSaid = false
 
         /** OpenFreeMap's own styles: no key, no account. The dark one for myCar's dark themes. */
         const val DARK_STYLE = "https://tiles.openfreemap.org/styles/dark"
