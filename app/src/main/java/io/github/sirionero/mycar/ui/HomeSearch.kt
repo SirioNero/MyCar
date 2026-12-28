@@ -357,9 +357,9 @@ private fun SearchSurface(modifier: Modifier = Modifier, content: @Composable ()
 }
 
 /**
- * Under the open bar: the places sent on their way lately and where the words go, before the first
- * press; at the first press with a zone to send, the question whether it may go; then what was
- * found, or why nothing was. [here] is where the phone is, for how far each place is; [near] whether
+ * Under the open bar: the places sent on their way lately while nothing is typed, then where the
+ * words go, before the first press; at the first press with a zone to send, the question whether
+ * it may go; then what was found, or why nothing was. [here] is where the phone is, for how far each place is; [near] whether
  * the zone the map shows goes with the words.
  */
 @Composable
@@ -383,20 +383,18 @@ internal fun HomeSearchPanel(
             val answer = state.answer
             when {
                 state.askingNear -> NearQuestion(host, onNear)
-                answer == null -> {
-                    // What was chosen lately, while nothing is typed: a tap and it is the place again, nobody asked.
-                    if (!state.finding && state.words.isBlank() && recent.isNotEmpty()) {
-                        Recent(recent, here, onChoose, onClearRecent, Modifier.weight(1f, fill = false))
-                        HorizontalDivider(color = homeHairline())
-                    }
-                    Note(
-                        when {
-                            state.finding -> stringResource(R.string.home_search_finding)
-                            near -> stringResource(R.string.home_search_goes_to_near, host)
-                            else -> stringResource(R.string.home_search_goes_to, host)
-                        },
-                    )
-                }
+                // What was chosen lately, while nothing is typed: a tap and it is the place again,
+                // nobody asked. They have the room to themselves: nothing can be sent with no words,
+                // and the line that says where the words go comes with the first letter.
+                answer == null && !state.finding && state.words.isBlank() && recent.isNotEmpty() ->
+                    Recent(recent, here, onChoose, onClearRecent, Modifier.weight(1f, fill = false))
+                answer == null -> Note(
+                    when {
+                        state.finding -> stringResource(R.string.home_search_finding)
+                        near -> stringResource(R.string.home_search_goes_to_near, host)
+                        else -> stringResource(R.string.home_search_goes_to, host)
+                    },
+                )
                 answer is PlaceSearch.Answer.Found -> if (answer.places.isEmpty()) {
                     Note(stringResource(R.string.home_search_none))
                 } else {
@@ -485,28 +483,42 @@ private fun Recent(places: List<Place>, here: HomeMapState.Here?, onChoose: (Pla
             )
             TextButton(onClick = onClear, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.home_recent_clear)) }
         }
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-            places.forEach { place ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable(role = Role.Button) { onChoose(place) }
-                        .heightIn(min = 52.dp)
-                        .padding(horizontal = 18.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    Icon(painterResource(R.drawable.xonos_cat_recent), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(place.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (place.detail.isNotEmpty()) {
-                            Text(place.detail, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        val scroll = rememberScrollState()
+        val ground = homeRaised()
+        Box(Modifier.weight(1f, fill = false)) {
+            Column(Modifier.verticalScroll(scroll).padding(bottom = 6.dp)) {
+                places.forEach { place ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable(role = Role.Button) { onChoose(place) }
+                            .heightIn(min = 52.dp)
+                            .padding(horizontal = 18.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        Icon(painterResource(R.drawable.xonos_cat_recent), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(place.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (place.detail.isNotEmpty()) {
+                                Text(place.detail, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                        if (here != null) {
+                            Text(distanceText(place.metersFrom(here.lat, here.lng)), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
                         }
                     }
-                    if (here != null) {
-                        Text(distanceText(place.metersFrom(here.lat, here.lng)), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
-                    }
                 }
+            }
+            // More below (a small phone with its keyboard up): the list fades, rather than end on half a row.
+            if (scroll.canScrollForward) {
+                Box(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(22.dp)
+                        .background(Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground))),
+                )
             }
         }
     }

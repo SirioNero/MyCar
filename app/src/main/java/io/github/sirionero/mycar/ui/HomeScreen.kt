@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -215,19 +216,25 @@ fun HomeScreen(
     var consoleHeight by remember { mutableIntStateOf(0) }
     var cardsBottom by remember { mutableIntStateOf(0) }
     // With the keyboard up for a search the console goes: the screen is for what is being looked up.
+    // And while the Home asks whether the area the map shows may go with the words: on a small
+    // phone the question and its two answers need the room (the second answer stood below the edge).
     val keyboard = WindowInsets.ime.getBottom(density)
     val typing = search.open && keyboard > 0
-    val consoleNow = if (typing) 0 else consoleHeight
+    val asking = search.open && search.askingNear
+    val consoleGone = typing || asking
+    val consoleNow = if (consoleGone) 0 else consoleHeight
+    // With the console gone it is the Home that keeps clear of the bar at the bottom of the screen.
+    val navigationBar = WindowInsets.navigationBars.getBottom(density)
     // While a place is looked up or shown the console is without its doors: the map has the room.
     val finding = search.open || search.chosen != null
     // The line that says whose map it is: nothing goes over it, and the camera aims above it.
     var creditHeight by remember { mutableIntStateOf(0) }
     val creditRoom = if (mapOn) with(density) { creditHeight.toDp() } + 6.dp else 0.dp
     // How far the keyboard stands above the console, or above the screen's bottom with the console gone.
-    val under = with(density) { (keyboard - consoleNow).coerceAtLeast(0).toDp() }
+    val under = with(density) { (maxOf(keyboard, if (consoleGone) navigationBar else 0) - consoleNow).coerceAtLeast(0).toDp() }
     val edge = with(density) { 8.dp.roundToPx() }
     val pinTall = with(density) { 50.dp.roundToPx() }
-    LaunchedEffect(barBottom, cardBottom, cardsBottom, finding, consoleNow, keyboard, creditHeight, mapOn, search.chosen) {
+    LaunchedEffect(barBottom, cardBottom, cardsBottom, finding, consoleNow, keyboard, creditHeight, mapOn, search.chosen, asking) {
         // The pin stands above its place: room for it under the bar, under the card of the place
         // picked, or under the cards of the moment. Below, the whole console counts, the round
         // button's upper half too (a place in the middle of the screen would sit behind it), or
@@ -238,7 +245,8 @@ fun HomeScreen(
             else -> barBottom
         }
         map.coveredTop = top + edge + pinTall
-        map.coveredBottom = maxOf(consoleNow, keyboard) + (if (mapOn) creditHeight else 0) + edge
+        // While the question is up the map stays aimed as with the console there: it comes back with the answer.
+        map.coveredBottom = maxOf(if (asking) consoleHeight else consoleNow, keyboard) + (if (mapOn) creditHeight else 0) + edge
     }
     // "Take me here" takes the card away: the place comes to the middle of the map that is left.
     // Not as the Home opens: the map is already where it was left.
@@ -389,7 +397,8 @@ fun HomeScreen(
                 }
             }
             // Gone while the keyboard is up: its round button stood out over the keys, saying nothing there.
-            if (!typing) HomeConsole(
+            // And while the question about searching nearby is up.
+            if (!consoleGone) HomeConsole(
                 status = status,
                 onOpenWhatsNew = onOpenWhatsNew,
                 onOpenHelp = onOpenHelp,

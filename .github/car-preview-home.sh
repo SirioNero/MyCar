@@ -328,6 +328,11 @@ home_map_settings() {
     tap_text "Map on the Home"; sleep 2; home_shot $d/04-map-off.png
     tap_text "Map on the Home"; sleep 1
     adb shell input keyevent 4; sleep 1
+    # The groups' list comes back where it was left: "About" is its last, often below the edge.
+    for i in 1 2 3 4 5 6 7 8; do
+        has_text "About" && break
+        adb shell input swipe $((W / 2)) $((H * 60 / 100)) $((W / 2)) $((H * 40 / 100)) 400; sleep 1
+    done
     tap_text "About"; sleep 3
     for i in 1 2 3 4 5 6 7 8 9 10; do
         has_text "Map credits" && break
