@@ -1130,9 +1130,11 @@ Tutti i token in un solo posto, `car/design/`:
   log di Android («chromium: [INFO:CONSOLE…»): succede quando la pagina è distrutta a metà ricerca, cioè quando arriva
   lo schermo di un'auto (`carCame`). **Visto** nella prova della porta su questo ramo prima della correzione (corsa
   52513973688 di myGlass: 3 righe su Android 17 e 2 su Android 15, controllo «the whole log has none of the words»).
-  **Sulla 0.8.5-alpha pubblicata non si è visto** (due prove intere e otto arrivi dell'auto a metà ricerca, Android
-  17), ma il codice è lo stesso: può succedere, dipende dall'istante. È il log di sistema del telefono (adb, o una
-  segnalazione di bug), non quello di myCar, che non lo legge. Ora la risposta vuota dice chi la può leggere
+  **Sulla 0.8.5-alpha pubblicata** (tre prove intere e sedici arrivi dell'auto a metà ricerca, Android 17) il log ha
+  avuto due volte righe di richieste bloccate, tutte e due senza le parole (in una l'auto è arrivata fra due
+  ricerche, con la pagina tornata a `/search`): il meccanismo c'è anche lì, e con le parole può succedere, dipende
+  dall'istante. È il log di sistema del telefono (adb, o una segnalazione di bug), non quello di myCar, che non lo
+  legge. Ora la risposta vuota dice chi la può leggere
   (`Access-Control-Allow-Origin` con l'origine che la richiesta nomina, se no da dove è partita, se no la pagina del
   servizio, e `Access-Control-Allow-Credentials`): lo script della pagina la prende per una risposta e il motore non
   ha errori da scrivere; la richiesta continua a non andare da nessuna parte. In un browser vero, con due server di
@@ -1204,6 +1206,26 @@ Tutti i token in un solo posto, `car/design/`:
   parole nel log fa cadere la corsa); e un terzo emulatore che rifà `door.sh` e `race.sh` sul tag `v0.8.5-alpha`.
   `languages.sh` riaccende i servizi: lo schermo dell'auto che `door.sh` apre (`--es webMusic spotify`) lascia acceso
   solo Spotify, e alla prima corsa YouTube Music e SoundCloud rispondevano `off`.
+  **Provato** (29 dicembre, corse del workflow «La porta di myCar» sul ramo `ci/try-mycar-door-languages` di myGlass;
+  emulatori con Android 17 e 15). *52513973688* (myCar 43696c9d: le lingue e la sfida, senza ancora la correzione del
+  log): sulle pagine vere il lettore nuovo legge 10 brani con chi li canta in en-US, it-IT, it, de-DE e it-XP, quello
+  della 0.8.5-alpha solo in inglese, e senza parole dice `human` in ogni lingua (il nuovo `none`); negli emulatori
+  Spotify dà 10 brani 3 volte su 3 in ognuna delle cinque lingue, all'indirizzo senza lingua, e lo stesso myCar col
+  lettore di prima in italiano 0 su 3 (`no_answer` in 3,6-5,7 s); `door.sh` 37 su 38 sui due Android: le parole nel
+  log. *52516915268* e *52519271596* (myCar f25638f3, con la correzione del log), e *52519271596 rifatta* (secondo
+  tentativo) sull'ultimo commit con codice e note (939fb1e9): `door.sh` 38 su 38, sei volte su sei; le lingue 35
+  controlli su 35 ogni volta (Spotify 10 brani in 1,4-8,4 s, quasi tutti sotto i 3 dopo la prima ricerca; YouTube
+  Music, SoundCloud e YouTube 10 risposte in ogni lingua; una volta su 90 il router non ha preso le parole e la porta
+  ha caricato l'indirizzo dei risultati, 8,4 s); `race.sh`: 32 arrivi dell'auto, 28 a ricerca in corso, mai una riga di
+  richiesta bloccata né le parole nel log. Sul tag `v0.8.5-alpha`, accanto: `door.sh` 38 su 38 due volte e 37 la
+  terza («no_answer after 4198 ms (asked whether a person is there)» in inglese: la seconda causa, vista sulla
+  versione pubblicata); `race.sh` come detto sopra. Sull'ultimo commit anche: Build verde (52522574130), e Release
+  check `tag=branch`, `lan`: `over=v0.8.5-alpha` su Android 17 (52522572063: «Success», 61 su 61, «settings: 7 files,
+  each as it was») e `over=v0.8.3-beta` su Android 16 (52522584850: «Success» da 59 a 61, «settings: 6 files, each as
+  it was»); nessun crash, le due righe «At home:», la mappa disegnata dalla build di release. **Non provato**: una
+  sfida vera («sei una persona?» mostrata da un servizio: non è capitata); un accesso vero; un telefono vero; la vera
+  myGlass con questo codice (la prova con myGlass 0.9.0 è della sessione di myGlass, ramo `ci/try-mycar-songs`);
+  GrapheneOS; altre lingue oltre a italiano e tedesco.
   **Le proposte di myGlass non fatte** (dalla sua nota, lette nel codice, non provate; parere del 29 dicembre): (1) la
   pagina tenuta più dei 6 s di `KEEP_MS`, finché la ricerca di myGlass è aperta: vero che ogni ricerca a più di 6 s
   dall'altra ricarica tutto (4-5 s contro 1,5-3); conviene, ma è un cambio del patto dalle due parti (myGlass deve dire
