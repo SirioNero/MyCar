@@ -185,4 +185,22 @@ class DoorCatalogTest {
         assertTrue(spotify.stops("https://www.google-analytics.com/g/collect?v=2", false, "POST", emptySet()))
         assertFalse(spotify.stops("https://www.google-analytics.com/g/collect?v=2", false, "GET", emptySet()))
     }
+    /**
+     * A stopped request gets nothing, in an answer the page's script may read: one it may not read is written on the
+     * page's console by the web engine, address and all, and from there it can reach the phone's log.
+     */
+    @Test
+    fun `the nothing a stopped request gets is an answer the page's script may take`() {
+        val spotify = DoorCatalog.byId("spotify")!!
+        val own = spotify.nothingFor(mapOf("Origin" to "https://open.spotify.com", "Referer" to "https://open.spotify.com/"))
+        assertEquals("https://open.spotify.com", own["Access-Control-Allow-Origin"])
+        assertEquals("true", own["Access-Control-Allow-Credentials"])
+        // Asked from somebody else's frame inside the page: that frame's own origin, however the name is written.
+        assertEquals("https://www.google.com", spotify.nothingFor(mapOf("origin" to "https://www.google.com", "Referer" to "https://open.spotify.com/"))["Access-Control-Allow-Origin"])
+        // No origin said, or none that is one: where the request was sent from, else the service's own page.
+        assertEquals("https://accounts.spotify.com", spotify.nothingFor(mapOf("Referer" to "https://accounts.spotify.com/a/b?c=d"))["Access-Control-Allow-Origin"])
+        assertEquals("https://open.spotify.com", spotify.nothingFor(mapOf("Origin" to "null"))["Access-Control-Allow-Origin"])
+        assertEquals("https://open.spotify.com", spotify.nothingFor(emptyMap())["Access-Control-Allow-Origin"])
+        for (page in DoorCatalog.PAGES) assertTrue(page.id, page.nothingFor(emptyMap()).getValue("Access-Control-Allow-Origin").startsWith("https://"))
+    }
 }

@@ -75,6 +75,21 @@ class DoorPage(
         return !mainFrame && !method.equals("GET", ignoreCase = true) && !mayShow(address)
     }
 
+    /**
+     * What goes with the nothing that a stopped request gets ([stops]), so that the page's script may take it for an
+     * answer. An answer a script may not read makes the web engine write on the page's console that the request "has
+     * been blocked by CORS policy", with the request's address in it: the words, when they are why it was stopped.
+     * And what a page's console says while the page is going (a car's screen came in the middle of a search) the
+     * engine copies into the phone's log. So the nothing is said to whoever [asked]: the origin the request names,
+     * else where it was sent from, else the service's own page.
+     */
+    fun nothingFor(asked: Map<String, String>): Map<String, String> {
+        fun said(name: String) = asked.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
+        val origin = listOfNotNull(said("Origin"), said("Referer"), page).firstNotNullOfOrNull { DoorCatalog.host(it) }
+            ?: return mapOf("Cache-Control" to "no-store")
+        return mapOf("Access-Control-Allow-Origin" to "$HTTPS$origin", "Access-Control-Allow-Credentials" to "true", "Cache-Control" to "no-store")
+    }
+
     /** A cover's [address], small where the page had it tiny ([bigger]). */
     fun cover(address: String): String = bigger?.let { address.replace(it.first, it.second) } ?: address
 

@@ -371,7 +371,8 @@ internal object DoorSearch {
          * of the page that sends something (not a GET) to a host that is neither the service's nor one of its covers',
          * whether the words show or not: what such a request carries can't be seen from here; (3) the page itself
          * doesn't leave for another host ([shouldOverrideUrlLoading]). What this doesn't see: the requests of a
-         * service worker of the page, which don't come this way, and what goes to the service itself.
+         * service worker of the page, which don't come this way, and what goes to the service itself. The empty answer
+         * is one the page's script may read, so that the engine has no error to write about it ([DoorPage.nothingFor]).
          */
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
             val page = asked ?: return null
@@ -379,7 +380,8 @@ internal object DoorSearch {
             val words = sought
             if (page.stops(address, request.isForMainFrame, request.method.orEmpty(), words)) {
                 stopped.incrementAndGet()
-                return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+                // Nothing, in an answer the page's script may read: see [DoorPage.nothingFor] for why.
+                return WebResourceResponse("text/plain", "utf-8", 200, "OK", page.nothingFor(request.requestHeaders.orEmpty()), ByteArrayInputStream(ByteArray(0)))
             }
             // To the service itself, with the words in the address: the engine's cache keeps addresses.
             if (written == null && words.any { DoorCatalog.says(address, it) }) {
