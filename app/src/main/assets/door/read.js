@@ -75,6 +75,18 @@ function __door(id, limit) {
     var m = /url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage || getComputedStyle(el).backgroundImage || '');
     return m ? m[1] : '';
   }
+  // Whether somebody looking at the page would see el. A page that asks "are you a person?" shows it;
+  // a check that only waits in the page, out of sight, asks nothing: Spotify's pages have one, always
+  // (the badge of an invisible reCAPTCHA, and the frame of a challenge that isn't up).
+  function shows(el) {
+    if (el.closest('.grecaptcha-badge')) return false;
+    var box = el.getBoundingClientRect(), wide = window.innerWidth || document.documentElement.clientWidth;
+    // Too small to ask anything (or not laid out at all), or moved off the page.
+    if (box.width < 30 || box.height < 30 || box.bottom <= 0 || box.right <= 0 || (wide && box.left >= wide)) return false;
+    if (getComputedStyle(el).visibility !== 'visible') return false;
+    for (var up = el; up && up.nodeType === 1; up = up.parentElement) if (getComputedStyle(up).opacity === '0') return false;
+    return true;
+  }
   var rows;
   try { rows = document.querySelectorAll(page.row); } catch (e) { rows = []; }
   var out = [], seen = {};
@@ -97,7 +109,11 @@ function __door(id, limit) {
   if (!out.length) {
     var wall = false;
     try { wall = !!(page.wall && document.querySelector(page.wall)); } catch (e) {}
-    var human = !!document.querySelector('iframe[src*="captcha" i], iframe[title*="captcha" i], #challenge-form, #captcha-form, [class*="g-recaptcha"]');
+    var human = false;
+    try {
+      human = Array.prototype.some.call(
+        document.querySelectorAll('iframe[src*="captcha" i], iframe[title*="captcha" i], #challenge-form, #captcha-form, [class*="g-recaptcha"]'), shows);
+    } catch (e) {}
     state = wall ? 'wall' : human ? 'human' : 'none';
   }
   return [state].concat(out).join(END);
