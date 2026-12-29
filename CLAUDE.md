@@ -3303,7 +3303,12 @@ Tutti i token in un solo posto, `car/design/`:
   all'ora) e si cancella quando la mappa ha disegnato davvero, strade e nomi (`drew`, dove il log dice «the map
   drew»), o quando la mappa si toglie con myCar in piedi (`putAway`). Fino alla rilettura del 29 dicembre si
   cancellava al primo fotogramma della vista, che arriva prima dello stile, con niente della mappa sopra: un driver
-  che cade disegnando la mappa cade dopo, e non sarebbe mai stato contato. Un avvio rimasto scritto da un processo
+  che cade disegnando la mappa cade dopo, e non sarebbe mai stato contato. Misurato (riga nuova del log, una volta
+  per avvio: «the map's first frame, N ms after it was made, nothing of the map on it yet»; build di release negli
+  emulatori con Android 14, 16 e 17): il primo fotogramma arriva da 0,3 a 2,1 s dopo la vista, sempre senza la
+  mappa, e la mappa disegna da 1,8 a 9,1 s dopo la vista. Un log che finisce fra quelle due righe dice una caduta
+  mentre la mappa si disegnava; uno che finisce prima della prima, una caduta prima di ogni fotogramma. Un avvio
+  rimasto scritto da un processo
   che Android dice caduto (`ApplicationExitInfo`: crash, crash nativo, segnale, ANR) è una caduta, **e lo è anche uno
   di cui Android non ha scritto la fine** (il sistema intero è andato giù con la mappa che partiva, come
   nell'emulatore della corsa 52367115558, o il telefono si è spento di colpo): la fine che si guarda è la prima di
@@ -3611,6 +3616,49 @@ Tutti i token in un solo posto, `car/design/`:
   prova; MapLibre manda a OpenFreeMap, con ogni richiesta, il suo User-Agent col nome del pacchetto e la versione
   di myCar (nessun dato della persona); con la Home in vista per tutto un viaggio (telefono nel supporto, schermo
   tenuto acceso) la mappa resta su e il telefono chiede la posizione ogni 5 s.
+  **Provato su `release/v0.8.5-alpha-home`** (29 dicembre, attorno alla mezzanotte UTC; codice del commit 6e1b12ad;
+  dopo, solo testi: le righe delle Novità ritoccate col supervisore, lo spazio in «10 km», questo file e le note;
+  le corse rifatte sui testi finali sono in fondo al paragrafo). Build verde a ogni commit (52410112795 su fea2cff9, 52410245697 su c00705a2,
+  52410854418 su 70adaec8, 52411210271 su 6e1b12ad), coi test nuovi: `GoWaitTest` 13, `HomeMapFallsTest` 5. Release
+  check `tag=branch`, `lan`, sul commit 6e1b12ad: `over=v0.8.4-alpha` su Android 17 e Android 16 (52411241390) e
+  `over=v0.8.3-beta` su Android 14 (52411863506, pubblica su `ci/release-check-34-lan`): «Success» (da versionCode
+  60, e da 59, a 61), «settings: 6 files, each as it was» (5 su Android 16), la bandiera, nessun crash, le due righe
+  «At home:» (Home Assistant 2026.12.4, Music Assistant 2.10.8), la mappa disegnata dalla build di release
+  (`1-home.png`). La riga «on screen at the second opening» di `update.txt` resta vuota: lo script ci cercava la
+  versione, che la Home nuova non mostra più. **La mappa è lenta le prime volte in questi emulatori, e lo era anche
+  prima della rilettura** (stessi tempi nelle corse 52395499443 su 07befdef, ripescate dalla storia dei rami
+  `ci/release-check-*`): alla prima apertura dopo l'aggiornamento non ha finito di disegnare nei 10 s circa che lo
+  script le dà, in nessuno dei tre; alla seconda circa 9 s su Android 14 e 16, non finita su Android 17 (lo scatto
+  `update-4-second-opening.png` ha il fondo senza strade, col pallino); alla terza circa 2 s. Perché non è cercato
+  (scaricamento della prima volta, o la grafica senza scheda video dell'emulatore): da guardare su un telefono vero.
+  Car preview su Android 14 (52410351843, commit c00705a2, `ci/home-085`: `home-map home-map-fell home-map-near
+  home-map-recent home-map-offline home-map-off place-to-car place-to-car-800x480 place-to-car-live`): 92 scatti,
+  nessuno vuoto, nessun crash; il posto verso Vela aspetta 28, 29 e 25 s e parte al tocco su «Go»; la protezione:
+  lasciata spenta (finta), «Try again», tre avvii fermati a richiesta e la mappa c'è; la domanda, i recenti, senza
+  rete e con la mappa spenta come prima; in quello che myCar scrive nel log, parole cercate, nomi e coordinate: 0
+  righe. Car preview su Android 17 (52410887547, commit 70adaec8, `ci/whats-new-085`: `whats-new place-to-car
+  home-map-fell`): le Novità con le quattro righe della Home in cima, sull'auto a 1920x720 e 800x480 (l'elenco
+  scorre) e sul telefono in inglese, italiano e piratesco italiano; Vela aspetta 27 s e parte al tocco; la
+  protezione come su Android 14. **Provato solo coi test JVM, non su uno schermo**: i due casi nuovi del «Vai»
+  (nessuna delle app lette li fa), e la fine non scritta da Android contata come caduta (in CI le fini erano tutte
+  «fermata a richiesta»). **Solo letto**: l'anteprima dell'auto sul telefono che non prende più il posto (nessuno
+  scatto apre quell'anteprima con un posto che aspetta).
+  **Supervisore di estetica** (un passaggio solo, sulle quattro righe nuove delle Novità come le mostra l'app, in
+  italiano e in inglese, sugli scatti della corsa 52410887547). Due punti obbligatori, applicati: in italiano «Resta
+  lì», dopo «cerca un posto e tocca», si leggeva come un terzo ordine a chi legge (resta lì finché l'auto non si
+  collega), quando è il posto che aspetta: ora «Il posto aspetta lì» (e «L'approdo aspetta lì» in piratesco); e
+  «10 km» andava a capo fra numero e unità: spazio non separabile nelle 18 cartelle, e negli altri testi della Home
+  che dicono «10 km» (`strings_home_map.xml`, 9 lingue). Dei consigliati, applicati: la prima riga prometteva il
+  percorso con qualsiasi app di mappe, mentre Organic Maps e CoMaps mostrano il punto: ora il posto «si apre nella
+  tua app di mappe», come dice già la scheda della Home (18 cartelle; le note del rilascio dicono quale app fa
+  cosa); e, solo in inglese e in italiano, le due lingue lette: l'elenco delle porte girato in inglese («Under it
+  are…»), «può inviare anche la zona» / "may be sent", che cosa fa «Cancella», «solo» mentre la Home è in vista,
+  «inviata» come nel testo dell'app. **Non applicati** (li decide il coordinatore con l'utente): dividere le righe
+  3 e 4 per argomento, tre righe al posto di due, con i recenti prima e tutto ciò che esce dal telefono insieme dopo
+  (sono fra le righe più lunghe mai scritte nelle Novità: 329 e 352 caratteri in italiano, contro una mediana di
+  138); dire quale stato mostra il tasto rotondo («se l'auto è collegata»); «logo» al posto di «segno»; dire nelle
+  Novità che con le parole va anche la lingua di myCar. Le altre sette lingue non sono state lette da lui: lì è
+  cambiata solo la frase del posto che si apre nell'app di mappe, oltre allo spazio.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
   cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un
