@@ -27,6 +27,11 @@ class DoorPage(
     val bigger: Pair<String, String>? = null,
     /** The only parts of a result's query that say which result it is; empty: all of it. */
     val keeps: List<String> = emptyList(),
+    /**
+     * What a result's path begins with where it only says which language the page was in ("/intl-it" before
+     * "/track/..."): left out, so that a song has one address whatever language myCar is in.
+     */
+    val language: Regex? = null,
 ) {
     val video: Boolean get() = id.startsWith(DoorPact.CINEMA)
 
@@ -36,8 +41,10 @@ class DoorPage(
     /** [address] of this service as its page's router takes it: without the site. */
     fun route(address: String): String = "/" + address.substringAfter("://").substringAfter('/', "")
 
-    /** A result's [address] with only what says which result it is ([keeps]). */
-    fun result(address: String): String {
+    /** A result's address with only what says which result it is: not the page's language ([language]), and of its query only [keeps]. */
+    fun result(written: String): String {
+        val path = written.indexOf('/', HTTPS.length)
+        val address = language?.takeIf { written.startsWith(HTTPS) && path > 0 }?.matchAt(written, path)?.let { written.removeRange(it.range) } ?: written
         if (keeps.isEmpty() || '?' !in address) return address
         val kept = address.substringAfter('?').substringBefore('#').split('&').filter { it.substringBefore('=') in keeps }
         return address.substringBefore('?') + if (kept.isEmpty()) "" else "?" + kept.joinToString("&")
@@ -80,6 +87,7 @@ class DoorPage(
 }
 
 private val LOCAL = listOf("data:", "blob:", "about:")
+private const val HTTPS = "https://"
 
 object DoorCatalog {
     private val AMAZON = listOf("com", "de", "co.uk", "it", "fr", "es", "ca", "com.br", "com.mx", "co.jp", "in", "com.au")
@@ -89,6 +97,8 @@ object DoorCatalog {
             "spotify", "https://open.spotify.com/search/{q}/tracks", listOf("open.spotify.com"),
             reads = true, art = listOf("scdn.co", "spotifycdn.com"), account = "sp_dc" to "https://open.spotify.com",
             home = "https://open.spotify.com/search", bigger = "/image/ab67616d00004851" to "/image/ab67616d00001e02",
+            // In any language but English its page writes "/intl-it/track/...", "/intl-de/track/...".
+            language = Regex("/intl-[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*(?=/)"),
         ),
         DoorPage(
             "youtube-music", "https://music.youtube.com/search?q={q}", listOf("music.youtube.com"),

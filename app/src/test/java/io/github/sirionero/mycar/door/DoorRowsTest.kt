@@ -37,6 +37,29 @@ class DoorRowsTest {
     }
 
     @Test
+    fun `a song has one address, whatever language its page was in`() {
+        // As Spotify's page writes it with myCar in Italian, and the same song as the English page does: one row.
+        val italian = row("Bohemian Rhapsody", "Queen", "5:54", "", "https://open.spotify.com/intl-it/track/2JiDi0qAXsPwhPqA2qaKGt")
+        val read = DoorRows.read(answer("rows", italian, queen), spotify, 10)
+        assertEquals(listOf("https://open.spotify.com/track/2JiDi0qAXsPwhPqA2qaKGt"), read.rows.map { it.open })
+        assertEquals("Queen", read.rows.single().by)
+        for ((written, plain) in listOf(
+            "https://open.spotify.com/intl-de/track/1" to "https://open.spotify.com/track/1",
+            "https://open.spotify.com/intl-pt-BR/track/1?si=abc" to "https://open.spotify.com/track/1?si=abc",
+            "https://open.spotify.com/track/1" to "https://open.spotify.com/track/1",
+            // Only what the path begins with, and only a language whole.
+            "https://open.spotify.com/track/intl-it/1" to "https://open.spotify.com/track/intl-it/1",
+            "https://open.spotify.com/intl-it" to "https://open.spotify.com/intl-it",
+            "https://open.spotify.com/intl-italiano/track/1" to "https://open.spotify.com/intl-italiano/track/1",
+            "https://open.spotify.com/international/track/1" to "https://open.spotify.com/international/track/1",
+        )) assertEquals(written, plain, spotify.result(written))
+        // The same path on somebody else's host is still nobody's.
+        assertTrue(DoorRows.read(answer("rows", row("Song", "x", "", "", "https://example.org/intl-it/track/1")), spotify, 10).rows.isEmpty())
+        // A service whose pages write no language keeps its addresses as they are.
+        assertEquals("https://www.youtube.com/intl-it/watch?v=1", DoorCatalog.byId("cinema:youtube.com")!!.result("https://www.youtube.com/intl-it/watch?v=1&t=3"))
+    }
+
+    @Test
     fun `a row that opens elsewhere is left out`() {
         val bad = listOf(
             row("Free music", "x", "", "", "https://example.org/track/1"),
