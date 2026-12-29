@@ -1,0 +1,33 @@
+00:01:59.653 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261229-000159.log (process 12642)
+00:01:59.681 I APP   myCar ready
+00:01:59.728 I AAW   auto-connect: 0 car(s) allowed to connect by themselves
+00:01:59.937 I places a place waits for the next drive
+00:02:03.096 I places the place chosen on the phone goes to Vela Maps, with the map already on the car's screen
+00:02:03.100 I APP   host: app invalidated its template (#1)
+00:02:03.102 I APP   host: app asked for a surface (callback=true)
+00:02:03.208 W APP   weather fetch failed: SocketTimeoutException
+00:02:03.960 I APP   preview: wrote preview-0.png
+00:02:04.106 I APP   host: lent the app a 1776x720 @240dpi surface
+00:02:04.367 I home map the map's view made in 102 ms
+00:02:04.877 I APP   preview: wrote preview-1.png
+00:02:04.980 I APP   host: template = RoutePreviewNavigationTemplate
+00:02:06.056 I home map the dark map took myCar's colours on 45 of its layers
+00:02:07.106 I APP   preview: wrote preview-2.png
+00:02:08.827 I APP   preview: wrote preview-3.png
+00:02:09.130 I home map the map drew, 4762 ms after it was made
+00:02:11.439 W APP   weather fetch failed: SocketTimeoutException
+00:02:11.736 I APP   preview: wrote preview-4.png
+00:02:13.805 I APP   preview: wrote preview-5.png
+00:02:16.301 I APP   preview: wrote preview-6.png
+00:02:18.765 I APP   preview: wrote preview-7.png
+00:02:21.269 I APP   preview: wrote preview-8.png
+00:02:23.764 I APP   preview: wrote preview-9.png
+00:02:26.293 I APP   preview: wrote preview-10.png
+00:02:28.327 I APP   host: app asked for a surface (callback=true)
+00:02:28.328 I APP   host: lent the app a 1776x720 @240dpi surface
+00:02:28.329 I APP   host: app asked for a surface (callback=true)
+00:02:28.330 I APP   host: lent the app a 1776x720 @240dpi surface
+00:02:28.331 I APP   host: navigation started
+00:02:28.367 I APP   host: template = NavigationTemplate
+00:02:29.095 I APP   preview: wrote preview-11.png
+00:02:31.544 I APP   preview: wrote preview-12.png

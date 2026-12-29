@@ -1,0 +1,22 @@
+--------- beginning of main
+12-28 23:48:29.920  5241  5241 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-234829.log (process 5241)
+12-28 23:48:29.929  5241  5241 I myCar   : myCar ready
+12-28 23:48:29.955  5241  5241 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 23:48:31.875  5241  5366 I myCar   : prefetch done in 1668ms
+12-28 23:48:34.885  5241  5241 I myCar   : the map's view made in 193 ms
+12-28 23:48:36.318  5241  5241 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 23:48:37.645  5241  5241 I myCar   : the map drew, 2759 ms after it was made
+12-28 23:48:39.853  5241  5507 I myCar   : weather: loaded
+12-28 23:48:59.503  5241  5241 I myCar   : 6 found in 1185 ms, asked of Photon's public server
+12-28 23:49:15.936  5241  5241 I myCar   : a place waits for the next drive
+12-28 23:49:15.939  5241  5241 I myCar   : 1 recent places kept on the phone
+12-28 23:49:21.878  6378  6378 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-234921.log (process 6378)
+12-28 23:49:21.893  6378  6378 I myCar   : myCar ready
+12-28 23:49:21.910  6378  6406 I myCar   : last exit: stopped on request at 2026-12-28 23:49:19 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 166 MB, rss 261 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6365
+12-28 23:49:21.920  6378  6378 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 23:49:24.821  6378  6421 I myCar   : prefetch done in 2732ms
+12-28 23:49:26.114  6378  6378 I myCar   : the map's view made in 139 ms
+12-28 23:49:26.484  6378  6378 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-28 23:49:27.645  6378  6378 I myCar   : the map drew, 1529 ms after it was made
+12-28 23:49:32.975  6378  6441 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 23:49:34.366  6378  6378 I myCar   : the place that waited was taken away

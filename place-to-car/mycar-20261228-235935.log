@@ -1,0 +1,42 @@
+23:59:35.902 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-235935.log (process 11504)
+23:59:35.915 I APP   last exit: stopped on request at 2026-12-28 23:59:35 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 11471
+23:59:36.054 I APP   projecting 1920x720 @ 240dpi
+23:59:36.055 I APP   preview: displayId=2
+23:59:36.711 I APP   prefetch done in 474ms
+23:59:38.956 E APP   preview: no frame yet for step 0
+23:59:39.045 I places the place chosen on the phone goes to Vela Maps, as the drive's map starts
+23:59:40.034 I APP   assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+23:59:40.083 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+23:59:40.168 I APP   host: binding to app.vela/.car.VelaCarAppService
+23:59:40.304 I APP   host: bound; requesting app info
+23:59:40.374 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+23:59:40.436 I APP   host: handshake accepted; creating the app
+23:59:40.503 I APP   host: created; starting
+23:59:40.541 I APP   host: app asked for a surface (callback=true)
+23:59:40.618 I APP   ============================================================
+23:59:40.618 I APP   VERDICT: app.vela accepted myCar as a template host
+23:59:40.619 I APP   Handshake completed at car API level 8.
+23:59:40.619 I APP   ============================================================
+23:59:40.746 I APP   stage: surface ready at 1776x720
+23:59:40.822 I APP   host: template = RoutePreviewNavigationTemplate
+23:59:40.827 I APP   host: lent the app a 1776x720 @240dpi surface
+23:59:40.917 I APP   host: map start: RoutePreviewNavigationTemplate counts as other
+23:59:43.226 I APP   preview: wrote preview-0.png
+23:59:44.274 I APP   host: app invalidated its template (#1)
+23:59:44.798 W APP   weather fetch failed: SocketTimeoutException
+23:59:45.590 I APP   preview: wrote preview-1.png
+23:59:48.125 I APP   preview: wrote preview-2.png
+23:59:50.628 I APP   preview: wrote preview-3.png
+23:59:53.122 W APP   weather fetch failed: SocketTimeoutException
+23:59:53.126 I APP   preview: wrote preview-4.png
+23:59:55.625 I APP   preview: wrote preview-5.png
+23:59:58.125 I APP   preview: wrote preview-6.png
+00:00:00.627 I APP   preview: wrote preview-7.png
+00:00:03.127 I APP   preview: wrote preview-8.png
+00:00:05.625 I APP   preview: wrote preview-9.png
+00:00:07.548 I APP   host: app asked for a surface (callback=true)
+00:00:07.549 I APP   host: lent the app a 1776x720 @240dpi surface
+00:00:07.550 I APP   host: navigation started
+00:00:07.585 I APP   host: template = NavigationTemplate
+00:00:08.450 I APP   preview: wrote preview-10.png
+00:00:11.555 I APP   preview: wrote preview-11.png

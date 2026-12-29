@@ -1,0 +1,11 @@
+--------- beginning of main
+12-28 23:50:17.231  7036  7036 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261228-235017.log (process 7036)
+12-28 23:50:17.237  7036  7036 I myCar   : myCar ready
+12-28 23:50:17.246  7036  7059 I myCar   : last exit: stopped on request at 2026-12-28 23:50:16 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7024
+12-28 23:50:17.248  7036  7036 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-28 23:50:17.483  7036  7072 I myCar   : prefetch done in 174ms
+12-28 23:50:17.513  7036  7036 I myCar   : the recent places were cleared
+12-28 23:50:25.543  7036  7076 W myCar   : weather fetch failed: SocketTimeoutException
+12-28 23:50:34.525  7036  7036 I myCar   : 7 found in 1477 ms, asked of Photon's public server
+12-28 23:50:44.335  7036  7036 I myCar   : a place waits for the next drive
+12-28 23:50:44.336  7036  7036 I myCar   : 1 recent places kept on the phone

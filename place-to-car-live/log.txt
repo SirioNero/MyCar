@@ -1,0 +1,64 @@
+--------- beginning of main
+12-29 00:01:54.523 12642 12642 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261229-000154.log (process 12642)
+12-29 00:01:54.562 12642 12664 I myCar   : last exit: stopped on request at 2026-12-29 00:01:53 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 12608
+12-29 00:01:54.705 12642 12642 I myCar   : projecting 1920x720 @ 240dpi
+12-29 00:01:54.706 12642 12642 I myCar   : preview: displayId=8
+12-29 00:01:55.118 12642 12697 I myCar   : prefetch done in 229ms
+12-29 00:01:57.094 12642 12642 E myCar   : preview: no frame yet for step 0
+12-29 00:01:58.186 12642 12642 I myCar   : assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-29 00:01:58.193 12642 12642 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-29 00:01:58.241 12642 12642 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-29 00:01:58.367 12642 12642 I myCar   : host: bound; requesting app info
+12-29 00:01:58.372 12642 12642 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-29 00:01:58.411 12642 12642 I myCar   : host: handshake accepted; creating the app
+12-29 00:01:58.444 12743 12743 I VelaCar : voice: the car app takes no map voice, Vela speaks on the phone
+12-29 00:01:58.459 12642 12642 I myCar   : host: created; starting
+12-29 00:01:58.484 12642 12735 I myCar   : host: app asked for a surface (callback=true)
+12-29 00:01:58.517 12642 12642 I myCar   : ============================================================
+12-29 00:01:58.519 12642 12642 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-29 00:01:58.519 12642 12642 I myCar   : Handshake completed at car API level 8.
+12-29 00:01:58.521 12642 12642 I myCar   : ============================================================
+12-29 00:01:58.647 12642 12642 I myCar   : stage: surface ready at 1776x720
+12-29 00:01:58.715 12642 12642 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-29 00:01:58.821 12642 12642 I myCar   : host: template = NavigationTemplate
+12-29 00:01:58.847 12642 12642 I myCar   : host: map start: NavigationTemplate counts as other
+12-29 00:01:59.082 12743 12743 I VelaCar : live car map on a 1776x720 display at 240 dpi and 60 Hz, 60 fps cap
+12-29 00:01:59.292 12743 12743 I VelaCar : first fix from gps
+12-29 00:01:59.653 12642 12642 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261229-000159.log (process 12642)
+12-29 00:01:59.660 12743 12743 I VelaCar : live car map: first frame 575 ms after start
+12-29 00:01:59.681 12642 12642 I myCar   : myCar ready
+12-29 00:01:59.717 12642 12642 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-29 00:01:59.794 12743 12743 I VelaCar : map streamed (look liberty)
+12-29 00:01:59.920 12743 12743 I VelaCar : theme applied dark=true again=false layers=149 in 108 ms
+12-29 00:01:59.937 12642 12642 I myCar   : a place waits for the next drive
+12-29 00:02:02.106 12743 12763 I VelaCar : speed limit read from the streamed archives
+12-29 00:02:03.096 12642 12642 I myCar   : the place chosen on the phone goes to Vela Maps, with the map already on the car's screen
+12-29 00:02:03.099 12642 12735 I myCar   : host: app invalidated its template (#1)
+12-29 00:02:03.102 12642 12735 I myCar   : host: app asked for a surface (callback=true)
+12-29 00:02:03.208 12642 12725 W myCar   : weather fetch failed: SocketTimeoutException
+12-29 00:02:03.959 12642 12642 I myCar   : preview: wrote preview-0.png
+12-29 00:02:04.100 12642 12642 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-29 00:02:04.367 12642 12642 I myCar   : the map's view made in 102 ms
+12-29 00:02:04.876 12642 12642 I myCar   : preview: wrote preview-1.png
+12-29 00:02:04.980 12642 12642 I myCar   : host: template = RoutePreviewNavigationTemplate
+12-29 00:02:06.051 12642 12642 I myCar   : the dark map took myCar's colours on 45 of its layers
+12-29 00:02:07.105 12642 12642 I myCar   : preview: wrote preview-2.png
+12-29 00:02:08.826 12642 12642 I myCar   : preview: wrote preview-3.png
+12-29 00:02:09.129 12642 12642 I myCar   : the map drew, 4762 ms after it was made
+12-29 00:02:11.438 12642 12725 W myCar   : weather fetch failed: SocketTimeoutException
+12-29 00:02:11.736 12642 12642 I myCar   : preview: wrote preview-4.png
+12-29 00:02:13.804 12642 12642 I myCar   : preview: wrote preview-5.png
+12-29 00:02:16.301 12642 12642 I myCar   : preview: wrote preview-6.png
+12-29 00:02:18.765 12642 12642 I myCar   : preview: wrote preview-7.png
+12-29 00:02:21.269 12642 12642 I myCar   : preview: wrote preview-8.png
+12-29 00:02:23.763 12642 12642 I myCar   : preview: wrote preview-9.png
+12-29 00:02:26.293 12642 12642 I myCar   : preview: wrote preview-10.png
+12-29 00:02:28.327 12642 12655 I myCar   : host: app asked for a surface (callback=true)
+12-29 00:02:28.328 12642 12642 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-29 00:02:28.329 12642 12655 I myCar   : host: app asked for a surface (callback=true)
+12-29 00:02:28.330 12642 12642 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-29 00:02:28.331 12642 12655 I myCar   : host: navigation started
+12-29 00:02:28.347 12743 12743 I VelaCar : turn card for a 687 dp map leads with the sentence
+12-29 00:02:28.366 12642 12642 I myCar   : host: template = NavigationTemplate
+12-29 00:02:29.089 12642 12642 I myCar   : preview: wrote preview-11.png
+12-29 00:02:31.544 12642 12642 I myCar   : preview: wrote preview-12.png
