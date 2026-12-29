@@ -15,10 +15,11 @@
 // Called as __door(id, limit); answers one string: the state (rows, wall, human, none), then a row
 // per record: title, by, time, cover, address. Records end with \u001e, fields with \u001f.
 var PAGES = {
+  // In any language but English the page writes its links after the language: "/intl-it/track/...".
   "spotify": {
     row: '[data-testid="tracklist-row"]',
-    link: 'a[href^="/track/"]',
-    by: 'a[href^="/artist/"]'
+    link: 'a[href*="/track/"]',
+    by: 'a[href*="/artist/"]'
   },
   "youtube-music": {
     row: 'ytmusic-responsive-list-item-renderer',

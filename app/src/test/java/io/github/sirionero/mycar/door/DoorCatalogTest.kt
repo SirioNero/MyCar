@@ -86,6 +86,19 @@ class DoorCatalogTest {
         for (page in DoorCatalog.PAGES.filter { it.reads }) assertTrue(page.id, page.art.isNotEmpty())
     }
 
+    /**
+     * Spotify's page writes a song's link as "/track/..." in English and "/intl-it/track/..." in Italian, and who sings
+     * it likewise: a reader that wanted the link to begin with "/track/" read no row at all in any language but English.
+     */
+    @Test
+    fun `the page's reader takes Spotify's links in any language`() {
+        val reader = listOf("src/main/assets/door/read.js", "app/src/main/assets/door/read.js").map(::File).first { it.isFile }.readText()
+        val spotify = reader.substringAfter("\"spotify\": {").substringBefore("}")
+        assertTrue(spotify, "link: 'a[href*=\"/track/\"]'" in spotify)
+        assertTrue(spotify, "by: 'a[href*=\"/artist/\"]'" in spotify)
+        assertFalse(spotify, "href^=" in spotify)
+    }
+
     @Test
     fun `the words are found in an address however it wrote them`() {
         assertTrue(DoorCatalog.says("https://open.spotify.com/search/bohemian%20rhapsody/tracks", "Bohemian Rhapsody"))
