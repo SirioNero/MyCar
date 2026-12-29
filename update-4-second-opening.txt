@@ -1,0 +1,14 @@
+Showing a Map created with MapLibre. Scroll by dragging two fingers. Zoom by pinching two fingers.
+Where to?
+OpenFreeMap © OpenMapTiles Data from OpenStreetMap
+Finish setting up
+Left before your first drive: car certificate, Android Auto.
+Continue setup
+Not now
+Where am I
+Not connected
+Connect wirelessly
+What's new
+How to connect
+Settings
+Connect wirelessly
