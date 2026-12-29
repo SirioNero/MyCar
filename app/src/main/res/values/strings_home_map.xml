@@ -15,11 +15,11 @@
     <string name="home_search_another">Look up another place</string>
     <string name="home_search_goes_to">Press Search and these words go to %1$s, the search service, with the language of myCar. Your position isn\'t sent.</string>
     <string name="home_search_near_title">Search near the map?</string>
-    <string name="home_search_near_text">With “Search nearby”, your words go to %1$s together with the area the map shows, rounded to about 10 km, so that places near it come higher in the list. You can change this in Settings.</string>
+    <string name="home_search_near_text">With “Search nearby”, your words go to %1$s together with the area the map shows, rounded to about 10 km, so that places near it come higher in the list. You can change this in Settings.</string>
     <string name="home_search_near_never">The phone\'s exact position is never sent.</string>
     <string name="home_search_near_yes">Search nearby</string>
     <string name="home_search_near_no">Only the words</string>
-    <string name="home_search_goes_to_near">Press Search and these words go to %1$s, the search service, with the language of myCar and the area the map shows, rounded to about 10 km. Your exact position isn\'t sent.</string>
+    <string name="home_search_goes_to_near">Press Search and these words go to %1$s, the search service, with the language of myCar and the area the map shows, rounded to about 10 km. Your exact position isn\'t sent.</string>
     <string name="home_recent_title">Recent</string>
     <string name="home_recent_clear">Clear</string>
     <string name="home_search_finding">Looking it up…</string>
@@ -42,7 +42,7 @@
     <string name="home_position_denied">To see where you are, allow myCar the Location permission.</string>
     <string name="home_position_unknown">The phone can\'t tell where it is right now.</string>
     <string name="home_map_credits_title">Where the map comes from</string>
-    <string name="home_map_credits_text">The map is from OpenFreeMap (© OpenMapTiles, data © OpenStreetMap contributors) and is drawn by MapLibre. Places are found by Photon, by komoot, in OpenStreetMap\'s data.\n\nWhile this screen shows, the phone downloads from OpenFreeMap the part of the map you look at: as it opens, the part around you. Whoever serves it sees which part that is, not the exact spot you\'re at. A search sends its words, with myCar\'s language, only when you press Search; if you chose “Search nearby”, also the area the map shows, rounded to about 10 km. Never the exact spot the phone is at. The last places you chose are kept on this phone alone.</string>
+    <string name="home_map_credits_text">The map is from OpenFreeMap (© OpenMapTiles, data © OpenStreetMap contributors) and is drawn by MapLibre. Places are found by Photon, by komoot, in OpenStreetMap\'s data.\n\nWhile this screen shows, the phone downloads from OpenFreeMap the part of the map you look at: as it opens, the part around you. Whoever serves it sees which part that is, not the exact spot you\'re at. A search sends its words, with myCar\'s language, only when you press Search; if you chose “Search nearby”, also the area the map shows, rounded to about 10 km. Never the exact spot the phone is at. The last places you chose are kept on this phone alone.</string>
     <string name="home_map_left_off">myCar closed twice while the map was starting, so the map is off for now.</string>
     <string name="home_map_not_loading">The map isn\'t loading.</string>
     <string name="home_map_offline">No network: the map isn\'t loading.</string>
@@ -56,7 +56,7 @@
     <string name="settings_place_search_public">Photon\'s public server (%1$s)</string>
     <string name="settings_place_search_text">The words of a search go to this address when you press Search. myCar comes with Photon\'s public server, run by komoot: free, for occasional searches, with no promise that it answers. If you run a Photon of your own, write its address here. Leave it empty for the public one.</string>
     <string name="settings_place_near">Search near the map</string>
-    <string name="settings_place_near_on">With the words, the area the map shows goes to the search service, rounded to about 10 km. Never the phone\'s exact position</string>
+    <string name="settings_place_near_on">With the words, the area the map shows goes to the search service, rounded to about 10 km. Never the phone\'s exact position</string>
     <string name="settings_place_near_off">Only the words go to the search service</string>
     <string name="settings_place_near_no_map">With the map off there is no area to send: only the words go</string>
     <string name="settings_place_search_address">Address</string>

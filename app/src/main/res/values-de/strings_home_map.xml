@@ -15,11 +15,11 @@
     <string name="home_search_another">Einen anderen Ort suchen</string>
     <string name="home_search_goes_to">Tippe auf Suchen, und diese Wörter gehen an %1$s, den Suchdienst, zusammen mit der Sprache von myCar. Dein Standort wird nicht gesendet.</string>
     <string name="home_search_near_title">In der Nähe der Karte suchen?</string>
-    <string name="home_search_near_text">Mit „In der Nähe suchen“ gehen deine Wörter zusammen mit dem Gebiet, das die Karte zeigt, auf etwa 10 km gerundet, an %1$s, damit Orte in der Nähe weiter oben stehen. Du kannst das in den Einstellungen ändern.</string>
+    <string name="home_search_near_text">Mit „In der Nähe suchen“ gehen deine Wörter zusammen mit dem Gebiet, das die Karte zeigt, auf etwa 10 km gerundet, an %1$s, damit Orte in der Nähe weiter oben stehen. Du kannst das in den Einstellungen ändern.</string>
     <string name="home_search_near_never">Der genaue Standort des Handys wird nie gesendet.</string>
     <string name="home_search_near_yes">In der Nähe suchen</string>
     <string name="home_search_near_no">Nur die Wörter</string>
-    <string name="home_search_goes_to_near">Tippe auf Suchen, und diese Wörter gehen an %1$s, den Suchdienst, zusammen mit der Sprache von myCar und dem Gebiet, das die Karte zeigt, auf etwa 10 km gerundet. Dein genauer Standort wird nicht gesendet.</string>
+    <string name="home_search_goes_to_near">Tippe auf Suchen, und diese Wörter gehen an %1$s, den Suchdienst, zusammen mit der Sprache von myCar und dem Gebiet, das die Karte zeigt, auf etwa 10 km gerundet. Dein genauer Standort wird nicht gesendet.</string>
     <string name="home_recent_title">Zuletzt</string>
     <string name="home_recent_clear">Löschen</string>
     <string name="home_search_finding">Suche läuft…</string>
@@ -42,7 +42,7 @@
     <string name="home_position_denied">Um zu sehen, wo du bist, erlaube myCar den Standort.</string>
     <string name="home_position_unknown">Das Telefon weiß gerade nicht, wo es ist.</string>
     <string name="home_map_credits_title">Woher die Karte kommt</string>
-    <string name="home_map_credits_text">Die Karte stammt von OpenFreeMap (© OpenMapTiles, Daten © OpenStreetMap-Mitwirkende) und wird von MapLibre gezeichnet. Orte findet Photon von komoot in den Daten von OpenStreetMap.\n\nSolange dieser Bildschirm offen ist, lädt das Telefon von OpenFreeMap den Kartenausschnitt, den du ansiehst: beim Öffnen den um dich herum. Wer ihn ausliefert, sieht, welcher Ausschnitt es ist, nicht den genauen Punkt, an dem du bist. Eine Suche sendet ihre Wörter mit der Sprache von myCar nur, wenn du auf Suchen tippst; wenn du „In der Nähe suchen“ gewählt hast, auch das Gebiet, das die Karte zeigt, auf etwa 10 km gerundet. Nie den genauen Standort des Handys. Die zuletzt gewählten Orte bleiben nur auf diesem Handy.</string>
+    <string name="home_map_credits_text">Die Karte stammt von OpenFreeMap (© OpenMapTiles, Daten © OpenStreetMap-Mitwirkende) und wird von MapLibre gezeichnet. Orte findet Photon von komoot in den Daten von OpenStreetMap.\n\nSolange dieser Bildschirm offen ist, lädt das Telefon von OpenFreeMap den Kartenausschnitt, den du ansiehst: beim Öffnen den um dich herum. Wer ihn ausliefert, sieht, welcher Ausschnitt es ist, nicht den genauen Punkt, an dem du bist. Eine Suche sendet ihre Wörter mit der Sprache von myCar nur, wenn du auf Suchen tippst; wenn du „In der Nähe suchen“ gewählt hast, auch das Gebiet, das die Karte zeigt, auf etwa 10 km gerundet. Nie den genauen Standort des Handys. Die zuletzt gewählten Orte bleiben nur auf diesem Handy.</string>
     <string name="home_map_left_off">myCar wurde zweimal beendet, während die Karte startete: Die Karte ist vorerst aus.</string>
     <string name="home_map_not_loading">Die Karte lädt nicht.</string>
     <string name="home_map_offline">Kein Netz: Die Karte lädt nicht.</string>
@@ -56,7 +56,7 @@
     <string name="settings_place_search_public">Öffentlicher Server von Photon (%1$s)</string>
     <string name="settings_place_search_text">Die Wörter einer Suche gehen an diese Adresse, wenn du auf Suchen tippst. myCar nutzt den öffentlichen Server von Photon, den komoot betreibt: kostenlos, für gelegentliche Suchen, ohne Zusage, dass er antwortet. Wenn du ein eigenes Photon betreibst, schreib hier seine Adresse. Leer lassen für den öffentlichen.</string>
     <string name="settings_place_near">In der Nähe der Karte suchen</string>
-    <string name="settings_place_near_on">Mit den Wörtern geht das Gebiet, das die Karte zeigt, auf etwa 10 km gerundet an den Suchdienst. Nie der genaue Standort des Handys</string>
+    <string name="settings_place_near_on">Mit den Wörtern geht das Gebiet, das die Karte zeigt, auf etwa 10 km gerundet an den Suchdienst. Nie der genaue Standort des Handys</string>
     <string name="settings_place_near_off">An den Suchdienst gehen nur die Wörter</string>
     <string name="settings_place_near_no_map">Ohne Karte gibt es kein Gebiet zu senden: Es gehen nur die Wörter</string>
     <string name="settings_place_search_address">Adresse</string>
