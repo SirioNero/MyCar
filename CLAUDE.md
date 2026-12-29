@@ -3305,8 +3305,8 @@ Tutti i token in un solo posto, `car/design/`:
   cancellava al primo fotogramma della vista, che arriva prima dello stile, con niente della mappa sopra: un driver
   che cade disegnando la mappa cade dopo, e non sarebbe mai stato contato. Misurato (riga nuova del log, una volta
   per avvio: «the map's first frame, N ms after it was made, nothing of the map on it yet»; build di release negli
-  emulatori con Android 14, 16 e 17): il primo fotogramma arriva da 0,3 a 2,1 s dopo la vista, sempre senza la
-  mappa, e la mappa disegna da 1,8 a 9,1 s dopo la vista. Un log che finisce fra quelle due righe dice una caduta
+  emulatori con Android 14, 16 e 17): il primo fotogramma arriva da 0,3 a 2,8 s dopo la vista, sempre senza la
+  mappa, e la mappa disegna da 1,8 a 10,6 s dopo la vista. Un log che finisce fra quelle due righe dice una caduta
   mentre la mappa si disegnava; uno che finisce prima della prima, una caduta prima di ogni fotogramma. Un avvio
   rimasto scritto da un processo
   che Android dice caduto (`ApplicationExitInfo`: crash, crash nativo, segnale, ANR) è una caduta, **e lo è anche uno
@@ -3628,8 +3628,8 @@ Tutti i token in un solo posto, `car/design/`:
   versione, che la Home nuova non mostra più. **La mappa è lenta le prime volte in questi emulatori, e lo era anche
   prima della rilettura** (stessi tempi nelle corse 52395499443 su 07befdef, ripescate dalla storia dei rami
   `ci/release-check-*`): alla prima apertura dopo l'aggiornamento non ha finito di disegnare nei 10 s circa che lo
-  script le dà, in nessuno dei tre; alla seconda circa 9 s su Android 14 e 16, non finita su Android 17 (lo scatto
-  `update-4-second-opening.png` ha il fondo senza strade, col pallino); alla terza circa 2 s. Perché non è cercato
+  script le dà, in nessuno dei tre; alla seconda da 9 a 11 s, o non finita nemmeno lì (lo scatto
+  `update-4-second-opening.png` ha allora il fondo senza strade, col pallino); alla terza da 2 a 3 s. Perché non è cercato
   (scaricamento della prima volta, o la grafica senza scheda video dell'emulatore): da guardare su un telefono vero.
   Car preview su Android 14 (52410351843, commit c00705a2, `ci/home-085`: `home-map home-map-fell home-map-near
   home-map-recent home-map-offline home-map-off place-to-car place-to-car-800x480 place-to-car-live`): 92 scatti,
@@ -3659,6 +3659,13 @@ Tutti i token in un solo posto, `car/design/`:
   138); dire quale stato mostra il tasto rotondo («se l'auto è collegata»); «logo» al posto di «segno»; dire nelle
   Novità che con le parole va anche la lingua di myCar. Le altre sette lingue non sono state lette da lui: lì è
   cambiata solo la frase del posto che si apre nell'app di mappe, oltre allo spazio.
+  **Rifatto sui testi finali** (commit 9e562050; dopo solo questo file e una frase delle note): Build verde
+  (52415379524); Release check `tag=branch`, `lan`: `over=v0.8.4-alpha` su Android 17 e Android 16 (52415378980) e
+  `over=v0.8.3-beta` su Android 14 (52415386058): «Success» (da 60, e da 59, a 61), «settings: 6 files, each as it
+  was» sui tre, la bandiera, nessun crash, le due righe «At home:», la mappa disegnata dalla build di release alla
+  terza apertura (3,0 s su Android 17 e 16; su Android 14 anche alla seconda, in 10,6 s); Car preview `whats-new` su
+  Android 17 (52415393377, `ci/whats-new-085`): le Novità coi testi finali sull'auto a 1920x720 e 800x480 e sul
+  telefono in inglese, italiano e piratesco italiano; «10 km» resta su una riga.
 - **Livelli della mappa in auto** (studio del 24 dicembre 2026, richiesta dell'utente: «scegliere i livelli su Vela
   Maps o su qualsiasi altra mappa»). Letto nel sorgente di Vela (ramo principale del 24 dicembre, commit `54efdc0`,
   cartella `app/vela/car`): la mappa per l'auto legge solo l'aspetto («Map look», `MapLook`: segue il telefono entro un
