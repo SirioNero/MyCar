@@ -1215,8 +1215,8 @@ Tutti i token in un solo posto, `car/design/`:
   log. *52516915268* e *52519271596* (myCar f25638f3, con la correzione del log), e *52519271596 rifatta* (secondo
   tentativo) sull'ultimo commit con codice e note (939fb1e9): `door.sh` 38 su 38, sei volte su sei; le lingue 35
   controlli su 35 ogni volta (Spotify 10 brani in 1,4-8,4 s, quasi tutti sotto i 3 dopo la prima ricerca; YouTube
-  Music, SoundCloud e YouTube 10 risposte in ogni lingua; una volta su 90 il router non ha preso le parole e la porta
-  ha caricato l'indirizzo dei risultati, 8,4 s); `race.sh`: 32 arrivi dell'auto, 28 a ricerca in corso, mai una riga di
+  Music, SoundCloud e YouTube 10 risposte in ogni lingua; due volte su 90 il router non ha preso le parole e la porta
+  ha caricato l'indirizzo dei risultati: 7,9 e 8,4 s); `race.sh`: 32 arrivi dell'auto, 28 a ricerca in corso, mai una riga di
   richiesta bloccata né le parole nel log. Sul tag `v0.8.5-alpha`, accanto: `door.sh` 38 su 38 due volte e 37 la
   terza («no_answer after 4198 ms (asked whether a person is there)» in inglese: la seconda causa, vista sulla
   versione pubblicata); `race.sh` come detto sopra. Sull'ultimo commit anche: Build verde (52522574130), e Release
