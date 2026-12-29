@@ -509,22 +509,37 @@ Rispondi sempre in **italiano**.
   telefono con la mappa (`feature/home-map`, d88c91aa), la sua rilettura e le sue novità (vedi «La Home del telefono
   con la mappa»). **È la 0.8.5-alpha che esce**: l'utente ha detto «Ok 0.8.5 alpha» alla Home dentro la 0.8.5-alpha,
   che non era ancora pubblicata (nessun tag `v0.8.5*` il 29 dicembre). versionCode 61 e nome invariati.
-  `changelog_61`: in cima le quattro righe della Home, poi come sopra. `release/v0.8.5-alpha2` resta a 0d24057c,
-  cioè la 0.8.5-alpha senza la Home, finché non viene portato avanti fino a questo ramo (un fast-forward, lo dice
-  il coordinatore dopo il suo controllo): il link che l'utente ha già punta a quel ramo.
-  **Da fare**: (1) l'utente sceglie il nome e pubblica lo sperimentale da `release/v0.8.5-alpha2`, **dopo** che quel
-  ramo è stato portato avanti fino a `release/v0.8.5-alpha-home` (finché è a 0d24057c pubblicherebbe la 0.8.5 senza
-  la Home):
-  `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha&target=release/v0.8.5-alpha2&title=myCar%200.8.5-alpha&prerelease=1`
-  (o, se la `v0.8.5-alpha` è già uscita dal primo ramo, `tag=v0.8.5-alpha2` e `title=myCar%200.8.5-alpha2`);
+  `changelog_61`: in cima le quattro righe della Home, poi come sopra. `release/v0.8.5-alpha2`, a cui
+  punta il link dell'utente, è stato portato avanti fino a questo ramo (a49b86ef, un fast-forward) il 29 dicembre,
+  dopo il controllo del coordinatore.
+  **Uscita** (29 dicembre 2026): l'utente ha pubblicato `v0.8.5-alpha` da `release/v0.8.5-alpha2` (a49b86ef) alle
+  06:03 UTC, come pre-release. Corsa Release 52461232979 verde in 6 minuti (build col nome del tag, `EXPERIMENTAL`
+  true, versionCode 61; `myCar-release.apk` di 51.859.880 byte e la mappa di R8); «Latest» rimasto `v0.8.3-beta`.
+  Release check sul tag (52462498963, Android 17, `lan`, `over=v0.8.4-alpha`): «Success» da 60 a 61, «settings: 5
+  files, each as it was», nessun crash, le due righe «At home:», la mappa disegnata dall'APK pubblicato alla terza
+  apertura; la riga «update: …» dell'app non si è vista (in quella corsa l'emulatore non raggiungeva
+  `api.github.com`: «Failed to connect to api.github.com/127.0.0.2:443», anche prima dell'aggiornamento).
+  **La 0.8.5-alpha2** (29 dicembre): la stessa versione, versionCode 61, con tre correzioni alla porta per myGlass
+  (vedi «La porta per la ricerca di myGlass»: «Le lingue», «Sei una persona?», «Una richiesta fermata»), sul ramo
+  `fix/door-spotify-languages`, partito dal tag `v0.8.5-alpha`. Al coordinatore, che chiedeva «Quando è pronta, la
+  faccio uscire subito come 0.8.5-alpha2?», l'utente ha risposto «Si» (29 dicembre, 12:14 UTC; letto nella sessione
+  del coordinatore con `get_event`). Nei file della versione non cambia niente: il nome viene dal tag
+  (`bash .github/release-kind.sh v0.8.5-alpha2` dice `experimental`). Le Novità non cambiano: `changelog_61` dice che
+  cosa fa la versione, non le correzioni fra due sperimentali, e chi ha la 0.8.5-alpha le ha già viste (stesso
+  versionCode). Le note hanno in cima «Since the first test build, 0.8.5-alpha», e il peso dell'APK corretto (51,9 MB,
+  quello pubblicato). La parte della Home è com'era: l'utente non ha ancora detto com'è andata sul telefono.
+  **Da fare**: (1) dopo il controllo del coordinatore, `release/v0.8.5-alpha2` portato avanti fino a
+  `fix/door-spotify-languages` (un fast-forward), e il link all'utente:
+  `https://github.com/SirioNero/MyCar/releases/new?tag=v0.8.5-alpha2&target=release/v0.8.5-alpha2&title=myCar%200.8.5-alpha2&prerelease=1`;
   (2) dopo: «Pre-release» sulla pagina dei rilasci, «Latest» rimasto `v0.8.3-beta`, la corsa Release verde con l'APK
-  allegato, Release check sul tag (`over=v0.8.4-alpha`); (3) correzioni: il nome sperimentale dopo, stesso
-  versionCode; (4) quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza `prerelease`; (5) l'unione di
-  `release/v0.8.5-alpha2` in `main`, che porta in `main` «Mappe», la porta, le anteprime, Roger e la Home con la
-  mappa (i rami `claude/lucid-goldberg-39aw5i`, `claude/porta-myglass`, `release/v0.8.4-alpha`,
-  `release/v0.8.5-alpha`, `feature/home-map` e `release/v0.8.5-alpha-home` poi non
-  servono più); (6) con myGlass 0.9.0, la prova della porta con la vera myGlass e un accesso vero, su un telefono;
-  (7) la Home con la mappa su un telefono vero, prima del normale: negli emulatori una volta il sistema è caduto
+  allegato, Release check sul tag (`over=v0.8.5-alpha`); (3) myGlass rifà la sua prova con la vera myGlass 0.9.0 su
+  questo codice (il suo ramo `ci/try-mycar-songs`, che compila myCar da un ramo a scelta); (4) altre correzioni: il
+  nome sperimentale dopo, stesso versionCode; (5) quando va bene il normale `v0.8.5-beta` dallo stesso commit, senza
+  `prerelease`; (6) l'unione di `release/v0.8.5-alpha2` in `main`, che porta in `main` «Mappe», la porta, le
+  anteprime, Roger e la Home con la mappa (i rami `claude/lucid-goldberg-39aw5i`, `claude/porta-myglass`,
+  `release/v0.8.4-alpha`, `release/v0.8.5-alpha`, `feature/home-map`, `release/v0.8.5-alpha-home` e
+  `fix/door-spotify-languages` poi non servono più); (7) la porta con un accesso vero a un servizio, su un telefono;
+  (8) la Home con la mappa su un telefono vero, prima del normale: negli emulatori una volta il sistema è caduto
   mentre la mappa partiva e una volta uno scatto è uscito nero, senza una causa trovata.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
@@ -1059,6 +1074,29 @@ Tutti i token in un solo posto, `car/design/`:
   entro 6 s; caricando ogni volta l'indirizzo coi risultati erano 3,9 s e 2,2-2,7 s). Fra una domanda e l'altra si aspetta che le
   righe di prima siano sparite (fase `CLEARING`): non sono le risposte di quella nuova. Se il router non prende le
   parole in 4 s (la pagina è cambiata) si carica l'indirizzo dei risultati, com'è per gli altri servizi.
+  **Le lingue** (0.8.5-alpha2, ramo `fix/door-spotify-languages`; da myGlass, 29 dicembre 2026, `.claude/note/per-mycar.md`
+  nel suo repository: con myCar in italiano 6 ricerche su 6 senza brani, e l'utente l'ha visto sul telefono: «non
+  arriva nulla»). In italiano e in tedesco (le due viste; è da aspettarselo per ogni lingua che non è l'inglese) la
+  pagina di Spotify sta a `/intl-it/search` e `/intl-de/search` e scrive i link dopo la lingua: `/intl-it/track/…`,
+  `/intl-it/artist/…`, `/intl-it/album/…`; con myCar in `it`, `it-IT` e nel piratesco `it-XP` è sempre `intl-it`. Il
+  lettore voleva link che cominciano con `/track/` e `/artist/`: non leggeva nessuna riga. Ora li prende dove la
+  pagina li mette (`a[href*="/track/"]`, `a[href*="/artist/"]`; `DoorCatalogTest` guarda che la riga di Spotify non
+  torni a `href^=`), e a myGlass va l'indirizzo **senza la lingua** (`DoorPage.language`, tolto in `result()`: solo in
+  testa al percorso e solo una lingua intera; `DoorRowsTest`): `https://open.spotify.com/track/…`, quello della pagina
+  inglese, lo stesso in ogni lingua, così un brano è lo stesso brano per myGlass (che dell'indirizzo guarda solo
+  l'host: `CarSongs.kt`). Il router della pagina prende le parole anche da `/intl-it/search`.
+  **«Sei una persona?» solo per una sfida che si vede** (`shows` in `read.js`, 0.8.5-alpha2): la pagina di Spotify ha
+  sempre, in ogni lingua e anche senza parole, il riquadro di un reCAPTCHA invisibile: l'iframe
+  `recaptcha/enterprise/anchor` (`size=invisible`) e la sua `textarea`, dentro `.grecaptcha-badge`, nascosti e di 0×0.
+  Senza righe lette il lettore lo prendeva per la domanda, e dopo 8 letture (`HUMAN_POLLS`, 2,4 s) la porta rispondeva
+  `no_answer` («asked whether a person is there»): in italiano sempre, in inglese quando le righe tardavano (1 volta
+  su 19 per myGlass; forse era questo anche il «ha chiesto se c'è una persona» del 28 dicembre su Android 15). Ora
+  conta solo ciò che vedrebbe chi guarda la pagina: non il distintivo (`.grecaptcha-badge`), niente sotto 30 px o
+  spostato fuori dalla pagina, niente nascosto (`visibility`) o sbiadito da chi lo contiene (`opacity` 0). Senza niente
+  da vedere le righe si aspettano fino al limite di sempre (12 s; dopo 4 s senza righe l'indirizzo dei risultati, come
+  prima). Una sfida vera nelle prove non è capitata: quella parte è provata solo su pagine finte in un browser vero
+  (il distintivo, nascosto o come lo disegna Google, e una sfida non mostrata danno `none`; una sfida mostrata, la
+  casella «Non sono un robot» e un modulo che si vede danno `human`).
   **Le parole sono per il servizio, e non restano in un file** (tutto visto nell'emulatore, non
   pensato; cosa resta fuori è scritto sotto): (1) la cache HTTP del motore web tiene gli indirizzi delle richieste, e l'indirizzo dei risultati ha le
   parole dentro; (2) la pagina di Spotify manda l'indirizzo con le parole a tre contatori di visite
@@ -1083,6 +1121,25 @@ Tutti i token in un solo posto, `car/design/`:
   lettura, che è quello che dice le parole nuove alla pagina che resta (Spotify): solo con la lettura, 500 ms dopo
   `loadUrl`, gli script della pagina giravano sempre prima (l'IndexedDB di YouTube con le parole, Android 17).
   `setCacheMode(LOAD_NO_CACHE)` non basta (non legge la cache, ma ci scrive).
+  **Una richiesta fermata non lascia niente nel log di Android** (`DoorPage.nothingFor`, 0.8.5-alpha2). La risposta
+  vuota a una richiesta fermata non diceva chi la poteva leggere, e il motore web scriveva allora sulla console della
+  pagina «Access to fetch at '…' from origin '…' has been blocked by CORS policy» (e «Failed to load resource»), con
+  accanto l'indirizzo del documento, che dopo il router ha le parole; a volte le parole sono anche nell'indirizzo
+  della richiesta (il `dp=` di Google Analytics). La console della pagina della porta non arriva al log
+  (`onConsoleMessage`), ma `WebView.destroy()` toglie quel client, e le righe che arrivano dopo le scrive il motore nel
+  log di Android («chromium: [INFO:CONSOLE…»): succede quando la pagina è distrutta a metà ricerca, cioè quando arriva
+  lo schermo di un'auto (`carCame`). **Visto** nella prova della porta su questo ramo prima della correzione (corsa
+  52513973688 di myGlass: 3 righe su Android 17 e 2 su Android 15, controllo «the whole log has none of the words»).
+  **Sulla 0.8.5-alpha pubblicata non si è visto** (due prove intere e otto arrivi dell'auto a metà ricerca, Android
+  17), ma il codice è lo stesso: può succedere, dipende dall'istante. È il log di sistema del telefono (adb, o una
+  segnalazione di bug), non quello di myCar, che non lo legge. Ora la risposta vuota dice chi la può leggere
+  (`Access-Control-Allow-Origin` con l'origine che la richiesta nomina, se no da dove è partita, se no la pagina del
+  servizio, e `Access-Control-Allow-Credentials`): lo script della pagina la prende per una risposta e il motore non
+  ha errori da scrivere; la richiesta continua a non andare da nessuna parte. In un browser vero, con due server di
+  prova: con la risposta di prima la console nomina le richieste bloccate, indirizzo compreso; con quella nuova non
+  scrive niente. Non coperto: una riga della console che non viene da una richiesta fermata e arriva dopo la
+  distruzione della pagina (un avviso del documento porta il suo indirizzo), e la console di un service worker, che il
+  motore scrive nel log anche a pagina viva (visto con SoundCloud, senza parole).
   **Cosa resta fuori** (non coperto, e detto così anche nel codice): una nota scritta come proprietà
   (`localStorage.x = …`), quello che scrive un worker della pagina (ha il suo IndexedDB e lo script lì non gira), un
   frame nato prima delle parole nuove, i cookie; le richieste di un service worker della pagina (non passano da
@@ -1111,7 +1168,8 @@ Tutti i token in un solo posto, `car/design/`:
   **Le parole cercate** non vanno nel log (solo «door: spotify: 10 answers in 2300 ms; 7 of its page's requests to
   others got nothing»), né in un file, né nelle
   statistiche; viaggiano in un `Bundle`, mai in un `Uri`; la console della pagina non arriva al log di Android
-  (`onConsoleMessage`).
+  (`onConsoleMessage`) finché la pagina vive: per quando se ne va, vedi «Una richiesta fermata non lascia niente nel
+  log di Android».
   **Le regole di Spotify**: leggere i risultati dalla sua pagina con un programma è, alla lettera, quello che le sue
   «User guidelines» vietano (punto 5, «crawling or scraping… by automated means»), e la sua Developer Policy non lo
   permette; nei testi si dice che le regole «non lo permettono», non che «non lo prevedono». L'interruttore in Musica lo dice
@@ -1133,6 +1191,32 @@ Tutti i token in un solo posto, `car/design/`:
   La stessa prova gira sul ramo di una versione da `ci/try-mycar-085` di myGlass (lo stesso workflow, che clona
   `release/v0.8.5-alpha`; un gruppo di concorrenza suo, per non fermare le corse dell'altro ramo): per la versione
   dopo, un ramo `ci/try-mycar-<versione>` fatto allo stesso modo.
+  **La prova con le lingue** (29 dicembre): ramo `ci/try-mycar-door-languages` di myGlass, fatto da `ci/try-mycar-085`,
+  che clona `fix/door-spotify-languages` (per un altro ramo: `car:` nella matrice del workflow e la riga del clone del
+  job `pages`). Oltre a `door.sh` e `pages.py` com'erano: `languages.py` (il lettore sulle pagine vere, nel Chrome del
+  runner, in en-US, it-IT, it, de-DE e it-XP, accanto al lettore del tag `v0.8.5-alpha` sulla stessa pagina: come la
+  pagina scrive i link, e che cosa in lei sembra una domanda); `languages.sh` (nell'emulatore i quattro servizi con
+  myCar in ognuna di quelle lingue, messa con `cmd locale set-app-locales`; alla fine lo stesso myCar col lettore
+  della 0.8.5-alpha al posto del nuovo dentro l'APK, `mycar-before.apk`, interrogato allo stesso modo: se in italiano
+  desse brani, quel modo di chiedere non mostrerebbe il difetto e la prova direbbe meno di quel che sembra);
+  `console.sh` (che cosa il motore web ha copiato delle console nel log durante `door.sh`, e dove); `race.sh` (lo
+  schermo dell'auto a metà ricerca otto volte, ogni volta un po' più tardi: sul tag conta, sul ramo una volta con le
+  parole nel log fa cadere la corsa); e un terzo emulatore che rifà `door.sh` e `race.sh` sul tag `v0.8.5-alpha`.
+  `languages.sh` riaccende i servizi: lo schermo dell'auto che `door.sh` apre (`--es webMusic spotify`) lascia acceso
+  solo Spotify, e alla prima corsa YouTube Music e SoundCloud rispondevano `off`.
+  **Le proposte di myGlass non fatte** (dalla sua nota, lette nel codice, non provate; parere del 29 dicembre): (1) la
+  pagina tenuta più dei 6 s di `KEEP_MS`, finché la ricerca di myGlass è aperta: vero che ogni ricerca a più di 6 s
+  dall'altra ricarica tutto (4-5 s contro 1,5-3); conviene, ma è un cambio del patto dalle due parti (myGlass deve dire
+  quando la ricerca è aperta, o tenere il provider, perché Android non congeli myCar) e tiene 250-400 MB mentre è
+  aperta: mezza giornata con la prova. (2) Un limite solo: vero che sono due (12 s da quando la pagina parte, che
+  risponde con le righe già lette, e 13,5 s dalla richiesta, che risponde senza); il secondo vince solo se la pagina
+  parte più di 1,5 s dopo la richiesta (processo freddo, primo WebView): contare i 12 s dalla richiesta
+  (`postAtTime(giveUp, ask.started + SEARCH_MS)`) è una riga, e conviene. (3) Le parole al router prima di
+  `onPageFinished`: possibile, il guadagno (forse 1 s sulle sole ricerche a freddo) è da misurare, e tocca le fasi
+  `LOADING`/`CLEARING`; conviene poco se si fa la (1). (4) Una ricerca su YouTube (e YouTube Music, SoundCloud) svuota
+  la cache del motore web: vero e voluto (le parole sono nell'indirizzo della richiesta, e la cache tiene gli
+  indirizzi); costa che la ricerca dopo e le pagine dell'auto riscaricano i loro file. Evitarlo vorrebbe dire far
+  passare da myCar le richieste con le parole (cookie e risposte a mano): un giorno o più, e rischi per l'accesso.
   **Nelle note** (0.8.5, `.github/release-notes.md` e `changelog_61`): cosa fa, che parte solo da un sì dato in
   myGlass, dove si spegne, che gli accessi non escono, che in auto non cerca; e, chiaro, che legge i risultati dalla
   pagina web di ogni servizio e che le regole dei servizi, anche di Spotify, non lo permettono; che serve myGlass
