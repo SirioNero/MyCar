@@ -541,6 +541,17 @@ Rispondi sempre in **italiano**.
   `fix/door-spotify-languages` poi non servono più); (7) la porta con un accesso vero a un servizio, su un telefono;
   (8) la Home con la mappa su un telefono vero, prima del normale: negli emulatori una volta il sistema è caduto
   mentre la mappa partiva e una volta uno scatto è uscito nero, senza una causa trovata.
+  **La 0.8.6-alpha** (30 dicembre 2026; l'utente al coordinatore, che chiedeva «Parto con l'agente: prima le bozze delle
+  risposte, poi le correzioni per la 0.8.6-alpha?»: «Parti con tutto», evento dbbf93fa della sua sessione): ramo
+  `release/v0.8.6-alpha`, partito dal tag `v0.8.5-alpha2` (9cc8447b), versionCode 62. Due correzioni dai log delle
+  issue (#61): il sì di «Ricorda la mia scelta» che resta a viaggio in corso (vedi "Ricorda la mia scelta") e la ripresa
+  dopo lo schermo dell'auto che comincia come il primo avvio (vedi "Lo schermo ridato dall'auto"), detta nelle Novità e
+  nelle note per quel che è: una modifica da provare, nata da un log, non provata su quell'auto. Più la Mazda 2018 del
+  forum in CARS.md. `changelog_62`: le due righe, poi quelle della 0.8.5 con «From 0.8.5 (experimental): …» (la 0.8.5 è
+  uscita solo come sperimentale), poi le due della 0.8.4 come nella 0.8.5. Le note: le due correzioni in cima, poi la
+  0.8.5 coi titoli «…, from 0.8.5». I log delle issue dalla sessione non si scaricano (403 su
+  `github.com/user-attachments`): li ha letti il coordinatore, con le righe filtrate da lui, e nel repository non c'è
+  niente dei log. Prima del fast-forward e del link di pubblicazione si ferma: li controlla il coordinatore.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
@@ -1424,6 +1435,20 @@ Tutti i token in un solo posto, `car/design/`:
   tutte. Se nessuna è su Automatico o «Tramite myCar»: a fine viaggio il sì non si tiene (`park`), e uno già tenuto va via
   subito quando cambia una strada o si dimentica un'auto (`AudioCaptureService.routesChanged`, da `CarSettings.setAudioRoute`,
   `setCarRoute`, `CarProfiles.forget`). I testi non cambiano. Passo 6 dello scatto `remember-choice` (`drive route`).
+  **A viaggio in corso il sì resta** (0.8.6, issue #61; trovato nel log di una Golf VIII): il tasto dell'audio nel lettore
+  (o «Car audio») mette l'auto collegata su Bluetooth (`CarRoutes.keep`), la cattura si ferma e `park()`, con quell'unica
+  auto su Bluetooth, lasciava subito il sì; il tocco di ritorno su myCar, pochi secondi dopo, rifaceva la domanda di
+  Android a chi guidava (nel log due volte, una con un no prima del sì). Le righe «Bluetooth audio: not connected /
+  connected» lì accanto non erano un Bluetooth che cade: `BluetoothAudioCheck` guarda il vivavoce con l'audio tramite
+  myCar e l'A2DP col Bluetooth, e segue il cambio di strada. Ora, finché l'auto del viaggio è collegata
+  (`CarRoutes.car`), né `park()` né `letGoIfNoUse()` lasciano il sì (`KeptYesRules.letGoUnused` + `KeptYesTest`; nel log
+  «the sound went over Bluetooth with the car still connected - Android's yes is kept for now»), e il ritorno riparte
+  su di lui senza domanda; all'uscita dell'auto (`CarSettings.forgetCarLink` → `routesChanged`) le strade si guardano di
+  nuovo, e con ogni auto ancora su Bluetooth il sì va via allora, come deciso il 22 dicembre. Il viaggio finto della
+  build di prova ha un'auto (`drive car`, `drive car-gone`, `drive forget-car`); passo 6b dello scatto `remember-choice`
+  (Bluetooth e ritorno con l'auto collegata, poi l'auto che se ne va; il riassunto conta le domande, 0 attese).
+  Verificato in CI (30 dicembre, corse 52697949575 su API 37.0 e 52697952194 su API 34): 0 domande, sì tenuto e ripreso
+  senza domanda, sì che va via all'uscita dell'auto, i passi 1-7 come prima, nessuna caduta. Non provato in auto.
   Da Android 15 un'app che esce dallo stato «fermata» (fermata a mano dalle impostazioni di Android, o da un telefono che
   ferma le app tolte dalle recenti, e poi riaperta) riceve ACTION_BOOT_COMPLETED senza nessun riavvio: `BootReceiver`
   metteva la notifica «The phone restarted…» a ogni riapertura (visto in CI su API 37.0 nei log di `locked-audio`, mai
@@ -1915,6 +1940,21 @@ Tutti i token in un solo posto, `car/design/`:
   sulla sua proiezione e finisce con lei, e la domanda la rifanno `sharingEnded` e `CarUi`. Accanto alla mappa l'app musicale
   prende il posto solo della scelta automatica del viaggio quando non si collega
   (`mediaAutoPicked`), mai di un'app scelta dal guidatore.
+- **Lo schermo ridato dall'auto** (0.8.6, issue #61; `VideoResume.kt` + `VideoResumeTest`, in `MyCarRunner.onVideoFocus`
+  e `sendVideoFrame`). Quando l'auto si prende lo schermo myCar manda Stop; quando lo ridà, Start (`session_id` 1, come
+  sempre), la configurazione del codec salvata (non scritta nel log: si scrive solo quella del primo avvio), la richiesta
+  di un fotogramma chiave e lo schermo ridisegnato. Prima uscivano per primi i fotogrammi già nell'encoder, non chiave, e
+  `videoProjected` tornava vero prima che lo Start fosse in coda. Ora Start e configurazione vanno in coda prima di
+  riaprire il video, e i fotogrammi partono da un fotogramma chiave, come al primo avvio, il cui primo fotogramma è il
+  fotogramma chiave dell'encoder nuovo: trattenuti finché ne esce uno, richiesto di nuovo dopo 500 ms (`ASK_AGAIN_MS`,
+  con lo schermo ridisegnato), e dopo 6 s (`GIVE_UP_MS`, oltre il fotogramma chiave periodico di 5 s) mandati come
+  vengono, come prima. Nel log: «holding frames until a keyframe», «the picture again with a keyframe, N frame(s) held
+  back», «asked for again», «the frames go as they come». Nata dal log della Golf VIII (MIB3, «COCKPIT_MIB3OI_GP»): dopo
+  che l'auto ha ridato lo schermo, nessun fotogramma confermato per 3,7 s col collegamento ancora su, ma l'auto si stava
+  spegnendo: **non è dimostrato** che fosse questo, né che basti. Provata solo coi test JVM: l'emulatore della CI non ha
+  un'autoradio che si prenda e ridia lo schermo, e `FakeHeadUnit` arriva al ServiceDiscovery, non al video (servirebbero
+  encoder e schermo virtuale di Android). La ripresa funzionava già almeno sulla Caravelle della #55 (tre cambi di
+  schermo, tutti i fotogrammi confermati). Non provata in auto.
 - **Come è finito il processo di prima** (0.7, `LastExit.kt`): un crash nativo (motore web, grafica,
   sherpa-onnx) o Android che chiude myCar non lasciano righe nel log: il file si ferma. All'avvio
   (`MyCarActivity`, e l'anteprima) myCar scrive le uscite nuove da `ApplicationExitInfo` ("last exit:"
