@@ -24,8 +24,8 @@ internal class VideoResume(private val giveUpMs: Long = GIVE_UP_MS) {
         GAVE_UP,
     }
 
-    /** When the wait began, on the clock the caller gives; 0 when there's none. */
-    private var since = 0L
+    /** When the wait began, on the clock the caller gives; null when there's none. */
+    private var since: Long? = null
     private var askedAgain = false
 
     /** Frames held back in this wait. */
@@ -41,34 +41,37 @@ internal class VideoResume(private val giveUpMs: Long = GIVE_UP_MS) {
     }
 
     @get:Synchronized
-    val waiting: Boolean get() = since != 0L
+    val waiting: Boolean get() = since != null
 
     /** How long the wait has lasted at [now]; 0 with none. */
     @Synchronized
-    fun waitedMs(now: Long): Long = if (since == 0L) 0L else now - since
+    fun waitedMs(now: Long): Long = since?.let { now - it } ?: 0L
 
     /** A frame from the encoder at [now]: whether it goes. */
     @Synchronized
-    fun admit(keyFrame: Boolean, now: Long): Admit = when {
-        since == 0L -> Admit.SEND
-        keyFrame -> {
-            since = 0L
-            Admit.RESUMED
-        }
-        now - since >= giveUpMs -> {
-            since = 0L
-            Admit.GAVE_UP
-        }
-        else -> {
-            held++
-            Admit.HOLD
+    fun admit(keyFrame: Boolean, now: Long): Admit {
+        val began = since ?: return Admit.SEND
+        return when {
+            keyFrame -> {
+                since = null
+                Admit.RESUMED
+            }
+            now - began >= giveUpMs -> {
+                since = null
+                Admit.GAVE_UP
+            }
+            else -> {
+                held++
+                Admit.HOLD
+            }
         }
     }
 
     /** At [now]: whether to ask the encoder for its keyframe again (once a wait, [ASK_AGAIN_MS] in). */
     @Synchronized
     fun askAgain(now: Long): Boolean {
-        if (since == 0L || askedAgain || now - since < ASK_AGAIN_MS) return false
+        val began = since ?: return false
+        if (askedAgain || now - began < ASK_AGAIN_MS) return false
         askedAgain = true
         return true
     }
