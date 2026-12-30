@@ -1,0 +1,46 @@
+06:27:59.651 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261230-062759.log (process 5217)
+06:27:59.685 I APP   last exit: stopped on request at 2026-12-30 06:27:58 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 82 MB, rss 173 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 5160
+06:27:59.990 I APP   projecting 1920x720 @ 240dpi
+06:27:59.990 I APP   preview: displayId=5
+06:28:01.472 I APP   prefetch done in 1240ms
+06:28:01.977 I APP   weather: loaded
+06:28:02.842 I APP   preview: demo song playing
+06:28:03.301 E APP   preview: no frame yet for step 0
+06:28:05.966 I APP   assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+06:28:06.360 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+06:28:06.584 I APP   host: binding to app.vela/.car.VelaCarAppService
+06:28:07.066 I APP   host: bound; requesting app info
+06:28:07.071 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+06:28:07.074 I APP   host: handshake accepted; creating the app
+06:28:07.315 I APP   host: created; starting
+06:28:07.388 I APP   host: app asked for a surface (callback=true)
+06:28:07.788 I APP   preview: wrote preview-0.png
+06:28:07.811 I APP   ============================================================
+06:28:07.818 I APP   VERDICT: app.vela accepted myCar as a template host
+06:28:07.819 I APP   Handshake completed at car API level 8.
+06:28:07.820 I APP   ============================================================
+06:28:08.039 I APP   stage: surface ready at 1179x696
+06:28:08.123 I APP   host: template = NavigationTemplate
+06:28:08.125 I APP   host: lent the app a 1179x696 @240dpi surface
+06:28:08.166 I APP   host: map start: NavigationTemplate counts as other
+06:28:09.283 I APP   stage: surface destroyed
+06:28:09.539 I APP   stage: surface ready at 1776x720
+06:28:09.774 I APP   host: took the surface back
+06:28:09.856 I APP   host: lent the app a 1776x720 @240dpi surface
+06:28:10.002 I APP   preview: wrote preview-1.png
+06:28:12.559 I APP   preview: wrote preview-2.png
+06:28:15.152 I APP   mini player: let go at 0.54751134,0.20930232
+06:28:15.293 I APP   preview: wrote preview-3.png
+06:28:17.562 I APP   preview: wrote preview-4.png
+06:28:18.640 I APP   stage: surface destroyed
+06:28:18.906 I APP   stage: surface ready at 1179x696
+06:28:18.940 I APP   host: took the surface back
+06:28:19.182 I APP   host: lent the app a 1179x696 @240dpi surface
+06:28:20.256 I APP   preview: wrote preview-5.png
+06:28:21.275 I APP   stage: surface destroyed
+06:28:21.625 I APP   stage: surface ready at 1776x720
+06:28:21.650 I APP   host: took the surface back
+06:28:21.730 I APP   host: lent the app a 1776x720 @240dpi surface
+06:28:22.583 I APP   preview: wrote preview-6.png
+06:28:24.941 I APP   preview: wrote preview-7.png
+06:28:27.747 I APP   preview: wrote preview-8.png

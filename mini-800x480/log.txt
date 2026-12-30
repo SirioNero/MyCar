@@ -1,0 +1,35 @@
+--------- beginning of main
+12-30 06:28:39.381  6282  6282 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261230-062839.log (process 6282)
+12-30 06:28:39.413  6282  6303 I myCar   : last exit: stopped on request at 2026-12-30 06:28:38 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 148 MB, rss 240 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6243
+12-30 06:28:39.582  6282  6282 I myCar   : projecting 800x480 @ 160dpi
+12-30 06:28:39.583  6282  6282 I myCar   : preview: displayId=8
+12-30 06:28:40.439  6282  6331 I myCar   : prefetch done in 637ms
+12-30 06:28:41.987  6282  6282 I myCar   : preview: demo song playing
+12-30 06:28:42.206  6282  6282 E myCar   : preview: no frame yet for step 0
+12-30 06:28:43.648  6282  6282 I myCar   : assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-30 06:28:44.320  6282  6282 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-30 06:28:44.455  6282  6282 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-30 06:28:44.880  6282  6282 I myCar   : host: bound; requesting app info
+12-30 06:28:44.890  6282  6282 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-30 06:28:44.903  6282  6282 I myCar   : host: handshake accepted; creating the app
+12-30 06:28:45.024  6282  6282 I myCar   : host: created; starting
+12-30 06:28:45.043  6282  6327 I myCar   : host: app asked for a surface (callback=true)
+12-30 06:28:45.052  6282  6282 I myCar   : ============================================================
+12-30 06:28:45.052  6282  6282 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-30 06:28:45.053  6282  6282 I myCar   : Handshake completed at car API level 8.
+12-30 06:28:45.053  6282  6282 I myCar   : ============================================================
+12-30 06:28:45.109  6282  6282 I myCar   : host: template = NavigationTemplate
+12-30 06:28:45.134  6282  6282 I myCar   : host: map start: NavigationTemplate counts as other
+12-30 06:28:45.252  6282  6282 I myCar   : stage: surface ready at 461x464
+12-30 06:28:45.437  6282  6282 I myCar   : host: lent the app a 461x464 @160dpi surface
+12-30 06:28:46.273  6282  6282 I myCar   : preview: wrote preview-0.png
+12-30 06:28:47.754  6282  6282 I myCar   : stage: surface destroyed
+12-30 06:28:48.095  6282  6282 I myCar   : stage: surface ready at 704x480
+12-30 06:28:48.105  6282  6282 I myCar   : host: took the surface back
+12-30 06:28:48.197  6282  6282 I myCar   : host: lent the app a 704x480 @160dpi surface
+12-30 06:28:48.525  6282  6362 W myCar   : weather fetch failed: SocketTimeoutException
+12-30 06:28:48.784  6282  6282 I myCar   : preview: wrote preview-1.png
+12-30 06:28:51.253  6282  6282 I myCar   : preview: wrote preview-2.png
+12-30 06:28:53.610  6282  6282 I myCar   : mini player: let go at 0.7920792,0.18023255
+12-30 06:28:53.792  6282  6282 I myCar   : preview: wrote preview-3.png
+12-30 06:28:56.633  6282  6362 W myCar   : weather fetch failed: SocketTimeoutException

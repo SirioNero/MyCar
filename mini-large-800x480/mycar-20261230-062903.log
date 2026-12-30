@@ -1,0 +1,32 @@
+06:29:03.644 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261230-062903.log (process 6635)
+06:29:03.655 I APP   last exit: stopped on request at 2026-12-30 06:29:03 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 119 MB, rss 212 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6598
+06:29:03.742 I APP   projecting 800x480 @ 160dpi
+06:29:03.742 I APP   preview: displayId=11
+06:29:04.056 I APP   prefetch done in 178ms
+06:29:05.129 I APP   weather: loaded
+06:29:05.465 I APP   preview: demo song playing
+06:29:06.144 I APP   assistant: speech engine com.google.android.tts (Speech Services by Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+06:29:06.381 I APP   preview: wrote preview-0.png
+06:29:07.561 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+06:29:07.596 I APP   host: binding to app.vela/.car.VelaCarAppService
+06:29:07.706 I APP   host: bound; requesting app info
+06:29:07.715 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+06:29:07.717 I APP   host: handshake accepted; creating the app
+06:29:07.817 I APP   host: created; starting
+06:29:07.824 I APP   host: app asked for a surface (callback=true)
+06:29:07.867 I APP   ============================================================
+06:29:07.869 I APP   VERDICT: app.vela accepted myCar as a template host
+06:29:07.869 I APP   Handshake completed at car API level 8.
+06:29:07.870 I APP   ============================================================
+06:29:07.955 I APP   stage: surface ready at 440x460
+06:29:07.988 I APP   host: lent the app a 440x460 @160dpi surface
+06:29:08.063 I APP   host: template = NavigationTemplate
+06:29:08.118 I APP   host: map start: NavigationTemplate counts as other
+06:29:11.103 I APP   preview: wrote preview-1.png
+06:29:11.593 I APP   stage: surface destroyed
+06:29:11.945 I APP   stage: surface ready at 680x480
+06:29:12.121 I APP   host: took the surface back
+06:29:12.219 I APP   host: lent the app a 680x480 @160dpi surface
+06:29:12.963 I APP   preview: wrote preview-2.png
+06:29:15.440 I APP   preview: wrote preview-3.png
+06:29:17.937 I APP   preview: wrote preview-4.png
