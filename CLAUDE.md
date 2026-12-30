@@ -552,6 +552,20 @@ Rispondi sempre in **italiano**.
   0.8.5 coi titoli «…, from 0.8.5». I log delle issue dalla sessione non si scaricano (403 su
   `github.com/user-attachments`): li ha letti il coordinatore, con le righe filtrate da lui, e nel repository non c'è
   niente dei log. Prima del fast-forward e del link di pubblicazione si ferma: li controlla il coordinatore.
+  Le Novità le ha rilette il supervisore di estetica (nomi delle impostazioni tra virgolette; la riga 1 senza «finché
+  l'auto è collegata», che chi tiene il sì fino al riavvio leggerebbe come un limite nuovo; la riga 2 che parte da che
+  cosa è successo, con l'invito a condividere il log; «Golf 8» su una riga): applicato. Lasciato un suo punto facoltativo,
+  di prima: sull'auto la terza voce dell'elenco tagliata a metà sul bordo basso (una sfumatura come sulla Home).
+  **Provato sul codice finale** (240835bc; dopo, solo questo file e le note): Build verde (52704250136, coi test JVM,
+  `VideoResumeTest` 6 e `KeptYesTest`); Release check `tag=branch`, `lan`: `over=v0.8.5-alpha2` su Android 17
+  (52704248993: «Success» da 61 a 62, «settings: 7 files, each as it was», la bandiera, nessun crash, le due righe «At
+  home:») e `over=v0.8.3-beta` su Android 16 (52704251683: «Success» da 59 a 62, «settings: 6 files, each as it was», la
+  bandiera, nessun crash, le due righe «At home:»); Car preview `whats-new remember-choice` su Android 17 (52704254557,
+  `ci/g-final`): le Novità coi testi finali sull'auto a 1920x720 e 800x480 e sul telefono, il passo 6b con 0 domande,
+  nessuna caduta. Prima, sullo stesso ramo: `remember-choice` su Android 17 e 14 (52697949575, 52697952194). Una Build
+  rossa in mezzo (49d88ac8-aa1ad6d0): `VideoResume` usava 0 per «nessuna attesa», e i test che cominciano a 0 cadevano
+  (corretto in 368ee090; su un telefono l'orologio lì non vale mai 0). Scaricamenti delle ultime 4 versioni (30
+  dicembre, 07:24 UTC): 0.8.5-alpha2 30, 0.8.5-alpha 30, 0.8.4-alpha 87, 0.8.3-beta 412.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già

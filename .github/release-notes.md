@@ -10,7 +10,11 @@ myCar 0.8.6: two fixes from drivers' logs. With "Remember my choice", switching 
 - A whole picture that's late doesn't hold the screen long: myCar asks for it again after half a second, and after 6 seconds it sends the frames as they come, as before.
 
 ## Checked
-- CHECKS_0_8_6
+- Built and unit-tested in CI: the rule that keeps the yes while the car is connected, and the order of the picture's restart (from a whole picture on; asked again after half a second; after 6 seconds, the frames as they come).
+- The yes kept during a drive, in CI's emulator with Android 17 and Android 14, with a test drive whose car says who it is: with the car connected, Bluetooth and back as the player's button does it; the yes stays and the way back starts the sound with no question (no question in that stretch); Bluetooth again and the car going: the yes goes then. The other steps of the same check as before, and no crash. Again on Android 17 on this version's last code.
+- The update, with this version signed with myCar's key: over the published 0.8.5-alpha2 on Android 17, and over the published 0.8.3-beta on Android 16. Android takes it, the settings stay file by file, the flag of an update comes up, nothing crashes, and Home Assistant and Music Assistant are reached at home.
+- What's new, on Android 17: on the car's screen at 1920x720 and 800x480, and on the phone in English, Italian and pirate Italian. The two new lines were rewritten as the aesthetics supervisor proposed.
+- Not tried: in a car, on a real phone, on GrapheneOS. The picture's restart has no check beyond its unit tests: CI's emulator has no head unit that takes its screen and gives it back.
 
 ## The Home, with a map, from 0.8.5
 **The map is new, and so far it has run only in emulators, never on a real phone.** Before anything else:
