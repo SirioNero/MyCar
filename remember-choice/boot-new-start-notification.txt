@@ -1,0 +1,4 @@
+                android.title=String (Prepare the audio for the car)
+                android.reduced.images=Boolean (true)
+                android.template=String (android.app.Notification$BigTextStyle)
+                android.text=String (The phone restarted, so Android will ask again before myCar can send the sound to the car. Tap to answer now, at home, instead of in the car.)
