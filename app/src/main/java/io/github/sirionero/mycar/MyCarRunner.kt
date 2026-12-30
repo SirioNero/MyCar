@@ -1425,6 +1425,18 @@ class MyCarRunner(
     private fun sendVideoFrame(data: ByteArray, presentationTimeUs: Long, keyFrame: Boolean) {
         // The car is showing its own screen and would throw these away.
         if (!videoProjected) return
+        // Back from the car's own screen: from a keyframe on (see onVideoFocus).
+        when (resume.admit(keyFrame, SystemClock.elapsedRealtime())) {
+            VideoResume.Admit.SEND -> Unit
+            VideoResume.Admit.HOLD -> {
+                if (resume.held == 1) log.i("video: back from the car's own screen - holding frames until a keyframe")
+                return
+            }
+            VideoResume.Admit.RESUMED -> log.i("video: the picture again with a keyframe, ${resume.held} frame(s) held back")
+            VideoResume.Admit.GAVE_UP -> log.w(
+                "video: no keyframe ${VideoResume.GIVE_UP_MS} ms after the car's own screen - the frames go as they come",
+            )
+        }
         synchronized(ackLock) {
             val waitStart = System.currentTimeMillis()
             while (running && inFlight >= maxUnacked) {
@@ -1505,6 +1517,28 @@ class MyCarRunner(
 
     /** Whether the car is showing myCar; false while it shows its own interface. */
     @Volatile private var videoProjected = true
+
+    /** The picture back from the car's own screen: from a keyframe on (VideoResume). */
+    private val resume = VideoResume()
+
+    /**
+     * A keyframe asked for at the car's hand-back that's late ([VideoResume.ASK_AGAIN_MS]): asked for again,
+     * the screen drawn again too, since a still screen makes no frames. The periodic keyframe comes regardless.
+     */
+    private fun watchResume() {
+        Thread({
+            try {
+                Thread.sleep(VideoResume.ASK_AGAIN_MS)
+                if (running && !stopped && videoProjected && resume.askAgain(SystemClock.elapsedRealtime())) {
+                    log.i("video: no keyframe ${VideoResume.ASK_AGAIN_MS} ms after the car's own screen - asked for again")
+                    videoSource?.requestSyncFrame()
+                    projection?.onRefresh()
+                }
+            } catch (e: InterruptedException) {
+                return@Thread
+            }
+        }, "mycar-video-resume").apply { isDaemon = true }.start()
+    }
     /** The encoder's SPS/PPS, resent when the car hands its screen back. */
     @Volatile private var lastCodecConfig: ByteArray? = null
 
@@ -1540,11 +1574,11 @@ class MyCarRunner(
             if (projected) pictureAgain()
             return
         }
-        videoProjected = projected
+        if (!projected) videoProjected = false
         CarFocus.set(projected)
         SessionReport.carOwnScreen(!projected)
         if (projected) {
-            log.i("the car handed its screen back - restarting the stream")
+            log.i("the car handed its screen back - Start and the codec config first, then the picture from a keyframe on")
             // Frames sent just before the car took over may never be acked.
             synchronized(ackLock) {
                 inFlight = 0
@@ -1555,10 +1589,16 @@ class MyCarRunner(
             send(MSG_MEDIA_START, start, encrypted = true, channel = videoChannelId)
             log.i("-> Start(session_id=$SESSION_ID)")
             lastCodecConfig?.let { send(MSG_MEDIA_CODEC_CONFIG, it, encrypted = true, channel = videoChannelId) }
+            // Only now do frames go (sendVideoFrame), none ahead of Start and the codec config, and from a
+            // keyframe on, as at the first start (VideoResume): a car whose decoder the Stop reset can't
+            // decode the frames that were in the encoder.
+            resume.begin(SystemClock.elapsedRealtime())
+            videoProjected = true
             videoSource?.requestSyncFrame()
             // A still screen makes no frames, so the keyframe asked for would never come: the car
             // stayed black, or on the picture from before, until something on it moved.
             projection?.onRefresh()
+            watchResume()
         } else {
             // A phone ends the stream when the car takes its screen. LIVI switches on the focus
             // answer alone, but the 2018 Uconnect kept showing our last frame until it got Stop.
