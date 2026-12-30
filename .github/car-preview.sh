@@ -1897,6 +1897,27 @@ remember_choice() {
     projection_state $d/projection-5-bluetooth.txt
     drive route --es route auto
     drive question --es question rule
+    # Issue 61: with the drive's car connected, the player's sound button puts this car on Bluetooth and back.
+    # The yes stays and the way back asks nothing; it goes only as the car goes, this car still on Bluetooth.
+    echo "remember-choice: 6b. with the car connected, a tap to Bluetooth and one back: the yes stays, no question"
+    drive question --es question screen
+    drive route --es route link
+    drive car --es car "hu:remember-choice"
+    drive start; sleep 5
+    tap_start; sleep 8
+    drive route --es route bluetooth; sleep 3
+    drive state
+    drive route --es route link; sleep 5
+    drive state
+    adb exec-out screencap -p > $d/06b-back-to-mycar.png
+    drive route --es route bluetooth; sleep 3
+    drive end; sleep 2
+    drive car-gone; sleep 3
+    drive state
+    projection_state $d/projection-6b-car-gone.txt
+    drive forget-car --es car "hu:remember-choice"
+    drive route --es route auto
+    drive question --es question rule
     echo "remember-choice: 7. Android's boot completed, as the system sends it, with myCar's process gone"
     # First with the phone not restarted: from Android 15 an app that was stopped and is opened again is sent
     # it too, and "The phone restarted" came up with no restart. Then with the phone's count of starts moved
@@ -1927,7 +1948,10 @@ remember_choice() {
     adb logcat -d -s myCar > $d/log.txt
     adb logcat -d -b crash > $d/crash.txt 2>&1
     echo "--- remember-choice: what the log says ---"
-    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|Stop|asking|myCar isn't|the phone restarted|every car)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -100
+    grep -hE "debug drive|audio: (Android|capturing|a drive|the kept|the sound went|Stop|asking|myCar isn't|the phone restarted|every car)|bench sink: (started|stopped|[0-9]+ chunks)" $d/log.txt | cut -c1-220 | head -140
+    echo "--- remember-choice 6b: Android's questions from the first tap to Bluetooth to the car going (0 expected) ---"
+    awk '/the drive.s car is hu:remember-choice/ { car = 1 } car && /debug drive: route bluetooth/ { on = 1 }
+        on && /Android.s question asked/ { n++ } /debug drive: car-gone/ { on = 0 } END { print n + 0 }' $d/log.txt
     grep -h "FATAL\|AndroidRuntime" $d/crash.txt || echo "remember-choice: no crash"
     cat $d/boot-notification.txt
     echo "--- remember-choice: boot completed with no restart, then after one ---"

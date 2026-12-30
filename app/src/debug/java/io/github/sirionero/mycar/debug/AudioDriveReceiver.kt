@@ -85,6 +85,21 @@ class AudioDriveReceiver : BroadcastReceiver() {
                 io.github.sirionero.mycar.car.CarSettings.setAudioRoute(route)
                 MyCarLog.i("debug drive: route ${route.id}, a kept yes worth keeping: ${KeptYes.worthKeeping()}")
             }
+            // --es car <key>: the drive's car says who it is, as a real one does after the service discovery
+            // (CarSettings.carIdentified), so a route chosen now is that car's. "car-gone": it goes, as at a
+            // session's end (CarSettings.forgetCarLink). "forget-car --es car <key>": its kept route goes too.
+            "car" -> {
+                io.github.sirionero.mycar.car.CarSettings.carIdentified(intent.getStringExtra("car") ?: "hu:debug-car")
+                MyCarLog.i("debug drive: the drive's car is ${io.github.sirionero.mycar.audio.CarRoutes.car}")
+            }
+            "car-gone" -> {
+                io.github.sirionero.mycar.car.CarSettings.forgetCarLink()
+                MyCarLog.i("debug drive: the car went")
+            }
+            "forget-car" -> {
+                io.github.sirionero.mycar.audio.CarRoutes.forget(intent.getStringExtra("car") ?: "hu:debug-car")
+                MyCarLog.i("debug drive: the car's own route forgotten")
+            }
         }
     }
 
