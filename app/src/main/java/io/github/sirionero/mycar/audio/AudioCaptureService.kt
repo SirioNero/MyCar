@@ -334,13 +334,17 @@ class AudioCaptureService : Service() {
             return
         }
         // Every car on Bluetooth: no drive would use it, and Android's sign of a shared screen would stay on
-        // for nothing.
-        if (!KeptYes.worthKeeping()) {
+        // for nothing. Not while the car is still connected (the sound moved to Bluetooth by the player's
+        // button may come back in a moment): decided as the drive ends (CarSettings.forgetCarLink).
+        val worth = KeptYes.worthKeeping()
+        val carConnected = CarRoutes.car != null
+        if (KeptYesRules.letGoUnused(worth, carConnected)) {
             MyCarLog.i("audio: every car takes its sound over Bluetooth - Android's yes isn't kept")
             unmutePhone()
             end()
             return
         }
+        if (!worth) MyCarLog.i("audio: the sound went over Bluetooth with the car still connected - Android's yes is kept for now")
         // The capture's own end gives the speaker back and says the capture stopped (see beginCapture).
         reading = false
         runCatching { thread?.join(500) }
@@ -409,7 +413,8 @@ class AudioCaptureService : Service() {
 
     /** The car audio routes changed: with every car on Bluetooth now, the kept yes goes at once. */
     private fun letGoIfNoUse() {
-        if (!parked || KeptYes.worthKeeping()) return
+        // A car still connected: once the drive is over (see park).
+        if (!parked || !KeptYesRules.letGoUnused(KeptYes.worthKeeping(), carConnected = CarRoutes.car != null)) return
         MyCarLog.i("audio: every car takes its sound over Bluetooth now - Android's yes goes")
         end()
     }

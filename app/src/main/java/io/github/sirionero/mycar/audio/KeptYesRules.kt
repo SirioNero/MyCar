@@ -87,6 +87,14 @@ object KeptYesRules {
         if (cars.isEmpty()) everyCar else cars.any { it ?: everyCar }
 
     /**
+     * Whether a yes with no use now ([worth], from [worthKeeping]) goes at once. Not while a car is
+     * connected ([carConnected]): a tap on the player's sound button puts this car on Bluetooth, the
+     * capture stops and, with every car on Bluetooth, the yes went; the tap back to myCar a few seconds
+     * later put Android's question up in the middle of the drive. Decided once the drive is over.
+     */
+    fun letGoUnused(worth: Boolean, carConnected: Boolean): Boolean = !worth && !carConnected
+
+    /**
      * What works of the setting [keep] on this phone. Where Android answers the question with no window
      * (PROJECT_MEDIA allowed from a computer: [answeredWithoutWindow]) and myCar may ask it from over the
      * lock screen ([opensOverLock]: its accessibility service on, or a car allowed to connect by itself),

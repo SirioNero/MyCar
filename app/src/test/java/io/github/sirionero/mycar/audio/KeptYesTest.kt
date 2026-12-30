@@ -124,6 +124,17 @@ class KeptYesTest {
     }
 
     @Test
+    fun `a yes with no use goes only once the drive is over`() {
+        // The car still connected: the sound moved to Bluetooth by a tap may come back by the next one.
+        assertFalse(KeptYesRules.letGoUnused(worth = false, carConnected = true))
+        // The drive over with every car on Bluetooth: it goes, as before.
+        assertTrue(KeptYesRules.letGoUnused(worth = false, carConnected = false))
+        // Worth keeping: it stays, with a car or without.
+        assertFalse(KeptYesRules.letGoUnused(worth = true, carConnected = true))
+        assertFalse(KeptYesRules.letGoUnused(worth = true, carConnected = false))
+    }
+
+    @Test
     fun `an unknown or missing setting is the default`() {
         assertEquals(KeepYes.DEFAULT, KeepYes.of(null))
         assertEquals(KeepYes.DEFAULT, KeepYes.of("forever"))

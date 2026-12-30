@@ -469,6 +469,8 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
         audioRouteFlow.value = saved
         pipeAudioFlow.value = saved == AudioRoute.CAR_LINK
         followRouteForDirections()
+        // A yes kept with the car connected, every car on Bluetooth by then: it goes now that the drive is over.
+        io.github.sirionero.mycar.audio.AudioCaptureService.routesChanged()
     }
 
     /**
