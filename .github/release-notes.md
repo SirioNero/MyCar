@@ -1,12 +1,18 @@
-myCar 0.8.5: a new Home on the phone, with a map behind it and a bar to look up a place and send it to the car; notifications you can read while myCar keeps Android's yes; Roger in the status bar; and myGlass, the Home screen by the same author, can search the music and video services that are on in myCar.
+myCar 0.8.6: two fixes from drivers' logs. With "Remember my choice", switching the car's sound to Bluetooth and back during a drive no longer brings Android's question back; and when the car gives its screen back after showing its own, myCar starts the picture again as at the start of a drive. It also brings everything from 0.8.5, which came out only as test builds: a new Home on the phone with a map and a bar to look up a place and send it to the car, notifications you can read while myCar keeps Android's yes, Roger in the status bar, and Search from myGlass.
 
-## Since the first test build, 0.8.5-alpha
-Three things changed, all in Search from myGlass. The rest is the same.
-- **Spotify's songs now arrive in every language.** With myCar in a language other than English (seen in Italian and in German), a search from myGlass never gave a song of Spotify's: it ended after a few seconds with nothing. There Spotify's page writes its links another way ("/intl-it/track/..." in Italian), and myCar read none of them. Now it reads them, with who sings each song, and gives myGlass one address for a song whatever the language.
-- **"Is a person there?" only when the page really asks.** Spotify's page always carries the hidden frame of a check that asks nothing. Until the results came, myCar took that frame for the question and gave up after about two and a half seconds: every time where it read no result, and in English when the results were slow. Now only a challenge that shows on the page counts; otherwise myCar waits for the results as long as it always could, 12 seconds.
-- **The words of a search and Android's system log.** myCar stops the requests by which a service's page would tell other sites what was searched. The web engine wrote on the page's console that those requests were blocked, with the page's address beside them, which has the words. myCar keeps that console to itself; but when a car connected in the middle of a search from myGlass the page was closed at that very moment, and the engine could copy a few of those lines into Android's system log, with the words of that one search in them. That is the phone's own log, read from a computer (adb) or in a bug report: other apps can't read it, and it is overwritten as the phone runs. myCar's own log, the one you can share from Settings, and its files never had the words. In the checks: with this build before its last change, the words were in the system log twice, once on Android 17 and once on Android 15. With 0.8.5-alpha as published, in 19 tries, lines about blocked requests reached the system log twice, both times without the words in them; the same code is in it, so there it can happen. Now a stopped request is answered in a way that leaves the engine nothing to write.
+## Remember my choice, during a drive
+- With the car's sound through myCar, the sound button in the player (or Car audio in the settings) puts the car on Bluetooth and back. With every car on Bluetooth after that tap, myCar let Android's yes go at once, and the tap back to myCar a few seconds later put Android's question up in the middle of the drive. A driver's log showed it twice in one drive, once with a "no" before the "yes".
+- Now myCar keeps the yes while the car is connected, and the way back starts the sound with no question. If the car is still on Bluetooth when the drive ends, the yes goes then, as before: with every car on Bluetooth, no drive would use it.
 
-## The Home, with a map
+## The picture after the car's own screen
+- When the car gives its screen back after showing one of its own (its radio, its menu, a short stop), myCar now starts the picture again the way it does at the start of a drive: first the messages the car needs to decode it, then the frames from a whole picture (a keyframe) on. Before, a few frames that can't be decoded on their own could go first, and for an instant a frame could go ahead of the start.
+- **A change to try.** It comes from the log of a Volkswagen Golf 8 (MIB3) whose screen stays black after a short stop: in that log, after the car gave its screen back, it confirmed none of myCar's frames. It hasn't been tried in that car, nor in any other: CI's emulator has no head unit to take its screen back. If the screen still stays black, the log of that drive helps (Settings > Help and tools > Live logs > "Save as file").
+- A whole picture that's late doesn't hold the screen long: myCar asks for it again after half a second, and after 6 seconds it sends the frames as they come, as before.
+
+## Checked
+- CHECKS_0_8_6
+
+## The Home, with a map, from 0.8.5
 **The map is new, and so far it has run only in emulators, never on a real phone.** Before anything else:
 - **What is downloaded, and from whom.** The map is on from the start. While the Home shows, the phone downloads the map from OpenFreeMap (tiles.openfreemap.org): the part you look at and, as the Home opens, the part around you if myCar already has the Location permission. So OpenFreeMap, and the network that serves it, see which part of the map that is, not the exact spot you're at. Nothing is downloaded with the Home out of sight. The words of a search go to Photon's public server (photon.komoot.io, run by komoot), only when you press Search.
 - **How to turn it off.** Settings > General > Home > "Map on the Home". Nothing of the map is downloaded then, and the search still works.
@@ -25,7 +31,7 @@ What it does:
 - The map is drawn by native code on the phone's graphics driver. If myCar goes down twice in a row while the map is starting, before its streets have drawn, the map is left off and the Home says so, with "Try again": nobody is locked out of the app by a map. A crash of myCar counts, and so does the phone's whole system going down with it; a run you stop yourself, an update or Android closing myCar for memory don't.
 - On a phone that can't draw the map (no Vulkan) the Home stays as with the map off, and Settings says why.
 
-## Car audio
+## Car audio, from 0.8.5
 - With "Remember my choice" keeping Android's yes after the drive ("4 hours after the drive", or "Until the phone restarts", the default), from Android 16 Android's question now offers to share one app. Any app will do: the question speaks of that app alone, but the car still gets the sound of every app on the phone, and notifications keep showing what they say. Until now the entire screen was shared, and from Android 15 Android hid what notifications say for as long as the yes was kept.
 - It takes 3 taps instead of 1: myCar's note ("Android will ask what to share", Next), Android's question with "Share one app" already picked (Next), then any app in the list, which Android opens. With "Until the phone restarts" that happens once after each restart.
 - With "During the drive", and on Android 15 and earlier, the question stays as it was: the entire screen, one tap.
@@ -34,11 +40,11 @@ What it does:
 - Voice with the phone locked needs the capture's service to hold the microphone: Android silences it for an app in the background otherwise, and gives it to a service only while myCar is in front. With one app shared, Android's answer comes with the app you picked in front. So the service now comes up when you tap Next on myCar's note, with a notification of its own, and waits for the answer. It records nothing itself. With a no or Cancel it goes at once; with no answer, after 5 minutes.
 - The red sign of a shared screen is Android's own: it stays while a yes is kept.
 
-## Status bar
+## Status bar, from 0.8.5
 - myCar's notifications (the drive, the car's audio and the yes kept, the position during a drive, the phone's screen shared) have the Roger icon.
 - From Android 16 the drive's notification asks Android to promote it while the car shows myCar. Android 17 then shows Roger in a chip next to the clock, hidden while myCar is on the phone's screen and while the phone is locked. The chip can be turned off in myCar's notification settings.
 
-## Search from myGlass
+## Search from myGlass, from 0.8.5
 - myGlass is a Home screen (a launcher) by myCar's author. Its search can now find songs and videos in the services that are on in myCar's Music settings (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. It needs myGlass 0.9.0 or newer; without myGlass on the phone nothing changes, and nothing new shows.
 - Nothing is searched until you say yes on the card myGlass shows when it finds myCar. "Search from myGlass" in Settings > Music, there only with myGlass installed, turns it off, and says what it does also while it is off.
 - The sign-ins never leave myCar: myGlass gets only answers (title, artist, length, cover, the song's web address), never a cookie, a token or a password. myCar answers myGlass alone, checked by its name and its signature at every call.
@@ -47,6 +53,11 @@ What it does:
 - Nothing is searched while myCar is on a car's screen, and a search under way stops when a car connects: the car's own pages are never touched.
 - A service may answer a search with a challenge on its page that asks whether a person is there: that search then gives nothing, and the next one may.
 - The other services (Apple Music, Amazon Music, Deezer, TIDAL, Qobuz, the other Cinema sites) give no results: myGlass gets only the address of their results page.
+
+## Search from myGlass: what 0.8.5-alpha2 changed
+- **Spotify's songs now arrive in every language.** With myCar in a language other than English (seen in Italian and in German), a search from myGlass never gave a song of Spotify's: it ended after a few seconds with nothing. There Spotify's page writes its links another way ("/intl-it/track/..." in Italian), and myCar read none of them. Now it reads them, with who sings each song, and gives myGlass one address for a song whatever the language.
+- **"Is a person there?" only when the page really asks.** Spotify's page always carries the hidden frame of a check that asks nothing. Until the results came, myCar took that frame for the question and gave up after about two and a half seconds: every time where it read no result, and in English when the results were slow. Now only a challenge that shows on the page counts; otherwise myCar waits for the results as long as it always could, 12 seconds.
+- **The words of a search and Android's system log.** myCar stops the requests by which a service's page would tell other sites what was searched. The web engine wrote on the page's console that those requests were blocked, with the page's address beside them, which has the words. myCar keeps that console to itself; but when a car connected in the middle of a search from myGlass the page was closed at that very moment, and the engine could copy a few of those lines into Android's system log, with the words of that one search in them. That is the phone's own log, read from a computer (adb) or in a bug report: other apps can't read it, and it is overwritten as the phone runs. myCar's own log, the one you can share from Settings, and its files never had the words. In the checks: with this build before its last change, the words were in the system log twice, once on Android 17 and once on Android 15. With 0.8.5-alpha as published, in 19 tries, lines about blocked requests reached the system log twice, both times without the words in them; the same code is in it, so there it can happen. Now a stopped request is answered in a way that leaves the engine nothing to write.
 
 ## Maps, from 0.8.4
 0.8.4 came out only as an experimental release: who comes from 0.8.3 gets this with 0.8.5.
@@ -62,7 +73,7 @@ What it does:
 - "Show on the phone", there only while the car stands still, brings myCar to the front of the phone with the card. For a moment the page says where to look: with the phone locked, unlock it and open myCar.
 - Once a map app is on the phone the map starts by itself, also in the middle of a drive: no need to connect the car again.
 
-## Checked
+## Checked in 0.8.5
 - Built and unit-tested in CI: the rules of the kept yes and of the question for one app; for Search from myGlass, who may call, what a page's row must have to be passed on, the two tables of services saying the same; for the Home, the link a map app is given for a place, the wait for the tap on the route to it, what is read of Photon's answers, the area a search may send and when the Home asks first, which places are kept as recent, when the map is left off.
 - This version joins two branches that were checked apart. On the joined code, in CI's emulator:
   - The yes kept and the notifications, on Android 17 and Android 16, with myCar not holding the permission that keeps notifications visible, and a test app that plays a tone and posts a message. With "During the drive": the entire screen with one tap, and the message hidden while the yes is kept. With "Until the phone restarts": myCar's note, then one app in 3 taps; the tone's sound captured, the message's text shown (also after closing the app that was shared), and the next drive, with the phone locked by a PIN, starting with no question. On Android 15, where the question stays the entire screen: one tap in both cases, and the message hidden.
