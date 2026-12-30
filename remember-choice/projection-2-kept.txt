@@ -1,0 +1,28 @@
+MEDIA PROJECTION MANAGER (dumpsys media_projection)
+Media Projection: 
+Projection:
+    packageName: io.github.sirionero.mycar.dev
+    uid: 10234
+    userHandle: UserHandle{0}
+    type: TYPE_SCREEN_CAPTURE
+    started: 95039
+    privileged: false
+    granted SAW: false
+    granted SAO: false
+    mIsRecordingOverlay: false
+    displayId of the mirror display: -1
+    displayId of the display to mirror: 0
+    taskId to mirror: -1
+
+Exception occurred while dumping:
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String android.view.ContentRecordingSession.toString()' on a null object reference
+	at com.android.server.media.projection.MediaProjectionManagerService$MediaProjection.dump(MediaProjectionManagerService.java:1571)
+	at com.android.server.media.projection.MediaProjectionManagerService.dump(MediaProjectionManagerService.java:807)
+	at com.android.server.media.projection.MediaProjectionManagerService.-$$Nest$mdump(MediaProjectionManagerService.java:0)
+	at com.android.server.media.projection.MediaProjectionManagerService$BinderService.dump(MediaProjectionManagerService.java:1147)
+	at android.os.Binder.doDump(Binder.java:1009)
+	at android.os.Binder.dump(Binder.java:999)
+	at android.os.Binder.onTransact(Binder.java:925)
+	at android.media.projection.IMediaProjectionManager$Stub.onTransact(IMediaProjectionManager.java:539)
+	at android.os.Binder.execTransactInternal(Binder.java:1369)
+	at android.os.Binder.execTransact(Binder.java:1323)

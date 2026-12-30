@@ -1,0 +1,2 @@
+--------- beginning of main
+12-30 07:46:32.046  5580  5580 I myCar   : audio: the phone restarted - offered to answer Android's question now, at home
