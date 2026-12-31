@@ -202,7 +202,8 @@ internal object SelfGrant {
         step(context, job, Step.PAIRING)
         // Made for this run and never written anywhere: it goes with this function.
         val key = AdbKey.generate()
-        val guid = try {
+        try {
+            // It answers with the phone's GUID for Wireless debugging: not needed, the connection is found on this phone.
             WirelessDebug.pair(pairingPort, typed.code, key)
         } catch (e: PairingExchange.Refused) {
             MyCarLog.i("wireless debugging: pairing refused (${e.reason.name.lowercase()})")
@@ -214,8 +215,10 @@ internal object SelfGrant {
             return
         }
         MyCarLog.i("wireless debugging: paired with this phone")
-        // Wireless debugging's own connection on this phone: the service named after the GUID the pairing gave.
-        val connect = finder.find(AdbServiceFinder.CONNECT, guid, FIND_MS)
+        // Wireless debugging's own connection on this phone. It's named after the GUID the pairing gave, but on Android 13
+        // the search found none by that name (CI): any on this phone will do, there is one, and myCar connects to
+        // 127.0.0.1 all the same.
+        val connect = finder.find(AdbServiceFinder.CONNECT, null, FIND_MS)
         if (connect == null) {
             MyCarLog.i("wireless debugging: its connection isn't there")
             fail(context, job, Why.NO_CONNECTION)

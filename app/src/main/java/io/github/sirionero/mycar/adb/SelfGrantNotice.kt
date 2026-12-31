@@ -183,14 +183,23 @@ internal object SelfGrantNotice {
 
 /** The notification's field and its Cancel (not exported: only myCar's own PendingIntents reach it). */
 class SelfGrantReceiver : BroadcastReceiver() {
+    private companion object {
+        const val HOLD_MS = 8_000L
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             SelfGrantNotice.ACTION_CODE -> {
                 val text = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(SelfGrantNotice.KEY_CODE)?.toString().orEmpty()
                 val job = runCatching { SelfGrant.Job.valueOf(intent.getStringExtra(SelfGrantNotice.EXTRA_JOB).orEmpty()) }.getOrNull()
-                // The work takes a few seconds: the broadcast is held open until it's done, so Android keeps myCar running.
+                // The work takes a few seconds: the broadcast is held open while it runs, so Android keeps myCar running,
+                // but never past 8 s. A notification's broadcast has 10 s before Android calls myCar not responding and
+                // ends it (seen on Android 13, with a slow search); after that the work goes on in its own thread.
                 val pending = goAsync()
-                SelfGrant.codeTyped(context, text, job) { pending.finish() }
+                val finished = java.util.concurrent.atomic.AtomicBoolean(false)
+                val finish = { if (finished.compareAndSet(false, true)) pending.finish() }
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ finish() }, HOLD_MS)
+                SelfGrant.codeTyped(context, text, job) { finish() }
             }
             SelfGrantNotice.ACTION_CANCEL -> SelfGrant.cancel(context)
             SelfGrantNotice.ACTION_GONE -> SelfGrant.noticeGone(context)
