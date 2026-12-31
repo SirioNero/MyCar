@@ -58,6 +58,11 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
   `CLAUDE.md`). Da cercare, se serve: in Android 17 adbd fa registrare la connessione a system_server con NsdManager
   (`AdbdServicesManager`), su Android 13 la registra da sé.
 - Una sesta riga nelle Novità per Spotify (#49): l'agente H la offre, non è stata aggiunta.
+- Il nome del Wi-Fi dell'auto (SSID) nel log: la release lo scrive in chiaro («<- InfoResponse: ssid="…"», in
+  `wireless/WirelessLink.kt`), mentre BSSID e password sono già fuori. Il nome di un adattatore con un suffisso suo può
+  indicare quell'auto, e gli SSID finiscono anche nelle mappe delle reti. Proposta dell'agente H: nella release scrivere
+  solo se c'è e se è quello atteso (lo stesso di prima, o quello che il telefono vede), il nome solo nella build di
+  prova.
 
 ## Da provare su un telefono vero
 
@@ -88,9 +93,10 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
 
 ## Note per chi coordina
 
-- I messaggi agli agenti occupati: il 31/12 almeno tre messaggi con priorità «next» o «later» non sono arrivati
-  all'agente H, anche se lo strumento rispondeva «delivered». Con «now» sono arrivati in pochi minuti. Per le cose che
-  contano: «now», e una riga di conferma.
+- I messaggi agli agenti occupati: il 31/12 cinque messaggi con priorità «next» o «later» non erano persi, sono arrivati
+  all'agente H con quasi sei ore di ritardo (mandati fra le 11:55 e le 14:40 UTC, letti alle 17:30), anche se lo
+  strumento rispondeva «delivered». Con «now» sono arrivati in pochi minuti. Per le cose che contano: «now», e una riga
+  di conferma.
 - Gli allegati delle issue (i log) dalle sessioni cloud danno 403: li scarica l'utente e li allega in chat. I log degli
   utenti non entrano nel repository né nei log di Actions.
 
