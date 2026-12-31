@@ -566,6 +566,21 @@ Rispondi sempre in **italiano**.
   rossa in mezzo (49d88ac8-aa1ad6d0): `VideoResume` usava 0 per «nessuna attesa», e i test che cominciano a 0 cadevano
   (corretto in 368ee090; su un telefono l'orologio lì non vale mai 0). Scaricamenti delle ultime 4 versioni (30
   dicembre, 07:24 UTC): 0.8.5-alpha2 30, 0.8.5-alpha 30, 0.8.4-alpha 87, 0.8.3-beta 412.
+  **La 0.8.7-alpha** (31 dicembre 2026; richiesta dell'utente riportata dal coordinatore: «l'icona in alto con il simbolo
+  di roger … dobbiamo farlo diventare tipo una notifica persistente … con il comando che serve per farlo, senza passare dal
+  computer ma solo passando da my car, con tutte le possibili spiegazioni prima di lanciarlo, in modo che sia l'utente che
+  se lo lancia»): ramo `release/v0.8.7-alpha`, partito da `release/v0.8.6-alpha` (74cbcdc2, il tag `v0.8.6-alpha`),
+  versionCode 63. Dentro: «Permessi senza computer» (vedi «Senza computer: i due permessi col Debug wireless»), le
+  notifiche leggibili col secondo permesso davvero, la notifica del viaggio senza promozione (vedi «Roger nella barra di
+  stato»), «Tocco di myCar, in Accessibilità» in Impostazioni > Connessione (issue #50), le righe sotto «Ricorda la mia
+  scelta» e la nota dell'audio in auto che rimanda ai permessi senza computer, la sfumatura in fondo alle Novità
+  dell'auto, e in CARS.md Kia Telluride 2021 (cavo, issue #37) e Toyota Yaris Cross 2026 (senza fili). `changelog_63`:
+  le cinque righe proposte dal supervisore, poi le due della 0.8.6 con «From 0.8.6 (experimental): …», poi quelle della
+  0.8.5 e della 0.8.4 come nella 0.8.6, meno la riga della 0.8.5 su Roger accanto all'orologio, che la 0.8.7 toglie. Le
+  7 lingue oltre a inglese e italiano le hanno tradotte 7 agenti in parallelo (testi di «Senza computer», di «Ricorda la
+  mia scelta» e righe delle Novità, normali e pirata), il resto a mano; in cinese le due etichette di Android come le
+  scrive Android 17 (Settings e SettingsLib del ramo 17 di GrapheneOS). Prima del link di pubblicazione si ferma: lo
+  controlla il coordinatore.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
@@ -3134,7 +3149,9 @@ Tutti i token in un solo posto, `car/design/`:
   solo se l'utente spegne «Nascondi le notifiche silenziose nella barra di stato», acceso di predefinito
   (`PreferencesHelper.DEFAULT_HIDE_SILENT_STATUS_BAR_ICONS = true`). `POST_PROMOTED_NOTIFICATIONS` è solo nel manifest della
   build di prova, dove `StatusIcon.testChip` (aspetti `chip`, `chip-text` di `StatusIconReceiver`) la chiede ancora, per il
-  confronto.
+  confronto. Verificato in CI (31 dicembre, scatto `red-chip`, Android 17, corsa 52965974556): con la notifica del viaggio
+  della 0.8.7 l'icona del messaggio di un'altra app resta accanto all'orologio; con quella promossa (chiesta apposta nella
+  build di prova) accanto all'orologio c'è il segno di Roger e l'icona del messaggio sparisce.
 - **Senza computer: i due permessi col Debug wireless** (0.8.7; richiesta dell'utente del 31 dicembre: «con il comando
   che serve per farlo, senza passare dal computer ma solo passando da my car, con tutte le possibili spiegazioni prima di
   lanciarlo, in modo che sia l'utente che se lo lancia»; `adb/`, `ui/NoComputerScreen.kt`, `ui/NoComputerSettings.kt`, testi
@@ -3206,7 +3223,23 @@ Tutti i token in un solo posto, `car/design/`:
   la schermata in ogni stato, `--es noComputerState` della build di prova, `ui/NoComputerPreview.kt`, in inglese, italiano e
   tedesco, e Impostazioni > Connessione, per il supervisore). L'emulatore della CI ha `ro.adb.secure=0` (immagine
   userdebug): lì adbd forse non controlla la chiave alla connessione, che su un telefono vero si controlla.
-  (RISULTATI della strada intera: da scrivere)
+  **Verificato in CI** (31 dicembre, scatto `wireless-debug`, corse 52973363375 su Android 17 e 52973366860 su Android 16,
+  sul commit 4cdc097c): Avvia, le Opzioni sviluppatore aperte da myCar, la finestra di accoppiamento aperta e il codice
+  scritto nella notifica; myCar trova la finestra sul telefono («_adb-tls-pairing found, on this phone»), si accoppia,
+  trova la connessione del Debug wireless, esegue i due comandi («ran 2 commands, exit 0, 0») e Android conferma
+  (`appops get`: «PROJECT_MEDIA: allow»; `dumpsys package`: WRITE_SECURE_SETTINGS concesso); «Elimina» nei dispositivi
+  accoppiati; poi «Ritira i permessi» allo stesso modo e Android dice che non ha più né l'uno né l'altro. Il codice in
+  nessun log di myCar, in nessun suo file, nel registro delle notifiche di Android (0 righe). Trovati per strada e
+  corretti: myCar cadeva appena trovata la finestra (`RejectedExecutionException` sul thread di `NsdManager`: l'esecutore
+  delle risposte della ricerca era chiuso, e Android ne mandava ancora; ora le risposte girano dove Android le chiama);
+  la notifica «Fatto» spariva subito, perché la schermata di myCar, composta anche dietro le impostazioni di Android, la
+  toglieva da sola (ora solo con la schermata davanti, `currentStateAsState`); lo script della CI scriveva il codice nel
+  log pubblico (`${code:-NONE}` dà il codice se c'è: un codice di un emulatore usa e getta). Il supervisore di estetica ha
+  rivisto la schermata due volte: su codice e testi (20 punti), poi sugli scatti veri (scatto `no-computer`, corsa
+  52971734256: 3 obbligatori e 8 consigliati, applicati; non fatti la notifica che scende da sola, le Novità dell'auto
+  ridotte alle righe della versione, che cambierebbe una regola già decisa, e le righe di «Che cosa serve» più basse).
+  **Non provato**: su un telefono vero (l'emulatore ha `ro.adb.secure=0`), su GrapheneOS, da Android 12 a 15 (corse su
+  API 34 e 33 lanciate per ultime), con una VPN sul telefono, coi caratteri grandi.
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
   GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
   `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del
