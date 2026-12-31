@@ -16,7 +16,7 @@
     <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
     <string name="keep_yes_phone_note">Depois que você responde à pergunta do Android, o myCar guarda o seu sim e o usa de novo: quando o Wi-Fi do carro cai, depois de uma parada e nas próximas viagens, também com o telefone bloqueado. Nada é gravado entre uma viagem e outra. Enquanto o sim estiver guardado, o Android mostra que a tela está sendo compartilhada. A partir do Android 16, se o sim continuar guardado depois da viagem, o Android pede que você compartilhe um só app: escolha qualquer um. A pergunta dele fala só desse app, mas o carro recebe o som de todos os apps, e as notificações continuam mostrando o texto delas. Se você compartilhar a tela inteira (no Android 15, ou se escolher isso), o Android esconde o conteúdo das notificações. O sim termina se você reiniciar o telefone, se outro app compartilhar a tela ou se você tocar em Parar na notificação do myCar, e na próxima viagem o Android pergunta uma vez.</string>
     <string name="keep_yes_no_window">Neste telefone o Android não pergunta (a permissão dada uma vez), e o myCar recebe um sim novo a cada viagem, mesmo com o telefone bloqueado: por isso o seu sim fica guardado como na opção “%1$s”. Entre uma viagem e outra, as notificações mostram o texto delas.</string>
-    <string name="keep_yes_no_window_touch">Neste telefone o Android não pergunta (a permissão dada uma vez), mas com o telefone bloqueado o myCar não consegue receber sozinho um sim novo: ele guarda o seu, e enquanto isso o sinal vermelho continua aparecendo. Ative o “%1$s” (aqui embaixo, em “%2$s”), ou deixe o seu carro se conectar sozinho (“%3$s”): aí o myCar recebe um sim novo a cada viagem, e o sinal vermelho vai embora depois da viagem.</string>
+    <string name="keep_yes_no_window_touch">Neste telefone o Android não pergunta, mas com o telefone bloqueado o myCar só pode usar o sim que guardou, então o sinal vermelho continua. Ative o “%1$s” (aqui embaixo, em “%2$s”), ou deixe o seu carro se conectar sozinho (“%3$s”), e o sinal vermelho vai embora logo depois de cada viagem.</string>
     <string name="audio_one_app_title">O Android vai perguntar o que compartilhar</string>
     <string name="audio_one_app_text">Escolha compartilhar um só app e depois qualquer um da lista: o Android vai abri-lo. A pergunta do Android fala só desse app, mas o carro recebe o som de todos os apps do telefone, como com a tela inteira, e as suas notificações continuam mostrando o texto delas.</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
@@ -28,6 +28,7 @@
     <!-- Phone, Settings > Connection > Car audio: a row while nothing is kept; a tap asks Android's question now. -->
     <string name="keep_yes_ask_now">Responder agora à pergunta do Android</string>
     <string name="keep_yes_ask_now_detail">Em casa, para que na próxima viagem o som comece sem nenhuma pergunta</string>
+    <string name="keep_yes_prepare_now_detail">Em casa: na próxima viagem o som começa mesmo com o telefone bloqueado</string>
 
     <!-- Notification while the yes is kept between drives (the capture's own notification, with Stop). -->
     <string name="keep_yes_notification_title">O myCar guarda o seu sim para o áudio no carro</string>

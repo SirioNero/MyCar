@@ -32,7 +32,7 @@
     <string name="settings_help_logs_detail">myCar 和汽车之间正在交流的内容</string>
 
     <string name="settings_audio_title">车载音频</string>
-    <string name="settings_audio_footer_ask">无论哪种方式，通话都通过蓝牙。在“如何连接”中运行一次那条命令，myCar 就不会再请求共享音频。</string>
+    <string name="settings_audio_footer_ask">无论哪种方式，通话都通过蓝牙。使用“无需电脑的权限”（在下方），Android 就不会再请求共享音频。</string>
     <string name="settings_audio_footer">无论哪种方式，通话都通过蓝牙。</string>
     <string name="settings_audio_auto">自动（推荐）</string>
     <string name="settings_audio_auto_detail">汽车能通过蓝牙播放手机音乐时用蓝牙，否则通过 myCar</string>

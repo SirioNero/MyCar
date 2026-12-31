@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -88,20 +89,34 @@ fun CarWhatsNew() {
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                 )
-                Column(
-                    Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    release.changes.forEach { change ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Box(
-                                Modifier
-                                    .padding(top = 9.dp)
-                                    .size(7.dp)
-                                    .background(MaterialTheme.colorScheme.primary, CircleShape),
-                            )
-                            Text(change, style = MaterialTheme.typography.bodyLarge)
+                val scroll = rememberScrollState()
+                Box(Modifier.weight(1f, fill = false)) {
+                    Column(
+                        Modifier.verticalScroll(scroll),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        release.changes.forEach { change ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Box(
+                                    Modifier
+                                        .padding(top = 9.dp)
+                                        .size(7.dp)
+                                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                                )
+                                Text(change, style = MaterialTheme.typography.bodyLarge)
+                            }
                         }
+                    }
+                    // More below: the last line in sight fades, rather than being cut on the edge.
+                    if (scroll.canScrollForward) {
+                        val card = MaterialTheme.colorScheme.surfaceContainerHigh
+                        Box(
+                            Modifier
+                                .align(Alignment.BottomCenter)
+                                .fillMaxWidth()
+                                .height(28.dp)
+                                .background(Brush.verticalGradient(listOf(card.copy(alpha = 0f), card))),
+                        )
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

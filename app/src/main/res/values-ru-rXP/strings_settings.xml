@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">О чём myCar и корабль толкуют друг с другом</string>
 
     <string name="settings_audio_title">Звук на борту</string>
-    <string name="settings_audio_footer_ask">Звонки в любом случае идут через Bluetooth. Выполните один раз команду из раздела «Как взять на абордаж», и myCar перестанет просить разрешение на трансляцию звука.</string>
     <string name="settings_audio_auto">Автоматически (выбор капитана)</string>
     <string name="settings_audio_auto_detail">Bluetooth, если корабль принимает так песни с телефона, иначе через myCar</string>
     <string name="settings_audio_bluetooth_detail">Без вопроса в каждой поездке, и голос навигатора звучит на борту. Некоторые корабли принимают по нему только звонки</string>

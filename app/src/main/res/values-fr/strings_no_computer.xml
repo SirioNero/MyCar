@@ -72,8 +72,8 @@
 
     <!-- The notification -->
     <string name="no_computer_note_type">Écrivez ici le code d\'association</string>
-    <string name="no_computer_note_type_detail">Dans « Options pour les développeurs », appuyez sur « Débogage sans fil », activez « Utiliser le débogage sans fil », puis appuyez sur « Associer l\'appareil avec un code d\'association ».</string>
-    <string name="no_computer_note_type_steps">1. Dans « Options pour les développeurs », appuyez sur « Débogage sans fil » et activez « Utiliser le débogage sans fil ».\n2. Appuyez sur « Associer l\'appareil avec un code d\'association » et retenez les six chiffres.\n3. Revenez ici et appuyez sur « Écrire le code ».\n\nmyCar va exécuter :\n%1$s</string>
+    <string name="no_computer_note_type_detail">Dans « Options pour les développeurs », ouvrez « Débogage sans fil » et activez-le, puis appuyez sur « Associer l\'appareil avec un code d\'association ».</string>
+    <string name="no_computer_note_type_steps">1. Dans « Options pour les développeurs », ouvrez « Débogage sans fil » et activez-le.\n2. Appuyez sur « Associer l\'appareil avec un code d\'association » et retenez les six chiffres.\n3. Revenez ici et appuyez sur « Écrire le code ».\nmyCar n\'exécute ensuite que les deux commandes affichées dans l\'application.</string>
     <string name="no_computer_note_type_action">Écrire le code</string>
     <string name="no_computer_note_code_label">Six chiffres</string>
     <string name="no_computer_note_finding">Recherche de la fenêtre d\'association d\'Android…</string>

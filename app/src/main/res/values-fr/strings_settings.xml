@@ -32,7 +32,7 @@
     <string name="settings_help_logs_detail">Ce que myCar et la voiture se disent</string>
 
     <string name="settings_audio_title">Audio en voiture</string>
-    <string name="settings_audio_footer_ask">Les appels passent par le Bluetooth dans tous les cas. Lancez une fois la commande de « Comment se connecter », et myCar ne demandera plus de partager l’audio.</string>
+    <string name="settings_audio_footer_ask">Les appels passent par le Bluetooth dans tous les cas. Avec « Autorisations sans ordinateur » (ci-dessous), Android ne demande plus de partager l’audio.</string>
     <string name="settings_audio_footer">Les appels passent par le Bluetooth dans tous les cas.</string>
     <string name="settings_audio_auto">Automatique (recommandé)</string>
     <string name="settings_audio_auto_detail">Le Bluetooth si la voiture reçoit ainsi la musique du téléphone, sinon via myCar</string>

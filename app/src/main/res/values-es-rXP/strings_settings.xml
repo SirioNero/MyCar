@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">Lo que se dicen myCar y el barco</string>
 
     <string name="settings_audio_title">Sonido a bordo</string>
-    <string name="settings_audio_footer_ask">Las llamadas van por Bluetooth en cualquier caso. Ejecuta una vez el comando de Cómo abordar y myCar dejará de pedir que compartas el audio.</string>
     <string name="settings_audio_auto">Automático (rumbo aconsejado)</string>
     <string name="settings_audio_auto_detail">Bluetooth cuando el barco recibe así las tonadas del teléfono; si no, a través de myCar</string>
     <string name="settings_audio_bluetooth_detail">Sin preguntas en cada travesía, y la voz de tu app de mapas llega a bordo. Algunos barcos solo admiten llamadas por Bluetooth</string>

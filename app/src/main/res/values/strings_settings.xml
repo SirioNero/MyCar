@@ -48,7 +48,7 @@
     <!-- Settings > Car audio: how music reaches the car -->
     <string name="settings_audio_title">Car audio</string>
     <!-- "How to connect": the help screen (settings_help_connect) -->
-    <string name="settings_audio_footer_ask">Calls go over Bluetooth either way. Run the command in How to connect once, and myCar stops asking to share audio.</string>
+    <string name="settings_audio_footer_ask">Calls go over Bluetooth either way. With Permissions without a computer (below), Android stops asking to share audio.</string>
     <string name="settings_audio_footer">Calls go over Bluetooth either way.</string>
     <string name="settings_audio_auto">Automatic (Recommended)</string>
     <string name="settings_audio_auto_detail">Bluetooth when the car takes the phone\'s music that way, otherwise through myCar</string>

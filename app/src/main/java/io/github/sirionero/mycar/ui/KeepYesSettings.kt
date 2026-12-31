@@ -97,13 +97,15 @@ internal fun KeepYesRows(route: AudioRoute) {
         )
     } else if (route != AudioRoute.BLUETOOTH && capture == CarAudio.Capture.OFF && !driving) {
         SettingsDivider()
+        // With the permission given once Android asks nothing: the yes is only prepared.
+        val noQuestion = remember(keep, kept) { LockedAudioAsk.answeredWithoutWindow(context) }
         SettingsRow(
-            stringResource(R.string.keep_yes_ask_now),
+            stringResource(if (noQuestion) R.string.keep_yes_prepare_title else R.string.keep_yes_ask_now),
             Modifier.clickable {
                 // myCar's own screen asks Android's question (MyCarActivity.prepareCarAudio).
                 context.startActivity(Intent(context, MyCarActivity::class.java).setAction(PrepareCarAudio.ACTION))
             },
-            subtitle = stringResource(R.string.keep_yes_ask_now_detail),
+            subtitle = stringResource(if (noQuestion) R.string.keep_yes_prepare_now_detail else R.string.keep_yes_ask_now_detail),
         )
     }
 }

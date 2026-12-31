@@ -82,9 +82,9 @@
 
     <!-- The notification -->
     <string name="no_computer_note_type">Type the pairing code here</string>
-    <string name="no_computer_note_type_detail">In Developer options, tap Wireless debugging, turn on Use wireless debugging, then tap Pair device with pairing code.</string>
+    <string name="no_computer_note_type_detail">In Developer options, open Wireless debugging and turn it on, then tap Pair device with pairing code.</string>
     <!-- %1$s: the two commands, one per line. -->
-    <string name="no_computer_note_type_steps">1. In Developer options, tap Wireless debugging and turn on Use wireless debugging.\n2. Tap Pair device with pairing code and remember the six digits.\n3. Come back here and tap Type the code.\n\nmyCar will run:\n%1$s</string>
+    <string name="no_computer_note_type_steps">1. In Developer options, open Wireless debugging and turn it on.\n2. Tap Pair device with pairing code and remember the six digits.\n3. Come back here and tap Type the code.\nmyCar then runs only the two commands shown in the app.</string>
     <string name="no_computer_note_type_action">Type the code</string>
     <string name="no_computer_note_code_label">Six digits</string>
     <string name="no_computer_note_finding">Looking for Android\'s pairing window…</string>

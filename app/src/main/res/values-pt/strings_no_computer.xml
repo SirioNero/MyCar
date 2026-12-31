@@ -72,8 +72,8 @@
 
     <!-- The notification -->
     <string name="no_computer_note_type">Escreva aqui o código de pareamento</string>
-    <string name="no_computer_note_type_detail">Nas “Opções do desenvolvedor”, toque em “Depuração por Wi-Fi”, ative “Usar a depuração por Wi-Fi” e depois toque em “Parear o dispositivo com um código de pareamento”.</string>
-    <string name="no_computer_note_type_steps">1. Nas “Opções do desenvolvedor”, toque em “Depuração por Wi-Fi” e ative “Usar a depuração por Wi-Fi”.\n2. Toque em “Parear o dispositivo com um código de pareamento” e memorize os seis dígitos.\n3. Volte aqui e toque em “Escrever o código”.\n\nO myCar vai executar:\n%1$s</string>
+    <string name="no_computer_note_type_detail">Nas “Opções do desenvolvedor”, abra “Depuração por Wi-Fi” e ative, depois toque em “Parear o dispositivo com um código de pareamento”.</string>
+    <string name="no_computer_note_type_steps">1. Nas “Opções do desenvolvedor”, abra “Depuração por Wi-Fi” e ative.\n2. Toque em “Parear o dispositivo com um código de pareamento” e memorize os seis dígitos.\n3. Volte aqui e toque em “Escrever o código”.\nDepois o myCar executa só os dois comandos mostrados no app.</string>
     <string name="no_computer_note_type_action">Escrever o código</string>
     <string name="no_computer_note_code_label">Seis dígitos</string>
     <string name="no_computer_note_finding">Procurando a janela de pareamento do Android…</string>

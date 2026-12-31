@@ -32,7 +32,7 @@
     <string name="settings_help_logs_detail">Was myCar und das Auto einander sagen</string>
 
     <string name="settings_audio_title">Audio im Auto</string>
-    <string name="settings_audio_footer_ask">Anrufe laufen in jedem Fall über Bluetooth. Führe den Befehl aus der Verbindungshilfe einmal aus, dann fragt myCar nicht mehr nach der Audiofreigabe.</string>
+    <string name="settings_audio_footer_ask">Anrufe laufen in jedem Fall über Bluetooth. Mit „Berechtigungen ohne Computer“ (unten) fragt Android nicht mehr nach der Audiofreigabe.</string>
     <string name="settings_audio_footer">Anrufe laufen in jedem Fall über Bluetooth.</string>
     <string name="settings_audio_auto">Automatisch (empfohlen)</string>
     <string name="settings_audio_auto_detail">Bluetooth, wenn das Auto die Musik des Telefons so annimmt, sonst über myCar</string>

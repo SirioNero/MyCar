@@ -32,7 +32,7 @@
     <string name="settings_help_logs_detail">O que o myCar e o carro estão dizendo um ao outro</string>
 
     <string name="settings_audio_title">Áudio no carro</string>
-    <string name="settings_audio_footer_ask">As chamadas vão pelo Bluetooth em qualquer caso. Execute uma vez o comando de Como conectar, e o myCar deixa de pedir para compartilhar o áudio.</string>
+    <string name="settings_audio_footer_ask">As chamadas vão pelo Bluetooth em qualquer caso. Com “Permissões sem computador” (aqui embaixo), o Android deixa de pedir para compartilhar o áudio.</string>
     <string name="settings_audio_footer">As chamadas vão pelo Bluetooth em qualquer caso.</string>
     <string name="settings_audio_auto">Automático (Recomendado)</string>
     <string name="settings_audio_auto_detail">Bluetooth quando o carro aceita a música do telefone por ele; senão, pelo myCar</string>

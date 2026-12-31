@@ -72,8 +72,8 @@
 
     <!-- The notification -->
     <string name="no_computer_note_type">在此输入配对码</string>
-    <string name="no_computer_note_type_detail">在“开发者选项”中点按“无线调试”，开启“启用无线调试”，然后点按“输入配对码配对设备”。</string>
-    <string name="no_computer_note_type_steps">1. 在“开发者选项”中点按“无线调试”，开启“启用无线调试”。\n2. 点按“输入配对码配对设备”，记住那六位数字。\n3. 回到这里，点按“输入配对码”。\n\nmyCar 将执行：\n%1$s</string>
+    <string name="no_computer_note_type_detail">在“开发者选项”中打开“无线调试”并开启，然后点按“输入配对码配对设备”。</string>
+    <string name="no_computer_note_type_steps">1. 在“开发者选项”中打开“无线调试”并开启。\n2. 点按“输入配对码配对设备”，记住那六位数字。\n3. 回到这里，点按“输入配对码”。\n之后 myCar 只会执行应用中显示的两条命令。</string>
     <string name="no_computer_note_type_action">输入配对码</string>
     <string name="no_computer_note_code_label">六位数字</string>
     <string name="no_computer_note_finding">正在查找 Android 的配对窗口…</string>

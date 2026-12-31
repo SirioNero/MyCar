@@ -54,7 +54,7 @@
     <string name="no_computer_how_4">Scrivile nella notifica di myCar.</string>
     <string name="no_computer_how_4_detail">Abbassa le notifiche e tocca «Scrivi il codice» in quella di myCar. Non nell\'app myCar: Android chiuderebbe la sua finestra. Le notifiche la coprono: rialzale per guardarla di nuovo.</string>
     <string name="no_computer_how_5">Poi togli myCar dal Debug wireless.</string>
-    <string name="no_computer_how_5_detail">myCar ti dice che cosa ha risposto Android. In «Dispositivi accoppiati» tocca myCar, poi «Elimina» (ognuna, se myCar c\'è più volte), e spegni «Usa Debug wireless».</string>
+    <string name="no_computer_how_5_detail">myCar ti dice che cosa ha risposto Android. In «Dispositivi accoppiati» tocca myCar, poi «Elimina» (una per una, se myCar c\'è più volte), e spegni «Usa Debug wireless».</string>
     <string name="no_computer_start">Avvia</string>
     <string name="no_computer_start_again">Avvia di nuovo</string>
     <string name="no_computer_start_needs">«Avvia» si accende quando in «Che cosa serve» c\'è tutto.</string>
@@ -67,13 +67,13 @@
     <string name="no_computer_android_said">Che cosa ha risposto Android</string>
     <string name="no_computer_nothing_said">Nessuna risposta: per questo comando vuol dire che è andato.</string>
     <string name="no_computer_exit">codice di uscita %1$d</string>
-    <string name="no_computer_after">Ora, nel «Debug wireless»: in «Dispositivi accoppiati» tocca myCar, poi «Elimina» (ognuna, se myCar c\'è più volte), e spegni «Usa Debug wireless».</string>
+    <string name="no_computer_after">Ora, nel «Debug wireless»: in «Dispositivi accoppiati» tocca myCar, poi «Elimina» (una per una, se myCar c\'è più volte), e spegni «Usa Debug wireless».</string>
     <string name="no_computer_open_wireless_debugging">Apri il Debug wireless</string>
 
     <!-- The notification -->
     <string name="no_computer_note_type">Scrivi qui il codice di accoppiamento</string>
-    <string name="no_computer_note_type_detail">Nelle «Opzioni sviluppatore» tocca «Debug wireless», attiva «Usa Debug wireless», poi tocca «Accoppia dispositivo con codice di accoppiamento».</string>
-    <string name="no_computer_note_type_steps">1. Nelle «Opzioni sviluppatore» tocca «Debug wireless» e attiva «Usa Debug wireless».\n2. Tocca «Accoppia dispositivo con codice di accoppiamento» e ricorda le sei cifre.\n3. Torna qui e tocca «Scrivi il codice».\n\nmyCar eseguirà:\n%1$s</string>
+    <string name="no_computer_note_type_detail">Nelle «Opzioni sviluppatore» apri «Debug wireless», attivalo, poi tocca «Accoppia dispositivo con codice di accoppiamento».</string>
+    <string name="no_computer_note_type_steps">1. Nelle «Opzioni sviluppatore» apri «Debug wireless» e attivalo.\n2. Tocca «Accoppia dispositivo con codice di accoppiamento» e ricorda le sei cifre.\n3. Torna qui e tocca «Scrivi il codice».\nPoi myCar esegue solo i due comandi mostrati nell\'app.</string>
     <string name="no_computer_note_type_action">Scrivi il codice</string>
     <string name="no_computer_note_code_label">Sei cifre</string>
     <string name="no_computer_note_finding">Cerco la finestra di accoppiamento di Android…</string>

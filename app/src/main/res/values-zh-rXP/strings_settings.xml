@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">myCar 和船之间正在互相喊些什么</string>
 
     <string name="settings_audio_title">船上音频</string>
-    <string name="settings_audio_footer_ask">无论走哪条航线，通话都通过蓝牙。在“如何登船”中运行一次那条命令，myCar 就不会再请求共享音频。</string>
     <string name="settings_audio_footer">无论走哪条航线，通话都通过蓝牙。</string>
     <string name="settings_audio_auto">自动（船长推荐）</string>
     <string name="settings_audio_auto_detail">汽车能用蓝牙接收手机的船歌时走蓝牙，否则走 myCar</string>

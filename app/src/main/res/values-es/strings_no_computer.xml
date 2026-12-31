@@ -72,8 +72,8 @@
 
     <!-- The notification -->
     <string name="no_computer_note_type">Escribe aquí el código de vinculación</string>
-    <string name="no_computer_note_type_detail">En «Opciones para desarrolladores», toca «Depuración inalámbrica», activa «Usar depuración inalámbrica» y luego toca «Emparejar dispositivo con código de sincronización».</string>
-    <string name="no_computer_note_type_steps">1. En «Opciones para desarrolladores», toca «Depuración inalámbrica» y activa «Usar depuración inalámbrica».\n2. Toca «Emparejar dispositivo con código de sincronización» y recuerda los seis dígitos.\n3. Vuelve aquí y toca «Escribir el código».\n\nmyCar ejecutará:\n%1$s</string>
+    <string name="no_computer_note_type_detail">En «Opciones para desarrolladores», abre «Depuración inalámbrica» y actívala; luego toca «Emparejar dispositivo con código de sincronización».</string>
+    <string name="no_computer_note_type_steps">1. En «Opciones para desarrolladores», abre «Depuración inalámbrica» y actívala.\n2. Toca «Emparejar dispositivo con código de sincronización» y recuerda los seis dígitos.\n3. Vuelve aquí y toca «Escribir el código».\nDespués myCar ejecuta solo los dos comandos que se muestran en la app.</string>
     <string name="no_computer_note_type_action">Escribir el código</string>
     <string name="no_computer_note_code_label">Seis dígitos</string>
     <string name="no_computer_note_finding">Buscando la ventana de emparejamiento de Android…</string>

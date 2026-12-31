@@ -81,6 +81,7 @@ import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.SessionStatus
 import io.github.sirionero.mycar.Words
 import io.github.sirionero.mycar.audio.AudioRoute
+import io.github.sirionero.mycar.audio.LockedAudioAsk
 import io.github.sirionero.mycar.notify.TestMessage
 import io.github.sirionero.mycar.stats.UsageStats
 import io.github.sirionero.mycar.car.CarProfiles
@@ -430,7 +431,7 @@ private fun CarAudioSection() {
     val ownCars = CarProfiles.cars.collectAsState().value.any { it.own }
     SettingsSection(
         stringResource(R.string.settings_audio_title),
-        footer = if (route != AudioRoute.BLUETOOTH) {
+        footer = if (route != AudioRoute.BLUETOOTH && !LockedAudioAsk.answeredWithoutWindow(LocalContext.current)) {
             stringResource(R.string.settings_audio_footer_ask)
         } else {
             stringResource(R.string.settings_audio_footer)

@@ -32,7 +32,7 @@
     <string name="settings_help_logs_detail">О чём myCar и автомобиль говорят друг с другом</string>
 
     <string name="settings_audio_title">Звук в автомобиле</string>
-    <string name="settings_audio_footer_ask">Звонки в любом случае идут через Bluetooth. Выполните один раз команду из раздела «Как подключиться», и myCar перестанет просить разрешение на трансляцию звука.</string>
+    <string name="settings_audio_footer_ask">Звонки в любом случае идут через Bluetooth. С пунктом «Разрешения без компьютера» (ниже) Android перестанет спрашивать о трансляции звука.</string>
     <string name="settings_audio_footer">Звонки в любом случае идут через Bluetooth.</string>
     <string name="settings_audio_auto">Автоматически (рекомендуется)</string>
     <string name="settings_audio_auto_detail">Bluetooth, если автомобиль принимает так музыку с телефона, иначе через myCar</string>

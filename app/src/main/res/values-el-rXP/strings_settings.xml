@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">Τι λένε μεταξύ τους το myCar και το καράβι</string>
 
     <string name="settings_audio_title">Ήχος στο καράβι</string>
-    <string name="settings_audio_footer_ask">Οι κλήσεις περνούν πάντα από το Bluetooth. Εκτελέστε μία φορά την εντολή από το «Πώς να κάνετε ρεσάλτο» και το myCar σταματά να ζητά κοινή χρήση του ήχου.</string>
     <string name="settings_audio_auto">Αυτόματα (Προτεινόμενη ρότα)</string>
     <string name="settings_audio_auto_detail">Bluetooth όταν το καράβι παίρνει έτσι τους σκοπούς του τηλεφώνου, αλλιώς μέσω του myCar</string>
     <string name="settings_audio_bluetooth_detail">Χωρίς ερώτηση σε κάθε ταξίδι, και η φωνή της εφαρμογής χαρτών σας φτάνει στο καράβι. Μερικά καράβια δέχονται από εκεί μόνο κλήσεις</string>

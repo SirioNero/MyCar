@@ -16,7 +16,7 @@
     <!-- On the phone, in the window of the choice: what each choice means and what it costs. -->
     <string name="keep_yes_phone_note">回答 Android 的询问后，myCar 会保留你的同意并再次使用：汽车 WLAN 断开时、停车之后，以及之后的行车中，即使手机已锁定也一样。两次行车之间不会录制任何内容。保留期间，Android 会显示屏幕正在共享。从 Android 16 起，如果行车结束后仍保留同意，Android 会请你只共享一个应用：任选一个即可。它的询问只提到那个应用，但汽车会收到所有应用的声音，通知也会继续显示内容。如果共享整个屏幕（在 Android 15 上，或你自己选择），Android 会隐藏通知的内容。重启手机、其他应用共享屏幕，或点按 myCar 通知中的“停止”，都会结束保留，下次行车时会再询问一次。</string>
     <string name="keep_yes_no_window">在这部手机上，Android 不会询问（已授予一次的权限），myCar 每次行车都会获得新的同意，即使手机已锁定也一样：所以你的同意会像选择“%1$s”时那样保留。两次行车之间，通知会显示内容。</string>
-    <string name="keep_yes_no_window_touch">在这部手机上，Android 不会询问（已授予一次的权限），但手机锁定时，myCar 无法自己获得新的同意：它会保留你的同意，期间红色标志会一直显示。开启“%1$s”（在下方的“%2$s”中），或让你的汽车自行连接（“%3$s”）：这样 myCar 每次行车都会获得新的同意，红色标志会在行车结束后消失。</string>
+    <string name="keep_yes_no_window_touch">在这部手机上，Android 不会询问，但手机锁定时，myCar 只能使用它保留的同意，所以红色标志会一直显示。开启“%1$s”（在下方的“%2$s”中），或让你的汽车自行连接（“%3$s”），红色标志就会在每次行车后不久消失。</string>
     <string name="audio_one_app_title">Android 会询问你要共享什么</string>
     <string name="audio_one_app_text">选择只共享一个应用，然后在列表中任选一个：Android 随后会打开它。Android 的询问只提到那个应用，但汽车会收到手机上所有应用的声音，和共享整个屏幕时一样，你的通知也会继续显示内容。</string>
     <!-- Phone, Settings > Connection > Car audio: a row while the yes is kept, with Stop. -->
@@ -28,6 +28,7 @@
     <!-- Phone, Settings > Connection > Car audio: a row while nothing is kept; a tap asks Android's question now. -->
     <string name="keep_yes_ask_now">现在就回答 Android 的询问</string>
     <string name="keep_yes_ask_now_detail">在家先回答，下次行车时声音无需询问即可开始</string>
+    <string name="keep_yes_prepare_now_detail">在家先准备好：下次行车时，即使手机锁定，声音也会开始</string>
 
     <!-- Notification while the yes is kept between drives (the capture's own notification, with Stop). -->
     <string name="keep_yes_notification_title">myCar 正为车载音频保留你的同意</string>

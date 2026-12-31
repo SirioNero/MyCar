@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">What myCar and the ship signal to each other</string>
 
     <string name="settings_audio_title">Sound aboard</string>
-    <string name="settings_audio_footer_ask">Calls go over Bluetooth either way. Run the command in How to board once, and myCar stops asking to share audio.</string>
     <string name="settings_audio_auto">Automatic (Captain\'s pick)</string>
     <string name="settings_audio_auto_detail">Bluetooth when the ship takes the phone\'s shanties that way, otherwise through myCar</string>
     <string name="settings_audio_bluetooth_detail">No prompt each voyage, and your chart app\'s voice reaches the ship. Some ships take only calls over it</string>

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -31,11 +32,11 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -142,13 +143,13 @@ fun NoComputerScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Spacer(Modifier.height(0.dp))
-            Text(stringResource(R.string.no_computer_intro), style = MaterialTheme.typography.bodyLarge)
-
+            // Where it stands comes first: back from the notification, the result is what's looked for.
             StateCard(
                 shown,
                 onOpen = { open(context, SelfGrantNotice.wirelessDebuggingIntent()) },
                 onCancel = { SelfGrant.cancel(context) },
             )
+            Text(stringResource(R.string.no_computer_intro), style = MaterialTheme.typography.bodyLarge)
 
             SettingsSection(stringResource(R.string.no_computer_held_title)) {
                 HeldRow(held.projectMedia, stringResource(R.string.no_computer_held_media_yes), stringResource(R.string.no_computer_held_media_no))
@@ -255,28 +256,27 @@ fun NoComputerScreen(onBack: () -> Unit) {
 }
 
 /** The buttons at the bottom: what can be started from where it stands. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Buttons(shown: SelfGrant.State, ready: Boolean, missing: Boolean, anyHeld: Boolean, onStart: (SelfGrant.Job) -> Unit) {
+    val wide = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     when (shown) {
         is SelfGrant.State.Working -> Unit
-        is SelfGrant.State.Waiting -> OutlinedButton(onClick = { onStart(shown.job) }, enabled = ready) {
+        is SelfGrant.State.Waiting -> OutlinedButton(onClick = { onStart(shown.job) }, enabled = ready, modifier = wide) {
             Text(stringResource(R.string.no_computer_start_again))
         }
-        is SelfGrant.State.Failed -> OutlinedButton(onClick = { onStart(shown.job) }, enabled = ready) {
+        is SelfGrant.State.Failed -> OutlinedButton(onClick = { onStart(shown.job) }, enabled = ready, modifier = wide) {
             Text(stringResource(R.string.no_computer_start_again))
         }
-        else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (missing) {
-                    Button(onClick = { onStart(SelfGrant.Job.GIVE) }, enabled = ready) {
-                        Text(stringResource(R.string.no_computer_start))
-                    }
+        else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // The one thing this page is for: as big as the setup list's own button.
+            if (missing) {
+                Button(onClick = { onStart(SelfGrant.Job.GIVE) }, enabled = ready, modifier = wide) {
+                    Text(stringResource(R.string.no_computer_start), style = MaterialTheme.typography.titleMedium)
                 }
-                if (anyHeld) {
-                    OutlinedButton(onClick = { onStart(SelfGrant.Job.TAKE_BACK) }, enabled = ready) {
-                        Text(stringResource(R.string.no_computer_take_back))
-                    }
+            }
+            if (anyHeld) {
+                OutlinedButton(onClick = { onStart(SelfGrant.Job.TAKE_BACK) }, enabled = ready, modifier = wide) {
+                    Text(stringResource(R.string.no_computer_take_back))
                 }
             }
             if (!ready) Body(stringResource(R.string.no_computer_start_needs))
@@ -326,7 +326,7 @@ private fun StateCard(state: SelfGrant.State, onOpen: () -> Unit, onCancel: () -
     val onContainer = if (error) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
 
     @Composable
-    fun Card(icon: ImageVector, title: String, content: @Composable ColumnScope.() -> Unit = {}) {
+    fun Card(icon: ImageVector?, title: String, iconTint: Color = onContainer, content: @Composable ColumnScope.() -> Unit = {}) {
         Surface(
             color = container,
             contentColor = onContainer,
@@ -335,7 +335,12 @@ private fun StateCard(state: SelfGrant.State, onOpen: () -> Unit, onCancel: () -
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp))
+                    if (icon != null) {
+                        Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(24.dp))
+                    } else {
+                        // At work: something that moves.
+                        CircularProgressIndicator(Modifier.padding(2.dp).size(20.dp), color = onContainer, strokeWidth = 2.dp)
+                    }
                     Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                 }
                 content()
@@ -346,7 +351,7 @@ private fun StateCard(state: SelfGrant.State, onOpen: () -> Unit, onCancel: () -
     @Composable
     fun Actions(cancel: Boolean) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton(onClick = onOpen) { Text(stringResource(R.string.no_computer_open_wireless_debugging)) }
+            Button(onClick = onOpen) { Text(stringResource(R.string.no_computer_open_wireless_debugging)) }
             if (cancel) TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel)) }
         }
     }
@@ -356,7 +361,7 @@ private fun StateCard(state: SelfGrant.State, onOpen: () -> Unit, onCancel: () -
         is SelfGrant.State.Gone -> Card(Icons.Filled.Info, stringResource(R.string.no_computer_state_gone))
         is SelfGrant.State.Waiting -> Card(Icons.Filled.Info, stringResource(R.string.no_computer_state_waiting)) { Actions(cancel = true) }
         is SelfGrant.State.Working -> Card(
-            Icons.Filled.Info,
+            null,
             stringResource(
                 when (state.step) {
                     SelfGrant.Step.FINDING -> R.string.no_computer_note_finding
@@ -364,12 +369,13 @@ private fun StateCard(state: SelfGrant.State, onOpen: () -> Unit, onCancel: () -
                     SelfGrant.Step.RUNNING -> R.string.no_computer_note_running
                 },
             ),
-        ) { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+        )
         is SelfGrant.State.Done -> {
             val outcome = SelfGrant.outcome(state)
             Card(
-                if (outcome == SelfGrant.Outcome.PARTLY) Icons.Filled.Info else Icons.Filled.CheckCircle,
-                stringResource(
+                if (outcome == SelfGrant.Outcome.PARTLY) Icons.Filled.Warning else Icons.Filled.CheckCircle,
+                iconTint = if (outcome == SelfGrant.Outcome.PARTLY) MaterialTheme.colorScheme.error else onContainer,
+                title = stringResource(
                     when (outcome) {
                         SelfGrant.Outcome.GIVEN -> R.string.no_computer_state_given
                         SelfGrant.Outcome.TAKEN_BACK -> R.string.no_computer_state_taken_back
@@ -461,7 +467,8 @@ private fun Body(text: String) {
 private fun Command(command: String) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
         Text(
-            command,
+            // A zero-width space after each dot, shown only: a line breaks there, not in the middle of a word.
+            command.replace(".", ".\u200B"),
             style = MaterialTheme.typography.bodyMedium,
             fontFamily = FontFamily.Monospace,
             color = MaterialTheme.colorScheme.onSurface,

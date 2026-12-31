@@ -72,8 +72,8 @@
 
     <!-- The notification -->
     <string name="no_computer_note_type">Schreib den Kopplungscode hier</string>
-    <string name="no_computer_note_type_detail">Tippe in den „Entwickleroptionen“ auf „Debugging über WLAN“, schalte „Debugging über WLAN verwenden“ ein und tippe dann auf „Gerät über einen Kopplungscode koppeln“.</string>
-    <string name="no_computer_note_type_steps">1. Tippe in den „Entwickleroptionen“ auf „Debugging über WLAN“ und schalte „Debugging über WLAN verwenden“ ein.\n2. Tippe auf „Gerät über einen Kopplungscode koppeln“ und merk dir die sechs Ziffern.\n3. Komm hierher zurück und tippe auf „Code schreiben“.\n\nmyCar führt dann aus:\n%1$s</string>
+    <string name="no_computer_note_type_detail">Öffne in den „Entwickleroptionen“ „Debugging über WLAN“ und schalte es ein, dann tippe auf „Gerät über einen Kopplungscode koppeln“.</string>
+    <string name="no_computer_note_type_steps">1. Öffne in den „Entwickleroptionen“ „Debugging über WLAN“ und schalte es ein.\n2. Tippe auf „Gerät über einen Kopplungscode koppeln“ und merk dir die sechs Ziffern.\n3. Komm hierher zurück und tippe auf „Code schreiben“.\nDann führt myCar nur die zwei Befehle aus, die in der App stehen.</string>
     <string name="no_computer_note_type_action">Code schreiben</string>
     <string name="no_computer_note_code_label">Sechs Ziffern</string>
     <string name="no_computer_note_finding">Sucht das Kopplungsfenster von Android…</string>

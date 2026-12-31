@@ -30,6 +30,7 @@ internal object SelfGrantNotice {
     const val ACTION_CODE = "io.github.sirionero.mycar.adb.CODE"
     const val ACTION_CANCEL = "io.github.sirionero.mycar.adb.CANCEL"
     const val ACTION_GONE = "io.github.sirionero.mycar.adb.GONE"
+    private const val WORKING_MS = 90_000L
 
     /** Which job the field is for: myCar's process may have ended while the driver was in Android's settings. */
     const val EXTRA_JOB = "job"
@@ -76,10 +77,10 @@ internal object SelfGrantNotice {
             .setLocalOnly(true)
         when (state) {
             is SelfGrant.State.Waiting -> {
-                val commands = SelfGrant.commands(context, state.job).joinToString("\n")
+                // The exact commands are on myCar's screen: a notification would cut them short.
                 builder.setContentTitle(Words.get(R.string.no_computer_note_type))
                     .setContentText(Words.get(R.string.no_computer_note_type_detail))
-                    .setStyle(Notification.BigTextStyle().bigText(Words.get(R.string.no_computer_note_type_steps, commands)))
+                    .setStyle(Notification.BigTextStyle().bigText(Words.get(R.string.no_computer_note_type_steps)))
                     .setOngoing(true)
                     .setTimeoutAfter(SelfGrant.WAIT_MS)
                     .setDeleteIntent(goneIntent(context))
@@ -94,6 +95,8 @@ internal object SelfGrantNotice {
                         SelfGrant.Step.RUNNING -> R.string.no_computer_note_running
                     },
                 )).setProgress(0, 0, true).setOngoing(true)
+                    // A run takes seconds: left behind by a myCar that went away meanwhile, it doesn't stay.
+                    .setTimeoutAfter(WORKING_MS)
             }
             is SelfGrant.State.Done -> {
                 val title = when (SelfGrant.outcome(state)) {

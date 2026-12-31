@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">Cosa si dicono myCar e la nave</string>
 
     <string name="settings_audio_title">Audio a bordo</string>
-    <string name="settings_audio_footer_ask">Le chiamate passano comunque dal Bluetooth. Esegui una volta il comando che trovi in «Come abbordare», e myCar smette di chiedere di condividere l\'audio.</string>
     <string name="settings_audio_auto">Automatico (rotta consigliata)</string>
     <string name="settings_audio_auto_detail">Bluetooth se la nave riceve così le ballate del telefono, altrimenti tramite myCar</string>
     <string name="settings_audio_bluetooth_detail">Nessuna domanda a ogni traversata, e la voce della tua app di navigazione arriva a bordo. Alcune navi lo usano solo per le chiamate</string>

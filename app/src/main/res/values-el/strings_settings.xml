@@ -32,7 +32,7 @@
     <string name="settings_help_logs_detail">Τι λένε μεταξύ τους το myCar και το αυτοκίνητο</string>
 
     <string name="settings_audio_title">Ήχος στο αυτοκίνητο</string>
-    <string name="settings_audio_footer_ask">Οι κλήσεις περνούν πάντα από το Bluetooth. Εκτελέστε μία φορά την εντολή από το «Πώς να συνδεθείτε» και το myCar σταματά να ζητά κοινή χρήση του ήχου.</string>
+    <string name="settings_audio_footer_ask">Οι κλήσεις περνούν πάντα από το Bluetooth. Με τις «Άδειες χωρίς υπολογιστή» (παρακάτω), το Android σταματά να ζητά κοινή χρήση του ήχου.</string>
     <string name="settings_audio_footer">Οι κλήσεις περνούν πάντα από το Bluetooth.</string>
     <string name="settings_audio_auto">Αυτόματα (Προτείνεται)</string>
     <string name="settings_audio_auto_detail">Bluetooth όταν το αυτοκίνητο παίρνει έτσι τη μουσική του τηλεφώνου, αλλιώς μέσω του myCar</string>

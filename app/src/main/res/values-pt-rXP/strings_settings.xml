@@ -32,7 +32,6 @@
     <string name="settings_help_logs_detail">O que o myCar e o navio estão dizendo um ao outro</string>
 
     <string name="settings_audio_title">Som a bordo</string>
-    <string name="settings_audio_footer_ask">As chamadas vão pelo Bluetooth em qualquer caso. Execute uma vez o comando de Como abordar, e o myCar deixa de pedir para compartilhar o áudio.</string>
     <string name="settings_audio_auto">Automático (Escolha do capitão)</string>
     <string name="settings_audio_auto_detail">Bluetooth quando o navio aceita as cantigas do telefone por ele; senão, pelo myCar</string>
     <string name="settings_audio_bluetooth_detail">Nenhuma pergunta a cada viagem, e a voz do seu app de mapas chega a bordo. Alguns navios só aceitam chamadas por ele</string>

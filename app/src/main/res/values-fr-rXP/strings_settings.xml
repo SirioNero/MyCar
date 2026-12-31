@@ -31,7 +31,6 @@
     <string name="settings_help_logs_detail">Ce que myCar et le navire se racontent</string>
 
     <string name="settings_audio_title">Son à bord</string>
-    <string name="settings_audio_footer_ask">Les appels passent par le Bluetooth, quel que soit le cap choisi. Lancez une fois la commande de « Comment monter à bord », et myCar ne demandera plus de partager l’audio.</string>
     <string name="settings_audio_footer">Les appels passent par le Bluetooth, quel que soit le cap choisi.</string>
     <string name="settings_audio_auto">Automatique (cap conseillé)</string>
     <string name="settings_audio_auto_detail">Le Bluetooth si le navire reçoit ainsi les chants du téléphone, sinon via myCar</string>
