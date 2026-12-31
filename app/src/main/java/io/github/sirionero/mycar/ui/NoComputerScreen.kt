@@ -199,7 +199,10 @@ fun NoComputerScreen(onBack: () -> Unit) {
 private fun StateCard(state: SelfGrant.State) {
     when (state) {
         SelfGrant.State.Idle -> Unit
-        is SelfGrant.State.Waiting -> Card { Body(stringResource(R.string.no_computer_state_waiting)) }
+        // The notification goes after SelfGrant.WAIT_MS: so does the wait.
+        is SelfGrant.State.Waiting -> if (android.os.SystemClock.elapsedRealtime() - state.since < SelfGrant.WAIT_MS) {
+            Card { Body(stringResource(R.string.no_computer_state_waiting)) }
+        }
         is SelfGrant.State.Working -> Card {
             Body(stringResource(
                 when (state.step) {

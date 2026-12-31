@@ -30,6 +30,9 @@ internal object SelfGrantNotice {
     const val ACTION_CODE = "io.github.sirionero.mycar.adb.CODE"
     const val ACTION_CANCEL = "io.github.sirionero.mycar.adb.CANCEL"
 
+    /** Which job the field is for: myCar's process may have ended while the driver was in Android's settings. */
+    const val EXTRA_JOB = "job"
+
     /** Opens myCar's screen for it (MyCarActivity reads it). */
     const val ACTION_OPEN = "io.github.sirionero.mycar.WITHOUT_A_COMPUTER"
 
@@ -80,7 +83,7 @@ internal object SelfGrantNotice {
                     ))
                     .setOngoing(true)
                     .setTimeoutAfter(SelfGrant.WAIT_MS)
-                    .addAction(codeAction(context))
+                    .addAction(codeAction(context, state.job))
                     .addAction(cancelAction(context))
             }
             is SelfGrant.State.Working -> {
@@ -110,7 +113,7 @@ internal object SelfGrantNotice {
                     .setContentText(detail)
                     .setStyle(Notification.BigTextStyle().bigText(detail))
                 if (retryable(state.why)) {
-                    builder.setOngoing(true).setTimeoutAfter(SelfGrant.WAIT_MS).addAction(codeAction(context)).addAction(cancelAction(context))
+                    builder.setOngoing(true).setTimeoutAfter(SelfGrant.WAIT_MS).addAction(codeAction(context, state.job)).addAction(cancelAction(context))
                 } else {
                     builder.setAutoCancel(true)
                 }
@@ -139,12 +142,12 @@ internal object SelfGrantNotice {
     /** Whether typing a code again can help, with Android's window open again. */
     fun retryable(why: SelfGrant.Why): Boolean = why != SelfGrant.Why.COMMAND_FAILED && why != SelfGrant.Why.NO_LOCAL_NETWORK
 
-    private fun codeAction(context: Context): Notification.Action {
+    private fun codeAction(context: Context, job: SelfGrant.Job): Notification.Action {
         val input = RemoteInput.Builder(KEY_CODE).setLabel(Words.get(R.string.no_computer_note_code_label)).build()
         // Mutable, so that Android can put the typed code in: explicit, to myCar's own receiver.
         val reply = PendingIntent.getBroadcast(
             context, 2,
-            Intent(context, SelfGrantReceiver::class.java).setAction(ACTION_CODE),
+            Intent(context, SelfGrantReceiver::class.java).setAction(ACTION_CODE).putExtra(EXTRA_JOB, job.name),
             PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return Notification.Action.Builder(null, Words.get(R.string.no_computer_note_type_action), reply)
@@ -168,9 +171,10 @@ class SelfGrantReceiver : BroadcastReceiver() {
         when (intent.action) {
             SelfGrantNotice.ACTION_CODE -> {
                 val text = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(SelfGrantNotice.KEY_CODE)?.toString().orEmpty()
+                val job = runCatching { SelfGrant.Job.valueOf(intent.getStringExtra(SelfGrantNotice.EXTRA_JOB).orEmpty()) }.getOrNull()
                 // The work takes a few seconds: the broadcast is held open until it's done, so Android keeps myCar running.
                 val pending = goAsync()
-                SelfGrant.codeTyped(context, text) { pending.finish() }
+                SelfGrant.codeTyped(context, text, job) { pending.finish() }
             }
             SelfGrantNotice.ACTION_CANCEL -> SelfGrant.cancel(context)
         }

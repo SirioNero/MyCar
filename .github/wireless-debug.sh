@@ -112,7 +112,10 @@ wd_mycar() {   # wd_mycar <step> <button text>
     mkdir -p $d
     echo "=== wireless-debug [myCar]: $2"
     since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
-    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 5
+    # A fresh start: the debug build opens the screen named in its first intent only.
+    adb shell am force-stop "$PKG"
+    adb shell am force-stop "$TONE_PKG" >/dev/null 2>&1 || true
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 6
     kp_shot $d/$1-01-screen
     scroll_to "$2" && tap_text "$2"
     sleep 4
@@ -126,7 +129,7 @@ wd_mycar() {   # wd_mycar <step> <button text>
     # myCar finds the window, pairs, runs the two commands: its notification says when it's done.
     for t in 1 2 3 4 5 6 7 8 9 10 11 12; do
         sleep 3
-        adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -A40 "pkg=$PKG" | grep -m1 -oE "android.title=String \([^)]*\)" > $d/$1-title.txt
+        adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -A60 "pkg=$PKG user=UserHandle{0} id=61 " | grep -m1 -oE "android.title=String \([^)]*\)" > $d/$1-title.txt
         grep -qE "Done|didn.t work" $d/$1-title.txt && break
     done
     echo "wireless-debug [myCar]: myCar's notification: $(cat $d/$1-title.txt) after $((t * 3)) s"

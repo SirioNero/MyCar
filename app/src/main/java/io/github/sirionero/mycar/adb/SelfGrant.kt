@@ -121,17 +121,20 @@ internal object SelfGrant {
      * The driver typed [text] in the notification: everything from here on a thread of its own, the
      * notification following each step. [finished] when done.
      */
-    fun codeTyped(context: Context, text: String, finished: () -> Unit) {
+    fun codeTyped(context: Context, text: String, fromNotice: Job?, finished: () -> Unit) {
         val app = context.applicationContext
         val job = when (val s = stateFlow.value) {
             is State.Waiting -> s.job
             is State.Failed -> s.job
-            else -> {
-                // Typed again while it works, or after it's done: nothing to do.
-                SelfGrantNotice.show(app, stateFlow.value)
-                finished()
-                return
-            }
+            // myCar's process ended while the driver was in Android's settings: the notification says what for.
+            State.Idle -> fromNotice
+            else -> null
+        }
+        if (job == null) {
+            // Typed again while it works, or after it's done: nothing to do.
+            SelfGrantNotice.show(app, stateFlow.value)
+            finished()
+            return
         }
         val typed = PairingText.parse(text)
         if (typed == null) {
