@@ -38,6 +38,9 @@ internal object SelfGrant {
         class Done(val job: Job, val ran: List<Ran>, val now: Held) : State()
 
         class Failed(val job: Job, val why: Why, val ran: List<Ran> = emptyList()) : State()
+
+        /** The notification went before a code came (swiped away, or its time was up): Start again. */
+        class Gone(val job: Job) : State()
     }
 
     enum class Step { FINDING, PAIRING, RUNNING }
@@ -80,6 +83,20 @@ internal object SelfGrant {
 
     private const val FIND_MS = 10_000L
 
+    /** The second permission matters from Android 15: before, Android hides nothing while the screen is shared. */
+    val secureSettingsNeeded: Boolean get() = android.os.Build.VERSION.SDK_INT >= 35
+
+    /** Something this phone needs is missing: Start has work to do. */
+    fun missing(held: Held): Boolean = !held.projectMedia || (secureSettingsNeeded && !held.secureSettings)
+
+    enum class Outcome { GIVEN, TAKEN_BACK, PARTLY }
+
+    /** What a run left, as Android says: what was asked for, or only part of it. */
+    fun outcome(done: State.Done): Outcome = when (done.job) {
+        Job.GIVE -> if (missing(done.now)) Outcome.PARTLY else Outcome.GIVEN
+        Job.TAKE_BACK -> if (done.now.projectMedia || done.now.secureSettings) Outcome.PARTLY else Outcome.TAKEN_BACK
+    }
+
     fun held(context: Context): Held = Held(
         projectMedia = LockedAudioAsk.answeredWithoutWindow(context),
         secureSettings = ScreenShareGuard.canLift(context),
@@ -110,6 +127,18 @@ internal object SelfGrant {
     fun cancel(context: Context) {
         stateFlow.value = State.Idle
         SelfGrantNotice.cancel(context.applicationContext)
+    }
+
+    /** The notification went (swiped away, or its time was up) while it waited for a code. */
+    fun noticeGone(context: Context) {
+        val s = stateFlow.value
+        val job = when {
+            s is State.Waiting -> s.job
+            s is State.Failed && SelfGrantNotice.retryable(s.why) -> s.job
+            else -> return
+        }
+        MyCarLog.i("wireless debugging: the notification went before a code came")
+        stateFlow.value = State.Gone(job)
     }
 
     /** The screen was looked at after the end: the result stays there, the notification goes. */

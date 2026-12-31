@@ -152,7 +152,7 @@ fun HelpScreen(onBack: () -> Unit, onRequestCallScreening: () -> Unit, onOpenSet
             if (route != AudioRoute.BLUETOOTH) {
                 Steps(stringResource(R.string.help_sound_through_mycar), USB_AUDIO)
                 // The same two commands, run by myCar itself through Wireless debugging (ui/NoComputerScreen.kt).
-                SettingsSection(stringResource(R.string.no_computer_title)) {
+                SettingsSection(stringResource(R.string.no_computer_row)) {
                     Text(
                         stringResource(R.string.no_computer_help_line),
                         style = MaterialTheme.typography.bodyLarge,

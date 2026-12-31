@@ -56,8 +56,13 @@ internal fun KeepYesRows(route: AudioRoute) {
         stringResource(R.string.keep_yes_title),
         Modifier.clickable { open = true },
         subtitle = when {
-            inEffect != keep -> stringResource(R.string.keep_yes_no_window)
-            noWindowOnly -> options.firstOrNull { it.value == keep }?.label.orEmpty() + "\n" + stringResource(R.string.keep_yes_no_window_touch)
+            inEffect != keep -> stringResource(R.string.keep_yes_no_window, stringResource(R.string.keep_yes_drive))
+            noWindowOnly -> options.firstOrNull { it.value == keep }?.label.orEmpty() + "\n" + stringResource(
+                R.string.keep_yes_no_window_touch,
+                stringResource(R.string.accessibility_touch_label),
+                stringResource(R.string.settings_android_permissions),
+                stringResource(R.string.settings_wireless_auto),
+            )
             else -> options.firstOrNull { it.value == keep }?.label
         },
     )

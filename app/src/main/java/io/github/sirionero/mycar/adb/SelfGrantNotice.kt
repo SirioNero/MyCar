@@ -29,6 +29,7 @@ internal object SelfGrantNotice {
     const val KEY_CODE = "code"
     const val ACTION_CODE = "io.github.sirionero.mycar.adb.CODE"
     const val ACTION_CANCEL = "io.github.sirionero.mycar.adb.CANCEL"
+    const val ACTION_GONE = "io.github.sirionero.mycar.adb.GONE"
 
     /** Which job the field is for: myCar's process may have ended while the driver was in Android's settings. */
     const val EXTRA_JOB = "job"
@@ -53,12 +54,12 @@ internal object SelfGrantNotice {
 
     fun show(context: Context, state: SelfGrant.State) {
         val manager = context.getSystemService(NotificationManager::class.java)
-        if (state is SelfGrant.State.Idle) {
+        if (state is SelfGrant.State.Idle || state is SelfGrant.State.Gone) {
             manager.cancel(ID)
             return
         }
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, Words.get(R.string.no_computer_channel), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            NotificationChannel(CHANNEL, Words.get(R.string.no_computer_row), NotificationManager.IMPORTANCE_DEFAULT).apply {
                 setSound(null, null)
                 enableVibration(false)
             },
@@ -78,11 +79,10 @@ internal object SelfGrantNotice {
                 val commands = SelfGrant.commands(context, state.job).joinToString("\n")
                 builder.setContentTitle(Words.get(R.string.no_computer_note_type))
                     .setContentText(Words.get(R.string.no_computer_note_type_detail))
-                    .setStyle(Notification.BigTextStyle().bigText(
-                        Words.get(R.string.no_computer_note_type_detail) + "\n\n" + Words.get(R.string.no_computer_note_runs, commands),
-                    ))
+                    .setStyle(Notification.BigTextStyle().bigText(Words.get(R.string.no_computer_note_type_steps, commands)))
                     .setOngoing(true)
                     .setTimeoutAfter(SelfGrant.WAIT_MS)
+                    .setDeleteIntent(goneIntent(context))
                     .addAction(codeAction(context, state.job))
                     .addAction(cancelAction(context))
             }
@@ -96,8 +96,12 @@ internal object SelfGrantNotice {
                 )).setProgress(0, 0, true).setOngoing(true)
             }
             is SelfGrant.State.Done -> {
-                val title = if (state.job == SelfGrant.Job.GIVE) R.string.no_computer_note_given else R.string.no_computer_note_taken_back
-                val detail = Words.get(R.string.no_computer_note_done_detail)
+                val title = when (SelfGrant.outcome(state)) {
+                    SelfGrant.Outcome.GIVEN -> R.string.no_computer_note_given
+                    SelfGrant.Outcome.TAKEN_BACK -> R.string.no_computer_note_taken_back
+                    SelfGrant.Outcome.PARTLY -> R.string.no_computer_row_partly
+                }
+                val detail = Words.get(R.string.no_computer_after)
                 builder.setContentTitle(Words.get(title))
                     .setContentText(detail)
                     .setStyle(Notification.BigTextStyle().bigText(detail))
@@ -108,17 +112,19 @@ internal object SelfGrantNotice {
                     ).build())
             }
             is SelfGrant.State.Failed -> {
-                val detail = Words.get(why(state.why))
+                // The screen shows what Android said; the notification sends there.
+                val detail = Words.get(if (state.why == SelfGrant.Why.COMMAND_FAILED) R.string.no_computer_why_command_note else why(state.why))
                 builder.setContentTitle(Words.get(R.string.no_computer_note_failed))
                     .setContentText(detail)
                     .setStyle(Notification.BigTextStyle().bigText(detail))
                 if (retryable(state.why)) {
-                    builder.setOngoing(true).setTimeoutAfter(SelfGrant.WAIT_MS).addAction(codeAction(context, state.job)).addAction(cancelAction(context))
+                    builder.setOngoing(true).setTimeoutAfter(SelfGrant.WAIT_MS).setDeleteIntent(goneIntent(context))
+                        .addAction(codeAction(context, state.job)).addAction(cancelAction(context))
                 } else {
                     builder.setAutoCancel(true)
                 }
             }
-            SelfGrant.State.Idle -> Unit
+            SelfGrant.State.Idle, is SelfGrant.State.Gone -> Unit
         }
         runCatching { manager.notify(ID, builder.build()) }
     }
@@ -155,6 +161,13 @@ internal object SelfGrantNotice {
             .build()
     }
 
+    /** Swiped away, or its time up: the screen then says so (SelfGrant.noticeGone). */
+    private fun goneIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+        context, 4,
+        Intent(context, SelfGrantReceiver::class.java).setAction(ACTION_GONE),
+        PendingIntent.FLAG_IMMUTABLE,
+    )
+
     private fun cancelAction(context: Context): Notification.Action {
         val cancel = PendingIntent.getBroadcast(
             context, 3,
@@ -177,6 +190,7 @@ class SelfGrantReceiver : BroadcastReceiver() {
                 SelfGrant.codeTyped(context, text, job) { pending.finish() }
             }
             SelfGrantNotice.ACTION_CANCEL -> SelfGrant.cancel(context)
+            SelfGrantNotice.ACTION_GONE -> SelfGrant.noticeGone(context)
         }
     }
 }

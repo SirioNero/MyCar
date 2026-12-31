@@ -4,25 +4,32 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.net.Uri
+import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -34,17 +41,26 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,10 +74,10 @@ import io.github.sirionero.mycar.adb.SelfGrantNotice
 import io.github.sirionero.mycar.audio.LockedAudioAsk
 
 /**
- * "Without a computer" (Settings > Connection, and How to connect): everything about the two permissions
- * and Android's Wireless debugging first, the exact commands, then what's needed and Start. myCar presses
- * nothing in Android's settings: the driver turns Wireless debugging on, opens its pairing window and types
- * the code in myCar's notification (adb/SelfGrant.kt).
+ * "Permissions without a computer" (Settings > Connection, and How to connect): where it stands first, then
+ * everything about the two permissions and Android's Wireless debugging, the exact commands, what's needed,
+ * the steps and Start. myCar presses nothing in Android's settings: the driver turns Wireless debugging on,
+ * opens its pairing window and types the code in myCar's notification (adb/SelfGrant.kt).
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -77,22 +93,38 @@ fun NoComputerScreen(onBack: () -> Unit) {
     val nearby = remember(looked) { LocalNetwork.allowed(context) }
     val notifications = remember(looked) { NotificationManagerCompat.from(context).areNotificationsEnabled() }
     val overLock = remember(looked) { LockedAudioAsk.mayOpenOverLock(context) }
-    val askNearby = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { looked++ }
-    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { looked++ }
+    // After a no Android doesn't ask again: the button then opens myCar's settings instead.
+    var nearbyRefused by rememberSaveable { mutableStateOf(false) }
+    var notificationsRefused by rememberSaveable { mutableStateOf(false) }
+    val askNearby = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        nearbyRefused = !granted
+        looked++
+    }
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        notificationsRefused = !granted
+        looked++
+    }
     LaunchedEffect(state) { if (state is SelfGrant.State.Done) SelfGrant.seen(context) }
-    val busy = state is SelfGrant.State.Working
-    val ready = developer && wifi && nearby && notifications && !busy
+    // A wait whose notification has had its time is over.
+    val shown = remember(state, looked) {
+        val s = state
+        if (s is SelfGrant.State.Waiting && SystemClock.elapsedRealtime() - s.since >= SelfGrant.WAIT_MS) SelfGrant.State.Gone(s.job) else s
+    }
+    val ready = developer && wifi && nearby && notifications
+    val missing = SelfGrant.missing(held)
+    val anyHeld = held.projectMedia || held.secureSettings
+    val oldAndroid = !SelfGrant.secureSettingsNeeded
 
     fun begin(job: SelfGrant.Job) {
         SelfGrant.start(context, job)
-        runCatching { context.startActivity(SelfGrantNotice.wirelessDebuggingIntent()) }
+        open(context, SelfGrantNotice.wirelessDebuggingIntent())
     }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.no_computer_title)) },
+                title = { Text(stringResource(R.string.no_computer_row)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
@@ -109,175 +141,314 @@ fun NoComputerScreen(onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
+            Spacer(Modifier.height(0.dp))
             Text(stringResource(R.string.no_computer_intro), style = MaterialTheme.typography.bodyLarge)
+
+            StateCard(
+                shown,
+                onOpen = { open(context, SelfGrantNotice.wirelessDebuggingIntent()) },
+                onCancel = { SelfGrant.cancel(context) },
+            )
+
+            SettingsSection(stringResource(R.string.no_computer_held_title)) {
+                HeldRow(held.projectMedia, stringResource(R.string.no_computer_held_media_yes), stringResource(R.string.no_computer_held_media_no))
+                SettingsDivider()
+                if (oldAndroid) {
+                    HeldRow(true, stringResource(R.string.no_computer_held_settings_old), "")
+                } else {
+                    HeldRow(held.secureSettings, stringResource(R.string.no_computer_held_settings_yes), stringResource(R.string.no_computer_held_settings_no))
+                }
+            }
 
             SettingsSection(stringResource(R.string.no_computer_commands_title)) {
                 Padded {
                     val commands = SelfGrant.commands(context, SelfGrant.Job.GIVE)
+                    Heading(stringResource(R.string.no_computer_cmd_media_title))
                     Command(commands[0])
                     Body(stringResource(R.string.no_computer_cmd_media))
-                    if (!overLock) Body(stringResource(R.string.no_computer_lock_note))
-                    Spacer(Modifier.height(4.dp))
+                    if (!overLock) {
+                        Body(
+                            stringResource(
+                                R.string.no_computer_lock_note,
+                                stringResource(R.string.accessibility_touch_label),
+                                stringResource(R.string.settings_wireless_auto),
+                                stringResource(R.string.keep_yes_title),
+                            ),
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Heading(stringResource(R.string.no_computer_cmd_settings_title))
                     Command(commands[1])
                     Body(stringResource(R.string.no_computer_cmd_settings))
+                    if (oldAndroid) Body(stringResource(R.string.no_computer_cmd_settings_old))
                 }
             }
-            TextSection(R.string.no_computer_what_title, R.string.no_computer_what)
-            TextSection(R.string.no_computer_risks_title, R.string.no_computer_risks)
+            TextSection(R.string.no_computer_what_title, stringResource(R.string.no_computer_what))
+            TextSection(R.string.no_computer_risks_title, stringResource(R.string.no_computer_risks))
             SettingsSection(stringResource(R.string.no_computer_once_title)) {
                 Padded {
-                    Body(stringResource(R.string.no_computer_once))
+                    Body(stringResource(R.string.no_computer_once, stringResource(R.string.no_computer_take_back)))
                     SelfGrant.commands(context, SelfGrant.Job.TAKE_BACK).forEach { Command(it) }
                 }
             }
 
-            SettingsSection(stringResource(R.string.no_computer_held_title)) {
-                HeldRow(held.projectMedia, R.string.no_computer_held_media_yes, R.string.no_computer_held_media_no)
-                SettingsDivider()
-                HeldRow(held.secureSettings, R.string.no_computer_held_settings_yes, R.string.no_computer_held_settings_no)
-            }
-
-            SettingsSection(stringResource(R.string.no_computer_steps_title), footer = stringResource(R.string.no_computer_start_how)) {
-                NeedRow(R.string.no_computer_step_dev, developer, R.string.no_computer_step_dev_on, R.string.no_computer_step_dev_off) {
+            SettingsSection(stringResource(R.string.no_computer_steps_title)) {
+                NeedRow(stringResource(R.string.no_computer_step_dev), developer, stringResource(R.string.no_computer_step_dev_on), stringResource(R.string.no_computer_step_dev_off)) {
                     FilledTonalButton(onClick = { open(context, Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)) }) {
-                        Text(stringResource(R.string.no_computer_open_about))
+                        Text(stringResource(R.string.common_open))
                     }
                 }
                 SettingsDivider()
-                NeedRow(R.string.no_computer_step_wifi, wifi, R.string.no_computer_step_wifi_on, R.string.no_computer_step_wifi_off) {
+                NeedRow(stringResource(R.string.no_computer_step_wifi), wifi, stringResource(R.string.no_computer_step_wifi_on), stringResource(R.string.no_computer_step_wifi_off)) {
                     FilledTonalButton(onClick = { open(context, Intent(Settings.ACTION_WIFI_SETTINGS)) }) {
                         Text(stringResource(R.string.common_open))
                     }
                 }
                 if (LocalNetwork.asked) {
                     SettingsDivider()
-                    NeedRow(R.string.setup_group_nearby_devices, nearby, R.string.no_computer_step_nearby_on, R.string.no_computer_step_nearby_off) {
-                        FilledTonalButton(onClick = { askNearby.launch(LocalNetwork.PERMISSION) }) {
-                            Text(stringResource(R.string.common_allow))
+                    NeedRow(
+                        stringResource(R.string.setup_group_nearby_devices),
+                        nearby,
+                        stringResource(R.string.no_computer_step_nearby_on),
+                        stringResource(if (nearbyRefused) R.string.network_home_said_no else R.string.no_computer_step_nearby_off),
+                    ) {
+                        if (nearbyRefused) {
+                            FilledTonalButton(onClick = { open(context, appDetails(context)) }) { Text(stringResource(R.string.common_open_settings)) }
+                        } else {
+                            FilledTonalButton(onClick = { askNearby.launch(LocalNetwork.PERMISSION) }) { Text(stringResource(R.string.common_allow)) }
                         }
                     }
                 }
                 if (!notifications) {
+                    // Android 12 has no question for notifications, and after a no Android asks no more.
+                    val settingsOnly = notificationsRefused || Build.VERSION.SDK_INT < 33
                     SettingsDivider()
-                    NeedRow(R.string.no_computer_step_notifications, false, R.string.no_computer_step_nearby_on, R.string.no_computer_step_notifications_off) {
-                        FilledTonalButton(onClick = { askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) {
-                            Text(stringResource(R.string.common_allow))
+                    NeedRow(
+                        stringResource(R.string.no_computer_step_notifications),
+                        false,
+                        "",
+                        stringResource(if (settingsOnly) R.string.no_computer_step_notifications_refused else R.string.no_computer_step_notifications_off),
+                    ) {
+                        if (settingsOnly) {
+                            FilledTonalButton(onClick = { open(context, notificationSettings(context)) }) { Text(stringResource(R.string.common_open_settings)) }
+                        } else {
+                            FilledTonalButton(onClick = { askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) {
+                                Text(stringResource(R.string.common_allow))
+                            }
                         }
                     }
                 }
             }
 
-            StateCard(state)
+            HowItGoes()
 
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { begin(SelfGrant.Job.GIVE) }, enabled = ready) {
-                    Text(stringResource(R.string.no_computer_start))
-                }
-                if (held.projectMedia || held.secureSettings) {
-                    OutlinedButton(onClick = { begin(SelfGrant.Job.TAKE_BACK) }, enabled = ready) {
-                        Text(stringResource(R.string.no_computer_take_back))
-                    }
-                }
-                if (state is SelfGrant.State.Waiting || state is SelfGrant.State.Failed) {
-                    OutlinedButton(onClick = { SelfGrant.cancel(context) }) { Text(stringResource(R.string.common_cancel)) }
-                }
-            }
-
-            TextSection(R.string.no_computer_after_title, R.string.no_computer_after) {
-                FilledTonalButton(
-                    onClick = { open(context, SelfGrantNotice.wirelessDebuggingIntent()) },
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                ) { Text(stringResource(R.string.no_computer_open_wireless_debugging)) }
-            }
+            Buttons(
+                shown = shown,
+                ready = ready,
+                missing = missing,
+                anyHeld = anyHeld,
+                onStart = ::begin,
+            )
             Spacer(Modifier.height(16.dp))
         }
     }
 }
 
-/** Where it stands: waiting for the code, each step, what Android answered, or what went wrong. */
+/** The buttons at the bottom: what can be started from where it stands. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StateCard(state: SelfGrant.State) {
+private fun Buttons(shown: SelfGrant.State, ready: Boolean, missing: Boolean, anyHeld: Boolean, onStart: (SelfGrant.Job) -> Unit) {
+    when (shown) {
+        is SelfGrant.State.Working -> Unit
+        is SelfGrant.State.Waiting -> OutlinedButton(onClick = { onStart(shown.job) }, enabled = ready) {
+            Text(stringResource(R.string.no_computer_start_again))
+        }
+        is SelfGrant.State.Failed -> OutlinedButton(onClick = { onStart(shown.job) }, enabled = ready) {
+            Text(stringResource(R.string.no_computer_start_again))
+        }
+        else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (missing) {
+                    Button(onClick = { onStart(SelfGrant.Job.GIVE) }, enabled = ready) {
+                        Text(stringResource(R.string.no_computer_start))
+                    }
+                }
+                if (anyHeld) {
+                    OutlinedButton(onClick = { onStart(SelfGrant.Job.TAKE_BACK) }, enabled = ready) {
+                        Text(stringResource(R.string.no_computer_take_back))
+                    }
+                }
+            }
+            if (!ready) Body(stringResource(R.string.no_computer_start_needs))
+        }
+    }
+}
+
+/** The five steps, as How to connect writes its own: a number, what to do, then how. */
+@Composable
+private fun HowItGoes() {
+    val steps = listOf(
+        R.string.no_computer_how_1 to R.string.no_computer_how_1_detail,
+        R.string.no_computer_how_2 to R.string.no_computer_how_2_detail,
+        R.string.no_computer_how_3 to R.string.no_computer_how_3_detail,
+        R.string.no_computer_how_4 to R.string.no_computer_how_4_detail,
+        R.string.no_computer_how_5 to R.string.no_computer_how_5_detail,
+    )
+    SettingsSection(stringResource(R.string.no_computer_how_title)) {
+        steps.forEachIndexed { index, (action, detail) ->
+            if (index > 0) SettingsDivider()
+            Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(
+                    "${index + 1}",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.width(16.dp),
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(action), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    Body(stringResource(detail))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Where it stands, at the top: waiting for the code, each step, what Android answered, or what went wrong,
+ * each with what can be done from there. Read out by TalkBack as it changes.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StateCard(state: SelfGrant.State, onOpen: () -> Unit, onCancel: () -> Unit) {
+    val error = state is SelfGrant.State.Failed
+    val container = if (error) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer
+    val onContainer = if (error) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+
+    @Composable
+    fun Card(icon: ImageVector, title: String, content: @Composable ColumnScope.() -> Unit = {}) {
+        Surface(
+            color = container,
+            contentColor = onContainer,
+            shape = MaterialTheme.shapes.extraLarge,
+            modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp))
+                    Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                }
+                content()
+            }
+        }
+    }
+
+    @Composable
+    fun Actions(cancel: Boolean) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalButton(onClick = onOpen) { Text(stringResource(R.string.no_computer_open_wireless_debugging)) }
+            if (cancel) TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel)) }
+        }
+    }
+
     when (state) {
         SelfGrant.State.Idle -> Unit
-        // The notification goes after SelfGrant.WAIT_MS: so does the wait.
-        is SelfGrant.State.Waiting -> if (android.os.SystemClock.elapsedRealtime() - state.since < SelfGrant.WAIT_MS) {
-            Card { Body(stringResource(R.string.no_computer_state_waiting)) }
-        }
-        is SelfGrant.State.Working -> Card {
-            Body(stringResource(
+        is SelfGrant.State.Gone -> Card(Icons.Filled.Info, stringResource(R.string.no_computer_state_gone))
+        is SelfGrant.State.Waiting -> Card(Icons.Filled.Info, stringResource(R.string.no_computer_state_waiting)) { Actions(cancel = true) }
+        is SelfGrant.State.Working -> Card(
+            Icons.Filled.Info,
+            stringResource(
                 when (state.step) {
                     SelfGrant.Step.FINDING -> R.string.no_computer_note_finding
                     SelfGrant.Step.PAIRING -> R.string.no_computer_note_pairing
                     SelfGrant.Step.RUNNING -> R.string.no_computer_note_running
                 },
-            ))
-            LinearProgressIndicator(Modifier.fillMaxWidth())
+            ),
+        ) { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+        is SelfGrant.State.Done -> {
+            val outcome = SelfGrant.outcome(state)
+            Card(
+                if (outcome == SelfGrant.Outcome.PARTLY) Icons.Filled.Info else Icons.Filled.CheckCircle,
+                stringResource(
+                    when (outcome) {
+                        SelfGrant.Outcome.GIVEN -> R.string.no_computer_state_given
+                        SelfGrant.Outcome.TAKEN_BACK -> R.string.no_computer_state_taken_back
+                        SelfGrant.Outcome.PARTLY -> R.string.no_computer_state_partly
+                    },
+                ),
+            ) {
+                Text(stringResource(R.string.no_computer_after), style = MaterialTheme.typography.bodyMedium)
+                Actions(cancel = false)
+                Answers(state.ran, onContainer)
+            }
         }
-        is SelfGrant.State.Done -> Card {
-            Text(
-                stringResource(if (state.job == SelfGrant.Job.GIVE) R.string.no_computer_state_given else R.string.no_computer_state_taken_back),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Answers(state.ran)
-        }
-        is SelfGrant.State.Failed -> Card {
-            Text(stringResource(R.string.no_computer_note_failed), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-            Body(stringResource(SelfGrantNotice.why(state.why)))
-            Answers(state.ran)
+        is SelfGrant.State.Failed -> Card(Icons.Filled.Warning, stringResource(R.string.no_computer_note_failed)) {
+            Text(stringResource(SelfGrantNotice.why(state.why)), style = MaterialTheme.typography.bodyMedium)
+            if (SelfGrantNotice.retryable(state.why)) Actions(cancel = true)
+            Answers(state.ran, onContainer)
         }
     }
 }
 
 /** Each command, and what Android answered to it. */
 @Composable
-private fun Answers(ran: List<SelfGrant.Ran>) {
+private fun Answers(ran: List<SelfGrant.Ran>, color: Color) {
     if (ran.isEmpty()) return
-    Text(stringResource(R.string.no_computer_android_said), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-    ran.forEach { r ->
-        Command(r.command)
-        Body(
-            (r.output.ifEmpty { stringResource(R.string.no_computer_nothing_said) }) +
-                (r.exitCode?.takeIf { it != 0 }?.let { " · " + stringResource(R.string.no_computer_exit, it) } ?: ""),
-        )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.no_computer_android_said), style = MaterialTheme.typography.labelLarge, color = color)
+        ran.forEach { r ->
+            Command(r.command)
+            Text(
+                (r.output.ifEmpty { stringResource(R.string.no_computer_nothing_said) }) +
+                    (r.exitCode?.takeIf { it != 0 }?.let { " · " + stringResource(R.string.no_computer_exit, it) } ?: ""),
+                style = MaterialTheme.typography.bodyMedium,
+                color = color,
+            )
+        }
     }
 }
 
 @Composable
-private fun HeldRow(held: Boolean, yes: Int, no: Int) {
+private fun HeldRow(held: Boolean, yes: String, no: String) {
     SettingsRow(
-        stringResource(if (held) yes else no),
+        if (held) yes else no,
         icon = if (held) Icons.Filled.CheckCircle else Icons.Filled.Info,
         tint = if (held) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
-/** A thing the run needs, whether it's there, and the button that gets it if not. */
+/** A thing the run needs, whether it's there (a tick, or a warning), and the button that gets it if not. */
 @Composable
-private fun NeedRow(title: Int, ok: Boolean, okText: Int, notText: Int, fix: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(title), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-        Body(stringResource(if (ok) okText else notText))
-        if (!ok) fix()
+private fun NeedRow(title: String, ok: Boolean, okText: String, notText: String, fix: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Icon(
+            if (ok) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+            contentDescription = null,
+            tint = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            Body(if (ok) okText else notText)
+            if (!ok) fix()
+        }
     }
 }
 
 @Composable
-private fun TextSection(title: Int, body: Int, after: @Composable ColumnScope.() -> Unit = {}) {
+private fun TextSection(title: Int, body: String) {
     SettingsSection(stringResource(title)) {
-        Padded { Body(stringResource(body)) }
-        after()
+        Padded { Body(body) }
     }
-}
-
-@Composable
-private fun Card(content: @Composable ColumnScope.() -> Unit) {
-    SettingsCard { Padded(content) }
 }
 
 @Composable
 private fun Padded(content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+}
+
+@Composable
+private fun Heading(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
 }
 
 @Composable
@@ -291,7 +462,7 @@ private fun Command(command: String) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
         Text(
             command,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             fontFamily = FontFamily.Monospace,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -302,6 +473,12 @@ private fun Command(command: String) {
 private fun open(context: Context, intent: Intent) {
     runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
+
+private fun appDetails(context: Context): Intent =
+    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+
+private fun notificationSettings(context: Context): Intent =
+    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
 
 private fun developerOptionsOn(context: Context): Boolean =
     Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1

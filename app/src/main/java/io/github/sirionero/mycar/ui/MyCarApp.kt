@@ -79,7 +79,8 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
     // A replay from About goes back to Settings; the launch one carries on into setup.
     var introReturn by rememberSaveable { mutableStateOf(afterIntro) }
     // Home's cards open Settings at their section rather than at the top.
-    var settingsAt by rememberSaveable { mutableStateOf(SettingsAt.TOP) }
+    // Opened from the notification of Permissions without a computer, Back goes to Settings > Connection, where it lives.
+    var settingsAt by rememberSaveable { mutableStateOf(if (fromNotice) SettingsAt.CONNECTION else SettingsAt.TOP) }
     // What's new and Connection help open from Home and from Settings; back returns to whichever.
     var backTo by rememberSaveable { mutableStateOf(Screen.SETTINGS) }
     // The setup list: from the first run, or back to it later; it returns where it came from.

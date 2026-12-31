@@ -7,8 +7,6 @@ import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Face
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -17,8 +15,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.sirionero.mycar.R
@@ -43,24 +43,25 @@ internal fun WithoutAComputerSection(onOpenNoComputer: () -> Unit) {
             if (touch) "" else " " + stringResource(R.string.settings_touch_restricted),
     ) {
         SettingsRow(
-            stringResource(R.string.settings_touch_title),
-            Modifier.clickable { openTouchSettings(context) },
-            subtitle = stringResource(if (touch) R.string.common_on else R.string.common_off),
-            icon = Icons.Filled.Face,
-            trailing = { Arrow() },
-        )
-        SettingsDivider()
-        SettingsRow(
             stringResource(R.string.no_computer_row),
             Modifier.clickable(onClick = onOpenNoComputer),
             subtitle = stringResource(
                 when {
-                    held.projectMedia && held.secureSettings -> R.string.no_computer_row_given
+                    !SelfGrant.missing(held) -> R.string.no_computer_row_given
                     held.projectMedia || held.secureSettings -> R.string.no_computer_row_partly
                     else -> R.string.no_computer_row_not_given
                 },
             ),
-            icon = Icons.Filled.Build,
+            icon = ImageVector.vectorResource(R.drawable.sym_key),
+            trailing = { Arrow() },
+        )
+        SettingsDivider()
+        // Right above the note under the section, which is about it.
+        SettingsRow(
+            stringResource(R.string.settings_touch_title),
+            Modifier.clickable { openTouchSettings(context) },
+            subtitle = stringResource(if (touch) R.string.common_on else R.string.common_off),
+            icon = ImageVector.vectorResource(R.drawable.sym_touch_app),
             trailing = { Arrow() },
         )
     }
