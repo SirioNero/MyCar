@@ -41,6 +41,12 @@ internal class AdbServiceFinder(context: Context) {
         val ours = ownAddresses()
         val resolving = java.util.concurrent.atomic.AtomicBoolean(false)
         val queue = java.util.concurrent.ConcurrentLinkedQueue<NsdServiceInfo>()
+        // What the search saw, for the log: how many services, how many resolves failed and the last code. No names.
+        val seen = java.util.concurrent.atomic.AtomicInteger(0)
+        val failures = java.util.concurrent.atomic.AtomicInteger(0)
+        val lastFailure = java.util.concurrent.atomic.AtomicInteger(0)
+        val retries = java.util.concurrent.atomic.AtomicInteger(0)
+        val retry = android.os.Handler(android.os.Looper.getMainLooper())
 
         fun take(info: NsdServiceInfo, addresses: List<InetAddress>, port: Int) {
             val mine = addresses.any { a -> ours.any { it == plain(a) } }
@@ -52,16 +58,31 @@ internal class AdbServiceFinder(context: Context) {
             if (Build.VERSION.SDK_INT >= 34 || !resolving.compareAndSet(false, true)) return
             val info = queue.poll() ?: run { resolving.set(false); return }
             @Suppress("DEPRECATION")
-            nsd.resolveService(info, object : NsdManager.ResolveListener {
-                override fun onServiceResolved(resolved: NsdServiceInfo) {
-                    @Suppress("DEPRECATION")
-                    take(resolved, listOfNotNull(resolved.host), resolved.port)
-                    resolving.set(false); resolveNext()
-                }
-                override fun onResolveFailed(failedInfo: NsdServiceInfo, errorCode: Int) {
-                    resolving.set(false); resolveNext()
-                }
-            })
+            val asked = runCatching {
+                nsd.resolveService(info, object : NsdManager.ResolveListener {
+                    override fun onServiceResolved(resolved: NsdServiceInfo) {
+                        @Suppress("DEPRECATION")
+                        take(resolved, listOfNotNull(resolved.host), resolved.port)
+                        resolving.set(false); resolveNext()
+                    }
+                    override fun onResolveFailed(failedInfo: NsdServiceInfo, errorCode: Int) {
+                        failures.incrementAndGet()
+                        lastFailure.set(errorCode)
+                        // Before Android 14 Android resolves one service at a time for an app: one still under way (the
+                        // pairing window's, a moment ago) makes this one fail at once. Asked again a moment later.
+                        if (errorCode == NsdManager.FAILURE_ALREADY_ACTIVE && retries.incrementAndGet() <= 20 && done.count > 0) {
+                            queue += failedInfo
+                            retry.postDelayed({ resolving.set(false); resolveNext() }, 300)
+                        } else {
+                            resolving.set(false); resolveNext()
+                        }
+                    }
+                })
+            }
+            if (asked.isFailure) {
+                failures.incrementAndGet()
+                resolving.set(false)
+            }
         }
 
         val callbacks = mutableListOf<Any>()
@@ -75,6 +96,7 @@ internal class AdbServiceFinder(context: Context) {
             override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {}
             override fun onServiceLost(serviceInfo: NsdServiceInfo) {}
             override fun onServiceFound(serviceInfo: NsdServiceInfo) {
+                seen.incrementAndGet()
                 if (name != null && serviceInfo.serviceName != name) return
                 if (Build.VERSION.SDK_INT >= 34) {
                     val callback = watch(serviceInfo, executor) { info -> take(info, info.hostAddresses, info.port) }
@@ -96,6 +118,13 @@ internal class AdbServiceFinder(context: Context) {
         } finally {
             runCatching { nsd.stopServiceDiscovery(listener) }
             if (Build.VERSION.SDK_INT >= 34) synchronized(callbacks) { callbacks.forEach { unwatch(it) } }
+            retry.removeCallbacksAndMessages(null)
+        }
+        if (result.get() == null) {
+            MyCarLog.i(
+                "wireless debugging: ${type.substringBefore('.')}: none on this phone in ${timeoutMs / 1000} s " +
+                    "(${seen.get()} seen, ${failures.get()} resolves failed${if (failures.get() > 0) ", last code ${lastFailure.get()}" else ""})",
+            )
         }
         return result.get()
     }
