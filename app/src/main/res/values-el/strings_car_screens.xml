@@ -81,7 +81,7 @@
     <string name="car_whatsnew_title">Τι νέο υπάρχει στην %1$s</string>
     <string name="car_whatsnew_show_after_updates">Εμφάνιση μετά από ενημερώσεις</string>
     <string name="car_whatsnew_got_it">Εντάξει</string>
-    <string name="car_whatsnew_more_on_phone">Στο τηλέφωνο, στο «%1$s», θα βρείτε και ό,τι ήρθε με τις πειραματικές εκδόσεις πριν από αυτήν.</string>
+    <string name="car_whatsnew_more_on_phone">Τα νέα των προηγούμενων πειραματικών εκδόσεων είναι στο τηλέφωνο, στο «%1$s».</string>
 
     <string name="car_keyboard_shift">shift</string>
     <string name="car_keyboard_shift_on">SHIFT</string>

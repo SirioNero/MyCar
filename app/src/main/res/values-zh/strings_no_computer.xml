@@ -9,7 +9,7 @@
     <string name="no_computer_row_given">均已授予：Android 不再询问，通知保留文字</string>
     <string name="no_computer_row_partly">已授予两者之一</string>
     <string name="no_computer_row_not_given">让 Android 不再询问，让通知保留文字</string>
-    <string name="no_computer_row_from_14">从 Android 14 起可用。这部手机上请用电脑授予</string>
+    <string name="no_computer_row_from_14">这部手机上需要电脑：无需电脑的方式从 Android 14 起可用</string>
     <string name="no_computer_help_line">myCar 可以通过 Android 的“无线调试”，在这部手机上自己执行这两条命令：无需电脑。</string>
 
     <!-- The screen -->
@@ -28,8 +28,8 @@
     <string name="no_computer_once_title">只需一次，以及如何撤回</string>
     <string name="no_computer_once">这些权限会一直保留，直到你撤回或卸载 myCar，重启和更新后也一样。下方的“%1$s”会以同样的方式执行这两条命令：</string>
     <string name="no_computer_once_computer">这些权限会一直保留，直到你撤回或卸载 myCar，重启和更新后也一样。用电脑执行下面这两条命令即可撤回：</string>
-    <string name="no_computer_from_14_title">从 Android 14 起可用</string>
-    <string name="no_computer_from_14">在 Android 12 和 13 上，myCar 在手机上找不到“无线调试”的连接，所以在这里无法自己获得这些权限。这部手机上需要用电脑通过 adb 授予：两条命令就在下方，“%1$s”里有具体做法。</string>
+    <string name="no_computer_from_14_title">无需电脑：从 Android 14 起</string>
+    <string name="no_computer_from_14">在 Android 12 和 13 上，myCar 无法通过“无线调试”自己获得这些权限。请用电脑通过 adb 授予：命令就在下方，“%1$s”里有具体做法。</string>
     <string name="no_computer_held_title">这部手机现在</string>
     <string name="no_computer_held_media_yes">车内音频开始前 Android 不会询问</string>
     <string name="no_computer_held_media_no">车内音频开始前 Android 会询问</string>

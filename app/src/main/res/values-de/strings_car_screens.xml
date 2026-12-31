@@ -81,7 +81,7 @@
     <string name="car_whatsnew_title">Neu in %1$s</string>
     <string name="car_whatsnew_show_after_updates">Nach Updates zeigen</string>
     <string name="car_whatsnew_got_it">Verstanden</string>
-    <string name="car_whatsnew_more_on_phone">Auf dem Telefon findest du unter „%1$s“ auch, was mit den experimentellen Versionen davor kam.</string>
+    <string name="car_whatsnew_more_on_phone">Die Neuerungen der früheren experimentellen Versionen stehen auf dem Telefon unter „%1$s“.</string>
 
     <string name="car_keyboard_shift">shift</string>
     <string name="car_keyboard_shift_on">SHIFT</string>

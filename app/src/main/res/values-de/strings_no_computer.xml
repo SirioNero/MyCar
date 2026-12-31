@@ -9,7 +9,7 @@
     <string name="no_computer_row_given">Bereits erteilt: Android fragt nicht, und Benachrichtigungen behalten ihren Text</string>
     <string name="no_computer_row_partly">Eine der beiden ist erteilt</string>
     <string name="no_computer_row_not_given">Damit Android nicht mehr fragt und Benachrichtigungen ihren Text behalten</string>
-    <string name="no_computer_row_from_14">Ab Android 14. Auf diesem Telefon über einen Computer</string>
+    <string name="no_computer_row_from_14">Auf diesem Telefon nur mit Computer: ohne Computer ab Android 14</string>
     <string name="no_computer_help_line">myCar kann diese beiden Befehle selbst ausführen, auf diesem Telefon, über „Debugging über WLAN“ von Android: ohne Computer.</string>
 
     <!-- The screen -->
@@ -28,8 +28,8 @@
     <string name="no_computer_once_title">Einmal, und wie es zurückgeht</string>
     <string name="no_computer_once">Die Berechtigungen bleiben, bis du sie zurücknimmst oder myCar deinstallierst, auch nach Neustarts und Updates. „%1$s“, unten, führt diese zwei Befehle auf dieselbe Weise aus:</string>
     <string name="no_computer_once_computer">Die Berechtigungen bleiben, bis du sie zurücknimmst oder myCar deinstallierst, auch nach Neustarts und Updates. Über einen Computer nehmen diese zwei Befehle sie zurück:</string>
-    <string name="no_computer_from_14_title">Ab Android 14</string>
-    <string name="no_computer_from_14">Unter Android 12 und 13 findet myCar die Verbindung von „Debugging über WLAN“ auf dem Telefon nicht und kann sich diese Berechtigungen hier nicht selbst geben. Auf diesem Telefon gibst du sie über einen Computer, mit adb: Die beiden Befehle stehen unten, und „%1$s“ erklärt, wie es geht.</string>
+    <string name="no_computer_from_14_title">Ohne Computer: ab Android 14</string>
+    <string name="no_computer_from_14">Unter Android 12 und 13 kann sich myCar diese Berechtigungen nicht über „Debugging über WLAN“ geben. Gib sie über einen Computer mit adb: Die Befehle stehen unten, und „%1$s“ erklärt, wie es geht.</string>
     <string name="no_computer_held_title">Auf diesem Telefon jetzt</string>
     <string name="no_computer_held_media_yes">Android fragt nicht vor dem Ton im Auto</string>
     <string name="no_computer_held_media_no">Android fragt vor dem Ton im Auto</string>

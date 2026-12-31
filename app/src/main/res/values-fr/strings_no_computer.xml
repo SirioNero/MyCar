@@ -9,7 +9,7 @@
     <string name="no_computer_row_given">Déjà données : Android ne demande pas, et les notifications gardent leur texte</string>
     <string name="no_computer_row_partly">L\'une des deux est donnée</string>
     <string name="no_computer_row_not_given">Pour qu\'Android cesse de demander, et que les notifications gardent leur texte</string>
-    <string name="no_computer_row_from_14">À partir d\'Android 14. Sur ce téléphone, depuis un ordinateur</string>
+    <string name="no_computer_row_from_14">Sur ce téléphone, il faut un ordinateur : sans, à partir d\'Android 14</string>
     <string name="no_computer_help_line">myCar peut exécuter elle-même ces deux commandes, sur ce téléphone, via le Débogage sans fil d\'Android : sans ordinateur.</string>
 
     <!-- The screen -->
@@ -28,8 +28,8 @@
     <string name="no_computer_once_title">Une seule fois, et comment revenir en arrière</string>
     <string name="no_computer_once">Les autorisations restent jusqu\'à ce que vous les retiriez ou désinstalliez myCar, même après les redémarrages et les mises à jour. « %1$s », en bas, exécute de la même façon ces deux commandes :</string>
     <string name="no_computer_once_computer">Les autorisations restent jusqu\'à ce que vous les retiriez ou désinstalliez myCar, même après les redémarrages et les mises à jour. Depuis un ordinateur, ces deux commandes les retirent :</string>
-    <string name="no_computer_from_14_title">À partir d\'Android 14</string>
-    <string name="no_computer_from_14">Sur Android 12 et 13, myCar ne trouve pas sur le téléphone la connexion du Débogage sans fil : ici, elle ne peut donc pas se donner elle-même ces autorisations. Sur ce téléphone, vous les donnez depuis un ordinateur, avec adb : les deux commandes sont ci-dessous, et « %1$s » explique comment.</string>
+    <string name="no_computer_from_14_title">Sans ordinateur : à partir d\'Android 14</string>
+    <string name="no_computer_from_14">Sur Android 12 et 13, myCar ne peut pas se donner ces autorisations avec le Débogage sans fil. Donnez-les depuis un ordinateur avec adb : les commandes sont ci-dessous, et « %1$s » explique comment.</string>
     <string name="no_computer_held_title">Sur ce téléphone maintenant</string>
     <string name="no_computer_held_media_yes">Android ne demande pas avant le son dans la voiture</string>
     <string name="no_computer_held_media_no">Android demande avant le son dans la voiture</string>

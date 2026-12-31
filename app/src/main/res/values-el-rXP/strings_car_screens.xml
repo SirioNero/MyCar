@@ -43,7 +43,7 @@
     <string name="car_whatsnew_title">Νέα λάφυρα της %1$s</string>
     <string name="car_whatsnew_show_after_updates">Στο φως μετά από ενημερώσεις</string>
     <string name="car_whatsnew_got_it">Ελήφθη</string>
-    <string name="car_whatsnew_more_on_phone">Στο τηλέφωνο, στο «%1$s», θα βρείτε και το φορτίο που ήρθε από τα προηγούμενα αχαρτογράφητα νερά.</string>
+    <string name="car_whatsnew_more_on_phone">Το φορτίο από τα προηγούμενα αχαρτογράφητα νερά είναι στο τηλέφωνο, στο «%1$s».</string>
 
     <string name="car_keyboard_hide">Πληκτρολόγιο στο αμπάρι</string>
     <string name="car_clipboard_copied">Αντιγράφηκε στο τηλέφωνο, καπετάνιε.</string>

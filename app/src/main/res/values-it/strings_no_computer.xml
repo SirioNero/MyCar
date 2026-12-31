@@ -9,7 +9,7 @@
     <string name="no_computer_row_given">Già dati: Android non chiede, e le notifiche restano leggibili</string>
     <string name="no_computer_row_partly">Uno dei due è dato</string>
     <string name="no_computer_row_not_given">Perché Android smetta di chiedere, e le notifiche restino leggibili</string>
-    <string name="no_computer_row_from_14">Da Android 14. Su questo telefono, dal computer</string>
+    <string name="no_computer_row_from_14">Su questo telefono serve un computer: senza, da Android 14</string>
     <string name="no_computer_help_line">myCar può eseguire da sé questi due comandi, su questo telefono, attraverso il Debug wireless di Android: senza computer.</string>
 
     <!-- The screen -->
@@ -28,8 +28,8 @@
     <string name="no_computer_once_title">Una volta sola, e come tornare indietro</string>
     <string name="no_computer_once">I permessi restano finché non li ritiri o disinstalli myCar, anche dopo i riavvii e gli aggiornamenti. «%1$s», in fondo, esegue questi due comandi allo stesso modo:</string>
     <string name="no_computer_once_computer">I permessi restano finché non li ritiri o disinstalli myCar, anche dopo i riavvii e gli aggiornamenti. Dal computer, questi due comandi li ritirano:</string>
-    <string name="no_computer_from_14_title">Da Android 14</string>
-    <string name="no_computer_from_14">Su Android 12 e 13 myCar non trova sul telefono la connessione del Debug wireless, quindi qui non può darsi da sola questi permessi. Su questo telefono si danno dal computer, con adb: i due comandi sono qui sotto, e «%1$s» spiega come.</string>
+    <string name="no_computer_from_14_title">Senza computer: da Android 14</string>
+    <string name="no_computer_from_14">Su Android 12 e 13 myCar non può darsi da sola questi permessi col Debug wireless. Si danno da un computer con adb: i comandi sono qui sotto, e «%1$s» spiega come.</string>
     <string name="no_computer_held_title">Su questo telefono ora</string>
     <string name="no_computer_held_media_yes">Android non chiede prima dell\'audio in auto</string>
     <string name="no_computer_held_media_no">Android chiede prima dell\'audio in auto</string>

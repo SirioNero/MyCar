@@ -17,7 +17,7 @@
     <string name="no_computer_row_given">Already given: Android doesn\'t ask, and notifications keep their text</string>
     <string name="no_computer_row_partly">One of the two is given</string>
     <string name="no_computer_row_not_given">So that Android stops asking, and notifications keep their text</string>
-    <string name="no_computer_row_from_14">From Android 14. On this phone, from a computer</string>
+    <string name="no_computer_row_from_14">On this phone it takes a computer: without one, from Android 14</string>
     <string name="no_computer_help_line">myCar can run these two commands itself, on this phone, through Android\'s Wireless debugging: no computer needed.</string>
 
     <!-- The screen -->
@@ -38,8 +38,8 @@
     <!-- %1$s: the take-back button, no_computer_take_back. -->
     <string name="no_computer_once">The permissions stay until you take them back or uninstall myCar, also after restarts and updates. “%1$s”, at the bottom, runs these two commands the same way:</string>
     <string name="no_computer_once_computer">The permissions stay until you take them back or uninstall myCar, also after restarts and updates. From a computer, these two commands take them back:</string>
-    <string name="no_computer_from_14_title">From Android 14</string>
-    <string name="no_computer_from_14">On Android 12 and 13, myCar doesn\'t find Wireless debugging\'s connection on the phone, so here it can\'t give itself these permissions. On this phone they\'re given from a computer, with adb: the two commands are below, and “%1$s” explains how.</string>
+    <string name="no_computer_from_14_title">Without a computer: from Android 14</string>
+    <string name="no_computer_from_14">On Android 12 and 13 myCar can\'t give itself these permissions with Wireless debugging. Give them from a computer with adb: the commands are below, and “%1$s” explains how.</string>
     <string name="no_computer_held_title">On this phone now</string>
     <string name="no_computer_held_media_yes">Android doesn\'t ask before the car\'s audio</string>
     <string name="no_computer_held_media_no">Android asks before the car\'s audio</string>

@@ -43,7 +43,7 @@
 
     <string name="car_whatsnew_title">Neue Beute in %1$s</string>
     <string name="car_whatsnew_got_it">Aye, aye</string>
-    <string name="car_whatsnew_more_on_phone">Auf dem Telefon findest du unter „%1$s“ auch die Ladung, die aus den unbekannten Gewässern davor kam.</string>
+    <string name="car_whatsnew_more_on_phone">Die Ladung aus den unbekannten Gewässern davor liegt auf dem Telefon unter „%1$s“.</string>
 
     <string name="car_keyboard_hide">Tastatur verstauen</string>
     <string name="car_clipboard_nothing">Keine Beute zum Kopieren.</string>

@@ -54,7 +54,7 @@
     <string name="car_whatsnew_title">Fresh plunder in %1$s</string>
     <string name="car_whatsnew_show_after_updates">Show after refits</string>
     <string name="car_whatsnew_got_it">Aye aye</string>
-    <string name="car_whatsnew_more_on_phone">On the phone, \"%1$s\" also holds what was hauled in from the uncharted waters before this one.</string>
+    <string name="car_whatsnew_more_on_phone">Earlier hauls from uncharted waters are on the phone, in \"%1$s\".</string>
 
     <string name="car_keyboard_hide">Stow keyboard</string>
     <string name="car_keyboard_submit">Fire away</string>

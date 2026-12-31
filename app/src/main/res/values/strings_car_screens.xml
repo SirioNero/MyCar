@@ -129,7 +129,7 @@
     <string name="car_whatsnew_show_after_updates">Show after updates</string>
     <!-- Button: closes the card -->
     <string name="car_whatsnew_got_it">Got it</string>
-    <string name="car_whatsnew_more_on_phone">On the phone, \"%1$s\" also has what came with the experimental versions before this one.</string>
+    <string name="car_whatsnew_more_on_phone">Earlier experimental versions\' changes are on the phone, in \"%1$s\".</string>
 
     <!-- The car's own keyboard (car/CarKeyboard.kt). Key labels: short, lowercase like the letters -->
     <string name="car_keyboard_shift">shift</string>

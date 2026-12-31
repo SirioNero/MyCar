@@ -35,7 +35,7 @@
 
     <string name="car_whatsnew_title">Butim da %1$s</string>
     <string name="car_whatsnew_got_it">Positivo</string>
-    <string name="car_whatsnew_more_on_phone">No telefone, em “%1$s”, você também encontra a carga que chegou das águas desconhecidas de antes.</string>
+    <string name="car_whatsnew_more_on_phone">A carga das águas desconhecidas de antes está no telefone, em “%1$s”.</string>
 
     <string name="car_keyboard_hide">Recolher teclado</string>
 
