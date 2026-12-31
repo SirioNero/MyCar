@@ -1,0 +1,73 @@
+--------- beginning of main
+12-31 14:38:59.979   417   423 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 14:38:59.980   417   423 I adbd    : adbwifi started on port 39577
+12-31 14:38:59.980   417   423 I adbd    : TlsServer running on port 39577
+12-31 14:38:59.981   417   423 I adbd    : adb wifi started on port 39577
+12-31 14:38:59.981   417   423 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 14:38:59.983   417  7392 I adbd    : Registering secure_connect service (adb-EMULATOR37X3X10X0-MmBc4L)
+12-31 14:38:59.985   417  7392 I adbd    : adbd mDNS service _adb-tls-connect._tcp registered: 1
+--------- beginning of system
+12-31 14:39:25.215   519   975 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:39:56.465   417   428 I adbd    : jdwp connection from 7792
+12-31 14:39:56.830   417   428 I adbd    : jdwp connection from 7825
+12-31 14:40:40.785   519  2502 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:41:19.553   417   417 I adbd    : New TLS connection [fd=27]
+12-31 14:41:19.554   417  8520 I adbd    : host-27: write thread spawning
+12-31 14:41:19.554   417  8519 I adbd    : host-27: read thread spawning
+12-31 14:41:19.554   417   417 I adbd    : host-27: already offline
+12-31 14:41:19.556   417  8519 I adbd    : host-27: Received STLS packet. Stopping read thread.
+12-31 14:41:19.661   417  8521 I adbd    : [server]: Initializing adbwifi TlsConnection
+12-31 14:41:19.662   417  8521 I adbd    : [server]: Starting adbwifi tls handshake
+12-31 14:41:19.668   417  8521 I adbd    : adbd_tls_verify_cert: auth not required
+12-31 14:41:19.668   417  8521 I adbd    : [server]: Handshake succeeded.
+12-31 14:41:19.668   417  8521 I adbd    : auth_key=
+12-31 14:41:19.668   417  8521 I adbd    : adbd_wifi_secure_connect: connected host-27
+12-31 14:41:19.668   417  8522 I adbd    : host-27: read thread spawning
+12-31 14:41:19.671   417   424 I adbd    : adbd_auth: marking framework writable
+12-31 14:41:19.671   519  1512 D AdbDebuggingManager: Received WIFI TLS connected key message: 
+12-31 14:41:19.699   417  8522 E adbd    : [server]: SSL_read failed [invalid library (0)]
+12-31 14:41:19.699   417  8522 I adbd    : host-27: read failed: Success
+12-31 14:41:19.699   417  8522 I adbd    : host-27: connection terminated: read failed
+12-31 14:41:19.699   417   417 I adbd    : host-27: offline
+12-31 14:41:19.699   417   417 I adbd    : ADB wifi device disconnected
+12-31 14:41:19.699   417   417 I adbd    : destroying transport host-27
+12-31 14:41:19.699   417   417 I adbd    : BlockingConnectionAdapter(host-27): stopping
+12-31 14:41:19.699   417   424 I adbd    : adbd_auth: marking framework writable
+12-31 14:41:19.699   519  1512 D AdbDebuggingManager: Received WIFI TLS disconnect key message: 
+12-31 14:41:19.700   417   417 I adbd    : BlockingConnectionAdapter(host-27): stopped
+12-31 14:41:19.700   417   417 I adbd    : BlockingConnectionAdapter(host-27): destructing
+12-31 14:41:19.700   417   417 I adbd    : BlockingConnectionAdapter(host-27): already stopped
+12-31 14:44:37.204   519  2524 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:46:38.549   417   424 I adbd    : adbd_auth: received packet: DDQAAAAA/VnscRhjIixcVE3l11nDVHYCX42uo/iycYqR7PYtlJeT7dv7d9vwWR3u3Fs8Dx/t9+HtQnBW50CFYBM8dmkuqwmy6x2ckKKycl+t34hryLKR88FoMWTW3PPefBIKpB5AxSO2KL/Gj9uEUkUjJEHpl8KqOvxKS6yxqwjeIDsV+rqXX/eZr6WXbjDusGTr8+3xrV+s2FlMyQ1EriC9glwQd7uX+OydiQH9HxjwQvqQZT0oqktJKXBTgaOD2lQfhzlbE6b/RZoZvo92HoBkpn6fDMP1e9efJISb4PaxPpk7X41aR4/3XZ9868AyTfN19Icr3/7CkPAVkjPsT+3HNX1Goewj2R2U3wySTfOlMd+hZXvny/+xkRKcDqlfP7MoediwtRNbmYqyvxU693T6tUBrJhAxT9cBuCm9/EE4S+04VGxbNF39gPuppX4ZLMi4FTgctmIU0Lid/9aqdpCdcCHYdepXIxnV1yZyMVRRLe7FSms2v6gr//Cdl69kiEcOVpQybalgG4mlnXG0Ud5Ovyh1NicjfNg8kG8Nc1qiLVd8WTm/OnR+u0WffD1Z6d0n37TnXfhTYoRkcl1O1fp0HInQ9X8Dz/07t18fFXg2C6YtBJnjf11JOllukez7ClvGbttDr4y0yara9hQXfIQqEuGpZQQPwtlhUqTBsqKZ3MZ8iNJ/ORjQEAAQA= myCar
+12-31 14:46:38.551   519  2373 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:46:43.732   417   428 I adbd    : jdwp connection from 9627
+12-31 14:47:15.726   519  1680 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:49:38.249   417   417 I adbd    : New TLS connection [fd=33]
+12-31 14:49:38.249   417 10873 I adbd    : host-33: write thread spawning
+12-31 14:49:38.249   417 10872 I adbd    : host-33: read thread spawning
+12-31 14:49:38.250   417   417 I adbd    : host-33: already offline
+12-31 14:49:38.250   417 10872 I adbd    : host-33: Received STLS packet. Stopping read thread.
+12-31 14:49:38.251   417 10874 I adbd    : [server]: Initializing adbwifi TlsConnection
+12-31 14:49:38.251   417 10874 I adbd    : [server]: Starting adbwifi tls handshake
+12-31 14:49:38.255   417 10874 I adbd    : adbd_tls_verify_cert: auth not required
+12-31 14:49:38.255   417 10874 I adbd    : [server]: Handshake succeeded.
+12-31 14:49:38.255   417 10874 I adbd    : auth_key=
+12-31 14:49:38.255   417 10874 I adbd    : adbd_wifi_secure_connect: connected host-33
+12-31 14:49:38.255   417   424 I adbd    : adbd_auth: marking framework writable
+12-31 14:49:38.255   519  1512 D AdbDebuggingManager: Received WIFI TLS connected key message: 
+12-31 14:49:38.255   417 10875 I adbd    : host-33: read thread spawning
+12-31 14:49:38.299   417 10875 E adbd    : [server]: SSL_read failed [invalid library (0)]
+12-31 14:49:38.299   417 10875 I adbd    : host-33: read failed: Connection reset by peer
+12-31 14:49:38.299   417 10875 I adbd    : host-33: connection terminated: read failed
+12-31 14:49:38.299   417   417 I adbd    : host-33: offline
+12-31 14:49:38.299   417   417 I adbd    : ADB wifi device disconnected
+12-31 14:49:38.299   417   417 I adbd    : destroying transport host-33
+12-31 14:49:38.299   417   417 I adbd    : BlockingConnectionAdapter(host-33): stopping
+12-31 14:49:38.300   417   424 I adbd    : adbd_auth: marking framework writable
+12-31 14:49:38.300   417   417 I adbd    : BlockingConnectionAdapter(host-33): stopped
+12-31 14:49:38.300   417   417 I adbd    : BlockingConnectionAdapter(host-33): destructing
+12-31 14:49:38.300   417   417 I adbd    : BlockingConnectionAdapter(host-33): already stopped
+12-31 14:49:38.300   519  1512 D AdbDebuggingManager: Received WIFI TLS disconnect key message: 
+12-31 14:52:56.036   519  2521 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:54:57.334   417   424 I adbd    : adbd_auth: received packet: DDQAAAAN+BnjThham11NgnOFA/pUtmwmgHneD1cDnigRvGXs6955Z6Co67nzJbjoXahwiC6ZoUsTkjISNO2qwUZu8x/yZuDMd9Hdosj8phOGD1C6Gh6tWLh54Xt1cMKq+UVE4cgahOGhiDWwbA3QIjO2/2Tk3Oi/w+HnyjF22VRueDpuv4qEOh7HCsK4ocKZecPLtzyzQztqg/M3H3oC4FVMCDw/njyYYQEpgNkOGIhohESYio+LeTgCrFYuGCnGT586BNUxW3Wwuvalg85xGWmREL/KqYuLAA2SYrZbO+CP3noohb0HbGN8Qs5bgvh3oGQ3Hg8ZGxlfGj8tgtwqUBk36XwVlbE33ALRwhqvuCWsTz5HBccXn7EZP0QwykVsTSx4eHOl4EcC1mevJS4nMTvmgTqO4RmWf8mVo1TSq/EVOCCo6lFTU1+Jg6PRB5Bb9UYnGHHWtpUNaQOCe+P1rc4IDVcTe3Eu/oxWYBY+TuPfNngtDQo6Tpb0G38VnWSKrAdxvKjDDJjten8YC4kljggtn8QnAOYn1jI9MFkm69Sf8AADNz+MLgd/bbAplfyHUxCkGbS161DdBQr89HnNGJXIl6LYDx+fVC5ytChRF24h6Exvvut99amXhtgRmkgQA3Hp9Yjqv0p5NZrbBa+NoS+MChBvDmZDLMWkVcNpp+DuoXiqcFlDxHqwEAAQA= myCar
+12-31 14:54:57.336   519  1994 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
