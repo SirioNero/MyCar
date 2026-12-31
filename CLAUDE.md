@@ -3238,6 +3238,15 @@ Tutti i token in un solo posto, `car/design/`:
   rivisto la schermata due volte: su codice e testi (20 punti), poi sugli scatti veri (scatto `no-computer`, corsa
   52971734256: 3 obbligatori e 8 consigliati, applicati; non fatti la notifica che scende da sola, le Novità dell'auto
   ridotte alle righe della versione, che cambierebbe una regola già decisa, e le righe di «Che cosa serve» più basse).
+  **Sul codice finale** (aef8ff43; dopo, solo script della CI, questo file e le note): Build verde (52976390564); la strada
+  intera di nuovo su Android 17 (52976410713) e 16 (52976413529), con la notifica «Fatto: myCar ha i due permessi» (e
+  poi «… non ha più i due permessi») 3 s dopo il codice, e il codice in nessun log, file o notifica; Release check
+  `tag=branch`, `lan`: `over=v0.8.6-alpha` su Android 17 (52976418796: «Success» da 62 a 63, «settings: 8 files, each
+  as it was», nessun crash, le due righe «At home:») e `over=v0.8.3-beta` su Android 16 (52976421539: «Success» da 59 a
+  63, «settings: 6 files, each as it was», nessun crash, le due righe «At home:»); gli scatti `no-computer whats-new` su
+  Android 17 (52976416235): lo stato in cima col tasto pieno, «Avvia» largo, le Novità dell'auto con l'ultima riga
+  sfumata, nessun crash. Su Android 14 la prima corsa non arrivava alle Opzioni sviluppatore: accese con `settings put`,
+  la loro pagina restava senza attività; lo script ora le accende come un utente, sette tocchi su «Numero build».
   **Non provato**: su un telefono vero (l'emulatore ha `ro.adb.secure=0`), su GrapheneOS, da Android 12 a 15 (corse su
   API 34 e 33 lanciate per ultime), con una VPN sul telefono, coi caratteri grandi.
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
