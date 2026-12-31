@@ -1,0 +1,35 @@
+18:14:26.747 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-181426.log (process 5134)
+18:14:26.757 I APP   last exit: stopped on request at 2026-12-31 18:14:26 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 5091
+18:14:26.795 I APP   preview: Compose's composition stack traces on
+18:14:26.868 I APP   projecting 800x480 @ 160dpi
+18:14:26.869 I APP   preview: displayId=8
+18:14:26.872 I APP   preview: script of 9 steps, seed 7
+18:14:27.587 I APP   prefetch done in 575ms
+18:14:28.992 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+18:14:28.999 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+18:14:29.024 I APP   preview: wrote preview-0.png
+18:14:29.033 I APP   host: binding to app.vela/.car.VelaCarAppService
+18:14:29.099 I APP   host: bound; requesting app info
+18:14:29.102 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+18:14:29.104 I APP   host: handshake accepted; creating the app
+18:14:29.142 I APP   host: created; starting
+18:14:29.153 I APP   host: app asked for a surface (callback=true)
+18:14:29.158 I APP   ============================================================
+18:14:29.158 I APP   VERDICT: app.vela accepted myCar as a template host
+18:14:29.158 I APP   Handshake completed at car API level 8.
+18:14:29.158 I APP   ============================================================
+18:14:29.206 I APP   host: template = NavigationTemplate
+18:14:29.215 I APP   host: map start: NavigationTemplate counts as other
+18:14:29.273 I APP   stage: surface ready at 704x480
+18:14:29.301 I APP   host: lent the app a 704x480 @160dpi surface
+18:14:32.911 I APP   preview: step 2: wrote car-800x480.png
+18:14:32.913 I APP   preview: step 3: drag (400,330) -> (400,110) in 400ms, a move every 16ms
+18:14:33.314 I APP   preview: step 3: lifted at (400,110)
+18:14:33.916 I APP   preview: step 5: drag (400,330) -> (400,110) in 400ms, a move every 16ms
+18:14:34.328 I APP   preview: step 5: lifted at (400,110)
+18:14:34.933 I APP   preview: step 7: drag (400,330) -> (400,110) in 400ms, a move every 16ms
+18:14:35.354 I APP   preview: step 7: lifted at (400,110)
+18:14:35.650 W APP   weather fetch failed: SocketTimeoutException
+18:14:36.186 I APP   preview: step 9: wrote car-800x480-end.png
+18:14:36.187 I APP   preview: script done after 9 steps
+18:14:36.276 I APP   weather: loaded
