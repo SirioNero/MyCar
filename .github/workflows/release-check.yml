@@ -35,6 +35,10 @@ on:
         description: "A published myCar release (its tag) to install first: the run's myCar then goes over it, as an update"
         required: false
         default: ""
+      name:
+        description: "With tag \"branch\": the version name to build it with (0.8.7-beta: the normal release), as a tag gives it; empty, build.gradle.kts's"
+        required: false
+        default: ""
       plancia_ref:
         description: "The Plancia app built from this branch of its own (a debug build), not its latest release"
         required: false
@@ -58,6 +62,7 @@ jobs:
       TAG: ${{ inputs.tag || 'branch' }}
       TARGET: ${{ inputs.target || 'google_apis' }}
       OVER: ${{ inputs.over }}
+      NAME: ${{ inputs.name }}
       NET: ${{ matrix.net }}
     permissions:
       contents: write
@@ -86,7 +91,8 @@ jobs:
           keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}
           keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}
           EOF
-          ./gradlew :app:assembleRelease --no-daemon
+          # Not experimental: a normal release's build (the Release workflow gives a normal tag -PmyCarExperimental=false).
+          ./gradlew :app:assembleRelease --no-daemon ${NAME:+-PmyCarVersionName=$NAME}
           rm -f mycar-release.jks keystore.properties
           mkdir -p third-party
           cp build/myCar-release.apk third-party/mycar.apk
