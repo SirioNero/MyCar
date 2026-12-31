@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Connection -->
+    <string name="settings_android_permissions">Berechtigungen von Android</string>
+    <string name="settings_touch_title">myCar-Berührungen, in Bedienungshilfen</string>
+    <string name="settings_touch_for">Mit myCar-Berührungen an kann myCar seinen Bildschirm über der Sperre öffnen, wenn das Auto es braucht: die Frage von Android für den Ton im Auto, der Assistent. Es gibt auch die Berührungen des Autos weiter, wenn du den Bildschirm des Telefons teilst. myCar liest nicht, was auf dem Bildschirm ist.</string>
+    <string name="settings_touch_restricted">Wenn Android sagt, dass es eine eingeschränkte Einstellung ist: Öffne die App-Info von myCar, tippe auf ⋮, dann auf „Eingeschränkte Einstellungen zulassen“.</string>
+    <string name="no_computer_row">Berechtigungen ohne Computer</string>
+    <string name="no_computer_row_given">Erteilt: Android fragt nicht, und Benachrichtigungen behalten ihren Text</string>
+    <string name="no_computer_row_partly">Eine der beiden ist erteilt</string>
+    <string name="no_computer_row_not_given">Damit Android nicht mehr fragt und Benachrichtigungen ihren Text behalten</string>
+    <string name="no_computer_help_line">myCar kann diese beiden Befehle selbst ausführen, auf diesem Telefon, über „Debugging über WLAN“ von Android: ohne Computer.</string>
+
+    <!-- The screen -->
+    <string name="no_computer_title">Ohne Computer</string>
+    <string name="no_computer_intro">Zwei Berechtigungen von Android machen den Ton im Auto über myCar einfacher. Sie werden einmal erteilt, mit zwei Befehlen: mit einem Computer ist das adb, wie die Verbindungshilfe zeigt. Hier führt myCar dieselben zwei Befehle selbst aus, über „Debugging über WLAN“ von Android, wenn du es startest.</string>
+    <string name="no_computer_commands_title">Die zwei Befehle</string>
+    <string name="no_computer_cmd_media">Android fragt vor dem Ton im Auto nicht mehr „Bildschirm mit myCar teilen?“. Solange der Ton über myCar läuft, zeigt Android weiter das rote Zeichen für einen geteilten Bildschirm: keine App kann es ausblenden.</string>
+    <string name="no_computer_lock_note">Bei gesperrtem Telefon startet der Ton nur dann von selbst, wenn myCar-Berührungen unter Bedienungshilfen an sind oder ein Auto sich selbst verbindet (Einstellungen > Verbindung).</string>
+    <string name="no_computer_cmd_settings">myCar darf geschützte Einstellungen von Android ändern. Es ändert nur eine: Solange es den Ton ans Auto schickt, schaltet es den Schutz aus, der beim Teilen des Bildschirms den Text von Benachrichtigungen verbirgt, und danach wieder ein. Eine App mit dieser Berechtigung könnte andere geschützte Einstellungen ändern; myCar tut es nicht.</string>
+    <string name="no_computer_what_title">Was „Debugging über WLAN“ ist</string>
+    <string name="no_computer_what">Eine Entwickleroption von Android: Ein mit dem Telefon gekoppeltes Gerät kann darauf Befehle ausführen, wie ein Computer mit Kabel. Hier ist dieses Gerät myCar selbst, und es verbindet sich nur mit diesem Telefon. Es braucht ein WLAN, auch eines ohne Internet; beim ersten Mal fragt Android, ob es in diesem Netz erlaubt ist.</string>
+    <string name="no_computer_risks_title">Bevor du anfängst</string>
+    <string name="no_computer_risks">Solange „Debugging über WLAN“ an ist, kann ein Gerät im selben WLAN, das du mit einem Code koppelst, das Telefon steuern: Schalte es aus, wenn du fertig bist. Der Kopplungsschlüssel von myCar existiert nur im Speicher, nur dafür, und ist am Ende weg. Erteile diese Berechtigungen nur, wenn du myCar vertraust: Sein Quellcode ist öffentlich.</string>
+    <string name="no_computer_once_title">Einmal, und wie es zurückgeht</string>
+    <string name="no_computer_once">Die Berechtigungen bleiben, bis du sie zurücknimmst oder myCar deinstallierst, auch nach Neustarts und Updates. „Zurücknehmen“, unten, führt diese zwei Befehle auf dieselbe Weise aus:</string>
+    <string name="no_computer_held_title">Auf diesem Telefon jetzt</string>
+    <string name="no_computer_held_media_yes">Android fragt nicht vor dem Ton im Auto</string>
+    <string name="no_computer_held_media_no">Android fragt vor dem Ton im Auto</string>
+    <string name="no_computer_held_settings_yes">Benachrichtigungen behalten ihren Text beim Ton im Auto</string>
+    <string name="no_computer_held_settings_no">Benachrichtigungen verlieren ihren Text beim Ton im Auto</string>
+    <string name="no_computer_steps_title">Was es braucht</string>
+    <string name="no_computer_step_dev">Entwickleroptionen</string>
+    <string name="no_computer_step_dev_on">An</string>
+    <string name="no_computer_step_dev_off">Aus: Tippe unter „Über das Telefon“ siebenmal auf „Build-Nummer“.</string>
+    <string name="no_computer_open_about">„Über das Telefon“ öffnen</string>
+    <string name="no_computer_step_wifi">WLAN</string>
+    <string name="no_computer_step_wifi_on">Verbunden</string>
+    <string name="no_computer_step_wifi_off">Verbinde das Telefon mit einem WLAN.</string>
+    <string name="no_computer_step_nearby_on">Erlaubt</string>
+    <string name="no_computer_step_nearby_off">Ab Android 17 braucht myCar das, um „Debugging über WLAN“ auf diesem Telefon zu finden.</string>
+    <string name="no_computer_step_notifications">Benachrichtigungen von myCar</string>
+    <string name="no_computer_step_notifications_off">Der Code wird in die Benachrichtigung von myCar geschrieben: Erlaube sie.</string>
+    <string name="no_computer_start_how">Tippe auf Starten: myCar zeigt eine Benachrichtigung mit einem Feld für den Code und öffnet „Debugging über WLAN“. Schalte dort „Debugging über WLAN verwenden“ ein (beim ersten Mal fragt Android nach dem Netz: Zulassen) und tippe auf „Gerät über einen Kopplungscode koppeln“. Zieh die Benachrichtigungen herunter und schreib die sechs Ziffern in die von myCar: Das Fenster von Android bleibt dabei offen.</string>
+    <string name="no_computer_start">Starten</string>
+    <string name="no_computer_take_back">Zurücknehmen</string>
+    <string name="no_computer_state_waiting">Wartet auf den Code, in der Benachrichtigung von myCar.</string>
+    <string name="no_computer_state_given">Fertig: Android fragt nicht mehr, und Benachrichtigungen behalten ihren Text.</string>
+    <string name="no_computer_state_taken_back">Fertig: Die beiden Berechtigungen sind zurückgenommen.</string>
+    <string name="no_computer_android_said">Was Android geantwortet hat</string>
+    <string name="no_computer_nothing_said">Nichts: So sagt es, dass es fertig ist.</string>
+    <string name="no_computer_exit">Exit-Code %1$d</string>
+    <string name="no_computer_after_title">Dann, in „Debugging über WLAN“</string>
+    <string name="no_computer_after">Tippe unter „Gekoppelte Geräte“ auf myCar, dann auf „Entfernen“. Schalte dann „Debugging über WLAN verwenden“ aus. Der eigene Schlüssel von myCar ist schon weg.</string>
+    <string name="no_computer_open_wireless_debugging">„Debugging über WLAN“ öffnen</string>
+
+    <!-- The notification -->
+    <string name="no_computer_channel">Debugging über WLAN</string>
+    <string name="no_computer_note_type">Schreib den Kopplungscode hier</string>
+    <string name="no_computer_note_type_detail">Tippe in „Debugging über WLAN“ auf „Gerät über einen Kopplungscode koppeln“, dann hier auf Code schreiben.</string>
+    <string name="no_computer_note_runs">myCar führt aus:\n%1$s</string>
+    <string name="no_computer_note_type_action">Code schreiben</string>
+    <string name="no_computer_note_code_label">Sechs Ziffern</string>
+    <string name="no_computer_note_finding">Sucht das Kopplungsfenster von Android…</string>
+    <string name="no_computer_note_pairing">Koppelt mit diesem Telefon…</string>
+    <string name="no_computer_note_running">Führt die zwei Befehle aus…</string>
+    <string name="no_computer_note_given">Fertig: Android fragt nicht mehr</string>
+    <string name="no_computer_note_taken_back">Fertig: Die Berechtigungen sind zurückgenommen</string>
+    <string name="no_computer_note_done_detail">Jetzt in „Debugging über WLAN“: Entferne myCar unter „Gekoppelte Geräte“, dann schalte „Debugging über WLAN verwenden“ aus.</string>
+    <string name="no_computer_note_failed">Das hat nicht geklappt</string>
+
+    <!-- What went wrong -->
+    <string name="no_computer_why_not_a_code">Das sind keine sechs Ziffern: Schreib den Code aus dem Fenster von Android, „Gerät über einen Kopplungscode koppeln“.</string>
+    <string name="no_computer_why_no_window">myCar findet das Kopplungsfenster von Android auf diesem Telefon nicht. Lass „Gerät über einen Kopplungscode koppeln“ offen und schreib seinen Code noch einmal. Wenn es weiter nicht klappt, schreib den Code, ein Leerzeichen und die Zahl nach dem Doppelpunkt unter „IP-Adresse &amp; Port“.</string>
+    <string name="no_computer_why_local_network">myCar darf „Debugging über WLAN“ nicht suchen: Erlaube myCar „Geräte in der Nähe“, dann fang neu an.</string>
+    <string name="no_computer_why_wrong_code">Der Code passt nicht. Das Fenster von Android hat sich vielleicht geschlossen: Öffne „Gerät über einen Kopplungscode koppeln“ erneut und schreib seinen neuen Code.</string>
+    <string name="no_computer_why_no_connection">myCar hat gekoppelt, aber „Debugging über WLAN“ antwortet nicht: Prüfe, ob „Debugging über WLAN verwenden“ an ist, öffne „Gerät über einen Kopplungscode koppeln“ erneut und schreib seinen neuen Code.</string>
+    <string name="no_computer_why_refused">Android hat myCar nicht hereingelassen. Öffne „Gerät über einen Kopplungscode koppeln“ erneut und schreib seinen neuen Code.</string>
+    <string name="no_computer_why_command">Android hat mit einem Fehler geantwortet: Was es gesagt hat, steht in myCar, Ohne Computer.</string>
+    <string name="no_computer_why_broke">Die Verbindung ist abgebrochen. Öffne „Gerät über einen Kopplungscode koppeln“ erneut und schreib seinen neuen Code.</string>
+</resources>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Connection -->
+    <string name="settings_android_permissions">Permisos de Android</string>
+    <string name="settings_touch_title">Toques de myCar, en Accesibilidad</string>
+    <string name="settings_touch_for">Con Toques de myCar activado, myCar puede abrir su pantalla sobre el bloqueo cuando el coche lo necesita: la pregunta de Android para el audio del coche, el asistente. También repite los toques del coche cuando compartes la pantalla del teléfono. myCar no lee lo que hay en la pantalla.</string>
+    <string name="settings_touch_restricted">Si Android dice que es un ajuste restringido: abre la información de la app de myCar, toca ⋮ y luego Permitir ajustes restringidos.</string>
+    <string name="no_computer_row">Permisos sin ordenador</string>
+    <string name="no_computer_row_given">Dados: Android no pregunta y las notificaciones conservan su texto</string>
+    <string name="no_computer_row_partly">Uno de los dos está dado</string>
+    <string name="no_computer_row_not_given">Para que Android deje de preguntar y las notificaciones conserven su texto</string>
+    <string name="no_computer_help_line">myCar puede ejecutar estos dos comandos por sí misma, en este teléfono, a través de la Depuración inalámbrica de Android: sin ordenador.</string>
+
+    <!-- The screen -->
+    <string name="no_computer_title">Sin ordenador</string>
+    <string name="no_computer_intro">Dos permisos de Android facilitan el audio del coche a través de myCar. Se dan una sola vez, con dos comandos: con un ordenador es adb, como explica Cómo conectar. Aquí myCar ejecuta por sí misma esos dos comandos, a través de la Depuración inalámbrica de Android, cuando tú lo inicias.</string>
+    <string name="no_computer_commands_title">Los dos comandos</string>
+    <string name="no_computer_cmd_media">Android ya no pregunta «¿Compartir tu pantalla con myCar?» antes del audio del coche. Mientras el sonido pasa por myCar, Android sigue mostrando la señal roja de pantalla compartida: ninguna app puede quitarla.</string>
+    <string name="no_computer_lock_note">Con el teléfono bloqueado, el sonido empieza solo únicamente con Toques de myCar activado en Accesibilidad, o con un coche que se conecta solo (Ajustes > Conexión).</string>
+    <string name="no_computer_cmd_settings">myCar puede cambiar los ajustes protegidos de Android. Solo cambia uno: mientras envía el sonido al coche, desactiva la protección que oculta el texto de las notificaciones al compartir la pantalla, y después la vuelve a activar. Una app con este permiso podría cambiar otros ajustes protegidos; myCar no lo hace.</string>
+    <string name="no_computer_what_title">Qué es la Depuración inalámbrica</string>
+    <string name="no_computer_what">Una opción para desarrolladores de Android: un dispositivo emparejado con el teléfono puede ejecutar comandos en él, como un ordenador con cable. Aquí ese dispositivo es la propia myCar, y solo se conecta a este teléfono. Necesita una red Wi-Fi, aunque no tenga internet; la primera vez Android pregunta si la permite en esa red.</string>
+    <string name="no_computer_risks_title">Antes de empezar</string>
+    <string name="no_computer_risks">Mientras la Depuración inalámbrica está activada, un dispositivo en la misma Wi-Fi que emparejes con un código puede controlar el teléfono: desactívala cuando termines. La clave de emparejamiento de myCar solo existe en la memoria, para esto, y al final desaparece. Da estos permisos solo si confías en myCar: su código fuente es público.</string>
+    <string name="no_computer_once_title">Una sola vez, y cómo volver atrás</string>
+    <string name="no_computer_once">Los permisos se quedan hasta que los retires o desinstales myCar, también tras reinicios y actualizaciones. «Retirarlos», abajo, ejecuta de la misma forma estos dos comandos:</string>
+    <string name="no_computer_held_title">En este teléfono ahora</string>
+    <string name="no_computer_held_media_yes">Android no pregunta antes del audio del coche</string>
+    <string name="no_computer_held_media_no">Android pregunta antes del audio del coche</string>
+    <string name="no_computer_held_settings_yes">Las notificaciones conservan su texto durante el audio del coche</string>
+    <string name="no_computer_held_settings_no">Las notificaciones pierden su texto durante el audio del coche</string>
+    <string name="no_computer_steps_title">Qué hace falta</string>
+    <string name="no_computer_step_dev">Opciones para desarrolladores</string>
+    <string name="no_computer_step_dev_on">Activadas</string>
+    <string name="no_computer_step_dev_off">Desactivadas: en Información del teléfono, toca siete veces Número de compilación.</string>
+    <string name="no_computer_open_about">Abrir Información del teléfono</string>
+    <string name="no_computer_step_wifi">Wi-Fi</string>
+    <string name="no_computer_step_wifi_on">Conectado</string>
+    <string name="no_computer_step_wifi_off">Conecta el teléfono a una red Wi-Fi.</string>
+    <string name="no_computer_step_nearby_on">Permitido</string>
+    <string name="no_computer_step_nearby_off">Desde Android 17, myCar lo necesita para encontrar la Depuración inalámbrica en este teléfono.</string>
+    <string name="no_computer_step_notifications">Las notificaciones de myCar</string>
+    <string name="no_computer_step_notifications_off">El código se escribe en la notificación de myCar: permítela.</string>
+    <string name="no_computer_start_how">Toca Iniciar: myCar pone una notificación con un campo para el código y abre la Depuración inalámbrica. Allí activa «Usar depuración inalámbrica» (la primera vez Android pregunta por la red: Permitir) y toca «Emparejar dispositivo con código de sincronización». Baja las notificaciones y escribe los seis dígitos en la de myCar: mientras tanto la ventana de Android sigue abierta.</string>
+    <string name="no_computer_start">Iniciar</string>
+    <string name="no_computer_take_back">Retirarlos</string>
+    <string name="no_computer_state_waiting">Esperando el código, en la notificación de myCar.</string>
+    <string name="no_computer_state_given">Hecho: Android ya no pregunta y las notificaciones conservan su texto.</string>
+    <string name="no_computer_state_taken_back">Hecho: los dos permisos están retirados.</string>
+    <string name="no_computer_android_said">Qué respondió Android</string>
+    <string name="no_computer_nothing_said">Nada: así dice que está hecho.</string>
+    <string name="no_computer_exit">código de salida %1$d</string>
+    <string name="no_computer_after_title">Después, en la Depuración inalámbrica</string>
+    <string name="no_computer_after">En «Dispositivos emparejados» toca myCar y luego «Olvidar». Después desactiva «Usar depuración inalámbrica». La clave de myCar ya no existe.</string>
+    <string name="no_computer_open_wireless_debugging">Abrir la Depuración inalámbrica</string>
+
+    <!-- The notification -->
+    <string name="no_computer_channel">Depuración inalámbrica</string>
+    <string name="no_computer_note_type">Escribe aquí el código de vinculación</string>
+    <string name="no_computer_note_type_detail">En la Depuración inalámbrica toca «Emparejar dispositivo con código de sincronización» y luego Escribir el código aquí.</string>
+    <string name="no_computer_note_runs">myCar ejecutará:\n%1$s</string>
+    <string name="no_computer_note_type_action">Escribir el código</string>
+    <string name="no_computer_note_code_label">Seis dígitos</string>
+    <string name="no_computer_note_finding">Buscando la ventana de emparejamiento de Android…</string>
+    <string name="no_computer_note_pairing">Emparejando con este teléfono…</string>
+    <string name="no_computer_note_running">Ejecutando los dos comandos…</string>
+    <string name="no_computer_note_given">Hecho: Android ya no pregunta</string>
+    <string name="no_computer_note_taken_back">Hecho: los permisos están retirados</string>
+    <string name="no_computer_note_done_detail">Ahora en la Depuración inalámbrica: en «Dispositivos emparejados» olvida myCar y luego desactiva «Usar depuración inalámbrica».</string>
+    <string name="no_computer_note_failed">No ha funcionado</string>
+
+    <!-- What went wrong -->
+    <string name="no_computer_why_not_a_code">Eso no son seis dígitos: escribe el código de la ventana de Android, «Emparejar dispositivo con código de sincronización».</string>
+    <string name="no_computer_why_no_window">myCar no encuentra la ventana de emparejamiento de Android en este teléfono. Deja abierta «Emparejar dispositivo con código de sincronización» y vuelve a escribir su código. Si sigue sin funcionar, escribe el código, un espacio y el número tras los dos puntos en «Dirección IP y puerto».</string>
+    <string name="no_computer_why_local_network">myCar no puede buscar la Depuración inalámbrica: permite «Dispositivos cercanos» a myCar y vuelve a empezar.</string>
+    <string name="no_computer_why_wrong_code">El código no coincide. La ventana de Android puede haberse cerrado: abre otra vez «Emparejar dispositivo con código de sincronización» y escribe su nuevo código.</string>
+    <string name="no_computer_why_no_connection">myCar se ha emparejado, pero la Depuración inalámbrica no responde: comprueba que «Usar depuración inalámbrica» esté activado, abre otra vez «Emparejar dispositivo con código de sincronización» y escribe su nuevo código.</string>
+    <string name="no_computer_why_refused">Android no ha dejado entrar a myCar. Abre otra vez «Emparejar dispositivo con código de sincronización» y escribe su nuevo código.</string>
+    <string name="no_computer_why_command">Android ha respondido con un error: lo que dijo está en myCar, Sin ordenador.</string>
+    <string name="no_computer_why_broke">La conexión se ha cortado. Abre otra vez «Emparejar dispositivo con código de sincronización» y escribe su nuevo código.</string>
+</resources>

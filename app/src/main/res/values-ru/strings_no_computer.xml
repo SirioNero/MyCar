@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Connection -->
+    <string name="settings_android_permissions">Разрешения Android</string>
+    <string name="settings_touch_title">«myCar: касания» в Специальных возможностях</string>
+    <string name="settings_touch_for">Когда «myCar: касания» включены, myCar может открыть свой экран поверх блокировки, когда это нужно автомобилю: вопрос Android о звуке в автомобиле, ассистент. Ещё он передаёт касания автомобиля, когда вы показываете экран телефона. myCar не читает то, что на экране.</string>
+    <string name="settings_touch_restricted">Если Android скажет, что это настройка с ограниченным доступом: откройте сведения о приложении myCar, нажмите ⋮, затем «Разрешить доступ к настройкам».</string>
+    <string name="no_computer_row">Разрешения без компьютера</string>
+    <string name="no_computer_row_given">Выданы: Android не спрашивает, и уведомления сохраняют текст</string>
+    <string name="no_computer_row_partly">Выдано одно из двух</string>
+    <string name="no_computer_row_not_given">Чтобы Android перестал спрашивать, а уведомления сохраняли текст</string>
+    <string name="no_computer_help_line">myCar может сам выполнить эти две команды на этом телефоне через «Отладку по Wi-Fi» Android: без компьютера.</string>
+
+    <!-- The screen -->
+    <string name="no_computer_title">Без компьютера</string>
+    <string name="no_computer_intro">Два разрешения Android упрощают звук в автомобиле через myCar. Они выдаются один раз, двумя командами: с компьютером это adb, как показано в «Как подключиться». Здесь myCar сам выполняет те же две команды через «Отладку по Wi-Fi» Android, когда вы это запустите.</string>
+    <string name="no_computer_commands_title">Две команды</string>
+    <string name="no_computer_cmd_media">Android больше не спрашивает «Показать экран приложению \"myCar\"?» перед звуком в автомобиле. Пока звук идёт через myCar, Android всё равно показывает красный значок показа экрана: ни одно приложение не может его скрыть.</string>
+    <string name="no_computer_lock_note">При заблокированном телефоне звук начинается сам только с включёнными «myCar: касания» в Специальных возможностях или с автомобилем, который подключается сам (Настройки > Подключение).</string>
+    <string name="no_computer_cmd_settings">myCar может менять защищённые настройки Android. Он меняет только одну: пока он отправляет звук в автомобиль, он отключает защиту, которая скрывает текст уведомлений при показе экрана, а потом включает её снова. Приложение с этим разрешением могло бы менять и другие защищённые настройки; myCar этого не делает.</string>
+    <string name="no_computer_what_title">Что такое «Отладка по Wi-Fi»</string>
+    <string name="no_computer_what">Функция для разработчиков Android: устройство, подключённое к телефону, может выполнять на нём команды, как компьютер с кабелем. Здесь это устройство — сам myCar, и он подключается только к этому телефону. Нужна сеть Wi-Fi, можно и без интернета; в первый раз Android спрашивает, разрешить ли её в этой сети.</string>
+    <string name="no_computer_risks_title">Прежде чем начать</string>
+    <string name="no_computer_risks">Пока «Отладка по Wi-Fi» включена, устройство в той же сети Wi-Fi, которое вы подключите с кодом, может управлять телефоном: выключите её, когда закончите. Ключ подключения myCar существует только в памяти, только для этого, и в конце исчезает. Выдавайте эти разрешения, только если доверяете myCar: его исходный код открыт.</string>
+    <string name="no_computer_once_title">Один раз, и как всё вернуть</string>
+    <string name="no_computer_once">Разрешения остаются, пока вы их не отзовёте или не удалите myCar, даже после перезагрузок и обновлений. «Отозвать» внизу так же выполняет эти две команды:</string>
+    <string name="no_computer_held_title">На этом телефоне сейчас</string>
+    <string name="no_computer_held_media_yes">Android не спрашивает перед звуком в автомобиле</string>
+    <string name="no_computer_held_media_no">Android спрашивает перед звуком в автомобиле</string>
+    <string name="no_computer_held_settings_yes">Уведомления сохраняют текст во время звука в автомобиле</string>
+    <string name="no_computer_held_settings_no">Уведомления теряют текст во время звука в автомобиле</string>
+    <string name="no_computer_steps_title">Что нужно</string>
+    <string name="no_computer_step_dev">Для разработчиков</string>
+    <string name="no_computer_step_dev_on">Включено</string>
+    <string name="no_computer_step_dev_off">Выключено: в разделе «О телефоне» нажмите семь раз на «Номер сборки».</string>
+    <string name="no_computer_open_about">Открыть «О телефоне»</string>
+    <string name="no_computer_step_wifi">Wi-Fi</string>
+    <string name="no_computer_step_wifi_on">Подключено</string>
+    <string name="no_computer_step_wifi_off">Подключите телефон к сети Wi-Fi.</string>
+    <string name="no_computer_step_nearby_on">Разрешено</string>
+    <string name="no_computer_step_nearby_off">Начиная с Android 17, это нужно myCar, чтобы найти «Отладку по Wi-Fi» на этом телефоне.</string>
+    <string name="no_computer_step_notifications">Уведомления myCar</string>
+    <string name="no_computer_step_notifications_off">Код вводится в уведомлении myCar: разрешите его.</string>
+    <string name="no_computer_start_how">Нажмите «Начать»: myCar покажет уведомление с полем для кода и откроет «Отладку по Wi-Fi». Там включите «Отладку по Wi-Fi» (в первый раз Android спросит про сеть: Разрешить) и нажмите «Подключить устройство с помощью кода». Опустите шторку уведомлений и введите шесть цифр в уведомлении myCar: окно Android тем временем остаётся открытым.</string>
+    <string name="no_computer_start">Начать</string>
+    <string name="no_computer_take_back">Отозвать</string>
+    <string name="no_computer_state_waiting">Ожидание кода в уведомлении myCar.</string>
+    <string name="no_computer_state_given">Готово: Android больше не спрашивает, и уведомления сохраняют текст.</string>
+    <string name="no_computer_state_taken_back">Готово: оба разрешения отозваны.</string>
+    <string name="no_computer_android_said">Что ответил Android</string>
+    <string name="no_computer_nothing_said">Ничего: так он сообщает, что всё сделано.</string>
+    <string name="no_computer_exit">код выхода %1$d</string>
+    <string name="no_computer_after_title">Затем в «Отладке по Wi-Fi»</string>
+    <string name="no_computer_after">В «Подключенных устройствах» нажмите myCar, затем «Удалить». Потом выключите «Отладку по Wi-Fi». Ключа myCar уже нет.</string>
+    <string name="no_computer_open_wireless_debugging">Открыть «Отладку по Wi-Fi»</string>
+
+    <!-- The notification -->
+    <string name="no_computer_channel">Отладка по Wi-Fi</string>
+    <string name="no_computer_note_type">Введите здесь код подключения</string>
+    <string name="no_computer_note_type_detail">В «Отладке по Wi-Fi» нажмите «Подключить устройство с помощью кода», затем Ввести код здесь.</string>
+    <string name="no_computer_note_runs">myCar выполнит:\n%1$s</string>
+    <string name="no_computer_note_type_action">Ввести код</string>
+    <string name="no_computer_note_code_label">Шесть цифр</string>
+    <string name="no_computer_note_finding">Поиск окна подключения Android…</string>
+    <string name="no_computer_note_pairing">Подключение к этому телефону…</string>
+    <string name="no_computer_note_running">Выполнение двух команд…</string>
+    <string name="no_computer_note_given">Готово: Android больше не спрашивает</string>
+    <string name="no_computer_note_taken_back">Готово: разрешения отозваны</string>
+    <string name="no_computer_note_done_detail">Теперь в «Отладке по Wi-Fi»: в «Подключенных устройствах» удалите myCar, затем выключите «Отладку по Wi-Fi».</string>
+    <string name="no_computer_note_failed">Не получилось</string>
+
+    <!-- What went wrong -->
+    <string name="no_computer_why_not_a_code">Это не шесть цифр: введите код из окна Android «Подключить устройство с помощью кода».</string>
+    <string name="no_computer_why_no_window">myCar не находит окно подключения Android на этом телефоне. Оставьте открытым «Подключить устройство с помощью кода» и введите его код ещё раз. Если не получится, введите код, пробел и число после двоеточия в «IP-адрес и порт».</string>
+    <string name="no_computer_why_local_network">myCar не может искать «Отладку по Wi-Fi»: разрешите myCar «Устройства поблизости» и начните заново.</string>
+    <string name="no_computer_why_wrong_code">Код не совпал. Окно Android могло закрыться: откройте снова «Подключить устройство с помощью кода» и введите новый код.</string>
+    <string name="no_computer_why_no_connection">myCar подключился, но «Отладка по Wi-Fi» не отвечает: проверьте, что она включена, откройте снова «Подключить устройство с помощью кода» и введите новый код.</string>
+    <string name="no_computer_why_refused">Android не впустил myCar. Откройте снова «Подключить устройство с помощью кода» и введите новый код.</string>
+    <string name="no_computer_why_command">Android ответил ошибкой: то, что он сказал, есть в myCar, «Без компьютера».</string>
+    <string name="no_computer_why_broke">Соединение прервалось. Откройте снова «Подключить устройство с помощью кода» и введите новый код.</string>
+</resources>

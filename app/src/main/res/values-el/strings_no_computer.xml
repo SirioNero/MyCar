@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Connection -->
+    <string name="settings_android_permissions">Άδειες του Android</string>
+    <string name="settings_touch_title">Αφή myCar, στην Προσβασιμότητα</string>
+    <string name="settings_touch_for">Με την Αφή myCar ενεργή, το myCar μπορεί να ανοίξει την οθόνη του πάνω από το κλείδωμα όταν το χρειάζεται το αυτοκίνητο: η ερώτηση του Android για τον ήχο στο αυτοκίνητο, ο βοηθός. Επαναλαμβάνει επίσης τα αγγίγματα του αυτοκινήτου όταν μοιράζεστε την οθόνη του τηλεφώνου. Το myCar δεν διαβάζει ό,τι υπάρχει στην οθόνη.</string>
+    <string name="settings_touch_restricted">Αν το Android πει ότι είναι περιορισμένη ρύθμιση: ανοίξτε τις πληροφορίες εφαρμογής του myCar, πατήστε ⋮ και μετά «Να επιτρέπονται οι περιορισμένες ρυθμίσεις».</string>
+    <string name="no_computer_row">Άδειες χωρίς υπολογιστή</string>
+    <string name="no_computer_row_given">Δόθηκαν: το Android δεν ρωτά και οι ειδοποιήσεις κρατούν το κείμενό τους</string>
+    <string name="no_computer_row_partly">Η μία από τις δύο δόθηκε</string>
+    <string name="no_computer_row_not_given">Για να σταματήσει το Android να ρωτά και οι ειδοποιήσεις να κρατούν το κείμενό τους</string>
+    <string name="no_computer_help_line">Το myCar μπορεί να εκτελέσει μόνο του αυτές τις δύο εντολές, σε αυτό το τηλέφωνο, μέσω της Ασύρματης αποσφαλμάτωσης του Android: χωρίς υπολογιστή.</string>
+
+    <!-- The screen -->
+    <string name="no_computer_title">Χωρίς υπολογιστή</string>
+    <string name="no_computer_intro">Δύο άδειες του Android κάνουν πιο εύκολο τον ήχο στο αυτοκίνητο μέσω του myCar. Δίνονται μία φορά, με δύο εντολές: με υπολογιστή είναι το adb, όπως δείχνει το «Πώς να συνδεθείτε». Εδώ το myCar εκτελεί μόνο του τις ίδιες δύο εντολές, μέσω της Ασύρματης αποσφαλμάτωσης του Android, όταν το ξεκινήσετε εσείς.</string>
+    <string name="no_computer_commands_title">Οι δύο εντολές</string>
+    <string name="no_computer_cmd_media">Το Android δεν ρωτά πια «Κοινή χρήση της οθόνης με την εφαρμογή myCar;» πριν από τον ήχο στο αυτοκίνητο. Όσο ο ήχος περνά από το myCar, το Android δείχνει πάντα το κόκκινο σήμα κοινόχρηστης οθόνης: καμία εφαρμογή δεν μπορεί να το κρύψει.</string>
+    <string name="no_computer_lock_note">Με κλειδωμένο τηλέφωνο, ο ήχος ξεκινά μόνος του μόνο με την Αφή myCar ενεργή στην Προσβασιμότητα ή με αυτοκίνητο που συνδέεται μόνο του (Ρυθμίσεις > Σύνδεση).</string>
+    <string name="no_computer_cmd_settings">Το myCar μπορεί να αλλάζει τις προστατευμένες ρυθμίσεις του Android. Αλλάζει μόνο μία: όσο στέλνει τον ήχο στο αυτοκίνητο, απενεργοποιεί την προστασία που κρύβει το κείμενο των ειδοποιήσεων στην κοινή χρήση οθόνης και μετά την ενεργοποιεί ξανά. Μια εφαρμογή με αυτή την άδεια θα μπορούσε να αλλάξει άλλες προστατευμένες ρυθμίσεις· το myCar δεν το κάνει.</string>
+    <string name="no_computer_what_title">Τι είναι η Ασύρματη αποσφαλμάτωση</string>
+    <string name="no_computer_what">Μια επιλογή για προγραμματιστές του Android: μια συσκευή σε σύζευξη με το τηλέφωνο μπορεί να εκτελεί εντολές σε αυτό, όπως ένας υπολογιστής με καλώδιο. Εδώ αυτή η συσκευή είναι το ίδιο το myCar, και συνδέεται μόνο με αυτό το τηλέφωνο. Χρειάζεται δίκτυο Wi-Fi, ακόμη και χωρίς internet· την πρώτη φορά το Android ρωτά αν επιτρέπεται σε εκείνο το δίκτυο.</string>
+    <string name="no_computer_risks_title">Πριν ξεκινήσετε</string>
+    <string name="no_computer_risks">Όσο η Ασύρματη αποσφαλμάτωση είναι ενεργή, μια συσκευή στο ίδιο Wi-Fi που θα συζεύξετε με κωδικό μπορεί να ελέγχει το τηλέφωνο: απενεργοποιήστε την όταν τελειώσετε. Το κλειδί σύζευξης του myCar υπάρχει μόνο στη μνήμη, μόνο για αυτό, και στο τέλος χάνεται. Δώστε αυτές τις άδειες μόνο αν εμπιστεύεστε το myCar: ο πηγαίος κώδικάς του είναι δημόσιος.</string>
+    <string name="no_computer_once_title">Μία φορά, και πώς γυρίζετε πίσω</string>
+    <string name="no_computer_once">Οι άδειες μένουν μέχρι να τις ανακαλέσετε ή να απεγκαταστήσετε το myCar, και μετά από επανεκκινήσεις και ενημερώσεις. Το «Ανάκληση», στο κάτω μέρος, εκτελεί με τον ίδιο τρόπο αυτές τις δύο εντολές:</string>
+    <string name="no_computer_held_title">Σε αυτό το τηλέφωνο τώρα</string>
+    <string name="no_computer_held_media_yes">Το Android δεν ρωτά πριν από τον ήχο στο αυτοκίνητο</string>
+    <string name="no_computer_held_media_no">Το Android ρωτά πριν από τον ήχο στο αυτοκίνητο</string>
+    <string name="no_computer_held_settings_yes">Οι ειδοποιήσεις κρατούν το κείμενό τους κατά τον ήχο στο αυτοκίνητο</string>
+    <string name="no_computer_held_settings_no">Οι ειδοποιήσεις χάνουν το κείμενό τους κατά τον ήχο στο αυτοκίνητο</string>
+    <string name="no_computer_steps_title">Τι χρειάζεται</string>
+    <string name="no_computer_step_dev">Επιλογές για προγραμματιστές</string>
+    <string name="no_computer_step_dev_on">Ενεργές</string>
+    <string name="no_computer_step_dev_off">Ανενεργές: στο «Σχετικά με το τηλέφωνο», πατήστε επτά φορές τον «Αριθμό έκδοσης».</string>
+    <string name="no_computer_open_about">Άνοιγμα «Σχετικά με το τηλέφωνο»</string>
+    <string name="no_computer_step_wifi">Wi-Fi</string>
+    <string name="no_computer_step_wifi_on">Συνδεδεμένο</string>
+    <string name="no_computer_step_wifi_off">Συνδέστε το τηλέφωνο σε δίκτυο Wi-Fi.</string>
+    <string name="no_computer_step_nearby_on">Επιτρέπεται</string>
+    <string name="no_computer_step_nearby_off">Από το Android 17, το myCar τη χρειάζεται για να βρει την Ασύρματη αποσφαλμάτωση σε αυτό το τηλέφωνο.</string>
+    <string name="no_computer_step_notifications">Οι ειδοποιήσεις του myCar</string>
+    <string name="no_computer_step_notifications_off">Ο κωδικός γράφεται στην ειδοποίηση του myCar: επιτρέψτε την.</string>
+    <string name="no_computer_start_how">Πατήστε Έναρξη: το myCar βάζει μια ειδοποίηση με πεδίο για τον κωδικό και ανοίγει την Ασύρματη αποσφαλμάτωση. Εκεί ενεργοποιήστε τη «Χρήση ασύρματης αποσφαλμάτωσης» (την πρώτη φορά το Android ρωτά για το δίκτυο: Να επιτρέπεται) και πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης». Τραβήξτε κάτω τις ειδοποιήσεις και γράψτε τα έξι ψηφία σε αυτή του myCar: στο μεταξύ το παράθυρο του Android μένει ανοιχτό.</string>
+    <string name="no_computer_start">Έναρξη</string>
+    <string name="no_computer_take_back">Ανάκληση</string>
+    <string name="no_computer_state_waiting">Αναμονή για τον κωδικό, στην ειδοποίηση του myCar.</string>
+    <string name="no_computer_state_given">Έγινε: το Android δεν ρωτά πια και οι ειδοποιήσεις κρατούν το κείμενό τους.</string>
+    <string name="no_computer_state_taken_back">Έγινε: οι δύο άδειες ανακλήθηκαν.</string>
+    <string name="no_computer_android_said">Τι απάντησε το Android</string>
+    <string name="no_computer_nothing_said">Τίποτα: έτσι λέει ότι έγινε.</string>
+    <string name="no_computer_exit">κωδικός εξόδου %1$d</string>
+    <string name="no_computer_after_title">Μετά, στην Ασύρματη αποσφαλμάτωση</string>
+    <string name="no_computer_after">Στις «Συσκευές σε σύζευξη» πατήστε myCar και μετά «Διαγραφή». Μετά απενεργοποιήστε τη «Χρήση ασύρματης αποσφαλμάτωσης». Το κλειδί του myCar έχει ήδη χαθεί.</string>
+    <string name="no_computer_open_wireless_debugging">Άνοιγμα Ασύρματης αποσφαλμάτωσης</string>
+
+    <!-- The notification -->
+    <string name="no_computer_channel">Ασύρματη αποσφαλμάτωση</string>
+    <string name="no_computer_note_type">Γράψτε εδώ τον κωδικό σύζευξης</string>
+    <string name="no_computer_note_type_detail">Στην Ασύρματη αποσφαλμάτωση πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης» και μετά Γράψτε τον κωδικό εδώ.</string>
+    <string name="no_computer_note_runs">Το myCar θα εκτελέσει:\n%1$s</string>
+    <string name="no_computer_note_type_action">Γράψτε τον κωδικό</string>
+    <string name="no_computer_note_code_label">Έξι ψηφία</string>
+    <string name="no_computer_note_finding">Αναζήτηση του παραθύρου σύζευξης του Android…</string>
+    <string name="no_computer_note_pairing">Σύζευξη με αυτό το τηλέφωνο…</string>
+    <string name="no_computer_note_running">Εκτέλεση των δύο εντολών…</string>
+    <string name="no_computer_note_given">Έγινε: το Android δεν ρωτά πια</string>
+    <string name="no_computer_note_taken_back">Έγινε: οι άδειες ανακλήθηκαν</string>
+    <string name="no_computer_note_done_detail">Τώρα στην Ασύρματη αποσφαλμάτωση: στις «Συσκευές σε σύζευξη» διαγράψτε το myCar και μετά απενεργοποιήστε τη «Χρήση ασύρματης αποσφαλμάτωσης».</string>
+    <string name="no_computer_note_failed">Δεν πέτυχε</string>
+
+    <!-- What went wrong -->
+    <string name="no_computer_why_not_a_code">Αυτό δεν είναι έξι ψηφία: γράψτε τον κωδικό από το παράθυρο του Android, «Σύζευξη συσκευής με κωδικό σύζευξης».</string>
+    <string name="no_computer_why_no_window">Το myCar δεν βρίσκει το παράθυρο σύζευξης του Android σε αυτό το τηλέφωνο. Αφήστε ανοιχτή τη «Σύζευξη συσκευής με κωδικό σύζευξης» και γράψτε ξανά τον κωδικό της. Αν πάλι δεν πετύχει, γράψτε τον κωδικό, ένα κενό και τον αριθμό μετά την άνω και κάτω τελεία κάτω από «Διεύθυνση IP και θύρα».</string>
+    <string name="no_computer_why_local_network">Το myCar δεν μπορεί να ψάξει την Ασύρματη αποσφαλμάτωση: επιτρέψτε στο myCar τις «Συσκευές σε κοντινή απόσταση» και ξεκινήστε ξανά.</string>
+    <string name="no_computer_why_wrong_code">Ο κωδικός δεν ταιριάζει. Το παράθυρο του Android ίσως έκλεισε: ανοίξτε ξανά τη «Σύζευξη συσκευής με κωδικό σύζευξης» και γράψτε τον νέο κωδικό της.</string>
+    <string name="no_computer_why_no_connection">Το myCar έκανε σύζευξη, αλλά η Ασύρματη αποσφαλμάτωση δεν απαντά: ελέγξτε ότι η «Χρήση ασύρματης αποσφαλμάτωσης» είναι ενεργή, ανοίξτε ξανά τη «Σύζευξη συσκευής με κωδικό σύζευξης» και γράψτε τον νέο κωδικό της.</string>
+    <string name="no_computer_why_refused">Το Android δεν άφησε το myCar να μπει. Ανοίξτε ξανά τη «Σύζευξη συσκευής με κωδικό σύζευξης» και γράψτε τον νέο κωδικό της.</string>
+    <string name="no_computer_why_command">Το Android απάντησε με σφάλμα: ό,τι είπε φαίνεται στο myCar, Χωρίς υπολογιστή.</string>
+    <string name="no_computer_why_broke">Η σύνδεση διακόπηκε. Ανοίξτε ξανά τη «Σύζευξη συσκευής με κωδικό σύζευξης» και γράψτε τον νέο κωδικό της.</string>
+</resources>
