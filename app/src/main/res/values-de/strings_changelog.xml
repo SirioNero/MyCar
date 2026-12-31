@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>Auf dem Telefon erteilt „Berechtigungen ohne Computer“ (Einstellungen &gt; Verbindung) myCar die beiden Berechtigungen, für die man bisher einen Computer brauchte. Damit fragt Android vor dem Ton im Auto nicht mehr, und Benachrichtigungen behalten ihren Text.</item>
+        <item>Auf dem Telefon erteilt „Berechtigungen ohne Computer“ (Einstellungen &gt; Verbindung, ab Android 14) myCar die beiden Berechtigungen, für die man bisher einen Computer brauchte. Damit fragt Android vor dem Ton im Auto nicht mehr, und Benachrichtigungen behalten ihren Text.</item>
         <item>myCar erklärt zuerst alles. Dann tippst du auf „Starten“, schaltest „Debugging über WLAN“ von Android ein und schreibst seinen Code in die Benachrichtigung von myCar: myCar führt nur diese zwei Befehle aus und zeigt, was Android geantwortet hat.</item>
         <item>Hast du die beiden Berechtigungen schon am Computer erteilt? Benachrichtigungen behalten ihren Text jetzt wirklich: Bisher hat Android ihn trotzdem ausgeblendet, und jetzt lässt myCar Android einen Moment Zeit, die Änderung zu lesen.</item>
         <item>Während der Fahrt ist die Benachrichtigung von myCar jetzt eine gewöhnliche dauerhafte Benachrichtigung: Das Roger-Symbol erscheint nicht mehr neben der Uhr, wo es unter Android 17 die Symbole der anderen Benachrichtigungen verschwinden ließ.</item>

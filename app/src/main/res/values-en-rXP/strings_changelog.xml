@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>On the phone, \"Permissions without a computer\" (Rigging &gt; Boarding) hands myCar the two permissions that needed a computer till now. With them, Android asks no more before the sound aboard, and notifications keep their words.</item>
+        <item>On the phone, \"Permissions without a computer\" (Rigging &gt; Boarding, from Android 14) hands myCar the two permissions that needed a computer till now. With them, Android asks no more before the sound aboard, and notifications keep their words.</item>
         <item>myCar spells it all out first. Then ye tap Start, turn on Android\'s Wireless debugging and write its code in myCar\'s notification: myCar runs only those two commands and shows what Android answered.</item>
         <item>Gave them from a computer already? Notifications now truly keep their words: till now Android hid them all the same, and myCar now gives Android a moment to read the change.</item>
         <item>During a voyage, myCar\'s notification is now a plain standing one, like any other: the Roger icon no longer flies next to the clock, where on Android 17 it hid the other notifications\' icons.</item>

@@ -9,6 +9,7 @@
     <string name="no_computer_row_given">Já dadas: o Android não pergunta, e as notificações mantêm o texto</string>
     <string name="no_computer_row_partly">Uma das duas foi dada</string>
     <string name="no_computer_row_not_given">Para o Android parar de perguntar, e as notificações manterem o texto</string>
+    <string name="no_computer_row_from_14">A partir do Android 14. Neste telefone, por um computador</string>
     <string name="no_computer_help_line">O myCar pode executar sozinho esses dois comandos, neste telefone, pela Depuração por Wi-Fi do Android: sem computador.</string>
 
     <!-- The screen -->
@@ -26,6 +27,9 @@
     <string name="no_computer_risks">Enquanto a Depuração por Wi-Fi está ativada, um dispositivo na mesma rede Wi-Fi que você parear com o código mostrado por este telefone pode controlá-lo: desative-a quando terminar. O myCar executa só os dois comandos mostrados aqui, com uma chave criada para esta vez e nunca salva: depois que ele termina, ninguém pode usar esse pareamento. Dê essas permissões só se você confia no myCar: o código-fonte dele é público.</string>
     <string name="no_computer_once_title">Uma vez só, e como voltar atrás</string>
     <string name="no_computer_once">As permissões ficam até você retirá-las ou desinstalar o myCar, também depois de reinícios e atualizações. “%1$s”, lá embaixo, executa do mesmo jeito estes dois comandos:</string>
+    <string name="no_computer_once_computer">As permissões ficam até você retirá-las ou desinstalar o myCar, também depois de reinícios e atualizações. Por um computador, estes dois comandos as retiram:</string>
+    <string name="no_computer_from_14_title">A partir do Android 14</string>
+    <string name="no_computer_from_14">No Android 12 e 13, o myCar não encontra no telefone a conexão da Depuração por Wi-Fi, então aqui ele não consegue se dar essas permissões sozinho. Neste telefone, elas são dadas por um computador, com adb: os dois comandos estão abaixo, e “%1$s” explica como.</string>
     <string name="no_computer_held_title">Neste telefone agora</string>
     <string name="no_computer_held_media_yes">O Android não pergunta antes do áudio no carro</string>
     <string name="no_computer_held_media_no">O Android pergunta antes do áudio no carro</string>

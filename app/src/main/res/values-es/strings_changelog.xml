@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>En el teléfono, «Permisos sin ordenador» (Ajustes &gt; Conexión) le da a myCar los dos permisos que hasta ahora necesitaban un ordenador. Con ellos, Android ya no pregunta antes del audio del coche, y las notificaciones conservan su texto.</item>
+        <item>En el teléfono, «Permisos sin ordenador» (Ajustes &gt; Conexión, desde Android 14) le da a myCar los dos permisos que hasta ahora necesitaban un ordenador. Con ellos, Android ya no pregunta antes del audio del coche, y las notificaciones conservan su texto.</item>
         <item>myCar primero lo explica todo. Luego tocas «Iniciar», activas la Depuración inalámbrica de Android y escribes su código en la notificación de myCar: myCar solo ejecuta esos dos comandos y muestra qué respondió Android.</item>
         <item>¿Ya los habías dado desde un ordenador? Ahora las notificaciones conservan su texto de verdad: antes Android lo ocultaba de todos modos, y ahora myCar le da a Android un momento para leer el cambio.</item>
         <item>Durante el viaje, la notificación de myCar es ahora una notificación persistente como cualquier otra: el icono Roger ya no aparece junto al reloj, donde en Android 17 ocultaba los iconos de las demás notificaciones.</item>

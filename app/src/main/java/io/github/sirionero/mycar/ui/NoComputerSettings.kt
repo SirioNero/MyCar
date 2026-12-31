@@ -47,6 +47,8 @@ internal fun WithoutAComputerSection(onOpenNoComputer: () -> Unit) {
             Modifier.clickable(onClick = onOpenNoComputer),
             subtitle = stringResource(
                 when {
+                    // Before Android 14 it opens on the commands for a computer, and says why.
+                    !SelfGrant.available && SelfGrant.missing(held) -> R.string.no_computer_row_from_14
                     !SelfGrant.missing(held) -> R.string.no_computer_row_given
                     held.projectMedia || held.secureSettings -> R.string.no_computer_row_partly
                     else -> R.string.no_computer_row_not_given

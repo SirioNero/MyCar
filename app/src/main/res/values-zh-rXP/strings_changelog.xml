@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>手机上的“无需电脑的权限”（“舵轮 &gt; 登船”）能让 myCar 拿到以前非得靠电脑才能授予的两项权限。有了它们，船上音频响起之前 Android 不再盘问，通知也会继续显示内容。</item>
+        <item>手机上的“无需电脑的权限”（“舵轮 &gt; 登船”，Android 14 及以上）能让 myCar 拿到以前非得靠电脑才能授予的两项权限。有了它们，船上音频响起之前 Android 不再盘问，通知也会继续显示内容。</item>
         <item>myCar 会先把一切讲个明白。然后由你点按“开始”，开启 Android 的“无线调试”，在 myCar 的通知中写下它的配对码：myCar 只执行那两条命令，并亮出 Android 的回答。</item>
         <item>早就用电脑授予过了？现在通知真的会显示内容了：此前 Android 照样把它藏进船舱，现在 myCar 会给 Android 片刻时间读懂这项更改。</item>
         <item>航程期间，myCar 的通知现在是一条和大家一样的常驻通知：Roger 图标不再升在时钟旁。以前在 Android 17 上，它挂在那里会把其他通知的图标都藏起来。</item>

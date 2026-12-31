@@ -151,8 +151,9 @@ fun HelpScreen(onBack: () -> Unit, onRequestCallScreening: () -> Unit, onOpenSet
             Steps(stringResource(R.string.help_in_the_car), car)
             if (route != AudioRoute.BLUETOOTH) {
                 Steps(stringResource(R.string.help_sound_through_mycar), USB_AUDIO)
-                // The same two commands, run by myCar itself through Wireless debugging (ui/NoComputerScreen.kt).
-                SettingsSection(stringResource(R.string.no_computer_row)) {
+                // The same two commands, run by myCar itself through Wireless debugging (ui/NoComputerScreen.kt):
+                // from Android 14, where it works.
+                if (io.github.sirionero.mycar.adb.SelfGrant.available) SettingsSection(stringResource(R.string.no_computer_row)) {
                     Text(
                         stringResource(R.string.no_computer_help_line),
                         style = MaterialTheme.typography.bodyLarge,

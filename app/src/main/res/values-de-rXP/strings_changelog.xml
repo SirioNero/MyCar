@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>Auf dem Telefon holt „Berechtigungen ohne Computer“ (Takelage &gt; Entern) die beiden Berechtigungen für myCar an Bord, für die man bisher einen Computer brauchte. Damit fragt Android vor dem Ton an Bord nicht mehr, und Benachrichtigungen behalten ihren Text.</item>
+        <item>Auf dem Telefon holt „Berechtigungen ohne Computer“ (Takelage &gt; Entern, ab Android 14) die beiden Berechtigungen für myCar an Bord, für die man bisher einen Computer brauchte. Damit fragt Android vor dem Ton an Bord nicht mehr, und Benachrichtigungen behalten ihren Text.</item>
         <item>myCar legt zuerst alle Karten auf den Tisch. Dann tippst du auf „Starten“, schaltest „Debugging über WLAN“ von Android ein und schreibst seinen Code in die Benachrichtigung von myCar: myCar führt nur diese zwei Befehle aus und zeigt, was Android geantwortet hat.</item>
         <item>Hast du die beiden Berechtigungen schon am Computer erteilt? Benachrichtigungen behalten ihren Text jetzt wirklich: Bisher hat Android ihn trotzdem unter Deck versteckt, und jetzt lässt myCar Android einen Augenblick Zeit, die Änderung zu lesen.</item>
         <item>Während des Törns ist die Benachrichtigung von myCar jetzt eine dauerhafte wie jede andere: Das Roger-Symbol wird nicht mehr neben der Uhr gehisst, wo es unter Android 17 die Symbole der anderen Benachrichtigungen über Bord gehen ließ.</item>

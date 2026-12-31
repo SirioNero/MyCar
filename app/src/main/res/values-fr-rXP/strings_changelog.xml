@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>Sur le téléphone, « Autorisations sans ordinateur » (Timonerie &gt; Abordage) confie à myCar les deux autorisations qui exigeaient jusqu\'ici un ordinateur. Avec elles, Android ne demande plus rien avant le son à bord, et les notifications gardent leur texte.</item>
+        <item>Sur le téléphone, « Autorisations sans ordinateur » (Timonerie &gt; Abordage, à partir d\'Android 14) confie à myCar les deux autorisations qui exigeaient jusqu\'ici un ordinateur. Avec elles, Android ne demande plus rien avant le son à bord, et les notifications gardent leur texte.</item>
         <item>myCar commence par tout expliquer, de la proue à la poupe. Ensuite, vous appuyez sur « Lancer », vous activez le Débogage sans fil d\'Android et vous écrivez son code dans la notification de myCar : myCar n\'exécute que ces deux commandes et affiche ce qu\'Android a répondu.</item>
         <item>Vous les aviez déjà données depuis un ordinateur ? Désormais, les notifications gardent vraiment leur texte : jusqu\'ici, Android le masquait quand même, et myCar laisse maintenant à Android un instant pour prendre en compte le changement de cap.</item>
         <item>Pendant la traversée, la notification de myCar est désormais une simple notification persistante : l\'icône Roger n\'est plus hissée à côté de l\'horloge, où, sous Android 17, elle masquait les icônes des autres notifications.</item>

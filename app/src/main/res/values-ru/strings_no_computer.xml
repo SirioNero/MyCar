@@ -9,6 +9,7 @@
     <string name="no_computer_row_given">Уже выданы: Android не спрашивает, и уведомления сохраняют текст</string>
     <string name="no_computer_row_partly">Выдано одно из двух</string>
     <string name="no_computer_row_not_given">Чтобы Android перестал спрашивать, а уведомления сохраняли текст</string>
+    <string name="no_computer_row_from_14">С Android 14. На этом телефоне — с компьютера</string>
     <string name="no_computer_help_line">myCar может сам выполнить эти две команды на этом телефоне через «Отладку по Wi-Fi» Android: без компьютера.</string>
 
     <!-- The screen -->
@@ -26,6 +27,9 @@
     <string name="no_computer_risks">Пока «Отладка по Wi-Fi» включена, телефоном может управлять устройство в той же сети Wi-Fi, которое вы подключите с помощью кода, показанного на этом телефоне: выключите отладку, когда закончите. myCar выполняет только две команды, показанные здесь, с ключом, созданным специально для этого раза и нигде не сохранённым: когда всё закончится, этим подключением никто не сможет воспользоваться. Выдавайте эти разрешения, только если доверяете myCar: его исходный код открыт.</string>
     <string name="no_computer_once_title">Один раз, и как всё вернуть</string>
     <string name="no_computer_once">Разрешения остаются, пока вы их не отзовёте или не удалите myCar, даже после перезагрузок и обновлений. «%1$s» внизу так же выполняет эти две команды:</string>
+    <string name="no_computer_once_computer">Разрешения остаются, пока вы их не отзовёте или не удалите myCar, даже после перезагрузок и обновлений. С компьютера их отзывают эти две команды:</string>
+    <string name="no_computer_from_14_title">С Android 14</string>
+    <string name="no_computer_from_14">На Android 12 и 13 myCar не находит на телефоне подключение «Отладки по Wi-Fi», поэтому здесь не может сам выдать себе эти разрешения. На этом телефоне их дают с компьютера, через adb: две команды ниже, а в разделе «%1$s» объясняется, как это сделать.</string>
     <string name="no_computer_held_title">На этом телефоне сейчас</string>
     <string name="no_computer_held_media_yes">Android не спрашивает перед звуком в автомобиле</string>
     <string name="no_computer_held_media_no">Android спрашивает перед звуком в автомобиле</string>

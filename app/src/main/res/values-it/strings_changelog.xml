@@ -2,7 +2,7 @@
 <resources>
     <!-- 0.8.7-alpha -->
     <string-array name="changelog_63">
-        <item>Sul telefono, «Permessi senza computer» (Impostazioni &gt; Connessione) dà a myCar i due permessi che finora volevano un computer. Così Android non chiede più prima dell\'audio in auto, e le notifiche restano leggibili.</item>
+        <item>Sul telefono, «Permessi senza computer» (Impostazioni &gt; Connessione, da Android 14) dà a myCar i due permessi che finora volevano un computer. Così Android non chiede più prima dell\'audio in auto, e le notifiche restano leggibili.</item>
         <item>myCar prima spiega tutto. Poi tocchi «Avvia», accendi il Debug wireless di Android e scrivi il suo codice nella notifica di myCar: myCar esegue solo quei due comandi e mostra che cosa ha risposto Android.</item>
         <item>Li avevi già dati dal computer? Ora le notifiche restano davvero leggibili: finora Android nascondeva il testo lo stesso, e ora myCar gli lascia un momento per leggere la modifica.</item>
         <item>Durante il viaggio la notifica di myCar ora è una notifica persistente come le altre: l\'icona Roger non compare più accanto all\'orologio, dove su Android 17 nascondeva le icone delle altre notifiche.</item>

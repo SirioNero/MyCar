@@ -83,6 +83,14 @@ internal object SelfGrant {
 
     private const val FIND_MS = 10_000L
 
+    /**
+     * Offered from Android 14. On Android 13, in CI's emulator, myCar paired with the phone and then its search
+     * never saw Wireless debugging's connection, which adbd registers there itself ("_adb-tls-connect: none on
+     * this phone in 10 s (0 seen...)", run 52991865883), while from Android 14 it went the whole way. Android 12
+     * finds services the same way as 13. There the screen says so, and gives the two commands for a computer.
+     */
+    val available: Boolean get() = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+
     /** The second permission matters from Android 15: before, Android hides nothing while the screen is shared. */
     val secureSettingsNeeded: Boolean get() = android.os.Build.VERSION.SDK_INT >= 35
 

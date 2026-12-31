@@ -150,13 +150,18 @@ fun NoComputerScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Spacer(Modifier.height(0.dp))
-            // Where it stands comes first: back from the notification, the result is what's looked for.
-            StateCard(
-                shown,
-                onOpen = { open(context, SelfGrantNotice.wirelessDebuggingIntent()) },
-                onCancel = { SelfGrant.cancel(context) },
-            )
-            Text(stringResource(R.string.no_computer_intro), style = MaterialTheme.typography.bodyLarge)
+            if (!SelfGrant.available) {
+                // Android 12 and 13: no Start, no steps for Wireless debugging; the commands for a computer.
+                FromAndroid14Card()
+            } else {
+                // Where it stands comes first: back from the notification, the result is what's looked for.
+                StateCard(
+                    shown,
+                    onOpen = { open(context, SelfGrantNotice.wirelessDebuggingIntent()) },
+                    onCancel = { SelfGrant.cancel(context) },
+                )
+                Text(stringResource(R.string.no_computer_intro), style = MaterialTheme.typography.bodyLarge)
+            }
 
             SettingsSection(stringResource(R.string.no_computer_held_title)) {
                 HeldRow(held.projectMedia, stringResource(R.string.no_computer_held_media_yes), stringResource(R.string.no_computer_held_media_no))
@@ -191,13 +196,22 @@ fun NoComputerScreen(onBack: () -> Unit) {
                     if (oldAndroid) Body(stringResource(R.string.no_computer_cmd_settings_old))
                 }
             }
-            TextSection(R.string.no_computer_what_title, stringResource(R.string.no_computer_what))
-            TextSection(R.string.no_computer_risks_title, stringResource(R.string.no_computer_risks))
+            if (SelfGrant.available) {
+                TextSection(R.string.no_computer_what_title, stringResource(R.string.no_computer_what))
+                TextSection(R.string.no_computer_risks_title, stringResource(R.string.no_computer_risks))
+            }
             SettingsSection(stringResource(R.string.no_computer_once_title)) {
                 Padded {
-                    Body(stringResource(R.string.no_computer_once, stringResource(R.string.no_computer_take_back)))
+                    Body(
+                        if (SelfGrant.available) stringResource(R.string.no_computer_once, stringResource(R.string.no_computer_take_back))
+                        else stringResource(R.string.no_computer_once_computer),
+                    )
                     SelfGrant.commands(context, SelfGrant.Job.TAKE_BACK).forEach { Command(it) }
                 }
+            }
+            if (!SelfGrant.available) {
+                Spacer(Modifier.height(16.dp))
+                return@Column
             }
 
             SettingsSection(stringResource(R.string.no_computer_steps_title)) {
@@ -258,6 +272,25 @@ fun NoComputerScreen(onBack: () -> Unit) {
                 onStart = ::begin,
             )
             Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+/** Android 12 and 13: what this page can't do here, and what to do instead; drawn as the state card is. */
+@Composable
+private fun FromAndroid14Card() {
+    Surface(
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        shape = MaterialTheme.shapes.extraLarge,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(Icons.Filled.Info, contentDescription = null, modifier = Modifier.size(24.dp))
+                Text(stringResource(R.string.no_computer_from_14_title), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            }
+            Text(stringResource(R.string.no_computer_from_14, stringResource(R.string.home_door_help)), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
