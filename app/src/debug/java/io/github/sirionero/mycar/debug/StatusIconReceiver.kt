@@ -13,8 +13,8 @@ import io.github.sirionero.mycar.StatusIcon
  *
  *   adb shell am broadcast -n io.github.sirionero.mycar.dev/io.github.sirionero.mycar.debug.StatusIconReceiver --es op look --es look roger
  *
- * op: look (--es look before|roger|chip|chip-text: the icons from before Roger; Roger with no chip;
- * Roger with the chip beside the clock; the chip with a short text), drive (the drive's notification
+ * op: look (--es look before|roger|chip|chip-text: the icons from before Roger; Roger with no chip, as
+ * from 0.8.7; Roger with the chip beside the clock, as up to 0.8.6; the chip with a short text), drive (the drive's notification
  * as with the car showing myCar: SessionService started, with myCar on the phone's screen as when a
  * car arrives), end (the drive's notification gone).
  */
@@ -26,7 +26,7 @@ class StatusIconReceiver : BroadcastReceiver() {
             "look" -> {
                 val look = intent.getStringExtra("look").orEmpty()
                 StatusIcon.testBefore = look == "before"
-                StatusIcon.testNoChip = look == "before" || look == "roger"
+                StatusIcon.testChip = look == "chip" || look == "chip-text"
                 StatusIcon.testChipText = if (look == "chip-text") "myCar" else null
                 MyCarLog.i("debug status icon: look $look")
             }

@@ -33,21 +33,34 @@ internal object ScreenShareGuard {
         context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) ==
             PackageManager.PERMISSION_GRANTED
 
-    /** Call before the projection starts: the system decides what to hide at that moment. */
-    fun lift(context: Context) {
+    /**
+     * How long SystemUI is given to read the setting before a projection starts. SystemUI decides what to
+     * hide as a projection starts (SensitiveNotificationProtectionControllerImpl: on its start callback), and
+     * learns the setting's new value from a content observer, on a background thread, then its main thread:
+     * written a few ms before the projection, it was read too late, and the text stayed hidden (the CI's
+     * "red-chip", Android 16 and 17).
+     */
+    const val SETTLE_MS = 1_500L
+
+    /** Call before the projection starts: the system decides what to hide at that moment. True if it was switched off now. */
+    fun lift(context: Context): Boolean {
         if (!canLift(context)) {
             MyCarLog.i("audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)")
-            return
+            return false
         }
         val resolver = context.contentResolver
         // Already off, whether by the driver in Developer options or by us: leave it as found.
-        if (Settings.Global.getInt(resolver, SETTING, 0) != 0) return
-        runCatching {
+        if (Settings.Global.getInt(resolver, SETTING, 0) != 0) return false
+        return runCatching {
             prefs(context).edit().putBoolean(KEY_LIFTED, true).commit()
             Settings.Global.putInt(resolver, SETTING, 1)
             MyCarLog.i("audio: screen share protection off for the drive, notifications stay visible")
-        }.onFailure { MyCarLog.w("audio: could not lift screen share protection: ${it.message}") }
+            true
+        }.onFailure { MyCarLog.w("audio: could not lift screen share protection: ${it.message}") }.getOrDefault(false)
     }
+
+    /** [lift], and how long to wait before the projection starts: [SETTLE_MS] if switched off now, else 0. */
+    fun liftAndSettle(context: Context): Long = if (lift(context)) SETTLE_MS else 0L
 
     /** Put the protection back, if myCar is the one that took it away. */
     fun restore(context: Context) {

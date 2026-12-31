@@ -189,7 +189,27 @@ class AudioCaptureService : Service() {
             startForeground(NOTIFICATION_ID, notification(kept = prepare), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
             micLeftOut = true
         }
-        ScreenShareGuard.lift(this)
+        // SystemUI decides what to hide as the projection starts, and reads the protection's setting only some
+        // time after it's written: a projection started at once was decided on the old value (seen in the CI,
+        // "red-chip", Android 16 and 17). Just switched off, the projection starts once SystemUI has read it.
+        val settle = ScreenShareGuard.liftAndSettle(this)
+        if (settle > 0L) {
+            val run = ++startRun
+            MyCarLog.i("audio: the projection starts in $settle ms, once SystemUI has read the notifications' protection")
+            // The car gone meanwhile: kept for the next drive, as an answer with no drive wanting the sound.
+            main.postDelayed({ if (run == startRun && !ending) startProjection(resultCode, data, prepare || !CarAudio.stillWanted) }, settle)
+            return START_NOT_STICKY
+        }
+        startRun++
+        startProjection(resultCode, data, prepare)
+        return START_NOT_STICKY
+    }
+
+    /** Which answer is starting its projection: one coming after it, or Stop, leaves an older one waiting. */
+    private var startRun = 0
+
+    /** The projection from Android's answer, and the capture on it (or the yes kept, [prepare]). */
+    private fun startProjection(resultCode: Int, data: Intent, prepare: Boolean) {
         // Asked again while a capture was still here (the last one's reading had ended): let it go
         // first. Android stops it anyway for the new one, and its end used to stop this service,
         // the new capture with it.
@@ -211,7 +231,7 @@ class AudioCaptureService : Service() {
             // Asked at home, with no drive: not a drive's "no" (the next drive asks, as with none kept).
             if (!prepare) CarAudio.denied()
             stopSelf()
-            return START_NOT_STICKY
+            return
         }
         projectionStopped = false
         token.registerCallback(object : MediaProjection.Callback() {
@@ -242,7 +262,6 @@ class AudioCaptureService : Service() {
         } else {
             beginCapture(token)
         }
-        return START_NOT_STICKY
     }
 
     // --- The microphone's type ---------------------------------------------------------------

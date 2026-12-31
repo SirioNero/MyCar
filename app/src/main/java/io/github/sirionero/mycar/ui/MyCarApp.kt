@@ -43,7 +43,7 @@ import io.github.sirionero.mycar.stats.UsageStats
 import io.github.sirionero.mycar.xonos.Xonos
 import io.github.sirionero.mycar.xonos.XonosAccount
 
-private enum class Screen { INTRO, HOME, LOGS, SETTINGS, CAR_PREVIEW, CERT_SETUP, SETUP_GUIDE, USAGE_NOTES, HELP, WHATS_NEW, RECOMMENDED_APPS, SETUP }
+private enum class Screen { INTRO, HOME, LOGS, SETTINGS, CAR_PREVIEW, CERT_SETUP, SETUP_GUIDE, USAGE_NOTES, HELP, WHATS_NEW, RECOMMENDED_APPS, SETUP, NO_COMPUTER }
 
 /** Three screens and a back stack of depth one: no navigation library needed. */
 @Composable
@@ -69,7 +69,11 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
     }
     // The same shots set the Home up from that intent (ui/HomePreview.kt).
     remember { HomePreview.apply(context as? android.app.Activity) }
-    var screen by rememberSaveable { mutableStateOf(asked ?: if (introDue) Screen.INTRO else afterIntro) }
+    // myCar's notification for Wireless debugging opens its screen ("Without a computer").
+    val fromNotice = remember { (context as? Activity)?.intent?.action == io.github.sirionero.mycar.adb.SelfGrantNotice.ACTION_OPEN }
+    var screen by rememberSaveable {
+        mutableStateOf(asked ?: if (fromNotice) Screen.NO_COMPUTER else if (introDue) Screen.INTRO else afterIntro)
+    }
     // After an update too small for an intro: the flag run up, once, before anything else.
     var updateFlag by rememberSaveable { mutableStateOf(UpdateFlag.due(context, introDue)) }
     // A replay from About goes back to Settings; the launch one carries on into setup.
@@ -81,10 +85,13 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
     // The setup list: from the first run, or back to it later; it returns where it came from.
     var setupEntry by rememberSaveable { mutableStateOf(if (needsSetupGuide) SetupEntry.FIRST_RUN else SetupEntry.RETURN) }
     var setupReturn by rememberSaveable { mutableStateOf(Screen.HOME) }
+    // "Without a computer" opens from Settings, How to connect and its notification: back goes there.
+    var noComputerReturn by rememberSaveable { mutableStateOf(Screen.SETTINGS) }
     BackHandler(enabled = screen != Screen.HOME && screen != Screen.INTRO) {
         screen = when (screen) {
             Screen.RECOMMENDED_APPS, Screen.LOGS, Screen.CAR_PREVIEW -> Screen.SETTINGS
             Screen.HELP, Screen.WHATS_NEW -> backTo
+            Screen.NO_COMPUTER -> noComputerReturn
             else -> Screen.HOME
         }
     }
@@ -100,6 +107,20 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         } else {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    // myCar's notification for Wireless debugging, tapped with myCar already open.
+    val noComputerAsked by io.github.sirionero.mycar.adb.SelfGrantNotice.openAsked.collectAsState()
+    val noComputerSeen = remember { intArrayOf(noComputerAsked) }
+    LaunchedEffect(noComputerAsked) {
+        if (noComputerAsked != noComputerSeen[0]) {
+            noComputerSeen[0] = noComputerAsked
+            if (screen != Screen.INTRO && screen != Screen.NO_COMPUTER) {
+                noComputerReturn = Screen.SETTINGS
+                settingsAt = SettingsAt.CONNECTION
+                screen = Screen.NO_COMPUTER
+            }
         }
     }
 
@@ -197,13 +218,16 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
                         screen = Screen.SETUP
                     },
                     onReplayIntro = { Intro.replay(context); introReturn = Screen.SETTINGS; screen = Screen.INTRO },
+                    onOpenNoComputer = { settingsAt = SettingsAt.CONNECTION; noComputerReturn = Screen.SETTINGS; screen = Screen.NO_COMPUTER },
                     at = settingsAt,
                 )
                 Screen.RECOMMENDED_APPS -> RecommendedAppsScreen(onBack = { screen = Screen.SETTINGS })
                 Screen.CAR_PREVIEW -> CarPreviewScreen(onBack = { screen = Screen.SETTINGS })
+                Screen.NO_COMPUTER -> NoComputerScreen(onBack = { screen = noComputerReturn })
                 Screen.HELP -> HelpScreen(
                     onBack = { screen = backTo },
                     onRequestCallScreening = onRequestCallScreening,
+                    onOpenNoComputer = { noComputerReturn = Screen.HELP; screen = Screen.NO_COMPUTER },
                     onOpenSetup = {
                         setupEntry = SetupEntry.RETURN
                         setupReturn = Screen.HELP

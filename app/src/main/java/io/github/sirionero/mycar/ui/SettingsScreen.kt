@@ -93,7 +93,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /** Where Settings opens: at its list, or at the group a card on Home (or a screen opened from it) is about. */
-enum class SettingsAt { TOP, USAGE_NOTES, CERTIFICATE, HELP, ABOUT }
+enum class SettingsAt { TOP, USAGE_NOTES, CERTIFICATE, CONNECTION, HELP, ABOUT }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,6 +106,7 @@ fun SettingsScreen(
     onOpenLogs: () -> Unit,
     onReplayTutorial: () -> Unit,
     onReplayIntro: () -> Unit,
+    onOpenNoComputer: () -> Unit = {},
     at: SettingsAt = SettingsAt.TOP,
 ) {
     // The groups, each a page of its own; Home's cards open straight at theirs.
@@ -205,6 +206,9 @@ fun SettingsScreen(
                     SettingsPage.CONNECTION -> {
                         ConnectionSection()
                         CarAudioSection()
+                        // myCar touch in Android's Accessibility, and the two permissions without a computer:
+                        // ui/NoComputerSettings.kt.
+                        WithoutAComputerSection(onOpenNoComputer)
                         CertificateSection(Modifier.onGloballyPositioned { certificateY = it.positionInParent().y.toInt() })
                     }
                     SettingsPage.VOICE -> {
@@ -251,7 +255,7 @@ enum class SettingsPage { GENERAL, CAR, CARS, MUSIC, CONNECTION, VOICE, PLANCIA,
 private fun startPage(at: SettingsAt): SettingsPage? = when (at) {
     SettingsAt.TOP -> null
     SettingsAt.USAGE_NOTES, SettingsAt.ABOUT -> SettingsPage.ABOUT
-    SettingsAt.CERTIFICATE -> SettingsPage.CONNECTION
+    SettingsAt.CERTIFICATE, SettingsAt.CONNECTION -> SettingsPage.CONNECTION
     SettingsAt.HELP -> SettingsPage.HELP
 }
 

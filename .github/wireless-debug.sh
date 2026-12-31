@@ -1,5 +1,8 @@
 # Sourced by car-preview.sh, after red-chip (its helpers: tap_text, tap_match, has_text, scroll_to, kp_shot).
-# Only when named: "wireless-debug".
+# Only when named: "wireless-debug". Then myCar's own way (ui/NoComputerScreen.kt, adb/): Start on its screen,
+# Wireless debugging's pairing window opened as a driver does, the code read from it and typed in myCar's
+# notification, the two commands, what Android holds after, the paired devices and Forget; then "Take them back"
+# the same way. The code is masked in what's published.
 #
 # Android's Wireless debugging on the emulator, as a driver turns it on: Developer options, Wireless
 # debugging, Android's question for the Wi-Fi network, "Pair device with pairing code". Whether it can be
@@ -44,7 +47,8 @@ wireless_debug_runner() {
     kp_shot $WD/04-pairing-code
     code=$(wd_code $WD/04-pairing-code.xml)
     port=$(wd_port $WD/04-pairing-code.xml)
-    echo "wireless-debug: the pairing dialog: code ${code:+six digits} ${code:-NONE}, port ${port:-NONE}"
+    sed -i "s/${code:-NOCODE}/<code>/g" $WD/04-pairing-code.xml
+    echo "wireless-debug: the pairing dialog: code ${code:+six digits}${code:-NONE}, port ${port:-NONE}"
     tls=$(adb shell getprop service.adb.tls.port | tr -d '\r')
     if [ -n "$code" ] && [ -n "$port" ]; then
         adb forward tcp:15555 tcp:$port
@@ -70,13 +74,109 @@ wireless_debug_runner() {
     fi
     echo "wireless-debug: devices at the end: $(timeout 30 "$ADB_BIN" devices | tail -n +2 | paste -sd'|')"
 }
+# What myCar holds, as Android says.
+wd_held() {
+    local media wss
+    media=$(adb shell appops get "$PKG" PROJECT_MEDIA 2>&1 | tr -d '\r' | head -1)
+    wss=$(adb shell dumpsys package "$PKG" | tr -d '\r' | grep -c 'android.permission.WRITE_SECURE_SETTINGS: granted=true')
+    echo "PROJECT_MEDIA: ${media:-none}; WRITE_SECURE_SETTINGS granted: $([ "${wss:-0}" -gt 0 ] && echo yes || echo no)"
+}
+# Android's pairing window open, as a driver opens it: Wireless debugging's screen, its pairing row.
+wd_open_pairing() {   # wd_open_pairing <dir> <step>
+    local d=$1
+    wd_dev_options
+    tap_text "Wireless debugging" || { scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
+    sleep 4
+    kp_shot $d/$2-wireless-debugging
+    tap_text "Pair device with pairing code" || { scroll_to "Pair device with pairing code" && tap_text "Pair device with pairing code"; }
+    sleep 4
+    kp_shot $d/$2-pairing-window
+}
+# The code typed in myCar's notification, over Android's window: the shade, "Type the code", the digits, Send.
+wd_type_code() {   # wd_type_code <dir> <step> <code>
+    local d=$1
+    adb shell cmd statusbar expand-notifications; sleep 3
+    kp_shot $d/$2-shade
+    tap_text "Type the code" || { tap_text "TYPE THE CODE" || echo "wireless-debug: no Type the code in the shade"; }
+    sleep 2
+    adb shell input text "$3"; sleep 1
+    kp_shot $d/$2-typed
+    sed -i "s/$3/<code>/g" $d/$2-typed.xml
+    tap_match 'content-desc="Send"' || adb shell input keyevent KEYCODE_ENTER
+    sleep 2
+    kp_shot $d/$2-sent
+}
+# A run of myCar's own: Start (or Take them back) on its screen, then Android's side as a driver does it.
+wd_mycar() {   # wd_mycar <step> <button text>
+    local d=$WD/mycar code since t
+    mkdir -p $d
+    echo "=== wireless-debug [myCar]: $2"
+    since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 5
+    kp_shot $d/$1-01-screen
+    scroll_to "$2" && tap_text "$2"
+    sleep 4
+    kp_shot $d/$1-02-after-start
+    wd_open_pairing $d $1-03
+    code=$(wd_code $d/$1-03-pairing-window.xml)
+    sed -i "s/${code:-NOCODE}/<code>/g" $d/$1-03-pairing-window.xml
+    echo "wireless-debug [myCar]: the pairing window: code ${code:+six digits}${code:-NONE}"
+    [ -n "$code" ] || return
+    wd_type_code $d $1-04 "$code"
+    # myCar finds the window, pairs, runs the two commands: its notification says when it's done.
+    for t in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        sleep 3
+        adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -A40 "pkg=$PKG" | grep -m1 -oE "android.title=String \([^)]*\)" > $d/$1-title.txt
+        grep -qE "Done|didn.t work" $d/$1-title.txt && break
+    done
+    echo "wireless-debug [myCar]: myCar's notification: $(cat $d/$1-title.txt) after $((t * 3)) s"
+    adb shell cmd statusbar expand-notifications; sleep 2
+    kp_shot $d/$1-05-shade-done
+    adb shell cmd statusbar collapse; sleep 1
+    echo "wireless-debug [myCar]: now $(wd_held)"
+    adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 4
+    scroll_to "What Android answered" >/dev/null 2>&1 || true
+    kp_shot $d/$1-06-screen-done
+    adb logcat -d -t "$since" -s myCar > $d/$1-log.txt
+    echo "wireless-debug [myCar]: $(grep -h "wireless debugging:" $d/$1-log.txt | cut -c34-200 | paste -sd'|')"
+    echo "wireless-debug [myCar]: the code in myCar's log: $(grep -c "$code" $d/$1-log.txt) lines"
+    adb shell run-as "$PKG" sh -c 'cat files/*.log' 2>/dev/null > $d/$1-files-log.txt
+    echo "wireless-debug [myCar]: the code in myCar's log files: $(grep -c "$code" $d/$1-files-log.txt) lines"
+    rm -f $d/$1-files-log.txt
+    # The paired devices, and myCar forgotten as the screen says.
+    wd_dev_options
+    tap_text "Wireless debugging" || { scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
+    sleep 3
+    scroll_to "myCar" >/dev/null 2>&1
+    kp_shot $d/$1-07-paired-devices
+    if tap_text "myCar"; then
+        sleep 3
+        kp_shot $d/$1-08-myCar
+        tap_text "Forget" || tap_text "FORGET"
+        sleep 3
+        kp_shot $d/$1-09-forgotten
+        echo "wireless-debug [myCar]: after Forget, on the screen: $(grep -c 'text="myCar"' $d/$1-09-forgotten.xml) myCar"
+    fi
+}
 wireless_debug() {
     case " ${ONLY:-} " in *" wireless-debug "*) ;; *) return ;; esac
     rm -rf $WD; mkdir -p $WD
     adb logcat -c
     wireless_debug_runner
-    adb logcat -d -s AdbDebuggingManager adbd > $WD/adb-log.txt 2>&1
-    echo "wireless-debug: Android's log: $(grep -hiE "pair|tls|wifi|key" $WD/adb-log.txt | cut -c19-160 | tail -20 | paste -sd'|' | cut -c1-1500)"
+    # myCar's own way: as on a driver's phone, neither permission held to begin with.
+    adb shell pm revoke "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
+    adb shell appops set "$PKG" PROJECT_MEDIA default
+    adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+    echo "wireless-debug [myCar]: before: $(wd_held)"
+    local pid
+    pid=$(adb shell pidof "$PKG" | tr -d '\r')
+    wd_mycar 1-give "Start"
+    wd_mycar 2-take-back "Take them back"
+    echo "wireless-debug [myCar]: myCar's process: before ${pid:-none}, after $(adb shell pidof "$PKG" | tr -d '\r')"
+    adb shell pm grant "$PKG" android.permission.WRITE_SECURE_SETTINGS || true
+    # Android itself writes the pairing code in its log (AdbDebuggingManager, "updateUIPairCode"): not published.
+    adb logcat -d -s AdbDebuggingManager adbd | sed -E 's/(PairCode: )[0-9]+/\1<code>/' > $WD/adb-log.txt 2>&1
+    echo "wireless-debug: Android's log: $(grep -hiE "pair|tls|wifi|key|shell" $WD/adb-log.txt | cut -c19-160 | tail -30 | paste -sd'|' | cut -c1-2500)"
     adb shell settings put global adb_wifi_enabled 0
 }
 wireless_debug

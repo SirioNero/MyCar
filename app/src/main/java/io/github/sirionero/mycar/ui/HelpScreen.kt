@@ -99,7 +99,7 @@ private val USB_AUDIO = listOf(
 /** Which cars work, and the setup the one-time guide walks through, to reread at any time. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HelpScreen(onBack: () -> Unit, onRequestCallScreening: () -> Unit, onOpenSetup: () -> Unit) {
+fun HelpScreen(onBack: () -> Unit, onRequestCallScreening: () -> Unit, onOpenSetup: () -> Unit, onOpenNoComputer: () -> Unit = {}) {
     val context = LocalContext.current
     val graphene = remember { runsGrapheneOs(context) }
     // Inside a VPN now, myCar can't reach the car's Wi-Fi until it's left out of it.
@@ -149,7 +149,20 @@ fun HelpScreen(onBack: () -> Unit, onRequestCallScreening: () -> Unit, onOpenSet
                 ) { Text(stringResource(R.string.help_see_full_list)) }
             }
             Steps(stringResource(R.string.help_in_the_car), car)
-            if (route != AudioRoute.BLUETOOTH) Steps(stringResource(R.string.help_sound_through_mycar), USB_AUDIO)
+            if (route != AudioRoute.BLUETOOTH) {
+                Steps(stringResource(R.string.help_sound_through_mycar), USB_AUDIO)
+                // The same two commands, run by myCar itself through Wireless debugging (ui/NoComputerScreen.kt).
+                SettingsSection(stringResource(R.string.no_computer_title)) {
+                    Text(
+                        stringResource(R.string.no_computer_help_line),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                    )
+                    FilledTonalButton(onClick = onOpenNoComputer, modifier = Modifier.padding(16.dp)) {
+                        Text(stringResource(R.string.common_open))
+                    }
+                }
+            }
             Spacer(Modifier.height(16.dp))
         }
     }

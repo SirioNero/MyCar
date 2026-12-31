@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
+import androidx.annotation.RequiresApi
 import io.github.sirionero.mycar.MyCarLog
 import java.net.InetAddress
 import java.net.NetworkInterface
@@ -60,7 +61,7 @@ internal class AdbServiceFinder(context: Context) {
             })
         }
 
-        val callbacks = mutableListOf<NsdManager.ServiceInfoCallback>()
+        val callbacks = mutableListOf<Any>()
         val listener = object : NsdManager.DiscoveryListener {
             override fun onDiscoveryStarted(serviceType: String) {}
             override fun onDiscoveryStopped(serviceType: String) {}
@@ -73,14 +74,8 @@ internal class AdbServiceFinder(context: Context) {
             override fun onServiceFound(serviceInfo: NsdServiceInfo) {
                 if (name != null && serviceInfo.serviceName != name) return
                 if (Build.VERSION.SDK_INT >= 34) {
-                    val callback = object : NsdManager.ServiceInfoCallback {
-                        override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {}
-                        override fun onServiceUpdated(info: NsdServiceInfo) = take(info, info.hostAddresses, info.port)
-                        override fun onServiceLost() {}
-                        override fun onServiceInfoCallbackUnregistered() {}
-                    }
+                    val callback = watch(serviceInfo, executor) { info -> take(info, info.hostAddresses, info.port) }
                     synchronized(callbacks) { callbacks += callback }
-                    runCatching { nsd.registerServiceInfoCallback(serviceInfo, executor, callback) }
                 } else {
                     queue += serviceInfo
                     resolveNext()
@@ -98,10 +93,28 @@ internal class AdbServiceFinder(context: Context) {
             done.await(timeoutMs, TimeUnit.MILLISECONDS)
         } finally {
             runCatching { nsd.stopServiceDiscovery(listener) }
-            if (Build.VERSION.SDK_INT >= 34) synchronized(callbacks) { callbacks.forEach { runCatching { nsd.unregisterServiceInfoCallback(it) } } }
+            if (Build.VERSION.SDK_INT >= 34) synchronized(callbacks) { callbacks.forEach { unwatch(it) } }
             executor.shutdown()
         }
         return result.get()
+    }
+
+    /** Android 14 on: the service's addresses and port as they come, from a callback of its own. */
+    @RequiresApi(34)
+    private fun watch(info: NsdServiceInfo, executor: java.util.concurrent.Executor, updated: (NsdServiceInfo) -> Unit): Any {
+        val callback = object : NsdManager.ServiceInfoCallback {
+            override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {}
+            override fun onServiceUpdated(serviceInfo: NsdServiceInfo) = updated(serviceInfo)
+            override fun onServiceLost() {}
+            override fun onServiceInfoCallbackUnregistered() {}
+        }
+        runCatching { nsd.registerServiceInfoCallback(info, executor, callback) }
+        return callback
+    }
+
+    @RequiresApi(34)
+    private fun unwatch(callback: Any) {
+        runCatching { nsd.unregisterServiceInfoCallback(callback as NsdManager.ServiceInfoCallback) }
     }
 
     companion object {

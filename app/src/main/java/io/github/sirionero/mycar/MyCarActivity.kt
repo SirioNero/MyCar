@@ -751,6 +751,11 @@ class MyCarActivity : ComponentActivity(), Projection {
     }
 
     private fun handleIntent(intent: Intent?) {
+        if (intent?.action == io.github.sirionero.mycar.adb.SelfGrantNotice.ACTION_OPEN) {
+            // myCar's notification for Wireless debugging: its own screen ("Without a computer").
+            io.github.sirionero.mycar.adb.SelfGrantNotice.opened()
+            return
+        }
         if (intent?.action == io.github.sirionero.mycar.audio.PrepareCarAudio.ACTION) {
             io.github.sirionero.mycar.audio.PrepareCarAudio.dismiss(this)
             // Asked once myCar is on the screen: Android drops a question asked from onCreate.
