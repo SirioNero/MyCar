@@ -48,6 +48,7 @@
     <string name="car_whatsnew_title">Butin de la %1$s</string>
     <string name="car_whatsnew_show_after_updates">Dévoiler après chaque mise à jour</string>
     <string name="car_whatsnew_got_it">Bien reçu</string>
+    <string name="car_whatsnew_more_on_phone">Sur le téléphone, dans « %1$s », vous trouverez aussi la cargaison venue des eaux inexplorées d’avant.</string>
 
     <string name="car_keyboard_hide">Planquer le clavier</string>
 

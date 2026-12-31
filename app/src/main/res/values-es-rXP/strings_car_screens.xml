@@ -41,6 +41,7 @@
 
     <string name="car_whatsnew_title">Nuevo botín de la %1$s</string>
     <string name="car_whatsnew_got_it">¡Recibido!</string>
+    <string name="car_whatsnew_more_on_phone">En el teléfono, en «%1$s», también encontrarás la carga que llegó de las aguas sin cartografiar de antes.</string>
 
     <string name="car_keyboard_hide">Arriar el teclado</string>
 

@@ -81,6 +81,7 @@
     <string name="car_whatsnew_title">%1$s 版新功能</string>
     <string name="car_whatsnew_show_after_updates">更新后显示</string>
     <string name="car_whatsnew_got_it">知道了</string>
+    <string name="car_whatsnew_more_on_phone">手机上的“%1$s”里还有这之前各个实验版带来的内容。</string>
 
     <string name="car_keyboard_shift">shift</string>
     <string name="car_keyboard_shift_on">SHIFT</string>

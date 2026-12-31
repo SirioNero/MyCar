@@ -44,6 +44,7 @@
     <string name="car_whatsnew_title">Bottino della %1$s</string>
     <string name="car_whatsnew_show_after_updates">Svela dopo gli aggiornamenti</string>
     <string name="car_whatsnew_got_it">Ricevuto</string>
+    <string name="car_whatsnew_more_on_phone">Sul telefono, in «%1$s», trovi anche il carico arrivato dalle acque inesplorate di prima.</string>
 
     <string name="car_keyboard_hide">Tastiera sottocoperta</string>
     <string name="car_clipboard_copied">Copiato sul telefono, capitano.</string>

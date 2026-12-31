@@ -42,6 +42,7 @@
 
     <string name="car_whatsnew_title">Свежая добыча в %1$s</string>
     <string name="car_whatsnew_got_it">Есть!</string>
+    <string name="car_whatsnew_more_on_phone">На телефоне, в разделе «%1$s», вы найдёте и груз, что пришёл раньше из неизведанных вод.</string>
 
     <string name="car_keyboard_hide">Спрятать клавиатуру</string>
 

@@ -81,6 +81,7 @@
     <string name="car_whatsnew_title">Novità della %1$s</string>
     <string name="car_whatsnew_show_after_updates">Mostra dopo gli aggiornamenti</string>
     <string name="car_whatsnew_got_it">Ho capito</string>
+    <string name="car_whatsnew_more_on_phone">Sul telefono, in «%1$s», trovi anche quello che è arrivato con le versioni sperimentali prima di questa.</string>
 
     <string name="car_keyboard_shift">maiusc</string>
     <string name="car_keyboard_shift_on">MAIUSC</string>

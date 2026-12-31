@@ -81,6 +81,7 @@
     <string name="car_whatsnew_title">Nouveautés de la %1$s</string>
     <string name="car_whatsnew_show_after_updates">Afficher après les mises à jour</string>
     <string name="car_whatsnew_got_it">Compris</string>
+    <string name="car_whatsnew_more_on_phone">Sur le téléphone, dans « %1$s », vous trouverez aussi ce qui est arrivé avec les versions expérimentales précédentes.</string>
 
     <string name="car_keyboard_shift">maj</string>
     <string name="car_keyboard_shift_on">MAJ</string>

@@ -10,7 +10,13 @@ import androidx.annotation.ArrayRes
  */
 object Changelog {
 
-    class Release(val versionCode: Int, name: String, @ArrayRes private val notes: Int) {
+    /**
+     * [own]: how many of its first lines are its own. After them come the lines of the versions before
+     * it that came out only as experimental, repeated for whoever arrives from the normal release
+     * before ("From 0.8.6 (experimental): ..."). The car shows only its own lines, the phone all of
+     * them (the user, 31/12/2026: "Solo le 5 righe").
+     */
+    class Release(val versionCode: Int, name: String, @ArrayRes private val notes: Int, private val own: Int = Int.MAX_VALUE) {
         /**
          * The release's name; for the one this build is, the build's own. An experimental release has
          * the notes and the version code of the normal one it leads to, under its own name.
@@ -19,10 +25,13 @@ object Changelog {
 
         /** The changes in myCar's language. */
         val changes: List<String> get() = Words.resources.getStringArray(notes).toList()
+
+        /** Only the lines of this version, without those it repeats from the experimental ones before. */
+        val ownChanges: List<String> get() = changes.take(own)
     }
 
     val releases = listOf(
-        Release(63, "0.8.7", R.array.changelog_63),
+        Release(63, "0.8.7", R.array.changelog_63, own = 5),
         Release(62, "0.8.6", R.array.changelog_62),
         Release(61, "0.8.5", R.array.changelog_61),
         Release(60, "0.8.4", R.array.changelog_60),

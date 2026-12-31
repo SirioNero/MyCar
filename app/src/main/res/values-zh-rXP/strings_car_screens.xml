@@ -45,6 +45,7 @@
     <string name="car_whatsnew_title">%1$s 版新战利品</string>
     <string name="car_whatsnew_show_after_updates">换帆后显示</string>
     <string name="car_whatsnew_got_it">得令，船长</string>
+    <string name="car_whatsnew_more_on_phone">手机上的“%1$s”里还有之前从未知海域运来的货物。</string>
 
     <string name="car_keyboard_hide">藏起键盘</string>
     <string name="car_clipboard_copied">妥了，已复制到手机。</string>

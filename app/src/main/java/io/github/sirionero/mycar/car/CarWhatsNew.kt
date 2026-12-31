@@ -95,7 +95,10 @@ fun CarWhatsNew() {
                         Modifier.verticalScroll(scroll),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        release.changes.forEach { change ->
+                        // Only this version's lines: those it repeats from the experimental versions
+                        // before are for the phone, which the line under them points to.
+                        val changes = release.ownChanges
+                        changes.forEach { change ->
                             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Box(
                                     Modifier
@@ -105,6 +108,14 @@ fun CarWhatsNew() {
                                 )
                                 Text(change, style = MaterialTheme.typography.bodyLarge)
                             }
+                        }
+                        if (changes.size < release.changes.size) {
+                            Text(
+                                stringResource(R.string.car_whatsnew_more_on_phone, stringResource(R.string.home_door_whats_new)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
                         }
                     }
                     // More below: the last line in sight fades, rather than being cut on the edge.

@@ -288,6 +288,12 @@ Rispondi sempre in **italiano**.
   «Mappe»), le sue righe si ripetono in fondo all'elenco di quella nuova, con davanti da dove vengono («From 0.8.4
   (experimental): …», in piratesco col nome pirata del canale; `changelog_61`), così chi arriva dal rilascio normale
   di prima le legge; nelle note del rilascio stanno sotto un titolo loro («Maps, from 0.8.4»).
+  **Sull'auto solo le righe della versione** (dalla 0.8.7; scelta dell'utente del 31 dicembre 2026: alla domanda del
+  coordinatore «Sullo schermo dell'auto mostro solo le 5 righe di questa versione?» ha risposto «Solo le 5 righe»):
+  le righe ripetute dalle sperimentali di prima stanno solo sul telefono. In `Changelog.kt` la riga della versione
+  dice quante sono le sue (`Release(63, "0.8.7", R.array.changelog_63, own = 5)`; `ownChanges`); sull'auto, sotto
+  di loro, una riga rimanda a «Novità» del telefono (`car_whatsnew_more_on_phone`, col nome della porta della Home,
+  `home_door_whats_new`). Senza `own` (una versione che non ripete niente) l'auto mostra tutto, come prima.
 - Il workflow **Release** parte dai tag `v*`, firma l'APK con i secret e lo allega al rilascio.
 - **Due rilasci per versione** (dalla 0.8.3; richiesta dell'utente: «l'idea è avere due release, una
   sperimentale, dove proviamo tutte le cose prima di metterle in live»). Prima uno **sperimentale**, per chi
@@ -3236,8 +3242,9 @@ Tutti i token in un solo posto, `car/design/`:
   toglieva da sola (ora solo con la schermata davanti, `currentStateAsState`); lo script della CI scriveva il codice nel
   log pubblico (`${code:-NONE}` dà il codice se c'è: un codice di un emulatore usa e getta). Il supervisore di estetica ha
   rivisto la schermata due volte: su codice e testi (20 punti), poi sugli scatti veri (scatto `no-computer`, corsa
-  52971734256: 3 obbligatori e 8 consigliati, applicati; non fatti la notifica che scende da sola, le Novità dell'auto
-  ridotte alle righe della versione, che cambierebbe una regola già decisa, e le righe di «Che cosa serve» più basse).
+  52971734256: 3 obbligatori e 8 consigliati, applicati; non fatti la notifica che scende da sola e le righe di «Che
+  cosa serve» più basse; le Novità dell'auto ridotte alle righe della versione, che cambiava una regola già decisa,
+  le ha poi scelte l'utente: vedi «Sull'auto solo le righe della versione»).
   **Sul codice finale** (aef8ff43; dopo, solo script della CI, questo file e le note): Build verde (52976390564); la strada
   intera di nuovo su Android 17 (52976410713) e 16 (52976413529), con la notifica «Fatto: myCar ha i due permessi» (e
   poi «… non ha più i due permessi») 3 s dopo il codice, e il codice in nessun log, file o notifica; Release check
