@@ -19,11 +19,13 @@ whats_new() {
         echo "whats-new: noted before: $(adb shell run-as "$PKG" cat shared_prefs/mycar_settings.xml | grep -o 'car_whats_new_seen_code">[0-9]*' | tr -d '\r') (this build: $code)"
     }
     wn_due
-    EXTRA="--ez skipIntro false --es script 'wait:6000;snap:car-1920x720;wait:2000;snap:car-1920x720-later'" \
+    # Then the list scrolled to its end: from 0.8.7 the car shows only the version's own lines, and under them a
+    # line that points to the phone for the rest (car-*-end.png).
+    EXTRA="--ez skipIntro false --es script 'wait:6000;snap:car-1920x720;wait:2000;snap:car-1920x720-later;drag:960,500,960,140,400;wait:600;drag:960,500,960,140,400;wait:800;snap:car-1920x720-end'" \
         shoot whats-new 1920 720 240 "" "sleep 10"
     mv -f $d/log.txt $d/car-1920x720-log.txt 2>/dev/null
     wn_due
-    EXTRA="--ez skipIntro false --es script 'wait:6000;snap:car-800x480'" shoot whats-new 800 480 160 "" "sleep 10"
+    EXTRA="--ez skipIntro false --es script 'wait:6000;snap:car-800x480;drag:400,330,400,110,400;wait:600;drag:400,330,400,110,400;wait:600;drag:400,330,400,110,400;wait:800;snap:car-800x480-end'" shoot whats-new 800 480 160 "" "sleep 10"
     mv -f $d/log.txt $d/car-800x480-log.txt 2>/dev/null
     # The phone's What's new: this version's notes on top.
     for lang in en-US it it-XP; do
