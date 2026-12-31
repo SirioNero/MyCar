@@ -1,0 +1,73 @@
+--------- beginning of main
+12-31 12:14:58.238   503   503 I adbd    : adbd service requested 'shell,v2,raw:settings put global development_settings_enabled 1'
+12-31 12:14:58.265   503   503 I adbd    : adbd service requested 'shell,v2,raw:getprop ro.build.version.release'
+12-31 12:14:58.292   503   503 I adbd    : adbd service requested 'shell,v2,raw:getprop ro.build.version.sdk'
+12-31 12:14:58.325   503   503 I adbd    : adbd service requested 'shell,v2,raw:getprop ro.adb.secure'
+12-31 12:14:58.362   503   503 I adbd    : adbd service requested 'shell,v2,raw:getprop ro.build.type'
+12-31 12:14:58.400   503   503 I adbd    : adbd service requested 'shell,v2,raw:cmd wifi status'
+12-31 12:14:58.447   503   503 I adbd    : adbd service requested 'shell,v2,raw:ip -4 -o addr'
+12-31 12:14:58.473   503   503 I adbd    : adbd service requested 'shell,v2,raw:am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS --es :settings:fragment_args_key toggle_adb_wireless'
+12-31 12:15:02.534   503   503 I adbd    : adbd service requested 'exec:screencap '-p''
+12-31 12:15:02.673   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:04.726   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:04.747   503   503 I adbd    : adbd service requested 'shell,v2,raw:settings put global adb_wifi_enabled 1'
+--------- beginning of system
+12-31 12:15:04.775   644   665 D AdbDebuggingManager: Network {bssid=02:15:b2:00:00:01, ssid="AndroidWifi"} isn't a trusted network, Displaying auth prompt
+12-31 12:15:08.780   503   503 I adbd    : adbd service requested 'exec:screencap '-p''
+12-31 12:15:08.919   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:10.965   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:10.990   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:13.028   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:13.050   503   503 I adbd    : adbd service requested 'shell,v2,raw:input tap 159 377'
+12-31 12:15:13.081   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:15.267   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:15.289   503   503 I adbd    : adbd service requested 'shell,v2,raw:input tap 260 437'
+12-31 12:15:15.474   644   665 D AdbDebuggingManager: Expecting tls port from adbdauth
+12-31 12:15:15.474   644   665 D AdbDebuggingManager: Send packet W1
+12-31 12:15:15.474   503   530 I adbd    : adbd_auth: received packet: W1
+12-31 12:15:15.474   503   530 I adbd    : adbwifi started on port 41297
+12-31 12:15:15.474   503   530 I adbd    : TlsServer running on port 41297
+12-31 12:15:15.475   503   530 I adbd    : Registering TLS with framework 'adb-EMULATOR37X3X10X0-41N592'
+12-31 12:15:15.475   503   530 I adbd    : adb wifi started on port 41297
+12-31 12:15:15.475   503   530 I adbd    : Sending TLS port to framework via adbdauth'41297'
+12-31 12:15:15.475   503   530 I adbd    : adbd_auth: marking framework writable
+12-31 12:15:15.475   503   530 I adbd    : adbd_auth: sending packet: RS
+12-31 12:15:15.475   503   530 I adbd    : adbd_auth: sending packet: TP
+12-31 12:15:15.475   644   665 I AdbDebuggingManager: adb start wireless adb
+12-31 12:15:15.475   644  1560 D AdbDebuggingManager: Recv packet: RS
+12-31 12:15:15.476   644   665 I AdbDebuggingManager: Registering service 'adb-EMULATOR37X3X10X0-41N592._adb-tls-connect._tcp:41297' with Framework
+12-31 12:15:15.477   644  1560 D AdbDebuggingManager: Recv packet: TP
+12-31 12:15:15.477   644  1560 D AdbDebuggingManager: Received tls port=41297
+12-31 12:15:15.479   644   665 D AdbDebuggingManager: Acquired multicast lock
+12-31 12:15:16.362   644  1009 I AdbDebuggingManager: Registered service 'name: adb-EMULATOR37X3X10X0-41N592, type: null, subtypes: , hostAddresses: , hostname: Android_EI1WAONP, port: 0, network: null, expirationTime: null, txtRecord: {}'
+12-31 12:15:20.322   503   503 I adbd    : adbd service requested 'shell,v2,raw:settings get global adb_wifi_enabled'
+12-31 12:15:20.349   503   503 I adbd    : adbd service requested 'shell,v2,raw:getprop service.adb.tls.port'
+12-31 12:15:20.372   503   503 I adbd    : adbd service requested 'shell,v2,raw:am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS --es :settings:fragment_args_key toggle_adb_wireless'
+12-31 12:15:24.408   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:26.451   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:26.473   503   503 I adbd    : adbd service requested 'shell,v2,raw:input tap 98 566'
+12-31 12:15:30.506   503   503 I adbd    : adbd service requested 'exec:screencap '-p''
+12-31 12:15:30.647   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:32.693   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:32.719   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:34.764   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:34.786   503   503 I adbd    : adbd service requested 'shell,v2,raw:input tap 178 489'
+12-31 12:15:34.857   644   665 I AdbDebuggingManager: updateUIPairCode: 679785
+12-31 12:15:35.129   644  6399 I AdbDebuggingManager: Registering service 'adb-EMULATOR37X3X10X0-41N592._adb-tls-pairing._tcp.:35913' with Framework
+12-31 12:15:35.130   644  6399 D AdbDebuggingManager: Acquired multicast lock
+12-31 12:15:35.970   644  1009 I AdbDebuggingManager: Registered service 'name: adb-EMULATOR37X3X10X0-41N592, type: null, subtypes: , hostAddresses: , hostname: Android_EI1WAONP, port: 0, network: null, expirationTime: null, txtRecord: {}'
+12-31 12:15:38.817   503   503 I adbd    : adbd service requested 'exec:screencap '-p''
+12-31 12:15:38.949   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:41.004   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:41.034   503   503 I adbd    : adbd service requested 'shell,v2,raw:getprop service.adb.tls.port'
+12-31 12:15:41.159   644  6399 I AdbDebuggingManager: Unregister service 'adb-EMULATOR37X3X10X0-41N592._adb-tls-pairing._tcp.' with Framework
+12-31 12:15:41.160   644  6399 D AdbDebuggingManager: Released multicast lock
+12-31 12:15:41.162   644  1009 I AdbDebuggingManager: Unregistered service 'name: adb-EMULATOR37X3X10X0-41N592, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 35913, network: null, expirationTime: null, txtRecord: {given_name=sdk_gphone64_x86_64, serial=EMULATOR37X3X10X0, v=2.0, api=37.0, name=sdk_gphone64_x86_64}'
+12-31 12:15:44.177   503   503 I adbd    : adbd service requested 'exec:screencap '-p''
+12-31 12:15:44.314   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:46.370   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:46.389   503   503 I adbd    : adbd service requested 'shell,v2,raw:input keyevent KEYCODE_BACK'
+12-31 12:15:48.422   503   503 I adbd    : adbd service requested 'exec:screencap '-p''
+12-31 12:15:48.563   503   503 I adbd    : adbd service requested 'shell,v2,raw:uiautomator dump /sdcard/ui.xml'
+12-31 12:15:50.621   503   503 I adbd    : adbd service requested 'shell,v2,raw:cat /sdcard/ui.xml'
+12-31 12:15:50.651   503   503 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-s' 'AdbDebuggingManager' 'adbd''
