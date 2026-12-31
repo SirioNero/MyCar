@@ -1,0 +1,14 @@
+--------- beginning of main
+12-31 13:34:14.185  7281  7281 I myCar   : audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:34:14.216  7281  7281 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-133414.log (process 7281)
+12-31 13:34:14.218  7281  7281 I myCar   : myCar ready
+12-31 13:34:14.228  7281  7281 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:34:14.233  7281  7309 I myCar   : last exit: stopped on request at 2026-12-31 13:34:13 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7265
+12-31 13:34:14.602  7281  7314 I myCar   : prefetch done in 338ms
+12-31 13:34:15.041  7281  7281 I myCar   : touch relay connected
+12-31 13:34:32.316  7281  7281 I myCar   : debug drive: start
+12-31 13:34:32.317  7281  7281 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 13:34:32.318  7281  7281 I myCar   : audio: myCar isn't on the phone's screen - the capture question waits for it
+12-31 13:34:44.499  7281  7281 I myCar   : debug drive: state
+12-31 13:34:44.503  7281  7281 I myCar   : debug drive: capture ASKING, kept null
+12-31 13:34:45.540  7281  7281 I myCar   : debug drive: end

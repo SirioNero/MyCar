@@ -1,0 +1,374 @@
+--------- beginning of main
+12-31 13:35:04.951 I/myCar   ( 7612): audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:35:04.984 I/myCar   ( 7612): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-133504.log (process 7612)
+12-31 13:35:04.987 I/myCar   ( 7612): myCar ready
+12-31 13:35:04.995 I/myCar   ( 7612): last exit: stopped on request at 2026-12-31 13:35:00 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7569
+12-31 13:35:04.997 I/myCar   ( 7612): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:35:05.354 I/myCar   ( 7612): prefetch done in 314ms
+12-31 13:35:12.658 I/myCar   ( 7612): debug drive: keep
+12-31 13:35:12.659 I/myCar   ( 7612): debug drive: keep drive, DRIVE and HOURS last as set ms
+12-31 13:35:12.686 I/myCar   ( 7612): debug drive: question
+12-31 13:35:12.686 I/myCar   ( 7612): debug drive: the question offers what the rule says
+12-31 13:35:12.731 I/myCar   ( 7612): debug drive: start
+12-31 13:35:12.731 I/myCar   ( 7612): audio: the car offered a sink at 48000Hz x2
+12-31 13:35:12.733 I/myCar   ( 7612): audio: Android's question asked
+12-31 13:35:28.107 I/myCar   ( 7612): audio: Android said yes after 15374 ms
+12-31 13:35:28.149 I/myCar   ( 7612): audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-31 13:35:28.290 I/myCar   ( 7612): audio: capturing media playback at 48000Hz x2
+12-31 13:35:28.296 I/myCar   ( 7612): audio: muted the phone's speaker for the drive
+12-31 13:35:28.296 I/myCar   ( 7612): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:35:30.301 I/myCar   ( 7612): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:35:31.196 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:35:32.306 I/myCar   ( 7612): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:35:34.204 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:35:34.311 I/myCar   ( 7612): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:35:36.316 I/myCar   ( 7612): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:35:37.212 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:35:38.322 I/myCar   ( 7612): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:35:40.220 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:35:40.327 I/myCar   ( 7612): bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-31 13:35:40.370 I/myCar   ( 7612): debug drive: state
+12-31 13:35:40.370 I/myCar   ( 7612): debug drive: capture ON, kept null
+12-31 13:35:41.447 I/myCar   ( 7612): debug drive: end
+12-31 13:35:41.594 I/myCar   ( 7612): audio: gave the phone's speaker back
+12-31 13:35:41.605 I/myCar   ( 7612): audio: Android's yes is kept for 10 min after the drive - nothing is captured meanwhile
+12-31 13:35:45.476 I/myCar   ( 7612): debug drive: state
+12-31 13:35:45.476 I/myCar   ( 7612): debug drive: capture OFF, kept Kept(keep=DRIVE, goesAt=1336285)
+12-31 13:36:29.334 I/myCar   ( 7612): debug drive: start
+12-31 13:36:29.335 I/myCar   ( 7612): audio: the car offered a sink at 48000Hz x2
+12-31 13:36:29.341 I/myCar   ( 7612): audio: a drive wants the car's audio - capturing on the kept yes, with no question
+12-31 13:36:29.446 I/myCar   ( 7612): audio: capturing media playback at 48000Hz x2
+12-31 13:36:29.449 I/myCar   ( 7612): audio: muted the phone's speaker for the drive
+12-31 13:36:29.449 I/myCar   ( 7612): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:36:31.454 I/myCar   ( 7612): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:36:32.372 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:36:33.460 I/myCar   ( 7612): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:36:35.380 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:36:35.465 I/myCar   ( 7612): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:36:37.470 I/myCar   ( 7612): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:36:38.387 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:36:39.476 I/myCar   ( 7612): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:36:41.396 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:36:41.481 I/myCar   ( 7612): bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-31 13:36:43.363 I/myCar   ( 7612): debug drive: state
+12-31 13:36:43.363 I/myCar   ( 7612): debug drive: capture ON, kept null
+12-31 13:36:43.486 I/myCar   ( 7612): bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.244
+12-31 13:36:44.403 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:36:45.492 I/myCar   ( 7612): bench sink: 752 chunks / 3080192 bytes (16.0s of audio), peak 0.244
+12-31 13:36:47.412 I/myCar   ( 7612): audio: peak 0.244
+12-31 13:36:47.497 I/myCar   ( 7612): bench sink: 846 chunks / 3465216 bytes (18.0s of audio), peak 0.244
+12-31 13:36:48.818 I/myCar   ( 7612): debug drive: end
+12-31 13:36:48.980 I/myCar   ( 7612): audio: gave the phone's speaker back
+12-31 13:36:48.999 I/myCar   ( 7612): audio: Android's yes is kept for 10 min after the drive - nothing is captured meanwhile
+12-31 13:36:55.019 I/myCar   ( 7612): debug drive: stop
+12-31 13:36:55.021 I/myCar   ( 7612): audio: Stop - Android's yes for the car's audio is no longer kept
+12-31 13:36:58.050 I/myCar   ( 7612): debug drive: state
+12-31 13:36:58.050 I/myCar   ( 7612): debug drive: capture OFF, kept null
+12-31 13:37:02.574 I/myCar   ( 8073): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-133702.log (process 8073)
+12-31 13:37:02.577 I/myCar   ( 8073): myCar ready
+12-31 13:37:02.582 I/myCar   ( 8073): last exit: stopped on request at 2026-12-31 13:36:58 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8047
+12-31 13:37:02.583 I/myCar   ( 8073): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:37:02.845 I/myCar   ( 8073): prefetch done in 222ms
+12-31 13:37:10.244 I/myCar   ( 8073): debug drive: keep
+12-31 13:37:10.244 I/myCar   ( 8073): debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:37:10.272 I/myCar   ( 8073): debug drive: question
+12-31 13:37:10.272 I/myCar   ( 8073): debug drive: the question offers what the rule says
+12-31 13:37:10.318 I/myCar   ( 8073): debug drive: start
+12-31 13:37:10.318 I/myCar   ( 8073): audio: the car offered a sink at 48000Hz x2
+12-31 13:37:10.321 I/myCar   ( 8073): audio: Android's question will offer one app - myCar says what that means first
+12-31 13:37:21.644 I/myCar   ( 8073): audio: Android's question asked
+12-31 13:37:21.680 I/myCar   ( 8073): audio: the capture's service is up for Android's answer, with the microphone's type
+12-31 13:37:41.565 I/myCar   ( 8073): audio: Android said yes after 19921 ms
+12-31 13:37:41.660 I/myCar   ( 8073): audio: the capture's service, up for the answer, keeps the microphone with the projection
+12-31 13:37:41.661 I/myCar   ( 8073): audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-31 13:37:41.807 I/myCar   ( 8073): audio: capturing media playback at 48000Hz x2
+12-31 13:37:41.810 I/myCar   ( 8073): audio: muted the phone's speaker for the drive
+12-31 13:37:41.811 I/myCar   ( 8073): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:37:43.811 I/myCar   ( 8073): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:37:44.728 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:37:45.816 I/myCar   ( 8073): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:37:47.736 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:37:47.822 I/myCar   ( 8073): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:37:49.827 I/myCar   ( 8073): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:37:50.744 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:37:51.832 I/myCar   ( 8073): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:37:53.752 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:37:53.838 I/myCar   ( 8073): bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-31 13:37:55.504 I/myCar   ( 8073): debug drive: state
+12-31 13:37:55.504 I/myCar   ( 8073): debug drive: capture ON, kept null
+12-31 13:37:55.843 I/myCar   ( 8073): bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.244
+12-31 13:37:56.599 I/myCar   ( 8073): debug drive: end
+12-31 13:37:56.728 I/myCar   ( 8073): audio: gave the phone's speaker back
+12-31 13:37:56.756 I/myCar   ( 8073): audio: Android's yes is kept until the phone restarts - nothing is captured meanwhile
+12-31 13:38:00.628 I/myCar   ( 8073): debug drive: state
+12-31 13:38:00.628 I/myCar   ( 8073): debug drive: capture OFF, kept Kept(keep=REBOOT, goesAt=null)
+12-31 13:38:18.341 I/myCar   ( 8073): debug drive: state
+12-31 13:38:18.342 I/myCar   ( 8073): debug drive: capture OFF, kept Kept(keep=REBOOT, goesAt=null)
+12-31 13:38:56.144 I/myCar   ( 8073): debug drive: start
+12-31 13:38:56.145 I/myCar   ( 8073): audio: the car offered a sink at 48000Hz x2
+12-31 13:38:56.151 I/myCar   ( 8073): audio: a drive wants the car's audio - capturing on the kept yes, with no question
+12-31 13:38:56.262 I/myCar   ( 8073): audio: capturing media playback at 48000Hz x2
+12-31 13:38:56.265 I/myCar   ( 8073): audio: muted the phone's speaker for the drive
+12-31 13:38:56.266 I/myCar   ( 8073): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:38:58.267 I/myCar   ( 8073): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:38:59.184 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:39:00.273 I/myCar   ( 8073): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:39:02.192 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:39:02.278 I/myCar   ( 8073): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:39:04.283 I/myCar   ( 8073): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:39:05.201 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:39:06.289 I/myCar   ( 8073): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:39:08.209 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:39:08.294 I/myCar   ( 8073): bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-31 13:39:10.172 I/myCar   ( 8073): debug drive: state
+12-31 13:39:10.172 I/myCar   ( 8073): debug drive: capture ON, kept null
+12-31 13:39:10.300 I/myCar   ( 8073): bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.244
+12-31 13:39:11.218 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:39:12.305 I/myCar   ( 8073): bench sink: 752 chunks / 3080192 bytes (16.0s of audio), peak 0.244
+12-31 13:39:14.225 I/myCar   ( 8073): audio: peak 0.244
+12-31 13:39:14.310 I/myCar   ( 8073): bench sink: 846 chunks / 3465216 bytes (18.0s of audio), peak 0.244
+12-31 13:39:15.612 I/myCar   ( 8073): debug drive: end
+12-31 13:39:15.769 I/myCar   ( 8073): audio: gave the phone's speaker back
+12-31 13:39:15.787 I/myCar   ( 8073): audio: Android's yes is kept until the phone restarts - nothing is captured meanwhile
+12-31 13:39:21.816 I/myCar   ( 8073): debug drive: stop
+12-31 13:39:21.818 I/myCar   ( 8073): audio: Stop - Android's yes for the car's audio is no longer kept
+12-31 13:39:24.846 I/myCar   ( 8073): debug drive: state
+12-31 13:39:24.847 I/myCar   ( 8073): debug drive: capture OFF, kept null
+12-31 13:39:29.420 I/myCar   ( 8736): audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:39:29.452 I/myCar   ( 8736): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-133929.log (process 8736)
+12-31 13:39:29.455 I/myCar   ( 8736): myCar ready
+12-31 13:39:29.458 I/myCar   ( 8736): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:39:29.462 I/myCar   ( 8736): last exit: stopped on request at 2026-12-31 13:39:24 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 8686
+12-31 13:39:29.774 I/myCar   ( 8736): prefetch done in 280ms
+12-31 13:39:37.119 I/myCar   ( 8736): debug drive: keep
+12-31 13:39:37.119 I/myCar   ( 8736): debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:39:37.144 I/myCar   ( 8736): debug drive: question
+12-31 13:39:37.144 I/myCar   ( 8736): debug drive: the question offers true
+12-31 13:39:37.168 I/myCar   ( 8736): debug drive: answer
+12-31 13:39:37.168 I/myCar   ( 8736): debug drive: the answer handled 0 ms late, the capture's service up for it: true
+12-31 13:39:37.210 I/myCar   ( 8736): debug drive: start
+12-31 13:39:37.210 I/myCar   ( 8736): audio: the car offered a sink at 48000Hz x2
+12-31 13:39:37.212 I/myCar   ( 8736): audio: Android's question will offer one app - myCar says what that means first
+12-31 13:39:46.329 I/myCar   ( 8736): audio: Android's question asked
+12-31 13:39:46.359 I/myCar   ( 8736): audio: the capture's service is up for Android's answer, with the microphone's type
+12-31 13:40:03.893 I/myCar   ( 8736): audio: Android said yes after 17564 ms
+12-31 13:40:04.024 I/myCar   ( 8736): audio: the capture's service, up for the answer, keeps the microphone with the projection
+12-31 13:40:04.028 I/myCar   ( 8736): audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-31 13:40:04.159 I/myCar   ( 8736): audio: capturing media playback at 48000Hz x2
+12-31 13:40:04.161 I/myCar   ( 8736): audio: muted the phone's speaker for the drive
+12-31 13:40:04.162 I/myCar   ( 8736): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:40:06.169 I/myCar   ( 8736): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:40:07.086 I/myCar   ( 8736): audio: peak 0.244
+12-31 13:40:08.174 I/myCar   ( 8736): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:40:10.094 I/myCar   ( 8736): audio: peak 0.244
+12-31 13:40:10.179 I/myCar   ( 8736): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:40:12.185 I/myCar   ( 8736): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:40:13.102 I/myCar   ( 8736): audio: peak 0.244
+12-31 13:40:14.190 I/myCar   ( 8736): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:40:15.978 I/myCar   ( 8736): debug drive: end
+12-31 13:40:16.109 I/myCar   ( 8736): audio: gave the phone's speaker back
+12-31 13:40:16.129 I/myCar   ( 8736): audio: Android's yes is kept until the phone restarts - nothing is captured meanwhile
+12-31 13:40:19.006 I/myCar   ( 8736): debug drive: stop
+12-31 13:40:19.008 I/myCar   ( 8736): audio: Stop - Android's yes for the car's audio is no longer kept
+12-31 13:40:26.517 I/myCar   ( 9037): audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:40:26.544 I/myCar   ( 9037): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-134026.log (process 9037)
+12-31 13:40:26.546 I/myCar   ( 9037): myCar ready
+12-31 13:40:26.568 I/myCar   ( 9037): last exit: stopped on request at 2026-12-31 13:40:22 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9008
+12-31 13:40:26.568 I/myCar   ( 9037): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:40:26.812 I/myCar   ( 9037): prefetch done in 205ms
+12-31 13:40:34.246 I/myCar   ( 9037): debug drive: keep
+12-31 13:40:34.246 I/myCar   ( 9037): debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:40:34.274 I/myCar   ( 9037): debug drive: question
+12-31 13:40:34.274 I/myCar   ( 9037): debug drive: the question offers true
+12-31 13:40:34.300 I/myCar   ( 9037): debug drive: answer
+12-31 13:40:34.301 I/myCar   ( 9037): debug drive: the answer handled 0 ms late, the capture's service up for it: true
+12-31 13:40:34.347 I/myCar   ( 9037): debug drive: start
+12-31 13:40:34.347 I/myCar   ( 9037): audio: the car offered a sink at 48000Hz x2
+12-31 13:40:34.349 I/myCar   ( 9037): audio: Android's question will offer one app - myCar says what that means first
+12-31 13:40:43.468 I/myCar   ( 9037): audio: Android's question asked
+12-31 13:40:43.496 I/myCar   ( 9037): audio: the capture's service is up for Android's answer, with the microphone's type
+12-31 13:41:01.043 I/myCar   ( 9037): audio: Android said yes after 17575 ms
+12-31 13:41:01.158 I/myCar   ( 9037): audio: the capture's service, up for the answer, keeps the microphone with the projection
+12-31 13:41:01.164 I/myCar   ( 9037): audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-31 13:41:01.295 I/myCar   ( 9037): audio: capturing media playback at 48000Hz x2
+12-31 13:41:01.299 I/myCar   ( 9037): audio: muted the phone's speaker for the drive
+12-31 13:41:01.300 I/myCar   ( 9037): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:41:03.303 I/myCar   ( 9037): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:41:04.220 I/myCar   ( 9037): audio: peak 0.244
+12-31 13:41:05.308 I/myCar   ( 9037): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:41:07.228 I/myCar   ( 9037): audio: peak 0.244
+12-31 13:41:07.313 I/myCar   ( 9037): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:41:09.318 I/myCar   ( 9037): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:41:10.236 I/myCar   ( 9037): audio: peak 0.244
+12-31 13:41:11.324 I/myCar   ( 9037): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:41:13.168 I/myCar   ( 9037): debug drive: end
+12-31 13:41:13.298 I/myCar   ( 9037): audio: gave the phone's speaker back
+12-31 13:41:13.317 I/myCar   ( 9037): audio: Android's yes is kept until the phone restarts - nothing is captured meanwhile
+12-31 13:41:16.197 I/myCar   ( 9037): debug drive: stop
+12-31 13:41:16.199 I/myCar   ( 9037): audio: Stop - Android's yes for the car's audio is no longer kept
+12-31 13:41:23.755 I/myCar   ( 9334): audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:41:23.787 I/myCar   ( 9334): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-134123.log (process 9334)
+12-31 13:41:23.788 I/myCar   ( 9334): myCar ready
+12-31 13:41:23.794 I/myCar   ( 9334): last exit: stopped on request at 2026-12-31 13:41:19 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9305
+12-31 13:41:23.794 I/myCar   ( 9334): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:41:24.103 I/myCar   ( 9334): prefetch done in 267ms
+12-31 13:41:31.435 I/myCar   ( 9334): debug drive: keep
+12-31 13:41:31.435 I/myCar   ( 9334): debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:41:31.463 I/myCar   ( 9334): debug drive: question
+12-31 13:41:31.464 I/myCar   ( 9334): debug drive: the question offers true
+12-31 13:41:31.489 I/myCar   ( 9334): debug drive: answer
+12-31 13:41:31.490 I/myCar   ( 9334): debug drive: the answer handled 1500 ms late, the capture's service up for it: true
+12-31 13:41:31.533 I/myCar   ( 9334): debug drive: start
+12-31 13:41:31.534 I/myCar   ( 9334): audio: the car offered a sink at 48000Hz x2
+12-31 13:41:31.535 I/myCar   ( 9334): audio: Android's question will offer one app - myCar says what that means first
+12-31 13:41:40.689 I/myCar   ( 9334): audio: Android's question asked
+12-31 13:41:40.725 I/myCar   ( 9334): audio: the capture's service is up for Android's answer, with the microphone's type
+12-31 13:41:59.755 I/myCar   ( 9334): audio: Android said yes after 19066 ms
+12-31 13:41:59.763 I/myCar   ( 9334): audio: the capture's service, up for the answer, keeps the microphone with the projection
+12-31 13:41:59.764 I/myCar   ( 9334): audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-31 13:41:59.911 I/myCar   ( 9334): audio: capturing media playback at 48000Hz x2
+12-31 13:41:59.917 I/myCar   ( 9334): audio: muted the phone's speaker for the drive
+12-31 13:41:59.917 I/myCar   ( 9334): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:42:01.938 I/myCar   ( 9334): bench sink: 95 chunks / 389120 bytes (2.0s of audio), peak 0.244
+12-31 13:42:02.812 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:03.943 I/myCar   ( 9334): bench sink: 189 chunks / 774144 bytes (4.0s of audio), peak 0.244
+12-31 13:42:05.820 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:05.948 I/myCar   ( 9334): bench sink: 283 chunks / 1159168 bytes (6.0s of audio), peak 0.244
+12-31 13:42:07.954 I/myCar   ( 9334): bench sink: 377 chunks / 1544192 bytes (8.0s of audio), peak 0.244
+12-31 13:42:08.828 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:09.959 I/myCar   ( 9334): bench sink: 471 chunks / 1929216 bytes (10.0s of audio), peak 0.244
+12-31 13:42:11.836 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:11.965 I/myCar   ( 9334): bench sink: 565 chunks / 2314240 bytes (12.1s of audio), peak 0.244
+12-31 13:42:13.970 I/myCar   ( 9334): bench sink: 659 chunks / 2699264 bytes (14.1s of audio), peak 0.244
+12-31 13:42:14.845 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:15.975 I/myCar   ( 9334): bench sink: 753 chunks / 3084288 bytes (16.1s of audio), peak 0.244
+12-31 13:42:17.852 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:17.981 I/myCar   ( 9334): bench sink: 847 chunks / 3469312 bytes (18.1s of audio), peak 0.244
+12-31 13:42:18.579 I/myCar   ( 9334): debug drive: mic
+12-31 13:42:19.986 I/myCar   ( 9334): bench sink: 941 chunks / 3854336 bytes (20.1s of audio), peak 0.244
+12-31 13:42:20.618 I/myCar   ( 9334): debug drive: the phone's microphone: silenced by Android: false (peak 8 in 32000 samples)
+12-31 13:42:20.861 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:21.991 I/myCar   ( 9334): bench sink: 1035 chunks / 4239360 bytes (22.1s of audio), peak 0.244
+12-31 13:42:23.868 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:23.997 I/myCar   ( 9334): bench sink: 1129 chunks / 4624384 bytes (24.1s of audio), peak 0.244
+12-31 13:42:26.002 I/myCar   ( 9334): bench sink: 1223 chunks / 5009408 bytes (26.1s of audio), peak 0.244
+12-31 13:42:26.877 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:28.007 I/myCar   ( 9334): bench sink: 1317 chunks / 5394432 bytes (28.1s of audio), peak 0.244
+12-31 13:42:29.884 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:30.012 I/myCar   ( 9334): bench sink: 1411 chunks / 5779456 bytes (30.1s of audio), peak 0.244
+12-31 13:42:32.018 I/myCar   ( 9334): bench sink: 1505 chunks / 6164480 bytes (32.1s of audio), peak 0.244
+12-31 13:42:32.892 I/myCar   ( 9334): audio: peak 0.244
+12-31 13:42:32.929 I/myCar   ( 9334): debug drive: end
+12-31 13:42:33.033 I/myCar   ( 9334): audio: gave the phone's speaker back
+12-31 13:42:33.061 I/myCar   ( 9334): audio: Android's yes is kept until the phone restarts - nothing is captured meanwhile
+12-31 13:42:35.963 I/myCar   ( 9334): debug drive: stop
+12-31 13:42:35.965 I/myCar   ( 9334): audio: Stop - Android's yes for the car's audio is no longer kept
+12-31 13:42:43.502 I/myCar   ( 9727): audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:42:43.533 I/myCar   ( 9727): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-134243.log (process 9727)
+12-31 13:42:43.535 I/myCar   ( 9727): myCar ready
+12-31 13:42:43.542 I/myCar   ( 9727): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:42:43.546 I/myCar   ( 9727): last exit: stopped on request at 2026-12-31 13:42:39 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 9698
+12-31 13:42:43.860 I/myCar   ( 9727): prefetch done in 278ms
+12-31 13:42:51.218 I/myCar   ( 9727): debug drive: keep
+12-31 13:42:51.219 I/myCar   ( 9727): debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:42:51.244 I/myCar   ( 9727): debug drive: question
+12-31 13:42:51.245 I/myCar   ( 9727): debug drive: the question offers true
+12-31 13:42:51.269 I/myCar   ( 9727): debug drive: answer
+12-31 13:42:51.270 I/myCar   ( 9727): debug drive: the answer handled 1500 ms late, the capture's service up for it: false
+12-31 13:42:51.315 I/myCar   ( 9727): debug drive: start
+12-31 13:42:51.315 I/myCar   ( 9727): audio: the car offered a sink at 48000Hz x2
+12-31 13:42:51.317 I/myCar   ( 9727): audio: Android's question will offer one app - myCar says what that means first
+12-31 13:43:00.447 I/myCar   ( 9727): audio: Android's question asked
+12-31 13:43:19.498 I/myCar   ( 9727): audio: Android said yes after 19051 ms
+12-31 13:43:19.506 W/myCar   ( 9727): audio: Android refused the capture's service the microphone (SecurityException) - started without it
+12-31 13:43:19.509 I/myCar   ( 9727): audio: with the whole screen shared, notifications are hidden while capturing (no WRITE_SECURE_SETTINGS)
+12-31 13:43:19.629 I/myCar   ( 9727): audio: capturing media playback at 48000Hz x2
+12-31 13:43:19.633 I/myCar   ( 9727): audio: muted the phone's speaker for the drive
+12-31 13:43:19.634 I/myCar   ( 9727): bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:43:21.635 I/myCar   ( 9727): bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:43:22.552 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:23.640 I/myCar   ( 9727): bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:43:25.560 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:25.646 I/myCar   ( 9727): bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:43:27.651 I/myCar   ( 9727): bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:43:28.568 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:29.656 I/myCar   ( 9727): bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:43:31.576 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:31.662 I/myCar   ( 9727): bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-31 13:43:33.667 I/myCar   ( 9727): bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.244
+12-31 13:43:34.584 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:35.672 I/myCar   ( 9727): bench sink: 752 chunks / 3080192 bytes (16.0s of audio), peak 0.244
+12-31 13:43:37.592 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:37.678 I/myCar   ( 9727): bench sink: 846 chunks / 3465216 bytes (18.0s of audio), peak 0.244
+12-31 13:43:38.347 I/myCar   ( 9727): debug drive: mic
+12-31 13:43:39.683 I/myCar   ( 9727): bench sink: 940 chunks / 3850240 bytes (20.1s of audio), peak 0.244
+12-31 13:43:40.384 I/myCar   ( 9727): debug drive: the phone's microphone: silenced by Android: true (peak 0 in 32000 samples)
+12-31 13:43:40.600 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:41.688 I/myCar   ( 9727): bench sink: 1034 chunks / 4235264 bytes (22.1s of audio), peak 0.244
+12-31 13:43:43.608 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:43.694 I/myCar   ( 9727): bench sink: 1128 chunks / 4620288 bytes (24.1s of audio), peak 0.244
+12-31 13:43:45.699 I/myCar   ( 9727): bench sink: 1222 chunks / 5005312 bytes (26.1s of audio), peak 0.244
+12-31 13:43:46.616 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:47.727 I/myCar   ( 9727): bench sink: 1316 chunks / 5390336 bytes (28.1s of audio), peak 0.244
+12-31 13:43:49.625 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:49.710 I/myCar   ( 9727): bench sink: 1410 chunks / 5775360 bytes (30.1s of audio), peak 0.244
+12-31 13:43:51.715 I/myCar   ( 9727): bench sink: 1504 chunks / 6160384 bytes (32.1s of audio), peak 0.244
+12-31 13:43:52.632 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:52.682 I/myCar   ( 9727): audio: myCar is on the phone's screen - the capture's service has the microphone now
+12-31 13:43:52.846 I/myCar   ( 9727): prefetch done in 184ms
+12-31 13:43:53.720 I/myCar   ( 9727): bench sink: 1598 chunks / 6545408 bytes (34.1s of audio), peak 0.244
+12-31 13:43:55.640 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:55.726 I/myCar   ( 9727): bench sink: 1692 chunks / 6930432 bytes (36.1s of audio), peak 0.244
+12-31 13:43:57.731 I/myCar   ( 9727): bench sink: 1786 chunks / 7315456 bytes (38.1s of audio), peak 0.244
+12-31 13:43:58.648 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:43:59.736 I/myCar   ( 9727): bench sink: 1880 chunks / 7700480 bytes (40.1s of audio), peak 0.244
+12-31 13:44:01.656 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:01.742 I/myCar   ( 9727): bench sink: 1974 chunks / 8085504 bytes (42.1s of audio), peak 0.244
+12-31 13:44:03.747 I/myCar   ( 9727): bench sink: 2068 chunks / 8470528 bytes (44.1s of audio), peak 0.244
+12-31 13:44:04.665 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:05.752 I/myCar   ( 9727): bench sink: 2162 chunks / 8855552 bytes (46.1s of audio), peak 0.244
+12-31 13:44:07.672 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:07.758 I/myCar   ( 9727): bench sink: 2256 chunks / 9240576 bytes (48.1s of audio), peak 0.244
+12-31 13:44:07.949 I/myCar   ( 9727): debug drive: mic
+12-31 13:44:09.763 I/myCar   ( 9727): bench sink: 2350 chunks / 9625600 bytes (50.1s of audio), peak 0.244
+12-31 13:44:09.985 I/myCar   ( 9727): debug drive: the phone's microphone: silenced by Android: false (peak 8 in 32000 samples)
+12-31 13:44:10.681 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:11.768 I/myCar   ( 9727): bench sink: 2444 chunks / 10010624 bytes (52.1s of audio), peak 0.244
+12-31 13:44:13.688 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:13.774 I/myCar   ( 9727): bench sink: 2538 chunks / 10395648 bytes (54.1s of audio), peak 0.244
+12-31 13:44:15.779 I/myCar   ( 9727): bench sink: 2632 chunks / 10780672 bytes (56.1s of audio), peak 0.244
+12-31 13:44:16.697 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:17.784 I/myCar   ( 9727): bench sink: 2726 chunks / 11165696 bytes (58.2s of audio), peak 0.244
+12-31 13:44:19.704 I/myCar   ( 9727): audio: peak 0.244
+12-31 13:44:19.790 I/myCar   ( 9727): bench sink: 2820 chunks / 11550720 bytes (60.2s of audio), peak 0.244
+12-31 13:44:21.795 I/myCar   ( 9727): bench sink: 2914 chunks / 11935744 bytes (62.2s of audio), peak 0.244
+12-31 13:44:22.295 I/myCar   ( 9727): debug drive: end
+12-31 13:44:22.425 I/myCar   ( 9727): audio: gave the phone's speaker back
+12-31 13:44:22.447 I/myCar   ( 9727): audio: Android's yes is kept until the phone restarts - nothing is captured meanwhile
+12-31 13:44:25.328 I/myCar   ( 9727): debug drive: stop
+12-31 13:44:25.329 I/myCar   ( 9727): audio: Stop - Android's yes for the car's audio is no longer kept
+12-31 13:44:32.878 I/myCar   (10245): audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:44:32.904 I/myCar   (10245): log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-134432.log (process 10245)
+12-31 13:44:32.905 I/myCar   (10245): myCar ready
+12-31 13:44:32.909 I/myCar   (10245): auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:44:32.914 I/myCar   (10245): last exit: stopped on request at 2026-12-31 13:44:28 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 10211
+12-31 13:44:33.159 I/myCar   (10245): prefetch done in 213ms
+12-31 13:44:40.562 I/myCar   (10245): debug drive: keep
+12-31 13:44:40.563 I/myCar   (10245): debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:44:40.588 I/myCar   (10245): debug drive: question
+12-31 13:44:40.589 I/myCar   (10245): debug drive: the question offers true
+12-31 13:44:40.612 I/myCar   (10245): debug drive: answer
+12-31 13:44:40.613 I/myCar   (10245): debug drive: the answer handled 0 ms late, the capture's service up for it: true
+12-31 13:44:40.658 I/myCar   (10245): debug drive: start
+12-31 13:44:40.659 I/myCar   (10245): audio: the car offered a sink at 48000Hz x2
+12-31 13:44:40.660 I/myCar   (10245): audio: Android's question will offer one app - myCar says what that means first
+12-31 13:44:49.772 I/myCar   (10245): audio: Android's question asked
+12-31 13:44:49.803 I/myCar   (10245): audio: the capture's service is up for Android's answer, with the microphone's type
+12-31 13:44:57.087 W/myCar   (10245): audio: Android said no after 7315 ms - capture consent declined
+12-31 13:44:57.114 I/myCar   (10245): audio: Android's question went with no yes - the capture's service, up for the answer, goes
+12-31 13:45:02.182 I/myCar   (10245): debug drive: end
+12-31 13:45:05.210 I/myCar   (10245): debug drive: stop
+12-31 13:45:08.258 I/myCar   (10245): debug drive: question
+12-31 13:45:08.258 I/myCar   (10245): debug drive: the question offers what the rule says
+12-31 13:45:08.280 I/myCar   (10245): debug drive: answer
+12-31 13:45:08.280 I/myCar   (10245): debug drive: the answer handled 0 ms late, the capture's service up for it: true

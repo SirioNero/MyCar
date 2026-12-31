@@ -1,0 +1,33 @@
+--------- beginning of main
+12-31 13:32:57.892  6914  6914 I myCar   : audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:32:57.918  6914  6914 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-133257.log (process 6914)
+12-31 13:32:57.920  6914  6914 I myCar   : myCar ready
+12-31 13:32:57.926  6914  6943 I myCar   : last exit: stopped on request at 2026-12-31 13:32:57 (io.github.sirionero.mycar.dev, status 0, importance 125, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6897
+12-31 13:32:57.926  6914  6914 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:32:58.223  6914  6948 I myCar   : prefetch done in 258ms
+12-31 13:32:58.721  6914  6914 I myCar   : touch relay connected
+12-31 13:33:16.035  6914  6914 I myCar   : debug drive: start
+12-31 13:33:16.036  6914  6914 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 13:33:16.037  6914  6914 I myCar   : audio: Android answers with no window (PROJECT_MEDIA) - asking from over the lock screen
+12-31 13:33:16.052  6914  6914 I myCar   : audio: myCar isn't on the phone's screen - the capture question waits for it
+12-31 13:33:16.054  6914  6914 I myCar   : audio: Android's question asked from over the lock screen
+12-31 13:33:16.115  6914  6914 I myCar   : audio: Android said yes over the lock screen
+12-31 13:33:16.249  6914  6914 I myCar   : audio: screen share protection off for the drive, notifications stay visible
+12-31 13:33:16.249  6914  6914 I myCar   : audio: the projection starts in 1500 ms, once SystemUI has read the notifications' protection
+12-31 13:33:17.867  6914  7013 I myCar   : audio: capturing media playback at 48000Hz x2
+12-31 13:33:17.870  6914  7013 I myCar   : audio: muted the phone's speaker for the drive
+12-31 13:33:17.870  6914  7013 I myCar   : bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:33:19.873  6914  7013 I myCar   : bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 13:33:20.790  6914  7013 I myCar   : audio: peak 0.000
+12-31 13:33:21.878  6914  7013 I myCar   : bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 13:33:23.798  6914  7013 I myCar   : audio: peak 0.000
+12-31 13:33:23.883  6914  7013 I myCar   : bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 13:33:25.889  6914  7013 I myCar   : bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 13:33:26.806  6914  7013 I myCar   : audio: peak 0.000
+12-31 13:33:27.894  6914  7013 I myCar   : bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 13:33:28.342  6914  6914 I myCar   : debug drive: state
+12-31 13:33:28.343  6914  6914 I myCar   : debug drive: capture ON, kept null
+12-31 13:33:29.373  6914  6914 I myCar   : debug drive: end
+12-31 13:33:29.427  6914  7013 I myCar   : audio: gave the phone's speaker back
+12-31 13:33:29.440  6914  6914 I myCar   : audio: screen share protection back on
+12-31 13:33:29.449  6914  6914 I myCar   : audio: Android's yes is kept for 10 min after the drive - nothing is captured meanwhile

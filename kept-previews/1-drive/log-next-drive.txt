@@ -1,0 +1,21 @@
+--------- beginning of main
+12-31 13:36:29.334  7612  7612 I myCar   : debug drive: start
+12-31 13:36:29.335  7612  7612 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 13:36:29.341  7612  7612 I myCar   : audio: a drive wants the car's audio - capturing on the kept yes, with no question
+12-31 13:36:29.446  7612  7931 I myCar   : audio: capturing media playback at 48000Hz x2
+12-31 13:36:29.449  7612  7931 I myCar   : audio: muted the phone's speaker for the drive
+12-31 13:36:29.449  7612  7931 I myCar   : bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 13:36:31.454  7612  7931 I myCar   : bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.244
+12-31 13:36:32.372  7612  7931 I myCar   : audio: peak 0.244
+12-31 13:36:33.460  7612  7931 I myCar   : bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.244
+12-31 13:36:35.380  7612  7931 I myCar   : audio: peak 0.244
+12-31 13:36:35.465  7612  7931 I myCar   : bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.244
+12-31 13:36:37.470  7612  7931 I myCar   : bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.244
+12-31 13:36:38.387  7612  7931 I myCar   : audio: peak 0.244
+12-31 13:36:39.476  7612  7931 I myCar   : bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.244
+12-31 13:36:41.396  7612  7931 I myCar   : audio: peak 0.244
+12-31 13:36:41.481  7612  7931 I myCar   : bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.244
+12-31 13:36:43.363  7612  7612 I myCar   : debug drive: state
+12-31 13:36:43.363  7612  7612 I myCar   : debug drive: capture ON, kept null
+12-31 13:36:43.486  7612  7931 I myCar   : bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.244
+12-31 13:36:44.403  7612  7931 I myCar   : audio: peak 0.244

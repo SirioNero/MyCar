@@ -1,0 +1,15 @@
+--------- beginning of main
+12-31 13:33:36.247  7117  7117 I myCar   : audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 13:33:36.278  7117  7117 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-133336.log (process 7117)
+12-31 13:33:36.282  7117  7117 I myCar   : myCar ready
+12-31 13:33:36.286  7117  7117 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:33:36.289  7117  7135 I myCar   : last exit: stopped on request at 2026-12-31 13:33:35 (io.github.sirionero.mycar.dev, status 0, importance 125, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7091
+12-31 13:33:36.733  7117  7140 I myCar   : prefetch done in 406ms
+12-31 13:33:54.235  7117  7117 I myCar   : debug drive: start
+12-31 13:33:54.235  7117  7117 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 13:33:54.236  7117  7117 I myCar   : audio: Android answers with no window (PROJECT_MEDIA) - asking from over the lock screen
+12-31 13:33:54.244  7117  7117 I myCar   : audio: myCar isn't on the phone's screen - the capture question waits for it
+12-31 13:33:57.246  7117  7117 W myCar   : audio: Android didn't open myCar's screen over the lock (no accessibility service, no car allowed to connect by itself) - the question waits for the phone to be unlocked
+12-31 13:34:06.434  7117  7117 I myCar   : debug drive: state
+12-31 13:34:06.436  7117  7117 I myCar   : debug drive: capture ASKING, kept null
+12-31 13:34:07.467  7117  7117 I myCar   : debug drive: end

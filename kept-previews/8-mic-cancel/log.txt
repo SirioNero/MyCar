@@ -1,0 +1,14 @@
+--------- beginning of main
+12-31 13:44:40.562 10245 10245 I myCar   : debug drive: keep
+12-31 13:44:40.563 10245 10245 I myCar   : debug drive: keep reboot, DRIVE and HOURS last as set ms
+12-31 13:44:40.588 10245 10245 I myCar   : debug drive: question
+12-31 13:44:40.589 10245 10245 I myCar   : debug drive: the question offers true
+12-31 13:44:40.612 10245 10245 I myCar   : debug drive: answer
+12-31 13:44:40.613 10245 10245 I myCar   : debug drive: the answer handled 0 ms late, the capture's service up for it: true
+12-31 13:44:40.658 10245 10245 I myCar   : debug drive: start
+12-31 13:44:40.659 10245 10245 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 13:44:40.660 10245 10245 I myCar   : audio: Android's question will offer one app - myCar says what that means first
+12-31 13:44:49.772 10245 10245 I myCar   : audio: Android's question asked
+12-31 13:44:49.803 10245 10245 I myCar   : audio: the capture's service is up for Android's answer, with the microphone's type
+12-31 13:44:57.087 10245 10245 W myCar   : audio: Android said no after 7315 ms - capture consent declined
+12-31 13:44:57.114 10245 10245 I myCar   : audio: Android's question went with no yes - the capture's service, up for the answer, goes
