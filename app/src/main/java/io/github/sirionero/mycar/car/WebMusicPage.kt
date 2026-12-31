@@ -37,6 +37,7 @@ import io.github.sirionero.mycar.webmusic.WebMusic
 import io.github.sirionero.mycar.webmusic.WebMusicPlayer
 import io.github.sirionero.mycar.webmusic.WebMusicService
 import io.github.sirionero.mycar.webmusic.WebPlayerState
+import io.github.sirionero.mycar.webmusic.computerClientHints
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -526,6 +527,8 @@ internal class WebMusicPage(
         s.builtInZoomControls = false
         s.displayZoomControls = false
         s.userAgentString = userAgentFor(webView, desktop = true)
+        // And a computer in its client hints too: under that user agent they said a phone (issue #49).
+        webView.computerClientHints(service.id)
         CookieManager.getInstance().setAcceptCookie(true)
         webView.webViewClient = Client()
         // Full screen when its player asks (camera and microphone never; protected audio, which most

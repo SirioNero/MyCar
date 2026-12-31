@@ -553,7 +553,7 @@ internal fun PageCover(title: String, text: String, onRetry: () -> Unit) {
 internal fun userAgentFor(view: WebView, desktop: Boolean): String? {
     if (!desktop) return null
     val chrome = CHROME_VERSION.find(android.webkit.WebSettings.getDefaultUserAgent(view.context))?.groupValues?.get(1) ?: "130.0.0.0"
-    return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$chrome Safari/537.36"
+    return "Mozilla/5.0 (${io.github.sirionero.mycar.webmusic.ComputerBrowser.OS}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$chrome Safari/537.36"
 }
 
 private val CHROME_VERSION = Regex("Chrome/([\\d.]+)")
