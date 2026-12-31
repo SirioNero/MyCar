@@ -1,0 +1,1 @@
+android.title=String (Done: myCar no longer has the two permissions)

@@ -1,0 +1,11 @@
+--------- beginning of main
+12-31 15:15:50.458  5912  5912 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-151550.log (process 5912)
+12-31 15:15:50.464  5912  5912 I myCar   : myCar ready
+12-31 15:15:50.470  5912  5912 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 15:15:51.030  5912  5937 I myCar   : prefetch done in 510ms
+12-31 15:16:22.163  5912  5912 I myCar   : wireless debugging: waiting for the pairing code (give)
+12-31 15:17:05.500  5912  6464 I myCar   : wireless debugging: _adb-tls-pairing found, on this phone
+12-31 15:17:05.784  5912  6462 I myCar   : wireless debugging: paired with this phone
+12-31 15:17:05.845  5912  6464 I myCar   : wireless debugging: _adb-tls-connect found, on this phone
+12-31 15:17:05.970  5912  6462 I myCar   : wireless debugging: ran 2 commands, exit 0, 0; PROJECT_MEDIA allowed: true, WRITE_SECURE_SETTINGS: true
+12-31 15:17:18.135  5912  5937 I myCar   : prefetch done in 143ms

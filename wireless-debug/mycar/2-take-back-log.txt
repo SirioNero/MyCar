@@ -1,0 +1,12 @@
+--------- beginning of main
+12-31 15:22:31.317  7438  7438 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-152231.log (process 7438)
+12-31 15:22:31.323  7438  7438 I myCar   : myCar ready
+12-31 15:22:31.328  7438  7438 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 15:22:31.336  7438  7457 I myCar   : last exit: stopped on request at 2026-12-31 15:22:30 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 7424
+12-31 15:22:31.703  7438  7462 I myCar   : prefetch done in 319ms
+12-31 15:23:03.055  7438  7438 I myCar   : wireless debugging: waiting for the pairing code (take_back)
+12-31 15:25:25.657  7438  8567 I myCar   : wireless debugging: _adb-tls-pairing found, on this phone
+12-31 15:25:26.011  7438  8566 I myCar   : wireless debugging: paired with this phone
+12-31 15:25:26.124  7438  8567 I myCar   : wireless debugging: _adb-tls-connect found, on this phone
+12-31 15:25:26.193  7438  8566 I myCar   : wireless debugging: ran 2 commands, exit 0, 0; PROJECT_MEDIA allowed: false, WRITE_SECURE_SETTINGS: false
+12-31 15:25:38.015  7438  7462 I myCar   : prefetch done in 138ms
