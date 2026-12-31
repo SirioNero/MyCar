@@ -2002,7 +2002,7 @@ Tutti i token in un solo posto, `car/design/`:
   un'autoradio che si prenda e ridia lo schermo, e `FakeHeadUnit` arriva al ServiceDiscovery, non al video (servirebbero
   encoder e schermo virtuale di Android). La ripresa funzionava già almeno sulla Caravelle della #55 (tre cambi di
   schermo, tutti i fotogrammi confermati). Non provata in auto.
-- **Il numero di serie dell'auto fuori dal log** (0.8.7; dal coordinatore, che l'ha visto in un log): la
+- **Il numero di serie dell'auto fuori dal log** (0.8.7; chiesto dal coordinatore delle sessioni): la
   ServiceDiscoveryResponse lo porta due volte, nel campo 5 (già tolto) e nel campo 4 delle informazioni dell'autoradio
   (campo 17, che mandano le autoradio più nuove: marca 1, modello 2, anno 3, id del veicolo 4…), e senza cavo la
   VersionRequest dell'auto finiva nel log come byte. Ora `Protobuf.describe(data, indent) { path -> … }` lascia fuori i
