@@ -1,0 +1,88 @@
+--------- beginning of main
+12-31 13:37:16.636   525   539 I adbd    : jdwp connection from 4076
+12-31 13:37:24.571   525   534 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 13:37:24.571   525   534 I adbd    : adbwifi started on port 46541
+12-31 13:37:24.571   525   534 I adbd    : TlsServer running on port 46541
+12-31 13:37:24.571   525   534 I adbd    : adb wifi started on port 46541
+12-31 13:37:24.576   525   534 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 13:37:24.686   525   534 I adbd    : persist.adb.tls_server.enable changed to 0
+12-31 13:37:24.686   525   534 I adbd    : adb wifi stopped
+12-31 13:37:24.688   525   534 I adbd    : Waiting for persist.adb.tls_server.enable=1
+12-31 13:37:36.410   525   534 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 13:37:36.411   525   534 I adbd    : adbwifi started on port 46183
+12-31 13:37:36.412   525   534 I adbd    : TlsServer running on port 46183
+12-31 13:37:36.412   525   534 I adbd    : adb wifi started on port 46183
+--------- beginning of system
+12-31 13:37:36.423   644   676 I AdbDebuggingManager: startAdbDebuggingThread ref=2
+12-31 13:37:36.423   525   534 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 13:37:36.424   644   676 I AdbDebuggingManager: adb start wireless adb
+12-31 13:37:36.426   644  4553 D AdbDebuggingManager: Starting adb port property poller
+12-31 13:37:36.427   644  4553 D AdbDebuggingManager: Received tls port=46183
+12-31 13:37:49.273   644   670 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:37:49.608   644  2088 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:38:06.573   644   676 I AdbDebuggingManager: updateUIPairCode: <code>
+12-31 13:38:07.631   644   964 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-ifHNA2, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 13:38:12.906   644  5037 I AdbDebuggingManager: Pairing succeeded key=QAAAAOVuUOsTYce/6xmNRNL0fHKHHN+7CFdEyhIgnvaRnbJQax3kcgJuk2aK8q8ilpgJLlX2YJ9u5a4riKDngp9Avd6Z2f1gGQuwBDI0ziLUMXTJkShKHOr+w+SL3FiWRPlRBTxqFO0zqPo8BEvTmrnGxHHw8C4LEHqAH6SA1gemHhzgHHM9Kq1qktHYa6higgqkvihyiRRSW4Gb2JslcqZZ8Q2Lf785dmytCPRj2PlX/wILl1ULuFA/LxdXztBz4o8+0eOP7B4ODe+PrdPZ7Es59OZFPqMb04fpLzuQruodYPiDl7Wez2g1aPcdK909v7YkTeNuzTmFN5tX1sGbkT4cy3oTIVSybvygNaVqPKbqA4HwjLkDmEJE1JImWZ1+L3rDZ0tMTvwBDiO7KC8lcRhXVGNqVDqozBBrWL+7n0RciYwwhPOfaiBV+4G2VxJiQcojTUPBLjFKuNsMIonPawpFepTaDCb6bBCjAALAoCi8M7BxMYeX7yjNNpLc8+vUKchbYeBEtq2IjhenKMh7aKAeNlomk38VK6lNA8S/EcMJQ8T9UGo80Fn1mpckQte1vvpmdsV/JDdfgiJSmo4lA1F6roHSaSupYJZDWC8AgDzRWZPgYQaOhz2EGAcu/tcU8UFFM0PM2h3sGI45OzsYmJQNtJNk2Z4hp+P1I8Rh3Y3pOFR8q6U1rgEAAQA= runner@runnervmtxfie
+12-31 13:38:12.909   644   964 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-ifHNA2, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 42525, network: null, expirationTime: null, txtRecord: {}
+12-31 13:38:22.911   525   539 I adbd    : jdwp connection from 5160
+12-31 13:38:23.499   525   539 I adbd    : jdwp connection from 5186
+12-31 13:39:08.439   644  1411 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:39:24.258   644   676 I AdbDebuggingManager: updateUIPairCode: <code>
+12-31 13:39:25.313   644   964 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-ifHNA2, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 13:39:48.232   644  5951 I AdbDebuggingManager: Pairing succeeded key=QAAAAIVmfLmzXY7zY2w3eFNAjhecvmJhBhygO9IBAl+CIDnqjH1PpV/oxUX2DEvJttxyOGUYsroSEYHdgORcMn8tmKMTSNQSoiE9wTGiTipKOVo/0ut17HzJ9oJVVSHuLsNlMb72PRjejZbN/ENxxcsbyvco2vjrM5f1c3YoVqb2Bew/7x+BE7xSRYTDhvIQuGWbQ1g4tleMEIdFqnLZG0wfNJFZ9ohogM81BNIZ+iO20NIUvVZcZI0EFmSRlX7D5KMZfyGo/XfD19z2/xpKWlZ4dRVsgNuQW78jFaLb83Xw4fJHP6m/3G7vWvDdm2WHigCy8eIzXaT1nRzaRZ/M1Us+P3Ufmli1ceUzqb1HzOeDcEU6lPjf6dtyh72AqZ/tfGIMqelS90+gqQyVOh8CL5PEd6JBQ7z9q1xL3VK4eNT53ffLjbMXyeyQqQbuSbA2K3KvYNi5w9L1bFwpckSrnOg7Vs+sD7U26NLap387KFnre5Pwd94QD4J6IoVondGUlHQXZzyT0zng2LCGz8pdMzH9UhzPXqQLl5MxIztmfKeO1OPXhNOy9mPcNlb5FitYrWf6TujG4SFh4MRBqvqKisY1Ko6yykFmhbO7UHbMErnXnf5uQKfjO/iST5w7FvrYdVhZPeeSdL44+hvF4QjWPSE2B0II5CnWOYI46F83tPECyuphwb+BegEAAQA= myCar
+12-31 13:39:48.233   644   964 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-ifHNA2, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 43339, network: null, expirationTime: null, txtRecord: {}
+12-31 13:39:48.280   525   525 I adbd    : New TLS connection [fd=34]
+12-31 13:39:48.281   525  6152 I adbd    : host-34: write thread spawning
+12-31 13:39:48.281   525  6151 I adbd    : host-34: read thread spawning
+12-31 13:39:48.282   525  6151 I adbd    : host-34: Received STLS packet. Stopping read thread.
+12-31 13:39:48.341   525  6153 I adbd    : [server]: Initializing adbwifi TlsConnection
+12-31 13:39:48.341   525  6153 I adbd    : [server]: Starting adbwifi tls handshake
+12-31 13:39:48.347   525  6153 I adbd    : [server]: Handshake succeeded.
+12-31 13:39:48.347   525  6153 I adbd    : adbd_wifi_secure_connect: connected host-34
+12-31 13:39:48.347   525  6154 I adbd    : host-34: read thread spawning
+12-31 13:39:48.350   525   535 I adbd    : adbd_auth: marking framework writable
+12-31 13:39:48.350   644  1502 D AdbDebuggingManager: Received WIFI TLS connected key message: 
+12-31 13:39:48.385   525  6154 E adbd    : [server]: SSL_read failed [invalid library (0)]
+12-31 13:39:48.385   525  6154 I adbd    : host-34: read failed: Connection reset by peer
+12-31 13:39:48.385   525  6154 I adbd    : host-34: connection terminated: read failed
+12-31 13:39:48.385   525   525 I adbd    : ADB wifi device disconnected
+12-31 13:39:48.385   525   525 I adbd    : BlockingConnectionAdapter(host-34): stopping
+12-31 13:39:48.385   525   535 I adbd    : adbd_auth: marking framework writable
+12-31 13:39:48.385   525   525 I adbd    : BlockingConnectionAdapter(host-34): stopped
+12-31 13:39:48.385   525   525 I adbd    : BlockingConnectionAdapter(host-34): destructing
+12-31 13:39:48.385   525   525 I adbd    : BlockingConnectionAdapter(host-34): already stopped
+12-31 13:39:48.385   644  1502 D AdbDebuggingManager: Received WIFI TLS disconnect key message: 
+12-31 13:43:40.424   644  1363 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:44:30.804   525   535 I adbd    : adbd_auth: received packet: DDQAAAAIVmfLmzXY7zY2w3eFNAjhecvmJhBhygO9IBAl+CIDnqjH1PpV/oxUX2DEvJttxyOGUYsroSEYHdgORcMn8tmKMTSNQSoiE9wTGiTipKOVo/0ut17HzJ9oJVVSHuLsNlMb72PRjejZbN/ENxxcsbyvco2vjrM5f1c3YoVqb2Bew/7x+BE7xSRYTDhvIQuGWbQ1g4tleMEIdFqnLZG0wfNJFZ9ohogM81BNIZ+iO20NIUvVZcZI0EFmSRlX7D5KMZfyGo/XfD19z2/xpKWlZ4dRVsgNuQW78jFaLb83Xw4fJHP6m/3G7vWvDdm2WHigCy8eIzXaT1nRzaRZ/M1Us+P3Ufmli1ceUzqb1HzOeDcEU6lPjf6dtyh72AqZ/tfGIMqelS90+gqQyVOh8CL5PEd6JBQ7z9q1xL3VK4eNT53ffLjbMXyeyQqQbuSbA2K3KvYNi5w9L1bFwpckSrnOg7Vs+sD7U26NLap387KFnre5Pwd94QD4J6IoVondGUlHQXZzyT0zng2LCGz8pdMzH9UhzPXqQLl5MxIztmfKeO1OPXhNOy9mPcNlb5FitYrWf6TujG4SFh4MRBqvqKisY1Ko6yykFmhbO7UHbMErnXnf5uQKfjO/iST5w7FvrYdVhZPeeSdL44+hvF4QjWPSE2B0II5CnWOYI46F83tPECyuphwb+BegEAAQA= myCar
+12-31 13:44:30.809   644  1114 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:44:35.875   525   525 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-31 13:44:35.995   525   539 I adbd    : jdwp connection from 6789
+12-31 13:45:08.643   644  1740 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:45:56.824   644   676 I AdbDebuggingManager: updateUIPairCode: <code>
+12-31 13:45:57.790   644   964 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-ifHNA2, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 13:46:20.363   644  7278 I AdbDebuggingManager: Pairing succeeded key=QAAAAH8KPImBSkoLUHaquxO7tWbYK9hR2NUKXFJqvz7Ckr6kdb3SuBJrBMzDb87CT00X+l6sAmosg6PWUc/uGThV4z/PWxP4OW7PZ9m94vf19/s8/OIws+m254scQMrsP6WaYaK5rYJchoMPiUyNoB/v8+XVL/oEQJyVUY/LocPav+8n3dWdCOteQ8NVvJr+wyy4kMTA194zy7A/sX29qizkJ3P9VrNk2wz6QokARxmnEAuG39LUu7ULG7I+BRgm39/nmVUcNP2CnyI7G1cTt/ICSig2NOPHxAmHqvrO5xBBMpL6xLQ2gqjRR2cfy/RmEtKp966cV0zNxceca62p2MgflU1zu9W58/aabp8neHFV0CEhbBsYLnI3tqL02iNPKOQV7vPtO7Z/QHjIsf/bADzdgZQVHDmH3BovyeV1ILNR01LGXAYAeOpIIVj1dtVPMcHU51JuzWL+qPXnlZbcV9bGA47euDU+2synVxa8TFvGghnAimw0IQumIYMngKfbBRgVTtkbkB2AfyJYoqkCJKykG8lkUuqRsvgruCo7WPf5a78nuOg0leoVWs7flpW9bRwv+rxHxjUwMXCSje3WjVh/wMOrf3ZApAtcrgK6WCIUODxcr36bVisUn6RSPeR0iYHE7EqjVRJMekYvmtCZxfglcMGrWe0ygwBO0+RROmkWKpzORVs7QAEAAQA= myCar
+12-31 13:46:20.369   644   964 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-ifHNA2, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 45429, network: null, expirationTime: null, txtRecord: {}
+12-31 13:46:20.429   525   525 I adbd    : New TLS connection [fd=34]
+12-31 13:46:20.429   525  7458 I adbd    : host-34: read thread spawning
+12-31 13:46:20.429   525  7459 I adbd    : host-34: write thread spawning
+12-31 13:46:20.429   525  7458 I adbd    : host-34: Received STLS packet. Stopping read thread.
+12-31 13:46:20.431   525  7460 I adbd    : [server]: Initializing adbwifi TlsConnection
+12-31 13:46:20.431   525  7460 I adbd    : [server]: Starting adbwifi tls handshake
+12-31 13:46:20.438   525  7460 I adbd    : [server]: Handshake succeeded.
+12-31 13:46:20.438   525  7460 I adbd    : adbd_wifi_secure_connect: connected host-34
+12-31 13:46:20.438   525  7462 I adbd    : host-34: read thread spawning
+12-31 13:46:20.439   525   535 I adbd    : adbd_auth: marking framework writable
+12-31 13:46:20.439   644  1502 D AdbDebuggingManager: Received WIFI TLS connected key message: 
+12-31 13:46:20.478   525  7462 E adbd    : [server]: SSL_read failed [invalid library (0)]
+12-31 13:46:20.478   525  7462 I adbd    : host-34: read failed: Success
+12-31 13:46:20.478   525  7462 I adbd    : host-34: connection terminated: read failed
+12-31 13:46:20.478   525   525 I adbd    : ADB wifi device disconnected
+12-31 13:46:20.478   525   525 I adbd    : BlockingConnectionAdapter(host-34): stopping
+12-31 13:46:20.478   525   535 I adbd    : adbd_auth: marking framework writable
+12-31 13:46:20.478   525   525 I adbd    : BlockingConnectionAdapter(host-34): stopped
+12-31 13:46:20.478   525   525 I adbd    : BlockingConnectionAdapter(host-34): destructing
+12-31 13:46:20.478   525   525 I adbd    : BlockingConnectionAdapter(host-34): already stopped
+12-31 13:46:20.478   644  1502 D AdbDebuggingManager: Received WIFI TLS disconnect key message: 
+12-31 13:50:12.352   644  1345 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 13:51:02.598   525   535 I adbd    : adbd_auth: received packet: DDQAAAAH8KPImBSkoLUHaquxO7tWbYK9hR2NUKXFJqvz7Ckr6kdb3SuBJrBMzDb87CT00X+l6sAmosg6PWUc/uGThV4z/PWxP4OW7PZ9m94vf19/s8/OIws+m254scQMrsP6WaYaK5rYJchoMPiUyNoB/v8+XVL/oEQJyVUY/LocPav+8n3dWdCOteQ8NVvJr+wyy4kMTA194zy7A/sX29qizkJ3P9VrNk2wz6QokARxmnEAuG39LUu7ULG7I+BRgm39/nmVUcNP2CnyI7G1cTt/ICSig2NOPHxAmHqvrO5xBBMpL6xLQ2gqjRR2cfy/RmEtKp966cV0zNxceca62p2MgflU1zu9W58/aabp8neHFV0CEhbBsYLnI3tqL02iNPKOQV7vPtO7Z/QHjIsf/bADzdgZQVHDmH3BovyeV1ILNR01LGXAYAeOpIIVj1dtVPMcHU51JuzWL+qPXnlZbcV9bGA47euDU+2synVxa8TFvGghnAimw0IQumIYMngKfbBRgVTtkbkB2AfyJYoqkCJKykG8lkUuqRsvgruCo7WPf5a78nuOg0leoVWs7flpW9bRwv+rxHxjUwMXCSje3WjVh/wMOrf3ZApAtcrgK6WCIUODxcr36bVisUn6RSPeR0iYHE7EqjVRJMekYvmtCZxfglcMGrWe0ygwBO0+RROmkWKpzORVs7QAEAAQA= myCar
+12-31 13:51:02.608   644  1077 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
