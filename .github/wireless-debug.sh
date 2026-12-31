@@ -63,7 +63,7 @@ wireless_debug_runner() {
     code=$(wd_code $WD/04-pairing-code.xml)
     port=$(wd_port $WD/04-pairing-code.xml)
     wd_cover $WD/04-pairing-code "$code"
-    echo "wireless-debug: the pairing dialog: code ${code:+six digits}${code:-NONE}, port ${port:-NONE}"
+    echo "wireless-debug: the pairing dialog: code $([ -n "$code" ] && echo "six digits" || echo NONE), port ${port:-NONE}"
     tls=$(adb shell getprop service.adb.tls.port | tr -d '\r')
     if [ -n "$code" ] && [ -n "$port" ]; then
         adb forward tcp:15555 tcp:$port
@@ -113,7 +113,7 @@ wd_type_code() {   # wd_type_code <dir> <step> <code>
     local d=$1
     adb shell cmd statusbar expand-notifications; sleep 3
     kp_shot $d/$2-shade
-    tap_text "Type the code" || { tap_text "TYPE THE CODE" || echo "wireless-debug: no Type the code in the shade"; }
+    if wd_note_actions; then tap_text "Type the code"; else echo "wireless-debug: no Type the code in the shade: $(adb shell cat /sdcard/ui.xml | grep -oE 'text="[^"]+"' | head -20 | paste -sd' ' | cut -c1-500)"; fi
     sleep 2
     adb shell input text "$3"; sleep 1
     kp_shot $d/$2-typed
@@ -122,6 +122,21 @@ wd_type_code() {   # wd_type_code <dir> <step> <code>
     sleep 2
     kp_shot $d/$2-sent
     wd_cover $d/$2-sent "$3"
+}
+# myCar's screen is long: down to its buttons at the bottom, a bigger step at a time than scroll_to's.
+wd_scroll_to() {   # wd_scroll_to <text>
+    local i
+    for i in $(seq 1 30); do
+        has_text "$1" && return 0
+        adb shell input swipe 160 520 160 200 300; sleep 1
+    done
+    echo "wireless-debug: $1 never came into sight"; return 1
+}
+# myCar's notification, its actions in sight: the shade may show it folded.
+wd_note_actions() {
+    has_text "Type the code" && return 0
+    tap_match 'content-desc="Expand"' >/dev/null 2>&1 && sleep 2
+    has_text "Type the code"
 }
 # A run of myCar's own: Start (or Take them back) on its screen, then Android's side as a driver does it.
 wd_mycar() {   # wd_mycar <step> <button text>
@@ -134,13 +149,14 @@ wd_mycar() {   # wd_mycar <step> <button text>
     adb shell am force-stop "$TONE_PKG" >/dev/null 2>&1 || true
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 6
     kp_shot $d/$1-01-screen
-    scroll_to "$2" && tap_text "$2"
+    wd_scroll_to "$2" && tap_text "$2"
     sleep 4
     kp_shot $d/$1-02-after-start
+    echo "wireless-debug [myCar]: after $2, in front: $(adb shell dumpsys activity activities | tr -d '\r' | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -oE '[a-z.]+/[A-Za-z.]+' | head -1)"
     wd_open_pairing $d $1-03
     code=$(wd_code $d/$1-03-pairing-window.xml)
     wd_cover $d/$1-03-pairing-window "$code"
-    echo "wireless-debug [myCar]: the pairing window: code ${code:+six digits}${code:-NONE}"
+    echo "wireless-debug [myCar]: the pairing window: code $([ -n "$code" ] && echo "six digits" || echo NONE)"
     [ -n "$code" ] || return
     wd_type_code $d $1-04 "$code"
     # myCar finds the window, pairs, runs the two commands: its notification says when it's done.
@@ -158,8 +174,8 @@ wd_mycar() {   # wd_mycar <step> <button text>
     adb shell cmd statusbar collapse; sleep 1
     echo "wireless-debug [myCar]: now $(wd_held)"
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 4
-    scroll_to "What Android answered" >/dev/null 2>&1 || true
     kp_shot $d/$1-06-screen-done
+    echo "wireless-debug [myCar]: on myCar's screen: $(grep -oE 'text="[^"]+"' $d/$1-06-screen-done.xml | head -12 | paste -sd' ' | cut -c1-700)"
     adb logcat -d -t "$since" -s myCar > $d/$1-log.txt
     echo "wireless-debug [myCar]: $(grep -h "wireless debugging:" $d/$1-log.txt | cut -c34-200 | paste -sd'|')"
     echo "wireless-debug [myCar]: the code in myCar's log: $(grep -c "$code" $d/$1-log.txt) lines"
