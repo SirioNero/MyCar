@@ -1,0 +1,8 @@
+--------- beginning of main
+12-31 12:49:33.310  6574  6574 I myCar   : audio: Android started myCar again with no restart of the phone - the question isn't offered
+12-31 12:49:33.338  6574  6574 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-124933.log (process 6574)
+12-31 12:49:33.342  6574  6574 I myCar   : myCar ready
+12-31 12:49:33.348  6574  6600 I myCar   : last exit: stopped on request at 2026-12-31 12:49:32 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6561
+12-31 12:49:33.355  6574  6574 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 12:49:33.597  6574  6606 I myCar   : prefetch done in 205ms
+12-31 12:51:37.439  6574  6606 I myCar   : prefetch done in 121ms
