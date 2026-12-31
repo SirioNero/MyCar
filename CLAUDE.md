@@ -1,5 +1,7 @@
 # CLAUDE.md — myCar
 
+Le proposte e le cose in sospeso stanno in [`docs/PROPOSTE.md`](docs/PROPOSTE.md): si tengono aggiornate lì.
+
 myCar è un fork **indipendente** di [Gearslip](https://github.com/twinksoftware/gearslip)
 (AGPL-3.0, © Twink Software LLC e contributori): client Android Auto lato telefono, alternativo
 all'app Android Auto di Google. myCar non integra più gli aggiornamenti di Gearslip: si installa

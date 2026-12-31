@@ -8,7 +8,7 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
 
 - Uscita l'ultima: la **v0.8.6-alpha** (30/12, sperimentale). «Latest» su GitHub è ancora la **v0.8.3-beta**.
 - In preparazione: la **0.8.7-alpha**, sul ramo `release/v0.8.7-alpha` (agente H, sessione
-  `session_01SncfSoWVJPLwskPFy5bX1N`). Dentro: «Permessi senza computer», le notifiche leggibili durante l'audio, Roger
+  `session_01SncfSoWVJPLwskPFy5bX1N`). Dentro: «Permessi senza computer» (da Android 14), le notifiche leggibili durante l'audio, Roger
   senza chip accanto all'orologio, «Tocco di myCar» in Impostazioni > Connessione, Spotify con un account gratuito
   (#49), il numero di serie dell'autoradio tolto dal log, le Novità sull'auto con le sole righe della versione.
   Si pubblica come pre-release quando l'utente dice sì. Il resoconto dell'agente è in `CLAUDE.md` di quel ramo.
@@ -45,9 +45,12 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
 
 - Il punto 20 del supervisore UX sulla 0.8.7: il sottotitolo del gruppo Connessione; una riga sul segno di Android
   «debug wireless collegato»; i telefoni Xiaomi.
-- «Permessi senza computer» su Android 12 e 13: l'esito finale è nel resoconto della 0.8.7 in `CLAUDE.md`. Se lì non
-  va, il percorso si mostra solo da Android 14, con una riga che lo dice. L'ipotesi dell'agente H: prima di Android 14
-  Android risolve un solo servizio alla volta per ogni app.
+- «Permessi senza computer» su Android 12 e 13: non va. Su Android 13, nell'emulatore della CI, myCar si accoppia ma
+  la sua ricerca non vede la connessione del Debug wireless («0 seen, 0 resolves failed», corsa 52991865883), anche se
+  adbd scrive di averla registrata: l'ipotesi della risoluzione occupata non era quella. Quindi nella 0.8.7 il percorso
+  c'è solo da Android 14; prima la schermata lo dice in cima e dà i comandi per il computer (vedi «Senza computer» in
+  `CLAUDE.md`). Da cercare, se serve: in Android 17 adbd fa registrare la connessione a system_server con NsdManager
+  (`AdbdServicesManager`), su Android 13 la registra da sé.
 - Una sesta riga nelle Novità per Spotify (#49): l'agente H la offre, non è stata aggiunta.
 
 ## Da provare su un telefono vero
@@ -120,7 +123,8 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
 >   gets Android's yes over the lock screen with no tap, so myCar keeps the yes only around the drive (10 minutes after
 >   it, for a dropped Wi-Fi), and the red sign goes away with it. "Remember my choice" now says when turning it on
 >   would do that.
-> - **The two permissions, given once, without a computer**: Settings > Connection > "Permissions without a computer".
+> - **The two permissions, given once, without a computer** (from Android 14): Settings > Connection > "Permissions
+>   without a computer".
 >   - First myCar explains what each command does and what the risks are.
 >   - Then you turn on Android's Wireless debugging, open "Pair device with pairing code" and type its six digits in
 >     myCar's notification.
