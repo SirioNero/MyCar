@@ -138,9 +138,19 @@ wd_note_actions() {
     tap_match 'content-desc="Expand"' >/dev/null 2>&1 && sleep 2
     has_text "Type the code"
 }
+# myCar's notification at the end of a run: its title.
+wd_wait_note() {   # wd_wait_note <dir> <step>
+    local t
+    for t in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        sleep 3
+        adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -A60 "pkg=$PKG user=UserHandle{0} id=61 " | grep -m1 -oE "android.title=String \([^)]*\)" > $1/$2-title.txt
+        grep -qE "Done|didn.t work|One of the two" $1/$2-title.txt && break
+    done
+    echo "wireless-debug [myCar]: myCar's notification: $(cat $1/$2-title.txt) after $((t * 3)) s"
+}
 # A run of myCar's own: Start (or Take them back) on its screen, then Android's side as a driver does it.
 wd_mycar() {   # wd_mycar <step> <button text>
-    local d=$WD/mycar code since t
+    local d=$WD/mycar code port since
     mkdir -p $d
     echo "=== wireless-debug [myCar]: $2"
     since=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
@@ -155,17 +165,19 @@ wd_mycar() {   # wd_mycar <step> <button text>
     echo "wireless-debug [myCar]: after $2, in front: $(adb shell dumpsys activity activities | tr -d '\r' | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -oE '[a-z.]+/[A-Za-z.]+' | head -1)"
     wd_open_pairing $d $1-03
     code=$(wd_code $d/$1-03-pairing-window.xml)
+    port=$(wd_port $d/$1-03-pairing-window.xml)
     wd_cover $d/$1-03-pairing-window "$code"
     echo "wireless-debug [myCar]: the pairing window: code $([ -n "$code" ] && echo "six digits" || echo NONE)"
     [ -n "$code" ] || return
     wd_type_code $d $1-04 "$code"
     # myCar finds the window, pairs, runs the two commands: its notification says when it's done.
-    for t in 1 2 3 4 5 6 7 8 9 10 11 12; do
-        sleep 3
-        adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | grep -A60 "pkg=$PKG user=UserHandle{0} id=61 " | grep -m1 -oE "android.title=String \([^)]*\)" > $d/$1-title.txt
-        grep -qE "Done|didn.t work" $d/$1-title.txt && break
-    done
-    echo "wireless-debug [myCar]: myCar's notification: $(cat $d/$1-title.txt) after $((t * 3)) s"
+    wd_wait_note $d $1
+    # myCar's search for the window (mDNS) may find nothing here: the code and the port, as its message says then.
+    if grep -q "didn.t work" $d/$1-title.txt && adb logcat -d -t "$since" -s myCar | grep -q "no pairing window found" && [ -n "$port" ]; then
+        echo "wireless-debug [myCar]: no window found by myCar's search: the code and the port typed, as myCar's message says"
+        wd_type_code $d $1-04b "$code $port"
+        wd_wait_note $d $1
+    fi
     # What Android keeps of the reply: SystemUI may show a sent reply under the notification.
     echo "wireless-debug [myCar]: the code in Android's record of myCar's notifications: $(adb shell dumpsys notification --noredact 2>/dev/null | grep -c "$code") lines"
     adb shell cmd statusbar expand-notifications; sleep 2
