@@ -1,0 +1,79 @@
+--------- beginning of main
+12-31 15:44:00.167   397   404 I adbd    : jdwp connection from 5470
+12-31 15:44:13.330   397   404 I adbd    : jdwp connection from 5743
+12-31 15:44:14.304   397   404 I adbd    : jdwp connection from 5770
+12-31 15:44:15.070   397   404 I adbd    : jdwp connection from 5789
+12-31 15:44:15.877   397   404 I adbd    : jdwp connection from 5815
+12-31 15:44:16.116   397   404 I adbd    : jdwp connection from 5832
+12-31 15:44:16.394   397   404 I adbd    : jdwp connection from 5853
+12-31 15:44:16.608   397   404 I adbd    : jdwp connection from 5873
+12-31 15:44:16.825   397   404 I adbd    : jdwp connection from 5890
+12-31 15:44:17.057   397   404 I adbd    : jdwp connection from 5907
+12-31 15:44:17.240   397   404 I adbd    : jdwp connection from 5925
+12-31 15:44:17.394   397   404 I adbd    : jdwp connection from 5956
+12-31 15:44:17.479   397   404 I adbd    : jdwp connection from 5974
+12-31 15:44:17.574   397   404 I adbd    : jdwp connection from 5992
+12-31 15:44:17.734   397   404 I adbd    : jdwp connection from 6009
+12-31 15:44:17.814   397   404 I adbd    : jdwp connection from 6028
+12-31 15:44:17.884   397   404 I adbd    : jdwp connection from 6045
+12-31 15:44:17.956   397   404 I adbd    : jdwp connection from 6062
+12-31 15:44:20.464   397   404 I adbd    : jdwp connection from 6103
+12-31 15:44:21.627   397   404 I adbd    : jdwp connection from 6156
+12-31 15:44:24.895   397   404 I adbd    : jdwp connection from 6255
+12-31 15:44:25.019   397   404 I adbd    : jdwp connection from 6273
+12-31 15:44:25.102   397   404 I adbd    : jdwp connection from 6290
+12-31 15:44:25.190   397   404 I adbd    : jdwp connection from 6307
+12-31 15:44:25.256   397   404 I adbd    : jdwp connection from 6324
+12-31 15:44:32.408   397   404 I adbd    : jdwp connection from 6452
+12-31 15:44:32.527   397   404 I adbd    : jdwp connection from 6469
+12-31 15:44:32.628   397   404 I adbd    : jdwp connection from 6487
+12-31 15:44:32.704   397   404 I adbd    : jdwp connection from 6505
+12-31 15:44:34.049   397   404 I adbd    : jdwp connection from 6537
+12-31 15:44:36.358   397   404 I adbd    : jdwp connection from 6596
+12-31 15:44:36.434   397   404 I adbd    : jdwp connection from 6614
+12-31 15:44:36.501   397   404 I adbd    : jdwp connection from 6631
+12-31 15:44:39.862   397   404 I adbd    : jdwp connection from 6698
+12-31 15:44:40.005   397   404 I adbd    : jdwp connection from 6717
+12-31 15:44:40.113   397   404 I adbd    : jdwp connection from 6734
+12-31 15:44:43.306   397   404 I adbd    : jdwp connection from 6804
+12-31 15:44:43.597   397   404 I adbd    : jdwp connection from 6856
+12-31 15:45:04.943   397   404 I adbd    : jdwp connection from 7345
+12-31 15:45:05.204   397   404 I adbd    : jdwp connection from 7365
+12-31 15:45:21.970   397   404 I adbd    : jdwp connection from 7444
+12-31 15:45:27.467   397   404 I adbd    : jdwp connection from 7503
+12-31 15:45:28.480   397   404 I adbd    : jdwp connection from 7520
+12-31 15:45:29.666   397   404 I adbd    : jdwp connection from 7564
+12-31 15:45:29.767   397   404 I adbd    : jdwp connection from 7582
+12-31 15:49:51.790   397   404 I adbd    : jdwp connection from 8197
+12-31 15:49:52.734   397   404 I adbd    : jdwp connection from 8234
+12-31 15:49:52.958   397   404 I adbd    : jdwp connection from 8273
+12-31 15:49:53.166   397   404 I adbd    : jdwp connection from 8297
+12-31 15:49:53.241   397   404 I adbd    : jdwp connection from 8314
+12-31 15:49:53.329   397   404 I adbd    : jdwp connection from 8332
+12-31 15:49:53.416   397   404 I adbd    : jdwp connection from 8349
+12-31 15:49:53.488   397   404 I adbd    : jdwp connection from 8366
+12-31 15:49:55.866   397   404 I adbd    : jdwp connection from 8436
+12-31 15:51:05.333   397   399 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 15:51:05.333   397   399 I adbd    : adbwifi started on port 36901
+12-31 15:51:05.333   397   399 I adbd    : TlsServer running on port 36901
+12-31 15:51:05.336   397   399 I adbd    : adb wifi started on port 36901
+12-31 15:51:05.342   397  8837 I adbd    : Registering secure_connect service (adb-EMULATOR37X3X10X0-1Kq8sk)
+12-31 15:51:05.342   397   399 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 15:51:05.347   397  8837 I adbd    : adbd mDNS service _adb-tls-connect._tcp registered: 1
+--------- beginning of system
+12-31 15:51:30.920   484  2134 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 15:52:02.607   397   404 I adbd    : jdwp connection from 9233
+12-31 15:52:03.149   397   404 I adbd    : jdwp connection from 9266
+12-31 15:52:04.349   397   404 I adbd    : jdwp connection from 9293
+12-31 15:52:47.695   484   817 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 15:53:45.884   397   404 I adbd    : jdwp connection from 10021
+12-31 15:55:59.365   397   404 I adbd    : jdwp connection from 10106
+12-31 15:56:51.118   484   846 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 15:58:54.711   397   400 I adbd    : adbd_auth: received packet: DDQAAAAJ31s7NLx6Jdn8E/AonR7VLnrlmyaNQFDmO5D26wAjjx/ev+GP/5BIfEsf8ZgDWpKOp3iWUveBALsbHtyxFfE3cCmHIHZOwVUSVeJ3lPnb6PMOnFIF3qhMxcqvbSG0K7CxTlGS1i49qdGTO1z9mLPfU9tu1m6UB/GIDR5eVnmzJLTPzBTtlFnrwZzg9VN//iSIw0ax/sBwMYs+Vbpuha6+QdSu3ImOexw/X4mwwTueX6uCsAaJEfzZe+KADgH0Tb0wByeEFw0GSP2pscPClNBxgM+DMLM6Dp2RW+muNdqn6H1NZj5uX7TS4xBwswQRlY+1WuPdFWXhFQkUZfVdWq9auES6CzJJEU3BNUyNxbRXyzIRzuXfVAzK3qniFdIIa/5gK6VF6A580z8fnT1sseF7vx2QBOz+G3eZr7RdWp8Y+qlVPzXBbuc1i+MsOkZquJizIqfdpKwqdmjzXW0G38hWs3C1Ne4DVUzdQGZNLrvrsWtJrHKN3dRPOhP3i5aiw3rYYQp/PrQy/1MEGtQbzRQsEMKmEnILRHZccnsZmKRqofjbzcR7xPkpivzJQD7cAaJ8zgXaNRXQvM//AG1L8nlE8ojpdZAx2Y+PmMlQYJ98jlgNcgWnRALoeJewSV5nhJsSYBch1ceOb+joyp0axkLxd6Vv2Wc03LQ4l+aeexbRnZVKm7ewEAAQA= myCar
+12-31 15:58:54.714   484  2229 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 15:58:59.926   397   404 I adbd    : jdwp connection from 11024
+12-31 15:59:53.886   397   404 I adbd    : jdwp connection from 11425
+12-31 16:00:55.347   484   876 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 16:00:55.469   397   404 I adbd    : jdwp connection from 11870
+12-31 16:00:55.673   397   404 I adbd    : jdwp connection from 11903
+12-31 16:07:08.010   484  2067 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
