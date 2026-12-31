@@ -586,7 +586,16 @@ Rispondi sempre in **italiano**.
   7 lingue oltre a inglese e italiano le hanno tradotte 7 agenti in parallelo (testi di «Senza computer», di «Ricorda la
   mia scelta» e righe delle Novità, normali e pirata), il resto a mano; in cinese le due etichette di Android come le
   scrive Android 17 (Settings e SettingsLib del ramo 17 di GrapheneOS). Prima del link di pubblicazione si ferma: lo
-  controlla il coordinatore.
+  controlla il coordinatore. Poi, chiesti dal coordinatore lo stesso giorno (tre suoi messaggi non erano arrivati alla
+  sessione: rimandati alle 15:36 UTC): sull'auto le Novità solo con le cinque righe della versione e un rimando al
+  telefono (scelta dell'utente, «Solo le 5 righe»: vedi sopra), i client hints da computer sulle pagine del lettore
+  dell'auto (issue #49, vedi «Perché un Play della musica web non suona»), il numero di serie dell'auto fuori dal log
+  anche nel campo 17 e nella VersionRequest senza cavo (vedi «Il numero di serie dell'auto fuori dal log»), e
+  «Permessi senza computer» solo da Android 14 (su Android 13 la ricerca non trova la connessione: vedi «Senza
+  computer»). Il controllo di «Mostra sopra altre app» al posto di Tocco di myCar (facoltativo, solo nel sorgente):
+  su Android 16 e 17 basta per aprire lo schermo di myCar sopra il blocco (`BAL_ALLOW_SAW_PERMISSION`, un avvio
+  diretto), ma da Android 15 per un'app installata da un file è un'impostazione con restrizioni come Accessibilità
+  (`EnhancedConfirmationService`): proposto per dopo la 0.8.7.
 - Dalla sessione cloud di Claude il push dei tag è rifiutato (403): il rilascio lo crea l'utente su
   GitHub (Releases → nuovo tag `v<versionName>` → branch di destinazione → Publish).
 - All'utente si dà **sempre il link diretto** per pubblicare, con tag, destinazione e titolo già
