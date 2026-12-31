@@ -1,0 +1,53 @@
+--------- beginning of main
+12-31 13:58:25.751   375   405 I adbd    : jdwp connection from 5466
+12-31 13:58:27.035   375   405 I adbd    : jdwp connection from 5563
+12-31 13:58:27.271   375   405 I adbd    : jdwp connection from 5632
+12-31 13:58:34.360   375   405 I adbd    : jdwp connection from 5906
+12-31 13:58:34.554   375   405 I adbd    : jdwp connection from 5926
+12-31 13:58:34.860   375   405 I adbd    : jdwp connection from 5948
+12-31 13:58:35.008   375   405 I adbd    : jdwp connection from 5966
+12-31 13:58:35.099   375   405 I adbd    : jdwp connection from 5983
+12-31 13:58:35.165   375   405 I adbd    : jdwp connection from 6005
+12-31 13:58:35.232   375   405 I adbd    : jdwp connection from 6022
+12-31 13:58:35.339   375   405 I adbd    : jdwp connection from 6045
+12-31 13:58:35.411   375   405 I adbd    : jdwp connection from 6062
+12-31 13:58:35.479   375   405 I adbd    : jdwp connection from 6083
+12-31 13:58:35.632   375   405 I adbd    : jdwp connection from 6100
+12-31 13:58:35.691   375   405 I adbd    : jdwp connection from 6120
+12-31 13:58:35.740   375   405 I adbd    : jdwp connection from 6139
+12-31 13:58:35.807   375   405 I adbd    : jdwp connection from 6156
+12-31 13:58:35.859   375   405 I adbd    : jdwp connection from 6173
+12-31 13:58:35.906   375   405 I adbd    : jdwp connection from 6190
+12-31 13:58:35.964   375   405 I adbd    : jdwp connection from 6208
+12-31 13:58:36.049   375   405 I adbd    : jdwp connection from 6226
+12-31 13:58:36.922   375   405 I adbd    : jdwp connection from 6263
+12-31 13:58:43.670   375   405 I adbd    : jdwp connection from 6425
+12-31 13:58:44.285   375   400 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 13:58:44.285   375   400 I adbd    : adbwifi started on port 42571
+12-31 13:58:44.285   375   400 I adbd    : TlsServer running on port 42571
+12-31 13:58:44.287   375   400 I adbd    : adb wifi started on port 42571
+12-31 13:58:44.292   375  6466 I adbd    : Registering secure_connect service (adb-EMULATOR37X3X10X0-doHdni)
+12-31 13:58:44.305   375  6466 I adbd    : adbd mDNS service _adb-tls-connect._tcp registered: 1
+12-31 13:58:44.381   375   400 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 13:58:44.810   375   405 I adbd    : jdwp connection from 6482
+12-31 13:58:47.711   375   405 I adbd    : jdwp connection from 6566
+12-31 13:58:47.803   375   405 I adbd    : jdwp connection from 6583
+12-31 13:58:47.882   375   405 I adbd    : jdwp connection from 6600
+12-31 13:58:47.939   375   405 I adbd    : jdwp connection from 6617
+12-31 13:58:48.403   375   405 I adbd    : jdwp connection from 6635
+12-31 13:58:56.553   375   405 I adbd    : jdwp connection from 6859
+12-31 13:58:56.828   375   405 I adbd    : jdwp connection from 6878
+12-31 13:59:08.569   375   405 I adbd    : jdwp connection from 7006
+12-31 13:59:08.706   375   405 I adbd    : jdwp connection from 7026
+12-31 13:59:08.805   375   405 I adbd    : jdwp connection from 7044
+12-31 13:59:08.925   375   405 I adbd    : jdwp connection from 7064
+12-31 13:59:08.987   375   405 I adbd    : jdwp connection from 7081
+12-31 14:00:05.702   375   405 I adbd    : jdwp connection from 7605
+12-31 14:00:06.106   375   405 I adbd    : jdwp connection from 7638
+12-31 14:00:06.939   375   405 I adbd    : jdwp connection from 7665
+12-31 14:01:59.175   375   405 I adbd    : jdwp connection from 8453
+12-31 14:03:42.338   375   405 I adbd    : jdwp connection from 9257
+12-31 14:03:43.823   375   405 I adbd    : jdwp connection from 9309
+12-31 14:03:44.079   375   405 I adbd    : jdwp connection from 9349
+12-31 14:03:44.207   375   405 I adbd    : jdwp connection from 9366
+12-31 14:03:44.270   375   405 I adbd    : jdwp connection from 9384
