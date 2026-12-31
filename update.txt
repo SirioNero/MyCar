@@ -1,0 +1,9 @@
+--- the update over v0.8.6-alpha ---
+before:  versionCode=62 minSdk=31 targetSdk=37 versionName=0.8.6-alpha 
+the install: Success
+after:  versionCode=63 minSdk=31 targetSdk=37 versionName=0.8.7-alpha2 
+settings: 8 files, each as it was
+the flag's note: version_name">0.8.7-alpha2 version_code" value="63 
+on screen at the second opening: 
+settings files changed by the first openings: 3 (mycar_home_map_guard.xml mycar_last_exit.xml update_flag.xml )
+no crash after the update

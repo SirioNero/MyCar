@@ -1,0 +1,9 @@
+18:23:19.560 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-182319.log (process 5190)
+18:23:19.561 I APP   myCar ready
+18:23:19.562 I AAW   auto-connect: 0 car(s) allowed to connect by themselves
+18:23:19.568 I APP   last exit: stopped on request at 2026-12-31 18:23:17 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 5175
+18:23:19.966 I APP   prefetch done in 395ms
+18:23:20.591 I APP   weather: loaded
+18:23:22.086 I home map the map's view made in 272 ms
+18:23:22.821 I home map the light map took myCar's colours on 52 of its layers
+18:23:22.843 I home map the map's first frame, 757 ms after it was made, nothing of the map on it yet

@@ -1,0 +1,11 @@
+18:23:33.076 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-182333.log (process 5340)
+18:23:33.078 I APP   myCar ready
+18:23:33.079 I AAW   auto-connect: 0 car(s) allowed to connect by themselves
+18:23:33.085 I APP   last exit: stopped on request at 2026-12-31 18:23:32 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 5331
+18:23:33.375 I APP   prefetch done in 281ms
+18:23:35.620 I home map the map's view made in 402 ms
+18:23:35.913 I home map the map's first frame, 293 ms after it was made, nothing of the map on it yet
+18:23:36.199 I home map the light map took myCar's colours on 52 of its layers
+18:23:38.367 I home map the map drew, 2748 ms after it was made
+18:23:41.436 W APP   weather fetch failed: SocketTimeoutException
+18:24:40.896 I APP   xonos: took the Xonos app's Music Assistant account
