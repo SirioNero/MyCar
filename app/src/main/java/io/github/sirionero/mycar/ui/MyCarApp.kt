@@ -69,6 +69,8 @@ fun MyCarApp(onDisconnect: () -> Unit, onRequestCallScreening: () -> Unit) {
     }
     // The same shots set the Home up from that intent (ui/HomePreview.kt).
     remember { HomePreview.apply(context as? android.app.Activity) }
+    // And Permissions without a computer in a given state (ui/NoComputerPreview.kt).
+    remember { NoComputerPreview.apply(context as? android.app.Activity) }
     // myCar's notification for Wireless debugging opens its screen ("Without a computer").
     val fromNotice = remember { (context as? Activity)?.intent?.action == io.github.sirionero.mycar.adb.SelfGrantNotice.ACTION_OPEN }
     var screen by rememberSaveable {

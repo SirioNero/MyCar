@@ -129,6 +129,11 @@ internal object SelfGrant {
         SelfGrantNotice.cancel(context.applicationContext)
     }
 
+    /** Only for the debug build's CI shots (ui/NoComputerPreview.kt): the screen in a given state, nothing run. */
+    internal fun preview(state: State) {
+        stateFlow.value = state
+    }
+
     /** The notification went (swiped away, or its time was up) while it waited for a code. */
     fun noticeGone(context: Context) {
         val s = stateFlow.value

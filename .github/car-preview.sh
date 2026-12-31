@@ -2022,6 +2022,9 @@ source .github/red-chip.sh
 # Android's Wireless debugging on the emulator, and myCar's way through it (.github/wireless-debug.sh).
 source .github/wireless-debug.sh
 
+# Permissions without a computer in each state, for the aesthetics supervisor (.github/no-computer.sh).
+source .github/no-computer.sh
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
