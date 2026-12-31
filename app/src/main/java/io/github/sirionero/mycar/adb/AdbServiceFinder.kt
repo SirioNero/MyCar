@@ -9,7 +9,7 @@ import io.github.sirionero.mycar.MyCarLog
 import java.net.InetAddress
 import java.net.NetworkInterface
 import java.util.concurrent.CountDownLatch
-import java.util.concurrent.Executors
+import java.util.concurrent.Executor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
@@ -34,7 +34,10 @@ internal class AdbServiceFinder(context: Context) {
     fun find(type: String, name: String?, timeoutMs: Long, failed: (String) -> Unit = {}): Found? {
         val result = AtomicReference<Found?>()
         val done = CountDownLatch(1)
-        val executor = Executors.newSingleThreadExecutor()
+        // Android may still hand a service's news over after the search ends (its unregistering, a late update):
+        // an executor that never refuses. A shut-down one made NsdManager's thread throw RejectedExecutionException,
+        // which took myCar down (CI, Android 16 and 17). The callbacks only compare and count down.
+        val executor = Executor { it.run() }
         val ours = ownAddresses()
         val resolving = java.util.concurrent.atomic.AtomicBoolean(false)
         val queue = java.util.concurrent.ConcurrentLinkedQueue<NsdServiceInfo>()
@@ -86,7 +89,6 @@ internal class AdbServiceFinder(context: Context) {
             nsd.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, listener)
         } catch (e: Exception) {
             failed(e.javaClass.simpleName)
-            executor.shutdownNow()
             return null
         }
         try {
@@ -94,14 +96,13 @@ internal class AdbServiceFinder(context: Context) {
         } finally {
             runCatching { nsd.stopServiceDiscovery(listener) }
             if (Build.VERSION.SDK_INT >= 34) synchronized(callbacks) { callbacks.forEach { unwatch(it) } }
-            executor.shutdown()
         }
         return result.get()
     }
 
     /** Android 14 on: the service's addresses and port as they come, from a callback of its own. */
     @RequiresApi(34)
-    private fun watch(info: NsdServiceInfo, executor: java.util.concurrent.Executor, updated: (NsdServiceInfo) -> Unit): Any {
+    private fun watch(info: NsdServiceInfo, executor: Executor, updated: (NsdServiceInfo) -> Unit): Any {
         val callback = object : NsdManager.ServiceInfoCallback {
             override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {}
             override fun onServiceUpdated(serviceInfo: NsdServiceInfo) = updated(serviceInfo)
