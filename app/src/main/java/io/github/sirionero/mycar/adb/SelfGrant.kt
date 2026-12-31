@@ -188,6 +188,10 @@ internal object SelfGrant {
             return
         }
         step(context, job, Step.RUNNING)
+        // Taking back the permission for protected settings while myCar has the protection of notifications
+        // switched off (a capture or a kept yes) would leave it off for every app's screen share: put it back
+        // first, while myCar may still write it. A capture under way keeps what Android decided at its start.
+        if (job == Job.TAKE_BACK) ScreenShareGuard.restore(context)
         val commands = commands(context, job)
         val results = try {
             WirelessDebug.run(connect.port, key, commands)
