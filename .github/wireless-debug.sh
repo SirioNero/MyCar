@@ -36,9 +36,30 @@ wd_cover() {   # wd_cover <shot> <code>
     fi
     sed -i "s/$c/<code>/g" "$b.xml"
 }
+# Developer options turned on as a driver does it: seven taps on Build number in About phone. On Android 14 the
+# setting written with adb left Developer options' own page switched off (no activity for its intent).
+wd_enable_dev() {
+    local b
+    adb shell am start -a android.settings.DEVICE_INFO_SETTINGS >/dev/null; sleep 3
+    wd_scroll_to "Build number" >/dev/null 2>&1
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 -F 'text="Build number"' |
+        sed -nE 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/p')
+    if [ -n "$b" ]; then
+        set -- $b
+        local i
+        for i in 1 2 3 4 5 6 7 8; do adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 0.3; done
+        sleep 2
+    else
+        echo "wireless-debug: no Build number in About phone"
+    fi
+    adb shell input keyevent KEYCODE_BACK; sleep 1
+    echo "wireless-debug: Developer options: $(adb shell settings get global development_settings_enabled | tr -d '\r'), their page: $(adb shell cmd package query-activities -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS 2>/dev/null | grep -c 'name=')"
+}
 wireless_debug_runner() {
     local code port tls out
     adb shell settings put global development_settings_enabled 1
+    wd_enable_dev
     echo "wireless-debug: Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), ro.adb.secure=$(adb shell getprop ro.adb.secure | tr -d '\r'), build type $(adb shell getprop ro.build.type | tr -d '\r')"
     echo "wireless-debug: Wi-Fi: $(adb shell cmd wifi status 2>&1 | head -4 | tr -d '\r' | paste -sd'|' | cut -c1-300)"
     echo "wireless-debug: addresses: $(adb shell ip -4 -o addr 2>&1 | tr -d '\r' | awk '{print $2" "$4}' | paste -sd'|')"
