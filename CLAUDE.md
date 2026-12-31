@@ -259,6 +259,11 @@ Rispondi sempre in **italiano**.
   dopo, le impostazioni file per file (`md5sum` di `shared_prefs`), la bandiera alla prima apertura (`update-1-flag.png`)
   e non alla seconda, e se qualcosa è caduto. Le Novità dell'auto non si vedono in una build di release (non c'è
   `CarPreviewActivity`): per quelle lo scatto `update-channel` della Car preview.
+  **Il nome della build** (dalla 0.8.7): con `tag=branch`, `name=<nome>` costruisce il ramo con quel nome
+  (`-PmyCarVersionName`), non sperimentale, come il flusso Release costruisce un tag normale; senza, il nome di
+  `build.gradle.kts`. Serve a provare il rilascio normale prima di pubblicarlo: `tag=branch`, `name=0.8.7-beta`,
+  `over=v0.8.3-beta` (gli ingressi `apis` e `nets` sono JSON: `["37.0", "36"]`, `["lan"]`; scritti senza
+  parentesi, la corsa cade prima di cominciare, senza job).
 - Screenshot del README (`docs/screenshots/`): dagli scatti dell'anteprima del codice che si rilascia (`main`,
   o il ramo della release prima dell'unione, come per la 0.8: `docs/readme-0.8`, lo stesso codice), coprendo il
   badge DEBUG BUILD in basso a destra. Mai scatti con la mappa ancora nera o col segnaposto "Map" del player di
