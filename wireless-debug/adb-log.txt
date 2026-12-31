@@ -1,0 +1,48 @@
+--------- beginning of main
+12-31 14:32:25.091   405   412 I adbd    : jdwp connection from 5635
+12-31 14:32:25.701   405   412 I adbd    : jdwp connection from 5680
+12-31 14:32:26.732   405   412 I adbd    : jdwp connection from 5807
+12-31 14:32:28.473   405   412 I adbd    : jdwp connection from 5899
+12-31 14:32:28.668   405   412 I adbd    : jdwp connection from 5920
+12-31 14:32:28.909   405   412 I adbd    : jdwp connection from 5952
+12-31 14:32:39.418   405   412 I adbd    : jdwp connection from 6232
+12-31 14:32:39.568   405   412 I adbd    : jdwp connection from 6251
+12-31 14:32:39.630   405   412 I adbd    : jdwp connection from 6269
+12-31 14:32:45.336   405   412 I adbd    : jdwp connection from 6326
+12-31 14:32:46.997   405   412 I adbd    : jdwp connection from 6405
+12-31 14:32:47.094   405   412 I adbd    : jdwp connection from 6423
+12-31 14:32:50.775   405   412 I adbd    : jdwp connection from 6451
+12-31 14:32:50.889   405   412 I adbd    : jdwp connection from 6468
+12-31 14:32:52.666   405   412 I adbd    : jdwp connection from 6502
+12-31 14:32:52.836   405   412 I adbd    : jdwp connection from 6531
+12-31 14:32:53.058   405   412 I adbd    : jdwp connection from 6566
+12-31 14:32:53.149   405   412 I adbd    : jdwp connection from 6587
+12-31 14:37:30.879   405   412 I adbd    : jdwp connection from 7351
+12-31 14:37:32.200   405   412 I adbd    : jdwp connection from 7387
+12-31 14:37:32.413   405   412 I adbd    : jdwp connection from 7421
+12-31 14:37:32.466   405   412 I adbd    : jdwp connection from 7439
+12-31 14:39:28.589   405   407 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 14:39:28.590   405   407 I adbd    : adbwifi started on port 40161
+12-31 14:39:28.595   405   407 I adbd    : TlsServer running on port 40161
+12-31 14:39:28.597   405   407 I adbd    : adb wifi started on port 40161
+12-31 14:39:28.598   405  7884 I adbd    : Registering secure_connect service (adb-EMULATOR37X3X10X0-KObB1Q)
+12-31 14:39:28.598   405   407 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 14:39:28.602   405  7884 I adbd    : adbd mDNS service _adb-tls-connect._tcp registered: 1
+--------- beginning of system
+12-31 14:39:53.882   424   466 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:40:25.147   405   412 I adbd    : jdwp connection from 8275
+12-31 14:40:25.571   405   412 I adbd    : jdwp connection from 8308
+12-31 14:40:26.396   405   412 I adbd    : jdwp connection from 8334
+12-31 14:41:09.549   424  2217 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:42:33.226   405   412 I adbd    : jdwp connection from 9116
+12-31 14:42:34.120   405   412 I adbd    : jdwp connection from 9166
+12-31 14:45:40.305   424  2210 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:47:42.166   405   408 I adbd    : adbd_auth: received packet: DDQAAAAAvfChddixYNOv8sU2qNcbbQpOGeYuu3Xby/CiBkwhU4X++e2iB4xRzye9L7VZaeS2DnDTQ85576YAoOY8WiQhkgwipLp7VF8cIIwtxdH/IJYkqaO5Md+3ce6YUMS7PWyPDO+y95yGlvIK8yxZmOYhtQoSGw/a/oGxjLpiJNzZt96XIyBKz4TJjwzzuyFNHHOM1cipy8OoFxHCUaTUpecSEt3GfxL/x6B43Sxt+AAkN9N6x3ngCXHKvK4aoYiPydm+XCGbdE5VZCzYTTzmtC/p4lbaoKhdar+PoIstUbv2092CjjOpJ3WGuwZTCwoPmP3hNDKlGUhSAvkV1Ni4ZIj++52si8MT//kGROjNeFr9uOpVgUWTY4l3Yq2cKWJraKIXVZDJTbFvbFz0GkteZS4T09Aa/ZYjKMLpN8W1vLqerdGFWfHM5kgX+iHr7AVgB3SzD4iS1wesG3LIoBbsNWVUXO3COts8mUhxA1/0c/d3DJqv/W1rE8vedIYT/PcRhUGImtlJDJhIObDAIIWqw6b1jMBWqn/pkjWjPqYPdJiSdamGbbn1PXPohQWrWpvrpfcc1uSxEOCI6SjYJM2su2A96AiM1U7vS6Mfy+dx2gDOjQcHfTMFLgC8Lj/NubQ9YPDpG3nBcERSaK02Vh1EKkC95w5R3WDW+D0qgz5SISeigNjvh7RgEAAQA= myCar
+12-31 14:47:42.169   424  1065 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:47:47.287   405   412 I adbd    : jdwp connection from 10130
+12-31 14:49:41.131   424   466 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 14:49:41.243   405   412 I adbd    : jdwp connection from 10929
+12-31 14:49:41.397   405   412 I adbd    : jdwp connection from 10962
+12-31 14:49:41.496   405   412 I adbd    : jdwp connection from 10989
+12-31 14:53:10.229   405   412 I adbd    : jdwp connection from 12165
+12-31 14:55:51.161   424   806 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.

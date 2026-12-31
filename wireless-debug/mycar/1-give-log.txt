@@ -1,0 +1,31 @@
+--------- beginning of main
+12-31 14:40:25.462  8275  8275 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-144025.log (process 8275)
+12-31 14:40:25.470  8275  8275 I myCar   : myCar ready
+12-31 14:40:25.484  8275  8275 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 14:40:26.428  8275  8311 I myCar   : prefetch done in 882ms
+12-31 14:40:57.221  8275  8275 I myCar   : wireless debugging: waiting for the pairing code (give)
+12-31 14:41:48.489  8275  8987 I myCar   : wireless debugging: _adb-tls-pairing found, on this phone
+12-31 14:41:48.499  8275  8987 I myCar   : wireless debugging: _adb-tls-pairing found, on this phone
+12-31 14:41:48.649  8275  8986 I myCar   : wireless debugging: paired with this phone
+12-31 14:42:34.450  9166  9166 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-144234.log (process 9166)
+12-31 14:42:34.455  9166  9166 I myCar   : myCar ready
+12-31 14:42:34.461  9166  9188 I myCar   : last exit: not responding (ANR) at 2026-12-31 14:41:58 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 105 MB, rss 186 MB): bg anr: Broadcast of Intent { act=io.github.sirionero.mycar.adb.CODE flg=0x10000010 cmp=io.github.sirionero.mycar.dev/io.github.sirionero.mycar.adb.SelfGrantReceiver clip={text/vnd.android.intent hasLabel(27) {I:(has extras)}} (has extras) }
+12-31 14:42:34.462  9166  9166 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 14:42:34.465  9166  9188 I myCar   : last exit:   "main" prio=5 tid=1 Native
+12-31 14:42:34.465  9166  9188 I myCar   : last exit:     | group="main" sCount=1 ucsCount=0 flags=1 obj=0x712fa388 self=0x75f762442be0
+12-31 14:42:34.465  9166  9188 I myCar   : last exit:     | sysTid=8275 nice=0 cgrp=background sched=0/0 handle=0x75f8a506b4f8
+12-31 14:42:34.466  9166  9188 I myCar   : last exit:     | state=S schedstat=( 1372765788 496703654 3076 ) utm=121 stm=15 core=1 HZ=100
+12-31 14:42:34.466  9166  9188 I myCar   : last exit:     | stack=0x7fffbe16b000-0x7fffbe16d000 stackSize=8188KB
+12-31 14:42:34.466  9166  9188 I myCar   : last exit:     | held mutexes=
+12-31 14:42:34.466  9166  9188 I myCar   : last exit:     native: #00 pc 00000000000b898a  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: f090904cc3ac285a6f190f8003c3eb0e)
+12-31 14:42:34.467  9166  9188 I myCar   : last exit:     native: #01 pc 00000000000104d5  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+229) (BuildId: bf3f66fd6f5b7c78306a1c8270331f22)
+12-31 14:42:34.467  9166  9188 I myCar   : last exit:     native: #02 pc 000000000016caf3  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+35) (BuildId: 2a4aa560a892d0dcd59b0b00821a1dfa)
+12-31 14:42:34.467  9166  9188 I myCar   : last exit:     at android.os.MessageQueue.nativePollOnce(Native method)
+12-31 14:42:34.467  9166  9188 I myCar   : last exit:     at android.os.MessageQueue.next(MessageQueue.java:335)
+12-31 14:42:34.467  9166  9188 I myCar   : last exit:     at android.os.Looper.loopOnce(Looper.java:161)
+12-31 14:42:34.468  9166  9188 I myCar   : last exit:     at android.os.Looper.loop(Looper.java:288)
+12-31 14:42:34.468  9166  9188 I myCar   : last exit:     at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-31 14:42:34.468  9166  9188 I myCar   : last exit:     at java.lang.reflect.Method.invoke(Native method)
+12-31 14:42:34.468  9166  9188 I myCar   : last exit:     at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 14:42:34.468  9166  9188 I myCar   : last exit:     at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-31 14:42:34.636  9166  9201 I myCar   : prefetch done in 126ms
