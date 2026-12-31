@@ -29,6 +29,7 @@ internal object WirelessDebug {
             val tls = tlsOver(plain, port, key)
             // adb's pairing: SPAKE2's password is the code, then 64 bytes of this TLS session ("adb-label\0").
             val exported = SSLSockets.exportKeyingMaterial(tls, PairingExchange.EXPORT_LABEL, null, PairingExchange.EXPORT_LENGTH)
+                ?: throw PairingExchange.Refused(PairingExchange.Reason.NOT_ADB, "no keying material from the TLS session")
             val peer = PairingExchange.asClient(tls.inputStream, tls.outputStream, PairingExchange.password(code, exported), key.publicKeyText)
             if (peer.type != PairingExchange.PEER_DEVICE_GUID) throw PairingExchange.Refused(PairingExchange.Reason.NOT_ADB, "a PeerInfo of type ${peer.type}")
             return peer.text

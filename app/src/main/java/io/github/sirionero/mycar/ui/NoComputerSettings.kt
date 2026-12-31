@@ -76,7 +76,9 @@ private fun Arrow() = Icon(
 /** myCar touch's own page in Android's Accessibility, or the list if Android doesn't open it. */
 private fun openTouchSettings(context: Context) {
     val component = ComponentName(context, TouchRelayService::class.java).flattenToString()
-    val details = Intent(Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS)
+    // Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS, by name: not in the public SDK. Settings opens the service's own
+    // page for the app that owns it, and the list otherwise.
+    val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
         .putExtra(Intent.EXTRA_COMPONENT_NAME, component)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     runCatching { context.startActivity(details) }.onFailure {
