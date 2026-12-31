@@ -748,8 +748,8 @@ object WirelessLink {
                 val body = ByteArray(length).also { input.readFully(it) }
                 when (id) {
                     MSG_VERSION_REQUEST -> {
-                        log.i("<- VersionRequest")
-                        log.hex("   version", body)
+                        // Field by field, without what the car writes in it (its serial number): logs get shared.
+                        log.i("<- VersionRequest (${body.size} bytes)\n" + WirelessVersion.forLog(body))
                         val f = Wire.fields(body)
                         // The Wi-Fi channel type back only to a car that went quiet without it (WirelessVersion).
                         val withType = WirelessAuto.wantsChannelType(context, device.address) && Wire.varint(f, 3) != null
@@ -822,8 +822,7 @@ object WirelessLink {
                         log.i("<- message $id: status=${Wire.varint(Wire.fields(body), if (id == MSG_START_RESPONSE) 3 else 1)}")
                     }
                     else -> {
-                        log.i("<- unknown message $id (${body.size} bytes)")
-                        log.hex("   msg", body)
+                        log.i("<- unknown message $id (${body.size} bytes)\n" + WirelessVersion.forLog(body))
                     }
                 }
             }

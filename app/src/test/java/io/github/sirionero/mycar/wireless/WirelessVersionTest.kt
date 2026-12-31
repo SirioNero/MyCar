@@ -63,4 +63,21 @@ class WirelessVersionTest {
         // Listening after a drive: a car switched off in the middle ends it the same way.
         assertFalse(WirelessVersion.wantsChannelType(answered = true, wentOn = false, byCar = true, gaveIt = false, afterDrive = true))
     }
+
+    @Test fun `the log shows a car's request field by field, without what the car writes in it`() {
+        // A head unit's serial in a string field, and one that isn't all printable inside a message.
+        val serial = "HU-SERIAL-0042"
+        val odd = byteArrayOf(0x01, 'Z'.code.toByte(), 'Q'.code.toByte(), 0x7F)
+        val asked = request + Protobuf.stringField(6, serial) + Protobuf.bytesField(7, Protobuf.bytesField(1, odd))
+        val shown = WirelessVersion.forLog(asked)
+        assertTrue(shown, shown.contains("#1 varint = 1"))
+        assertTrue(shown, shown.contains("#4 varint = 36"))
+        assertTrue(shown, shown.contains("#6 = (written by the car, ${serial.length} bytes, left out)"))
+        assertTrue(shown, shown.contains("#7 = (written by the car, 6 bytes, left out)"))
+        assertFalse(shown, shown.contains("SERIAL"))
+        assertFalse(shown, shown.contains("ZQ"))
+        // Nothing in it, or nothing readable as fields: said so, and still nothing of it.
+        assertEquals("     (nothing in it)", WirelessVersion.forLog(ByteArray(0)))
+        assertEquals("     (3 bytes, not readable as fields, left out)", WirelessVersion.forLog(byteArrayOf(0x0F, 0x41, 0x42)))
+    }
 }

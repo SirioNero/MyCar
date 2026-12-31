@@ -29,6 +29,17 @@ internal object WirelessVersion {
     }
 
     /**
+     * A message from the car on this channel as the log shows it: a VersionRequest, or one myCar
+     * doesn't know. Its numbers as they are; anything written in it (a VersionRequest can carry the
+     * head unit's serial number) only by its size, never as text or bytes: logs get shared.
+     */
+    fun forLog(message: ByteArray): String = when {
+        message.isEmpty() -> "     (nothing in it)"
+        else -> Protobuf.describe(message, indent = "     ") { "written by the car" }.trimEnd()
+            .ifEmpty { "     (${message.size} bytes, not readable as fields, left out)" }
+    }
+
+    /**
      * The car's channel ended ([byCar]: closed by the car, or quiet for too long) after the phone's
      * VersionResponse ([answered]) with nothing that leads to its Wi-Fi ([wentOn]: no StartRequest,
      * no Wi-Fi details), and the reply hadn't the channel type ([gaveIt]): from now on it gets it.

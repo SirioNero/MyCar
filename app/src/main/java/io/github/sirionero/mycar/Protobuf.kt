@@ -72,7 +72,18 @@ object Protobuf {
      * (fields 2-4) and head-unit info (7-10) coming out readable is the clearest possible
      * proof that the session is live and we are decrypting correctly.
      */
-    fun describe(data: ByteArray, indent: String = "  "): String {
+    fun describe(data: ByteArray, indent: String = "  "): String = describe(data, indent, emptyList()) { null }
+
+    /**
+     * The same dump, with the length-delimited fields [leftOut] names (by their path: listOf(17, 4) is
+     * field 4 inside field 17) shown only by their size and the reason it gives: what they hold may
+     * identify a car, and logs get shared. Neither read as text nor as a message: a serial that isn't
+     * all printable would come out in pieces as "fields" of a message.
+     */
+    fun describe(data: ByteArray, indent: String = "  ", leftOut: (path: List<Int>) -> String?): String =
+        describe(data, indent, emptyList(), leftOut)
+
+    private fun describe(data: ByteArray, indent: String, path: List<Int>, leftOut: (List<Int>) -> String?): String {
         val sb = StringBuilder()
         var pos = 0
         while (pos < data.size) {
@@ -97,12 +108,16 @@ object Protobuf {
                     val end = afterLen + len.toInt()
                     val body = data.copyOfRange(afterLen, end)
                     pos = end
+                    val here = path + number
                     val text = body.toString(Charsets.UTF_8)
-                    if (body.isNotEmpty() && text.all { it == '\n' || it == '\t' || it.code in 32..126 }) {
+                    val reason = leftOut(here)
+                    if (reason != null) {
+                        sb.append("$indent#$number = ($reason, ${body.size} bytes, left out)\n")
+                    } else if (body.isNotEmpty() && text.all { it == '\n' || it == '\t' || it.code in 32..126 }) {
                         sb.append("$indent#$number string = \"$text\"\n")
                     } else {
                         sb.append("$indent#$number message/bytes (${body.size})\n")
-                        sb.append(describe(body, "$indent  "))
+                        sb.append(describe(body, "$indent  ", here, leftOut))
                     }
                 }
                 5 -> {

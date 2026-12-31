@@ -376,4 +376,19 @@ object ServiceDiscovery {
         fun text(number: Int) = Wire.bytes(fields, number)?.toString(Charsets.UTF_8).orEmpty()
         return HeadUnitInfo(text(2), text(3), text(4), text(7), text(8))
     }
+
+    /**
+     * The response as the log shows it. The car's serial number is in it twice: field 5 and, in the
+     * head unit's info (field 17, which newer units send: make 1, model 2, year 3, vehicle id 4...),
+     * its field 4. The Bluetooth service carries the car's Bluetooth address. Any of them identifies
+     * the car, and logs get shared: they stay out, the rest is as the unit says it.
+     */
+    fun describeForLog(response: ByteArray): String =
+        Protobuf.describe(response) { path -> if (path in CAR_SERIAL) "car serial" else null }
+            .replace(BLUETOOTH_ADDRESS, "(Bluetooth address, left out)")
+
+    /** Where the car's serial number sits: top-level field 5, and field 4 of the head unit's info (17). */
+    private val CAR_SERIAL = setOf(listOf(5), listOf(17, 4))
+
+    private val BLUETOOTH_ADDRESS = Regex("([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}")
 }
