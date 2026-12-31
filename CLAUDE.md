@@ -3279,9 +3279,9 @@ Tutti i token in un solo posto, `car/design/`:
   ritirati, il codice in nessun log. **Su Android 13 no**: la prima corsa chiudeva myCar per «non risponde» (il
   `goAsync` della notifica tenuto oltre i 10 s: ora al massimo 8 s); poi myCar si accoppia, ma la ricerca della
   connessione (`_adb-tls-connect`) non vede niente in 10 s («0 seen, 0 resolves failed», corsa 52991865883, codice
-  0676f5b1), anche se adbd scrive di averla registrata («adbd mDNS service _adb-tls-connect._tcp registered: 1»). Su
-  Android 13 il servizio di accoppiamento lo registra system_server con NsdManager e quello della connessione adbd da sé:
-  la ricerca di un'app vede il primo e non il secondo. Non cercato oltre: per scelta del coordinatore (31 dicembre,
+  0676f5b1), anche se adbd scrive di averla registrata da sé («adbd mDNS service _adb-tls-connect._tcp registered: 1»).
+  In Android 17, nel sorgente di GrapheneOS, adbd chiede invece a system_server di registrarla con NsdManager
+  (`AdbdServicesManager`, dietro un flag): forse la differenza è questa, non provato. Non cercato oltre: per scelta del coordinatore (31 dicembre,
   «se non va, il percorso solo da Android 14, con una riga che lo dice») il percorso c'è **da Android 14**
   (`SelfGrant.available`): prima la schermata dice in cima «Da Android 14» e perché (`no_computer_from_14`), mostra i
   due comandi e i loro contrari per il computer, senza «Avvia» né i passi del Debug wireless; la riga delle
