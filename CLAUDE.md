@@ -3141,46 +3141,72 @@ Tutti i token in un solo posto, `car/design/`:
   `strings_no_computer.xml`). I due comandi che Come collegarsi dava per il computer (`appops set <pacchetto> PROJECT_MEDIA
   allow`, `pm grant <pacchetto> android.permission.WRITE_SECURE_SETTINGS`) myCar li esegue da sé attraverso il Debug
   wireless di Android, sul telefono stesso. **Dove**: Impostazioni > Connessione > «Permessi senza computer» (sezione
-  «Permessi di Android», con «Tocco di myCar, in Accessibilità»), e una scheda in Come collegarsi. **La schermata**: prima
-  tutto (che cosa fa ogni comando, i comandi parola per parola, che cos'è il Debug wireless, i rischi, una volta sola e come
-  tornare indietro coi due comandi opposti, che cosa ha ora il telefono), poi che cosa serve (Opzioni sviluppatore, Wi-Fi,
-  «Dispositivi nelle vicinanze» da Android 17 per la ricerca mDNS: `NsdService` la vuole, le notifiche di myCar), poi Avvia
-  e, coi permessi dati, «Ritirali». **Lo fa l'utente**: Avvia mette la notifica col campo per il codice (`SelfGrantNotice`,
-  `RemoteInput`, ricevitore non esportato `SelfGrantReceiver` con `goAsync`) e apre le Opzioni sviluppatore col Debug wireless
-  in vista (`:settings:fragment_args_key` = `toggle_adb_wireless`); l'utente accende «Usa Debug wireless», apre «Accoppia
-  dispositivo con codice di accoppiamento», abbassa le notifiche e scrive le sei cifre in quella di myCar (la finestra di
-  Android resta aperta solo con Impostazioni davanti: per questo il campo è nella notifica, come fa Shizuku). myCar non
-  preme niente nelle impostazioni di Android. **Poi myCar** (`SelfGrant`): cerca il servizio `_adb-tls-pairing._tcp` con
-  mDNS (`AdbServiceFinder`, solo se il suo indirizzo è uno di quelli del telefono), si accoppia su 127.0.0.1 (mai un altro
+  «Permessi di Android», con sotto «Tocco di myCar, in Accessibilità», subito sopra la nota che parla di lui), e una scheda
+  in Come collegarsi. **La schermata** «Permessi senza computer» (rivista dal supervisore di estetica, 20 punti): in cima lo
+  stato, coi suoi tasti (attesa del codice: «Apri il Debug wireless» e «Annulla»; al lavoro; fatto, col titolo da quello che
+  Android dice dopo, `SelfGrant.outcome`: tutti e due, nessuno, solo uno; non è andata, con quello che Android ha risposto;
+  la notifica andata via, `State.Gone` dal `deleteIntent`), letto da TalkBack quando cambia; poi che cosa ha ora il
+  telefono, i due comandi parola per parola ognuno col suo titolo, che cos'è il Debug wireless, i rischi (myCar esegue solo
+  quei due comandi, con una chiave fatta per quella volta e mai salvata), una volta sola e come tornare indietro coi due
+  comandi opposti, che cosa serve (Opzioni sviluppatore, Wi-Fi, «Dispositivi nelle vicinanze» da Android 17 per la ricerca
+  mDNS: `NsdService` la vuole; le notifiche di myCar; dopo un no, o su Android 12 per le notifiche, il tasto apre le
+  impostazioni), i cinque passi numerati («Come si fa»), e i tasti secondo lo stato: «Avvia» solo se manca qualcosa (e
+  spento finché in «Che cosa serve» non c'è tutto, con una riga che lo dice), «Ritira i permessi» se ce n'è almeno uno,
+  «Avvia di nuovo» mentre aspetta o dopo un errore, niente mentre lavora. Il secondo permesso serve da Android 15
+  (`SelfGrant.secureSettingsNeeded`): prima Android non nasconde niente, e la schermata lo dice. **Lo fa l'utente**: Avvia
+  mette la notifica col campo per il codice (`SelfGrantNotice`, `RemoteInput`, ricevitore non esportato `SelfGrantReceiver`
+  con `goAsync`; aperta, i passi uno per uno) e apre le Opzioni sviluppatore col Debug wireless in vista
+  (`:settings:fragment_args_key` = `toggle_adb_wireless`); l'utente accende «Usa Debug wireless», apre «Accoppia dispositivo
+  con codice di accoppiamento», abbassa le notifiche e scrive le sei cifre in quella di myCar (la finestra di Android resta
+  aperta solo con Impostazioni davanti: per questo il campo è nella notifica, come fa Shizuku). myCar non preme niente nelle
+  impostazioni di Android. **Non fatto** (proposto per dopo): la notifica che scende da sola sopra la finestra appena si
+  apre; vorrebbe myCar sveglia mentre l'utente è nelle impostazioni, cioè un servizio in primo piano nuovo (Android congela
+  dopo una decina di secondi un'app che nessuno usa). **Poi myCar** (`SelfGrant`): cerca il servizio `_adb-tls-pairing._tcp`
+  con mDNS (`AdbServiceFinder`, solo se il suo indirizzo è uno di quelli del telefono), si accoppia su 127.0.0.1 (mai un altro
   dispositivo) con una chiave RSA-2048 fatta per quella corsa e tenuta solo in memoria (`AdbKey`), cerca
   `_adb-tls-connect._tcp` col nome (il GUID) che l'accoppiamento ha dato, si collega su 127.0.0.1, esegue quei due comandi e
   nessun altro (`shell,v2,raw:`, coi codici d'uscita), rilegge da Android se hanno preso (`LockedAudioAsk.answeredWithoutWindow`,
   `ScreenShareGuard.canLift`), dice che cosa ha risposto Android e che cosa fare dopo: in «Dispositivi accoppiati» myCar,
-  «Elimina», poi spegnere «Usa Debug wireless». La chiave va via con la corsa; il codice va solo nell'accoppiamento (mai nel
-  log, in un file, nelle statistiche; nel log di Android invece lo scrive Android stesso: AdbDebuggingManager
-  «updateUIPairCode»). Se il codice arriva dopo che Android ha chiuso myCar, la notifica porta il lavoro da fare
-  (`EXTRA_JOB`). Se la ricerca mDNS non trova la finestra, si può scrivere il codice, uno spazio e la porta di «Indirizzo IP e
-  porta» (`PairingText` + test). **Scritto a mano, senza librerie**: SPAKE2 come BoringSSL (`Spake2`, `Edwards25519`: M e N
-  dai loro semi, che non stanno nel sottogruppo di ordine primo, e lo scalare della password reso multiplo di 8 come fa
-  BoringSSL, il suo «password scalar hack»), la cifratura dell'accoppiamento (`PairingCipher`: HKDF-SHA256 senza sale,
-  AES-128-GCM con contatori), lo scambio (`PairingExchange`: password = codice + 64 byte esportati dalla sessione TLS 1.3 con
-  l'etichetta «adb-label\0», `android.net.ssl.SSLSockets.exportKeyingMaterial`), il protocollo di adb (`AdbProtocol`: CNXN,
-  STLS, TLS col certificato della chiave accoppiata, `SelfSignedCert.certificateFor`, poi la shell v2), la chiave nel formato
-  di adb (`AdbKey.encodePublicKey`, android_pubkey_encode). Test JVM (`Spake2Test` coi vettori di un riferimento in Python
-  scritto a parte dalle formule di RFC 8032, `PairingExchangeTest` coi vettori del pacchetto `cryptography` di Python e i due
-  lati, `AdbProtocolTest` contro un adbd finto su TLS 1.3, `PairingTextTest`). Togliere WRITE_SECURE_SETTINGS non chiude
-  myCar (in Android 17 solo i permessi runtime chiudono l'app, `PermissionService.onDevicePermissionFlagsChanged`).
+  «Elimina» (ognuna, se c'è più volte), poi spegnere «Usa Debug wireless». Prima di ritirare i permessi rimette la protezione
+  delle notifiche, se l'aveva spenta lei (`ScreenShareGuard.restore`): tolto il permesso, non potrebbe più, e la protezione
+  resterebbe spenta per ogni condivisione di ogni app (trovato dal supervisore). La chiave va via con la corsa; il codice va
+  solo nell'accoppiamento (mai nel log, in un file, nelle statistiche; nel log di Android invece lo scrive Android stesso:
+  AdbDebuggingManager «updateUIPairCode»). Se il codice arriva dopo che Android ha chiuso myCar, la notifica porta il lavoro
+  da fare (`EXTRA_JOB`). Se la ricerca mDNS non trova la finestra, si può scrivere il codice, uno spazio e la porta di
+  «Indirizzo IP e porta» (`PairingText` + test). **Scritto a mano, senza librerie**: SPAKE2 come BoringSSL (`Spake2`,
+  `Edwards25519`: M e N dai loro semi, che non stanno nel sottogruppo di ordine primo, e lo scalare della password reso
+  multiplo di 8 come fa BoringSSL, il suo «password scalar hack»), la cifratura dell'accoppiamento (`PairingCipher`:
+  HKDF-SHA256 senza sale, AES-128-GCM con contatori), lo scambio (`PairingExchange`: password = codice + 64 byte esportati
+  dalla sessione TLS 1.3 con l'etichetta «adb-label\0», `android.net.ssl.SSLSockets.exportKeyingMaterial`), il protocollo di
+  adb (`AdbProtocol`: CNXN, STLS, TLS col certificato della chiave accoppiata, `SelfSignedCert.certificateFor`, poi la shell
+  v2), la chiave nel formato di adb (`AdbKey.encodePublicKey`, android_pubkey_encode). Test JVM (`Spake2Test` coi vettori di
+  un riferimento in Python scritto a parte dalle formule di RFC 8032, `PairingExchangeTest` coi vettori del pacchetto
+  `cryptography` di Python e i due lati, `AdbProtocolTest` contro un adbd finto su TLS 1.3, `PairingTextTest`). Togliere
+  WRITE_SECURE_SETTINGS non chiude myCar (in Android 17 solo i permessi runtime chiudono l'app,
+  `PermissionService.onDevicePermissionFlagsChanged`).
+  **Le notifiche leggibili col secondo permesso, davvero** (trovato nella fase 1): fino alla 0.8.6 con WRITE_SECURE_SETTINGS
+  il testo restava nascosto lo stesso. SystemUI decide all'inizio della proiezione
+  (`SensitiveNotificationProtectionControllerImpl`, al suo `onStart`) e legge l'impostazione da un osservatore, su un altro
+  thread: myCar la scriveva pochi millisecondi prima e arrivava tardi. Ora la cattura parte 1,5 s dopo
+  (`ScreenShareGuard.liftAndSettle`, `AudioCaptureService.startProjection`). Verificato in CI (31 dicembre, scatto
+  `red-chip`, corse 52965974556 su Android 17 e 52965985743 su Android 16): con PROJECT_MEDIA e Tocco di myCar nessuna
+  domanda visibile, anche col PIN; col secondo permesso titolo e testo del messaggio di un'altra app leggibili durante
+  l'audio e SystemUI scrive «Screen share protections disabled», 2 volte su 2; senza, nascosti; nessun crash.
   **Nessun comando toglie il segno rosso** (fase 1, sorgenti di SystemUI del ramo 17 di GrapheneOS): il chip della
   condivisione non ha flag né impostazione; `cmd statusbar send-disable-flag` non tocca i chip; l'aspetto alternativo
   (`config_largeScreenPrivacyIndicator`) è una risorsa di SystemUI, cambiabile solo con un overlay, e `cmd overlay
   fabricate` vuole root; l'esenzione per app dalla protezione delle notifiche (`RECORD_SENSITIVE_CONTENT`) è solo
   signature. Con una proiezione solo audio il chip è a sola icona (`ProjectionChipModel.ContentType.Audio`).
-  Scatto `wireless-debug` (solo se nominato, `.github/wireless-debug.sh`): prima l'adb del runner si accoppia e si collega
-  attraverso 127.0.0.1 del telefono (`adb forward`), poi la strada di myCar intera (Avvia, finestra di Android, codice letto
-  dal dialogo e scritto nella notifica, comandi, `appops get` e `dumpsys package`, «Elimina» nei dispositivi accoppiati), poi
-  «Ritirali» allo stesso modo; il codice è coperto in quello che si pubblica. L'emulatore della CI ha `ro.adb.secure=0`
-  (immagine userdebug): lì adbd forse non controlla la chiave alla connessione, che su un telefono vero si controlla.
-  (RISULTATI: da scrivere)
+  Scatti (solo se nominati): `red-chip` (`.github/red-chip.sh`: Roger senza e con la promozione, poi PROJECT_MEDIA con e
+  senza il secondo permesso, un viaggio, la fine, 20 s, un viaggio col PIN); `wireless-debug` (`.github/wireless-debug.sh`:
+  prima l'adb del runner si accoppia attraverso 127.0.0.1 del telefono, `adb forward`, poi la strada di myCar intera: Avvia, la
+  finestra di Android, il codice letto dalla finestra e scritto nella notifica, i comandi, `appops get` e `dumpsys package`,
+  «Elimina» nei dispositivi accoppiati, poi «Ritira i permessi» allo stesso modo; il codice è dipinto di nero in ogni scatto
+  che lo mostra, o lo scatto non si pubblica, e nel log della CI c'è solo se c'era); `no-computer` (`.github/no-computer.sh`:
+  la schermata in ogni stato, `--es noComputerState` della build di prova, `ui/NoComputerPreview.kt`, in inglese, italiano e
+  tedesco, e Impostazioni > Connessione, per il supervisore). L'emulatore della CI ha `ro.adb.secure=0` (immagine
+  userdebug): lì adbd forse non controlla la chiave alla connessione, che su un telefono vero si controlla.
+  (RISULTATI della strada intera: da scrivere)
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
   GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
   `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del
