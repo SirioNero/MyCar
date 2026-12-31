@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{da3f55d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{461e9be u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
