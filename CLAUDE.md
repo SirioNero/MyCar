@@ -3275,8 +3275,22 @@ Tutti i token in un solo posto, `car/design/`:
   Android 17 (52976416235): lo stato in cima col tasto pieno, «Avvia» largo, le Novità dell'auto con l'ultima riga
   sfumata, nessun crash. Su Android 14 la prima corsa non arrivava alle Opzioni sviluppatore: accese con `settings put`,
   la loro pagina restava senza attività; lo script ora le accende come un utente, sette tocchi su «Numero build».
-  **Non provato**: su un telefono vero (l'emulatore ha `ro.adb.secure=0`), su GrapheneOS, da Android 12 a 15 (corse su
-  API 34 e 33 lanciate per ultime), con una VPN sul telefono, coi caratteri grandi.
+  **Su Android 14** la strada intera (52981480358, codice di aef8ff43): accoppiata, due comandi, i due permessi dati e poi
+  ritirati, il codice in nessun log. **Su Android 13 no**: la prima corsa chiudeva myCar per «non risponde» (il
+  `goAsync` della notifica tenuto oltre i 10 s: ora al massimo 8 s); poi myCar si accoppia, ma la ricerca della
+  connessione (`_adb-tls-connect`) non vede niente in 10 s («0 seen, 0 resolves failed», corsa 52991865883, codice
+  0676f5b1), anche se adbd scrive di averla registrata («adbd mDNS service _adb-tls-connect._tcp registered: 1»). Su
+  Android 13 il servizio di accoppiamento lo registra system_server con NsdManager e quello della connessione adbd da sé:
+  la ricerca di un'app vede il primo e non il secondo. Non cercato oltre: per scelta del coordinatore (31 dicembre,
+  «se non va, il percorso solo da Android 14, con una riga che lo dice») il percorso c'è **da Android 14**
+  (`SelfGrant.available`): prima la schermata dice in cima «Da Android 14» e perché (`no_computer_from_14`), mostra i
+  due comandi e i loro contrari per il computer, senza «Avvia» né i passi del Debug wireless; la riga delle
+  Impostazioni dice «Da Android 14. Su questo telefono, dal computer», Come collegarsi non ha la scheda, e la prima riga
+  delle Novità dice «da Android 14». Una riga della ricerca che non trova niente scrive quanti servizi ha visto, quante
+  risoluzioni sono fallite e l'ultimo codice (`AdbServiceFinder`, mai i nomi), e prima di Android 14 una risoluzione
+  occupata («FAILURE_ALREADY_ACTIVE») si ripete ogni 300 ms (al massimo 20 volte).
+  **Non provato**: su un telefono vero (l'emulatore ha `ro.adb.secure=0`), su GrapheneOS, su Android 15, con una VPN sul
+  telefono, coi caratteri grandi.
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
   GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
   `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del
