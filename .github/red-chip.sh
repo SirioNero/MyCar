@@ -27,6 +27,16 @@ rc_bar() {   # rc_bar <dir> <step>
     adb shell dumpsys notification --noredact > "$1/notifications-$2.txt" 2>&1
     echo "red-chip [$(basename "$1")] $2: myCar's: $(grep -oE "pkg=$PKG [^:]* id=[0-9]+|flags=0x[0-9a-f]+" "$1/notifications-$2.txt" | paste -sd' ' | cut -c1-300)"
 }
+# The shade with the other app's message: whether its title and its text are drawn.
+rc_shade() {
+    adb shell cmd statusbar expand-notifications; sleep 2
+    kp_shot "$1"
+    local title=no text=no
+    grep -qF "Red chip test" "$1.xml" && title=yes
+    grep -qF "Private preview text 4711" "$1.xml" && text=yes
+    echo "red-chip [$(basename "$(dirname "$1")")] $(basename "$1"): the other app's message - title drawn: $title, text drawn: $text"
+    adb shell cmd statusbar collapse; sleep 1
+}
 rc_question() {   # whether Android's question is on the screen
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adb shell cat /sdcard/ui.xml > "$1.xml"
@@ -37,7 +47,7 @@ rc_question() {   # whether Android's question is on the screen
     fi
 }
 rc_roger() {
-    local d=$RC/1-roger
+    local d=$RC/1-roger look
     mkdir -p $d
     echo "=== red-chip [1-roger]"
     adb shell am force-stop "$PKG"
@@ -45,18 +55,17 @@ rc_roger() {
     adb shell input keyevent KEYCODE_HOME; sleep 2
     rc_message
     rc_bar $d 1-message-only
-    rc_si look --es look roger
-    rc_si drive; sleep 4
-    adb shell input keyevent KEYCODE_HOME; sleep 3
-    rc_bar $d 2-roger-no-chip
-    kp_shade $d/2-roger-no-chip-shade
-    rc_si end; sleep 3
-    rc_si look --es look chip
-    rc_si drive; sleep 4
-    adb shell input keyevent KEYCODE_HOME; sleep 3
-    rc_bar $d 3-roger-chip
-    kp_shade $d/3-roger-chip-shade
-    rc_si end; sleep 3
+    for look in roger chip; do
+        # The drive's notification as a car arriving gives it: myCar on the phone's screen (a foreground
+        # service starts from there), then Home.
+        adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" >/dev/null; sleep 3
+        rc_si look --es look $look
+        rc_si drive; sleep 4
+        adb shell input keyevent KEYCODE_HOME; sleep 3
+        rc_bar $d 2-$look
+        rc_shade $d/2-$look-shade
+        rc_si end; sleep 3
+    done
     rc_si look --es look roger
 }
 rc_allowed() {   # rc_allowed <case> <wss: yes|no>
@@ -87,7 +96,7 @@ rc_allowed() {   # rc_allowed <case> <wss: yes|no>
     sleep 7
     rc_bar $d 3-drive
     echo "red-chip [$1]: protections off now: $(adb shell settings get global disable_screen_share_protections_for_apps_and_notifications | tr -d '\r')"
-    kp_shade $d/3-drive-shade
+    rc_shade $d/3-drive-shade
     drive state; sleep 1
     projection_state $d/projection-3-drive.txt
     echo "red-chip [$1]: the drive ends"
