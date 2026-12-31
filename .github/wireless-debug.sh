@@ -21,6 +21,21 @@ wd_code() {   # the six digits of the pairing dialog, from its dump
 wd_port() {   # "IP address & Port" of the pairing dialog: the port after the address
     tr '>' '\n' < "$1" | grep -oE 'text="[0-9.]+:[0-9]+"' | head -1 | grep -oE ':[0-9]+' | tr -d ':'
 }
+# The code, wherever a shot shows it: painted over in the picture (ImageMagick on the runner; without it the
+# picture isn't kept), written <code> in the dump. A shot that doesn't show it is left as it is.
+wd_cover() {   # wd_cover <shot> <code>
+    local b=$1 c=$2 box
+    [ -n "$c" ] && [ -f "$b.xml" ] || return 0
+    grep -q "$c" "$b.xml" || return 0
+    box=$(tr '>' '\n' < "$b.xml" | grep "text=\"[^\"]*$c" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1 | grep -oE '[0-9]+' | paste -sd' ')
+    if [ -n "$box" ] && command -v convert >/dev/null; then
+        set -- $box
+        convert "$b.png" -fill black -draw "rectangle $1,$2 $3,$4" "$b.png"
+    else
+        rm -f "$b.png"
+    fi
+    sed -i "s/$c/<code>/g" "$b.xml"
+}
 wireless_debug_runner() {
     local code port tls out
     adb shell settings put global development_settings_enabled 1
@@ -47,7 +62,7 @@ wireless_debug_runner() {
     kp_shot $WD/04-pairing-code
     code=$(wd_code $WD/04-pairing-code.xml)
     port=$(wd_port $WD/04-pairing-code.xml)
-    sed -i "s/${code:-NOCODE}/<code>/g" $WD/04-pairing-code.xml
+    wd_cover $WD/04-pairing-code "$code"
     echo "wireless-debug: the pairing dialog: code ${code:+six digits}${code:-NONE}, port ${port:-NONE}"
     tls=$(adb shell getprop service.adb.tls.port | tr -d '\r')
     if [ -n "$code" ] && [ -n "$port" ]; then
@@ -57,6 +72,7 @@ wireless_debug_runner() {
         adb forward --remove tcp:15555 || true
         sleep 3
         kp_shot $WD/05-after-pairing
+        wd_cover $WD/05-after-pairing "$code"
         if [ -n "$tls" ] && [ "$tls" != 0 ]; then
             adb forward tcp:15556 tcp:$tls
             out=$(timeout 60 "$ADB_BIN" connect 127.0.0.1:15556 2>&1)
@@ -101,10 +117,11 @@ wd_type_code() {   # wd_type_code <dir> <step> <code>
     sleep 2
     adb shell input text "$3"; sleep 1
     kp_shot $d/$2-typed
-    sed -i "s/$3/<code>/g" $d/$2-typed.xml
+    wd_cover $d/$2-typed "$3"
     tap_match 'content-desc="Send"' || adb shell input keyevent KEYCODE_ENTER
     sleep 2
     kp_shot $d/$2-sent
+    wd_cover $d/$2-sent "$3"
 }
 # A run of myCar's own: Start (or Take them back) on its screen, then Android's side as a driver does it.
 wd_mycar() {   # wd_mycar <step> <button text>
@@ -122,7 +139,7 @@ wd_mycar() {   # wd_mycar <step> <button text>
     kp_shot $d/$1-02-after-start
     wd_open_pairing $d $1-03
     code=$(wd_code $d/$1-03-pairing-window.xml)
-    sed -i "s/${code:-NOCODE}/<code>/g" $d/$1-03-pairing-window.xml
+    wd_cover $d/$1-03-pairing-window "$code"
     echo "wireless-debug [myCar]: the pairing window: code ${code:+six digits}${code:-NONE}"
     [ -n "$code" ] || return
     wd_type_code $d $1-04 "$code"
@@ -133,8 +150,11 @@ wd_mycar() {   # wd_mycar <step> <button text>
         grep -qE "Done|didn.t work" $d/$1-title.txt && break
     done
     echo "wireless-debug [myCar]: myCar's notification: $(cat $d/$1-title.txt) after $((t * 3)) s"
+    # What Android keeps of the reply: SystemUI may show a sent reply under the notification.
+    echo "wireless-debug [myCar]: the code in Android's record of myCar's notifications: $(adb shell dumpsys notification --noredact 2>/dev/null | grep -c "$code") lines"
     adb shell cmd statusbar expand-notifications; sleep 2
     kp_shot $d/$1-05-shade-done
+    wd_cover $d/$1-05-shade-done "$code"
     adb shell cmd statusbar collapse; sleep 1
     echo "wireless-debug [myCar]: now $(wd_held)"
     adb shell am start -n "$PKG/io.github.sirionero.mycar.MyCarActivity" --es screen no_computer >/dev/null; sleep 4
