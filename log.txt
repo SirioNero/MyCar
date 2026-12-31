@@ -1,0 +1,31 @@
+--------- beginning of main
+12-31 17:03:08.218  5012  5012 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-170308.log (process 5012)
+12-31 17:03:08.222  5012  5012 I myCar   : myCar ready
+12-31 17:03:08.226  5012  5056 I myCar   : last exit: stopped on request at 2026-12-31 17:03:03 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 4903
+12-31 17:03:08.227  5012  5012 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 17:03:08.681  5012  5061 I myCar   : prefetch done in 436ms
+12-31 17:03:13.804  5012  5012 I myCar   : the map's view made in 235 ms
+12-31 17:03:15.366  5012  5012 I myCar   : the map's first frame, 1561 ms after it was made, nothing of the map on it yet
+12-31 17:03:17.117  5012  5012 I myCar   : the light map took myCar's colours on 52 of its layers
+12-31 17:03:17.743  5012  5067 I myCar   : weather: loaded
+12-31 17:03:23.366  5165  5165 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-170323.log (process 5165)
+12-31 17:03:23.367  5165  5165 I myCar   : myCar ready
+12-31 17:03:23.368  5165  5165 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 17:03:23.375  5165  5184 I myCar   : last exit: stopped on request at 2026-12-31 17:03:21 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 5151
+12-31 17:03:23.573  5165  5189 I myCar   : prefetch done in 193ms
+12-31 17:03:24.171  5165  5195 I myCar   : weather: loaded
+12-31 17:03:25.758  5165  5165 I myCar   : the map's view made in 239 ms
+12-31 17:03:26.756  5165  5165 I myCar   : the light map took myCar's colours on 52 of its layers
+12-31 17:03:26.988  5165  5165 I myCar   : the map's first frame, 1230 ms after it was made, nothing of the map on it yet
+12-31 17:03:39.961  5552  5552 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-170339.log (process 5552)
+12-31 17:03:39.964  5552  5552 I myCar   : myCar ready
+12-31 17:03:39.969  5552  5552 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 17:03:39.978  5552  5573 I myCar   : last exit: stopped on request at 2026-12-31 17:03:39 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 5539
+12-31 17:03:40.342  5552  5578 I myCar   : prefetch done in 345ms
+12-31 17:03:42.278  5552  5552 I myCar   : the map's view made in 228 ms
+12-31 17:03:42.642  5552  5552 I myCar   : the light map took myCar's colours on 52 of its layers
+12-31 17:03:42.667  5552  5552 I myCar   : the map's first frame, 389 ms after it was made, nothing of the map on it yet
+12-31 17:03:44.848  5552  5552 I myCar   : the map drew, 2570 ms after it was made
+12-31 17:03:48.392  5552  5585 W myCar   : weather fetch failed: SocketTimeoutException
+12-31 17:04:48.156  4676  4685 I Xonos   : Account passato a io.github.sirionero.mycar
+12-31 17:04:48.160  5552  5577 I myCar   : xonos: took the Xonos app's Music Assistant account

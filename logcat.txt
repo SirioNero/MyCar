@@ -1,0 +1,400 @@
+12-31 17:03:08.491  5012  5061 I sirionero.mycar: AssetManager2(0x789826528558) locale list changing from [] to [en-US]
+12-31 17:03:08.493  5012  5061 I sirionero.mycar: AssetManager2(0x789826523738) locale list changing from [] to [en-US]
+12-31 17:03:08.656  5012  5061 I sirionero.mycar: AssetManager2(0x789826526618) locale list changing from [] to [en-US]
+12-31 17:03:08.681  5012  5061 I myCar   : prefetch done in 436ms
+12-31 17:03:08.948   635   679 W system_server: Failed to determine oat file name for dex location /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk: Dalvik cache directory does not exist
+12-31 17:03:08.950   635   679 I ActivityTaskManager: Displayed io.github.sirionero.mycar/.MyCarActivity for user 0: +1s433ms
+12-31 17:03:08.964  1339  1750 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-31 17:03:09.261   635   781 I ImeTracker: io.github.sirionero.mycar:5aee8fba: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 17:03:09.274  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=io.github.sirionero.mycar, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 17:03:09.280   635   927 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.sirionero.mycar and userId: 0
+12-31 17:03:09.285  5012  5012 I ImeTracker: io.github.sirionero.mycar:5aee8fba: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 17:03:13.709  5012  5012 D nativeloader: Load /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a/libmaplibre.so using class loader ns clns-9 (caller=/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk): ok
+12-31 17:03:13.804  5012  5012 I myCar   : the map's view made in 235 ms
+12-31 17:03:13.951  5012  5095 D vulkan  : searching for layers in '/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/lib/arm64'
+12-31 17:03:13.951  5012  5095 D vulkan  : searching for layers in '/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a'
+12-31 17:03:14.097  5012  5095 E berberis: Unknown function is used with vkGetInstanceProcAddr: vkCmdBeginCustomResolveEXT
+12-31 17:03:14.249  5012  5095 E berberis: Unknown function is used with vkGetDeviceProcAddr: vkCmdBeginCustomResolveEXT
+12-31 17:03:14.451  5012  5099 D ProfileInstaller: Installing profile for io.github.sirionero.mycar
+12-31 17:03:15.366  5012  5012 I myCar   : the map's first frame, 1561 ms after it was made, nothing of the map on it yet
+12-31 17:03:15.524   447  5101 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:15.525   447  5102 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:15.528   447  5103 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:15.555   447  5103 I resolv  : res_nsend: used send_dg 87 terrno: 0
+12-31 17:03:15.556   447  5103 I resolv  : doQuery: rcode=0, ancount=3, return value=87
+12-31 17:03:15.630   447  5102 I resolv  : res_nsend: used send_dg 123 terrno: 0
+12-31 17:03:15.630   447  5102 I resolv  : doQuery: rcode=0, ancount=3, return value=123
+12-31 17:03:16.413   447  5110 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:16.418   447  5111 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:16.419   447  5112 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:16.462   447  5112 I resolv  : res_nsend: used send_dg 52 terrno: 0
+12-31 17:03:16.462   447  5112 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-31 17:03:16.462   447  5111 I resolv  : res_nsend: used send_dg 86 terrno: 0
+12-31 17:03:16.462   447  5111 I resolv  : doQuery: rcode=0, ancount=0, return value=86
+12-31 17:03:16.939   447  5122 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10145 0}
+12-31 17:03:17.009  5117  5117 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:03:17.031  5117  5117 I AndroidRuntime: Using default boot image
+12-31 17:03:17.031  5117  5117 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:03:17.117  5012  5012 I myCar   : the light map took myCar's colours on 52 of its layers
+12-31 17:03:17.183   447  5127 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10145 0}
+12-31 17:03:17.183   447  5128 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:17.183   447  5129 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:17.262   447  5129 I resolv  : res_nsend: used send_dg 181 terrno: 0
+12-31 17:03:17.262   447  5129 I resolv  : doQuery: rcode=0, ancount=8, return value=181
+12-31 17:03:17.268   447  5128 I resolv  : res_nsend: used send_dg 277 terrno: 0
+12-31 17:03:17.268   447  5128 I resolv  : doQuery: rcode=0, ancount=8, return value=277
+12-31 17:03:17.539  5117  5117 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:03:17.571  5117  5117 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:03:17.743  5012  5067 I myCar   : weather: loaded
+12-31 17:03:18.114  5012  5043 W sirionero.mycar: Cleared Reference was only reachable from finalizer (only reported once)
+12-31 17:03:20.780  5117  5117 D AndroidRuntime: Shutting down VM
+12-31 17:03:21.956   635   927 I ActivityManager: Force stopping io.github.sirionero.mycar appid=10216 user=0: from pid 5151
+12-31 17:03:21.973   635   927 I ActivityManager: Killing 5012:io.github.sirionero.mycar/u0a216 (adj 0): stop io.github.sirionero.mycar due to from pid 5151
+12-31 17:03:21.977   635   679 E AppOps  : Operation not started: uid=10216 pkg=io.github.sirionero.mycar(null) op=MONITOR_HIGH_POWER_LOCATION
+12-31 17:03:21.979   635   679 E AppOps  : Operation not started: uid=10216 pkg=io.github.sirionero.mycar(null) op=MONITOR_LOCATION
+12-31 17:03:21.980   635   679 E AppOps  : Operation not started: uid=10216 pkg=io.github.sirionero.mycar(null) op=GPS
+12-31 17:03:21.983   635   927 W ActivityTaskManager: Force removing ActivityRecord{225151142 u0 io.github.sirionero.mycar/.MyCarActivity t13 f}}: app died, no saved state
+12-31 17:03:21.986  1023  1080 V WindowManagerShell: Transition requested (#20): android.os.BinderProxy@5c1058d TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=13 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=0 lastActiveTime=143883 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@aee8342} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 20 }
+12-31 17:03:22.026   635   927 I AppsFilter: interaction: PackageSetting{c62ed1b com.android.microdroid.empty_payload/10195} -> PackageSetting{61489e1 io.github.sirionero.mycar/10216} BLOCKED
+12-31 17:03:22.049   635   773 E InputDispatcher: channel 'cd64ad9 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity' ~ Could not publish event due to an unexpected error, status=DEAD_OBJECT(-32)
+12-31 17:03:22.050   635   773 E InputDispatcher: channel 'cd64ad9 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-31 17:03:22.050   635   773 I WindowManager: WINDOW DIED Window{cd64ad9 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}
+12-31 17:03:22.052   635  2042 V ActivityManager: Got obituary of 5012:io.github.sirionero.mycar
+12-31 17:03:22.053   635  2042 I WindowManager: WIN DEATH: Window{cd64ad9 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity EXITING}
+12-31 17:03:22.059   635  1732 I ImeTracker: io.github.sirionero.mycar:152c4a88: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-31 17:03:22.059   635  1732 I ImeTracker: io.github.sirionero.mycar:152c4a88: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 17:03:22.097   635   683 W ActivityTaskManager: Unable to send transaction to client proc io.github.sirionero.mycar: no app thread
+12-31 17:03:22.105  2847  2847 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:22.142   635   679 V WindowManager: Sent Transition (#20) createdAt=12-31 17:03:21.983 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=13 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=0 lastActiveTime=143883 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e3c1a53 Task{cff2e7 #13 type=standard A=10216:io.github.sirionero.mycar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 20 }
+12-31 17:03:22.143   635   679 V WindowManager:         {WCT{RemoteToken{e3c1a53 Task{cff2e7 #13 type=standard A=10216:io.github.sirionero.mycar}}} m=CLOSE f=NONE leash=Surface(name=Task=13)/@0xe742978 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) epz=Point(1080, 1920) d=0 taskParent=-1},
+12-31 17:03:22.150   635   966 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package io.github.sirionero.mycar isStopped true
+12-31 17:03:22.153  1178  1178 D CarrierSvcBindHelper: onHandleForceStop: [io.github.sirionero.mycar]
+12-31 17:03:22.347   635   683 W ActivityTaskManager: Unable to send transaction to client proc io.github.sirionero.mycar: no app thread
+12-31 17:03:22.569   635  2042 W WindowManager: Exception thrown during dispatchAppVisibility Window{cd64ad9 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity EXITING}
+12-31 17:03:23.059   635  2042 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=io.github.sirionero.mycar/.MyCarActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-31 17:03:23.062  1023  1080 V WindowManagerShell: Transition requested (#21): android.os.BinderProxy@c067aa TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} topActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=1 lastActiveTime=158757 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8fe1f9b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{eb6df38 io.github.sirionero.mycar.MyCarActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 1920) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 21 }
+12-31 17:03:23.078   635  2042 I AppsFilter: interaction: PackageSetting{c62ed1b com.android.microdroid.empty_payload/10195} -> PackageSetting{9f4910d io.github.sirionero.mycar/10216} BLOCKED
+12-31 17:03:23.078   635   689 I ActivityManager: Start proc 5165:io.github.sirionero.mycar/u0a216 for next-top-activity {io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}
+12-31 17:03:23.113   635   966 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package io.github.sirionero.mycar isStopped false
+12-31 17:03:23.118  5165  5165 I sirionero.mycar: Using CollectorTypeCMC GC.
+12-31 17:03:23.119  5165  5165 W sirionero.mycar: Unexpected CPU variant for x86: x86_64.
+12-31 17:03:23.119  5165  5165 W sirionero.mycar: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-31 17:03:23.124   635   679 V WindowManager: Sent Transition (#21) createdAt=12-31 17:03:23.055 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} topActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=1 lastActiveTime=158757 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a45f841 Task{77cf66a #14 type=standard A=10216:io.github.sirionero.mycar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{4b4b1e6 io.github.sirionero.mycar.MyCarActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 1920) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 21 }
+12-31 17:03:23.124   635   679 V WindowManager:         {WCT{RemoteToken{a45f841 Task{77cf66a #14 type=standard A=10216:io.github.sirionero.mycar}}} m=OPEN f=NONE leash=Surface(name=Task=14)/@0x26add4b sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) epz=Point(1080, 1920) d=0 taskParent=-1},
+12-31 17:03:23.271  5165  5165 E sirionero.mycar: Not starting debugger since process cannot load the jdwp agent.
+12-31 17:03:23.312  5165  5165 D nativeloader: Configuring clns-9 for other apk /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/lib/arm64:/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/io.github.sirionero.mycar
+12-31 17:03:23.336  5165  5165 I sirionero.mycar: AssetManager2(0x789826515318) locale list changing from [] to [en-US]
+12-31 17:03:23.341  5165  5165 V GraphicsEnvironment: io.github.sirionero.mycar is not listed in per-application setting
+12-31 17:03:23.341  5165  5165 V GraphicsEnvironment: io.github.sirionero.mycar is not listed in ANGLE allowlist or settings, returning default
+12-31 17:03:23.356  5165  5165 I sirionero.mycar: AssetManager2(0x78982650e8d8) locale list changing from [] to [en-US]
+12-31 17:03:23.366  5165  5165 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-170323.log (process 5165)
+12-31 17:03:23.367  5165  5165 I myCar   : myCar ready
+12-31 17:03:23.368  5165  5165 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 17:03:23.375  5165  5184 I myCar   : last exit: stopped on request at 2026-12-31 17:03:21 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 5151
+12-31 17:03:23.393  5165  5189 I sirionero.mycar: AssetManager2(0x789826517578) locale list changing from [] to [en-US]
+12-31 17:03:23.417  5165  5189 I sirionero.mycar: AssetManager2(0x789826517898) locale list changing from [] to [en-US]
+12-31 17:03:23.430  5165  5189 I sirionero.mycar: AssetManager2(0x789826515c78) locale list changing from [] to [en-US]
+12-31 17:03:23.431  5165  5189 I sirionero.mycar: AssetManager2(0x789826516f38) locale list changing from [] to [en-US]
+12-31 17:03:23.439   635  2042 D CoreBackPreview: Window{f80ab21 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3762107, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:03:23.442   635  2042 D CoreBackPreview: Window{f80ab21 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9c66234, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:03:23.443  5165  5189 I sirionero.mycar: AssetManager2(0x78982651b0d8) locale list changing from [] to [en-US]
+12-31 17:03:23.447  5165  5189 I sirionero.mycar: AssetManager2(0x78982651b3f8) locale list changing from [] to [en-US]
+12-31 17:03:23.449  5165  5189 I sirionero.mycar: AssetManager2(0x789826518838) locale list changing from [] to [en-US]
+12-31 17:03:23.450  5165  5189 I sirionero.mycar: AssetManager2(0x789826517258) locale list changing from [] to [en-US]
+12-31 17:03:23.452  5165  5189 I sirionero.mycar: AssetManager2(0x78982651a458) locale list changing from [] to [en-US]
+12-31 17:03:23.455  5165  5189 I sirionero.mycar: AssetManager2(0x78982651adb8) locale list changing from [] to [en-US]
+12-31 17:03:23.457  5165  5189 I sirionero.mycar: AssetManager2(0x789826514ff8) locale list changing from [] to [en-US]
+12-31 17:03:23.460  5165  5189 I sirionero.mycar: AssetManager2(0x78982651e918) locale list changing from [] to [en-US]
+12-31 17:03:23.461  5165  5189 I sirionero.mycar: AssetManager2(0x789826520538) locale list changing from [] to [en-US]
+12-31 17:03:23.462  5165  5189 I sirionero.mycar: AssetManager2(0x78982651ec38) locale list changing from [] to [en-US]
+12-31 17:03:23.464  5165  5189 I sirionero.mycar: AssetManager2(0x7898265211b8) locale list changing from [] to [en-US]
+12-31 17:03:23.465  5165  5189 I sirionero.mycar: AssetManager2(0x78982651e5f8) locale list changing from [] to [en-US]
+12-31 17:03:23.470  5165  5189 I sirionero.mycar: AssetManager2(0x789826520218) locale list changing from [] to [en-US]
+12-31 17:03:23.471  5165  5189 I sirionero.mycar: AssetManager2(0x78982651ba38) locale list changing from [] to [en-US]
+12-31 17:03:23.472  5165  5189 I sirionero.mycar: AssetManager2(0x789826522478) locale list changing from [] to [en-US]
+12-31 17:03:23.473  5165  5189 I sirionero.mycar: AssetManager2(0x789826521e38) locale list changing from [] to [en-US]
+12-31 17:03:23.557  5165  5189 I sirionero.mycar: AssetManager2(0x78982651c9d8) locale list changing from [] to [en-US]
+12-31 17:03:23.573  5165  5189 I myCar   : prefetch done in 193ms
+12-31 17:03:23.576   447  5196 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:23.576   447  5198 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:23.577   447  5198 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c58c3e69490
+12-31 17:03:23.577   447  5198 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-31 17:03:23.577   447  5197 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:23.577   447  5197 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e5f430
+12-31 17:03:23.577   447  5197 I resolv  : doQuery: rcode=0, ancount=0, return value=86
+12-31 17:03:24.171  5165  5195 I myCar   : weather: loaded
+12-31 17:03:24.520  5165  5193 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MyCarActivity]#0) as ready
+12-31 17:03:24.520  5165  5193 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MyCarActivity]#1) as ready
+12-31 17:03:24.526   635   679 W system_server: Failed to determine oat file name for dex location /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk: Dalvik cache directory does not exist
+12-31 17:03:24.530   635   679 I ActivityTaskManager: Displayed io.github.sirionero.mycar/.MyCarActivity for user 0: +1s471ms
+12-31 17:03:24.570   635   762 D ActivityManager: freezing 4626 it.plancia.ha
+12-31 17:03:25.487   635   781 I ImeTracker: io.github.sirionero.mycar:71b34bf2: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 17:03:25.511  1339  2290 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-31 17:03:25.512  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=io.github.sirionero.mycar, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 17:03:25.517   635  1128 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.sirionero.mycar and userId: 0
+12-31 17:03:25.680  5165  5165 D nativeloader: Load /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a/libmaplibre.so using class loader ns clns-9 (caller=/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk): ok
+12-31 17:03:25.758  5165  5165 I myCar   : the map's view made in 239 ms
+12-31 17:03:25.761  5165  5165 I ImeTracker: io.github.sirionero.mycar:71b34bf2: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 17:03:25.775   635   762 D ActivityManager: freezing 4676 it.xonos.ma
+12-31 17:03:25.856  5165  5220 D vulkan  : searching for layers in '/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/lib/arm64'
+12-31 17:03:25.857  5165  5220 D vulkan  : searching for layers in '/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a'
+12-31 17:03:25.898  5165  5220 E berberis: Unknown function is used with vkGetInstanceProcAddr: vkCmdBeginCustomResolveEXT
+12-31 17:03:26.273  5165  5220 E berberis: Unknown function is used with vkGetDeviceProcAddr: vkCmdBeginCustomResolveEXT
+12-31 17:03:26.756  5165  5165 I myCar   : the light map took myCar's colours on 52 of its layers
+12-31 17:03:26.954  2439  2439 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:26.988  5165  5165 I myCar   : the map's first frame, 1230 ms after it was made, nothing of the map on it yet
+12-31 17:03:28.202  1178  1439 D ImsResolver: maybeAddedImsService, packageName: com.google.android.settings.intelligence
+12-31 17:03:28.203  1178  1439 V ImsResolver: searchForImsServices: package=com.google.android.settings.intelligence, users=[UserHandle{0}]
+12-31 17:03:28.203  1178  1439 V ImsResolver: searchForImsServices: package=com.google.android.settings.intelligence, users=[UserHandle{0}]
+12-31 17:03:29.249  5165  5260 D ProfileInstaller: Skipping profile installation for io.github.sirionero.mycar
+12-31 17:03:33.189  5298  5298 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:03:33.225  5298  5298 I AndroidRuntime: Using default boot image
+12-31 17:03:33.225  5298  5298 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:03:33.584  3917  3917 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:33.669  1863  1863 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:33.674  3274  3274 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:33.782  5165  5171 W sirionero.mycar: Cleared Reference was only reachable from finalizer (only reported once)
+12-31 17:03:33.788  5165  5171 I sirionero.mycar: Background concurrent mark compact GC freed 4703KB AllocSpace bytes, 62(1512KB) LOS objects, 49% free, 3595KB/7191KB, paused 125us,858us total 202.156ms
+12-31 17:03:33.867  3928  3928 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:33.991  3930  3930 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:34.035  3929  3929 D ActivityThread: Package [io.github.sirionero.mycar] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-31 17:03:34.042  5298  5298 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:03:34.050  5298  5298 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:03:35.734   447  5472 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:35.735   447  5474 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:35.735   447  5475 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:35.740   447  5476 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:35.740   447  5476 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5993e675b0
+12-31 17:03:35.740   447  5476 I resolv  : doQuery: rcode=0, ancount=3, return value=123
+12-31 17:03:35.742   447  5478 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:35.742   447  5478 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5993e675b0
+12-31 17:03:35.742   447  5478 I resolv  : doQuery: rcode=0, ancount=3, return value=123
+12-31 17:03:35.748   447  5479 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:35.748   447  5479 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e60150
+12-31 17:03:35.748   447  5479 I resolv  : doQuery: rcode=0, ancount=3, return value=87
+12-31 17:03:35.748   447  5477 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:35.748   447  5477 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e60150
+12-31 17:03:35.748   447  5477 I resolv  : doQuery: rcode=0, ancount=3, return value=87
+12-31 17:03:35.749   447  5481 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:35.749   447  5481 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e60150
+12-31 17:03:35.749   447  5481 I resolv  : doQuery: rcode=0, ancount=3, return value=87
+12-31 17:03:35.751   447  5480 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:35.751   447  5480 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5993e675b0
+12-31 17:03:35.751   447  5480 I resolv  : doQuery: rcode=0, ancount=3, return value=123
+12-31 17:03:37.765  5298  5298 D AndroidRuntime: Shutting down VM
+12-31 17:03:39.215   635  1958 I ActivityManager: Force stopping io.github.sirionero.mycar appid=10216 user=0: from pid 5539
+12-31 17:03:39.224   635  1958 I ActivityManager: Killing 5165:io.github.sirionero.mycar/u0a216 (adj 0): stop io.github.sirionero.mycar due to from pid 5539
+12-31 17:03:39.227   635   679 E AppOps  : Operation not started: uid=10216 pkg=io.github.sirionero.mycar(null) op=MONITOR_HIGH_POWER_LOCATION
+12-31 17:03:39.229   635   679 E AppOps  : Operation not started: uid=10216 pkg=io.github.sirionero.mycar(null) op=MONITOR_LOCATION
+12-31 17:03:39.229   635   679 E AppOps  : Operation not started: uid=10216 pkg=io.github.sirionero.mycar(null) op=GPS
+12-31 17:03:39.233   635  1958 W ActivityTaskManager: Force removing ActivityRecord{93465685 u0 io.github.sirionero.mycar/.MyCarActivity t14 f}}: app died, no saved state
+12-31 17:03:39.236  1023  1080 V WindowManagerShell: Transition requested (#22): android.os.BinderProxy@f19fe9 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=0 lastActiveTime=159045 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cd0446e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 22 }
+12-31 17:03:39.285   635  1958 I AppsFilter: interaction: PackageSetting{c62ed1b com.android.microdroid.empty_payload/10195} -> PackageSetting{5243633 io.github.sirionero.mycar/10216} BLOCKED
+12-31 17:03:39.329   635   683 W ActivityTaskManager: Unable to send transaction to client proc io.github.sirionero.mycar: no app thread
+12-31 17:03:39.330   635   966 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package io.github.sirionero.mycar isStopped true
+12-31 17:03:39.335  1178  1178 D CarrierSvcBindHelper: onHandleForceStop: [io.github.sirionero.mycar]
+12-31 17:03:39.351   635   679 V WindowManager: Sent Transition (#22) createdAt=12-31 17:03:39.235 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=0 lastActiveTime=159045 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a45f841 Task{77cf66a #14 type=standard A=10216:io.github.sirionero.mycar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 22 }
+12-31 17:03:39.351   635   679 V WindowManager:         {WCT{RemoteToken{a45f841 Task{77cf66a #14 type=standard A=10216:io.github.sirionero.mycar}}} m=CLOSE f=NONE leash=Surface(name=Task=14)/@0x26add4b sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) epz=Point(1080, 1920) d=0 taskParent=-1},
+12-31 17:03:39.422   635  1125 V ActivityManager: Got obituary of 5165:io.github.sirionero.mycar
+12-31 17:03:39.424   635   927 I ImeTracker: io.github.sirionero.mycar:7e71f187: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-31 17:03:39.424   635   927 I ImeTracker: io.github.sirionero.mycar:7e71f187: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 17:03:39.434   635  1125 I WindowManager: WIN DEATH: Window{f80ab21 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}
+12-31 17:03:39.490   635   673 I ActivityTaskManager: Add Task{77cf66a #14 type=standard A=10216:io.github.sirionero.mycar} to hidden list because adding Task{b4ffb4e #15 type=standard A=10216:io.github.sirionero.mycar}
+12-31 17:03:39.490   635   673 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=io.github.sirionero.mycar/.MyCarActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-31 17:03:39.535   635  1125 W WindowManager: Exception thrown during dispatchAppVisibility Window{f80ab21 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity EXITING}
+12-31 17:03:39.549  5552  5552 I sirionero.mycar: Using CollectorTypeCMC GC.
+12-31 17:03:39.551  5552  5552 W sirionero.mycar: Unexpected CPU variant for x86: x86_64.
+12-31 17:03:39.551  5552  5552 W sirionero.mycar: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-31 17:03:39.551  1023  1080 V WindowManagerShell: Transition requested (#23): android.os.BinderProxy@9550a7e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} topActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=1 lastActiveTime=175188 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ddc0bdf} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{fc9302c io.github.sirionero.mycar.MyCarActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 1920) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 23 }
+12-31 17:03:39.551   635   689 I ActivityManager: Start proc 5552:io.github.sirionero.mycar/u0a216 for next-top-activity {io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}
+12-31 17:03:39.564   635  1125 I AppsFilter: interaction: PackageSetting{c62ed1b com.android.microdroid.empty_payload/10195} -> PackageSetting{44673b9 io.github.sirionero.mycar/10216} BLOCKED
+12-31 17:03:39.654   635   966 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package io.github.sirionero.mycar isStopped false
+12-31 17:03:39.798   635   679 V WindowManager: Sent Transition (#23) createdAt=12-31 17:03:39.475 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.sirionero.mycar/.MyCarActivity } baseActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} topActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} origActivity=null realActivity=ComponentInfo{io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity} numActivities=1 lastActiveTime=175188 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1a1295e Task{b4ffb4e #15 type=standard A=10216:io.github.sirionero.mycar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{b549a0c io.github.sirionero.mycar.MyCarActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(215, 420 - 865, 1500) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 1920) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 23 }
+12-31 17:03:39.799   635   679 V WindowManager:         {WCT{RemoteToken{1a1295e Task{b4ffb4e #15 type=standard A=10216:io.github.sirionero.mycar}}} m=OPEN f=NONE leash=Surface(name=Task=15)/@0x6895fe0 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) epz=Point(1080, 1920) d=0 taskParent=-1},
+12-31 17:03:39.848  5552  5552 E sirionero.mycar: Not starting debugger since process cannot load the jdwp agent.
+12-31 17:03:39.908  5552  5552 D nativeloader: Configuring clns-9 for other apk /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/lib/arm64:/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/io.github.sirionero.mycar
+12-31 17:03:39.929  5552  5552 I sirionero.mycar: AssetManager2(0x789826515318) locale list changing from [] to [en-US]
+12-31 17:03:39.930  5552  5552 V GraphicsEnvironment: io.github.sirionero.mycar is not listed in per-application setting
+12-31 17:03:39.931  5552  5552 V GraphicsEnvironment: io.github.sirionero.mycar is not listed in ANGLE allowlist or settings, returning default
+12-31 17:03:39.945  5552  5552 I sirionero.mycar: AssetManager2(0x78982650e8d8) locale list changing from [] to [en-US]
+12-31 17:03:39.961  5552  5552 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar/files/mycar-20261231-170339.log (process 5552)
+12-31 17:03:39.964  5552  5552 I myCar   : myCar ready
+12-31 17:03:39.969  5552  5552 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 17:03:39.978  5552  5573 I myCar   : last exit: stopped on request at 2026-12-31 17:03:39 (io.github.sirionero.mycar, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar due to from pid 5539
+12-31 17:03:40.004  5552  5578 I sirionero.mycar: AssetManager2(0x78982651b718) locale list changing from [] to [en-US]
+12-31 17:03:40.020  5552  5578 I sirionero.mycar: AssetManager2(0x789826514058) locale list changing from [] to [en-US]
+12-31 17:03:40.022   635  1720 D CoreBackPreview: Window{6f5185 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b8880b, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:03:40.023   635  1720 D CoreBackPreview: Window{6f5185 u0 io.github.sirionero.mycar/io.github.sirionero.mycar.MyCarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@38776e8, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:03:40.031  5552  5578 I sirionero.mycar: AssetManager2(0x78982651a778) locale list changing from [] to [en-US]
+12-31 17:03:40.047  5552  5578 I sirionero.mycar: AssetManager2(0x7898265181f8) locale list changing from [] to [en-US]
+12-31 17:03:40.055  5552  5578 I sirionero.mycar: AssetManager2(0x78982651b0d8) locale list changing from [] to [en-US]
+12-31 17:03:40.058  5552  5578 I sirionero.mycar: AssetManager2(0x78982651b3f8) locale list changing from [] to [en-US]
+12-31 17:03:40.071  5552  5578 I sirionero.mycar: AssetManager2(0x789826517898) locale list changing from [] to [en-US]
+12-31 17:03:40.076  5552  5578 I sirionero.mycar: AssetManager2(0x78982651aa98) locale list changing from [] to [en-US]
+12-31 17:03:40.080  5552  5578 I sirionero.mycar: AssetManager2(0x78982651adb8) locale list changing from [] to [en-US]
+12-31 17:03:40.087  5552  5578 I sirionero.mycar: AssetManager2(0x789826514ff8) locale list changing from [] to [en-US]
+12-31 17:03:40.089  5552  5578 I sirionero.mycar: AssetManager2(0x78982651c078) locale list changing from [] to [en-US]
+12-31 17:03:40.101  5552  5578 I sirionero.mycar: AssetManager2(0x789826520e98) locale list changing from [] to [en-US]
+12-31 17:03:40.104  5552  5578 I sirionero.mycar: AssetManager2(0x789826520218) locale list changing from [] to [en-US]
+12-31 17:03:40.107  5552  5578 I sirionero.mycar: AssetManager2(0x789826522478) locale list changing from [] to [en-US]
+12-31 17:03:40.109  5552  5578 I sirionero.mycar: AssetManager2(0x789826522798) locale list changing from [] to [en-US]
+12-31 17:03:40.116  5552  5578 I sirionero.mycar: AssetManager2(0x789826522dd8) locale list changing from [] to [en-US]
+12-31 17:03:40.118  5552  5578 I sirionero.mycar: AssetManager2(0x7898265217f8) locale list changing from [] to [en-US]
+12-31 17:03:40.124  5552  5578 I sirionero.mycar: AssetManager2(0x789826520858) locale list changing from [] to [en-US]
+12-31 17:03:40.142  5552  5578 I sirionero.mycar: AssetManager2(0x78982651d978) locale list changing from [] to [en-US]
+12-31 17:03:40.149  5552  5578 I sirionero.mycar: AssetManager2(0x78982651c9d8) locale list changing from [] to [en-US]
+12-31 17:03:40.316  5552  5578 I sirionero.mycar: AssetManager2(0x78982652ff38) locale list changing from [] to [en-US]
+12-31 17:03:40.341   447  5586 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:40.342  5552  5578 I myCar   : prefetch done in 345ms
+12-31 17:03:40.342   447  5587 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:40.342   447  5587 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e5f430
+12-31 17:03:40.343   447  5588 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:40.346   447  5587 I resolv  : doQuery: rcode=0, ancount=0, return value=86
+12-31 17:03:40.346   447  5588 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c58c3e69490
+12-31 17:03:40.346   447  5588 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-31 17:03:41.141  5552  5583 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MyCarActivity]#0) as ready
+12-31 17:03:41.141  5552  5583 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MyCarActivity]#1) as ready
+12-31 17:03:41.146   635   679 W system_server: Failed to determine oat file name for dex location /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk: Dalvik cache directory does not exist
+12-31 17:03:41.149   635   679 I ActivityTaskManager: Displayed io.github.sirionero.mycar/.MyCarActivity for user 0: +1s685ms
+12-31 17:03:42.002   635   781 I ImeTracker: io.github.sirionero.mycar:35c8a183: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 17:03:42.025  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=io.github.sirionero.mycar, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 17:03:42.039   635  1128 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.sirionero.mycar and userId: 0
+12-31 17:03:42.040  1339  1750 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-31 17:03:42.189  5552  5552 D nativeloader: Load /data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a/libmaplibre.so using class loader ns clns-9 (caller=/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk): ok
+12-31 17:03:42.278  5552  5552 I myCar   : the map's view made in 228 ms
+12-31 17:03:42.281  5552  5552 I ImeTracker: io.github.sirionero.mycar:35c8a183: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 17:03:42.530  5552  5611 D vulkan  : searching for layers in '/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/lib/arm64'
+12-31 17:03:42.534  5552  5611 D vulkan  : searching for layers in '/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/base.apk!/lib/arm64-v8a'
+12-31 17:03:42.561  5552  5611 E berberis: Unknown function is used with vkGetInstanceProcAddr: vkCmdBeginCustomResolveEXT
+12-31 17:03:42.582  5552  5611 E berberis: Unknown function is used with vkGetDeviceProcAddr: vkCmdBeginCustomResolveEXT
+12-31 17:03:42.642  5552  5552 I myCar   : the light map took myCar's colours on 52 of its layers
+12-31 17:03:42.667  5552  5552 I myCar   : the map's first frame, 389 ms after it was made, nothing of the map on it yet
+12-31 17:03:43.826   447  5619 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10216 0}
+12-31 17:03:43.827   447  5620 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:03:43.827   447  5621 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:03:43.827   447  5620 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5993e675b0
+12-31 17:03:43.827   447  5620 I resolv  : doQuery: rcode=0, ancount=3, return value=123
+12-31 17:03:43.827   447  5621 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e60150
+12-31 17:03:43.827   447  5621 I resolv  : doQuery: rcode=0, ancount=3, return value=87
+12-31 17:03:44.848  5552  5552 I myCar   : the map drew, 2570 ms after it was made
+12-31 17:03:45.573  5552  5629 D ProfileInstaller: Skipping profile installation for io.github.sirionero.mycar
+12-31 17:03:48.392  5552  5585 W myCar   : weather fetch failed: SocketTimeoutException
+12-31 17:03:52.089  5692  5692 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:03:52.096  5692  5692 I AndroidRuntime: Using default boot image
+12-31 17:03:52.096  5692  5692 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:03:52.196  5692  5692 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:03:52.199  5692  5692 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:03:53.253  5552  5561 W sirionero.mycar: Cleared Reference was only reachable from finalizer (only reported once)
+12-31 17:03:53.267  5692  5692 D AndroidRuntime: Shutting down VM
+12-31 17:03:54.233  5712  5714 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~7t4HL886FX6PNN3VtnpTMw==/io.github.sirionero.mycar--CLQUWUTZ-po7Lb7uiHCLA==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-31 17:03:54.310  5716  5716 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:03:54.313  5716  5716 I AndroidRuntime: Using default boot image
+12-31 17:03:54.313  5716  5716 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:03:54.398  5716  5716 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:03:54.404  5716  5716 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:03:55.449  5716  5716 D AndroidRuntime: Shutting down VM
+12-31 17:03:59.653  5740  5740 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:03:59.657  5740  5740 I AndroidRuntime: Using default boot image
+12-31 17:03:59.657  5740  5740 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:03:59.759  5740  5740 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:03:59.763  5740  5740 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:00.808  5740  5740 D AndroidRuntime: Shutting down VM
+12-31 17:04:01.737  5756  5756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:01.740  5756  5756 I AndroidRuntime: Using default boot image
+12-31 17:04:01.740  5756  5756 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:01.827  5756  5756 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:01.830  5756  5756 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:02.857  5756  5756 D AndroidRuntime: Shutting down VM
+12-31 17:04:06.818  5775  5775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:06.821  5775  5775 I AndroidRuntime: Using default boot image
+12-31 17:04:06.821  5775  5775 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:06.908  5775  5775 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:06.911  5775  5775 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:07.945  5775  5775 D AndroidRuntime: Shutting down VM
+12-31 17:04:08.966   447  5827 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10145 0}
+12-31 17:04:09.126   447  5828 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10145 0}
+12-31 17:04:09.126   447  5829 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:04:09.128   447  5829 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a13e6c610
+12-31 17:04:09.128   447  5829 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-31 17:04:09.129   447  5830 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:04:09.129   447  5830 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a03e652d0
+12-31 17:04:09.129   447  5830 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-31 17:04:10.482  5831  5831 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:10.486  5831  5831 I AndroidRuntime: Using default boot image
+12-31 17:04:10.486  5831  5831 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:10.569  5831  5831 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:10.572  5831  5831 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:10.673   447  5848 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-31 17:04:10.673   447  5848 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e5e2b0
+12-31 17:04:10.674   447  5849 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-31 17:04:10.674   447  5849 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a13e6bb90
+12-31 17:04:10.675   447  5850 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-31 17:04:10.675   447  5850 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e5f6d0
+12-31 17:04:10.676   447  5851 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-31 17:04:10.677   447  5852 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-31 17:04:10.677   447  5853 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:04:10.677   447  5853 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e5e2b0
+12-31 17:04:10.677   447  5853 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-31 17:04:10.678   447  5854 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:04:10.678   447  5854 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a43e5f6d0
+12-31 17:04:10.678   447  5854 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-31 17:04:10.678   447  5851 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-31 17:04:10.687   447  5855 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-31 17:04:10.687   447  5857 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 17:04:10.687   447  5857 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5993e687b0
+12-31 17:04:10.687   447  5856 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 17:04:10.687   447  5857 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-31 17:04:10.687   447  5856 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7c5a13e6bb90
+12-31 17:04:10.687   447  5856 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-31 17:04:11.597  5831  5831 D AndroidRuntime: Shutting down VM
+12-31 17:04:32.801  5871  5871 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:32.807  5871  5871 I AndroidRuntime: Using default boot image
+12-31 17:04:32.807  5871  5871 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:32.918  5871  5871 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:32.924  5871  5871 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:33.960  5871  5871 D AndroidRuntime: Shutting down VM
+12-31 17:04:36.925  5891  5891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:36.928  5891  5891 I AndroidRuntime: Using default boot image
+12-31 17:04:36.928  5891  5891 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:37.016  5891  5891 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:37.020  5891  5891 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:38.043  5891  5891 D AndroidRuntime: Shutting down VM
+12-31 17:04:38.966  5907  5907 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:38.969  5907  5907 I AndroidRuntime: Using default boot image
+12-31 17:04:38.969  5907  5907 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:39.056  5907  5907 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:39.059  5907  5907 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:40.086  5907  5907 D AndroidRuntime: Shutting down VM
+12-31 17:04:41.016  5921  5921 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:41.019  5921  5921 I AndroidRuntime: Using default boot image
+12-31 17:04:41.019  5921  5921 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:41.109  5921  5921 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:41.115  5921  5921 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:42.139  5921  5921 D AndroidRuntime: Shutting down VM
+12-31 17:04:46.095  5941  5941 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:04:46.098  5941  5941 I AndroidRuntime: Using default boot image
+12-31 17:04:46.098  5941  5941 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:04:46.182  5941  5941 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:04:46.188  5941  5941 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:04:47.222  5941  5941 D AndroidRuntime: Shutting down VM
+12-31 17:04:48.138   635  1127 D ActivityManager: sync unfroze 4676 it.xonos.ma for 7
+12-31 17:04:48.156  4676  4685 I Xonos   : Account passato a io.github.sirionero.mycar
+12-31 17:04:48.160  5552  5577 I myCar   : xonos: took the Xonos app's Music Assistant account
+12-31 17:05:08.461  5969  5969 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:05:08.465  5969  5969 I AndroidRuntime: Using default boot image
+12-31 17:05:08.465  5969  5969 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:05:08.568  5969  5969 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:05:08.572  5969  5969 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:05:09.606  5969  5969 D AndroidRuntime: Shutting down VM
+12-31 17:05:11.207  1178  1439 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.photos
+12-31 17:05:11.207  1178  1439 V ImsResolver: searchForImsServices: package=com.google.android.apps.photos, users=[UserHandle{0}]
+12-31 17:05:11.207  1178  1439 V ImsResolver: searchForImsServices: package=com.google.android.apps.photos, users=[UserHandle{0}]
+12-31 17:05:11.340  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: X with appInfoTitle: Xonos
+12-31 17:05:11.341  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: X with appInfoTitle: Xonos
+12-31 17:05:13.328  6045  6045 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 17:05:13.332  6045  6045 I AndroidRuntime: Using default boot image
+12-31 17:05:13.332  6045  6045 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:05:13.429  6045  6045 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:05:13.434  6045  6045 I AconfigPackage: com.android.intentresolver is mapped to system
+12-31 17:05:14.469  6045  6045 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b1e2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(147, 168 - 511, 183); boundsInWindow: Rect(147, 168 - 511, 183); packageName: io.github.sirionero.mycar; className: android.widget.TextView; text: Music Assistant address; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-31 17:05:14.472  6045  6045 D AndroidRuntime: Shutting down VM

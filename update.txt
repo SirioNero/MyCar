@@ -1,0 +1,9 @@
+--- the update over v0.8.3-beta ---
+before:  versionCode=59 minSdk=31 targetSdk=37 versionName=0.8.3-beta 
+the install: Success
+after:  versionCode=63 minSdk=31 targetSdk=37 versionName=0.8.7-beta 
+settings: 6 files, each as it was
+the flag's note: version_name">0.8.7-beta version_code" value="63 
+on screen at the second opening: 
+settings files changed by the first openings: 4 (MapboxSharedPreferences.xml mycar_home_map_guard.xml mycar_last_exit.xml update_flag.xml )
+no crash after the update
