@@ -2016,6 +2016,12 @@ locked_audio
 # The yes kept and the notifications' previews: the whole screen or one app (.github/kept-previews.sh).
 source .github/kept-previews.sh
 
+# Android's red sign of a shared screen and the other notifications (.github/red-chip.sh).
+source .github/red-chip.sh
+
+# Android's Wireless debugging on the emulator, and myCar's way through it (.github/wireless-debug.sh).
+source .github/wireless-debug.sh
+
 # Music on the phone (ui/MusicSettings.kt): Xonos's switch and settings, Spotify turned on (its
 # sign-in on the phone, the page in myCar's own web engine), "Add a service" with Deezer ticked.
 tap_last_text() {
