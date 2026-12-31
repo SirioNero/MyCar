@@ -1309,6 +1309,18 @@ Tutti i token in un solo posto, `car/design/`:
   telefono"), Widevine nel WebView di Vanadium. JS controllato con `node --check`. In CI (22 dicembre, API 34, senza account: `music-spotify`,
   `music-spotify-search`, `music-soundcloud-play`, `music-youtube-music-play`) nessun crash, la diagnosi non scrive righe
   e le sequenze del log sono quelle di `main`. Non provato: con un account Spotify (la diagnosi che scatta davvero).
+  **0.8.7, client hints da computer** (log del 30 dicembre: 0.8.3-beta, Pixel Fold con Android 17, Pioneer senza cavo,
+  account gratuito, «Hide the phone's Spotify app» spuntato). La pagina prendeva il Play e non creava nessun elemento
+  audio (`"media":[]`), senza errori, con `"remote":false`; il probe diceva `"mobile":true,"platform":"Android"`
+  sotto lo user agent da computer. In Vanadium col «Sito desktop», un computer in tutte e due, lo stesso account
+  suona. Ora le pagine del lettore dell'auto (`WebMusicPage`, tutti i servizi) hanno anche client hints da computer
+  (`webmusic/ComputerBrowser.kt` + `ComputerBrowserTest`, `ComputerBrowserHints.kt`: Linux, non mobile, x86, 64 bit,
+  senza modello e senza il marchio «Android WebView»); `ComputerBrowser.OS` è il sistema dello user agent di
+  `userAgentFor`. L'accesso resta col telefono (`phoneBrowserIdentity`), la porta di myGlass com'era. È un'ipotesi,
+  non provata con un account gratuito. «connecting to Spotify's library» in quel log è il lettore di myCar per la
+  pagina (`SpotifyMusicService`, etichetta «Spotify», radice "root"), non l'app Spotify: per `com.spotify.music` myCar
+  va dritto alla sessione (`KnownApps.playerWorks` → `attachToSession`, che legge solo le sessioni attive) e non la
+  avvia.
 - **Schermo condiviso**: con la musica accesa il player sta da solo accanto alla mappa
   (`CarNavigator.sidePanel` parte da `CONTROLS`), come nella vecchia barra in basso; la X lo
   chiude per il viaggio, un tocco sul brano nel dock lo riporta o lo toglie, tenerlo premuto apre
@@ -1990,6 +2002,15 @@ Tutti i token in un solo posto, `car/design/`:
   un'autoradio che si prenda e ridia lo schermo, e `FakeHeadUnit` arriva al ServiceDiscovery, non al video (servirebbero
   encoder e schermo virtuale di Android). La ripresa funzionava già almeno sulla Caravelle della #55 (tre cambi di
   schermo, tutti i fotogrammi confermati). Non provata in auto.
+- **Il numero di serie dell'auto fuori dal log** (0.8.7; dal coordinatore, che l'ha visto in un log): la
+  ServiceDiscoveryResponse lo porta due volte, nel campo 5 (già tolto) e nel campo 4 delle informazioni dell'autoradio
+  (campo 17, che mandano le autoradio più nuove: marca 1, modello 2, anno 3, id del veicolo 4…), e senza cavo la
+  VersionRequest dell'auto finiva nel log come byte. Ora `Protobuf.describe(data, indent) { path -> … }` lascia fuori i
+  campi scelti per percorso (`listOf(17, 4)`), solo con la misura, mai letti come testo o come messaggio;
+  `ServiceDiscovery.describeForLog` toglie i due numeri di serie e l'indirizzo Bluetooth (`ServiceDiscoveryLogTest`);
+  sul canale Bluetooth la VersionRequest e i messaggi sconosciuti vanno nel log campo per campo, senza niente di
+  scritto (`WirelessVersion.forLog`, `WirelessVersionTest`). Le altre stampe in esadecimale (audio, csd, ByeBye) non
+  portano dati dell'auto.
 - **Come è finito il processo di prima** (0.7, `LastExit.kt`): un crash nativo (motore web, grafica,
   sherpa-onnx) o Android che chiude myCar non lasciano righe nel log: il file si ferma. All'avvio
   (`MyCarActivity`, e l'anteprima) myCar scrive le uscite nuove da `ApplicationExitInfo` ("last exit:"
