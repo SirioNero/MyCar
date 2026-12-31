@@ -3125,6 +3125,62 @@ Tutti i token in un solo posto, `car/design/`:
   dell'emulatore c'è posto per un segno solo); col sì tenuto e niente viaggio resta solo il rosso. Su Android 16
   dell'emulatore il flag non c'è (niente segno promosso): la barra mostra un'icona di myCar (prima l'auto), e le notifiche
   di myCar sono raggruppate da Android. Non provato: su un telefono vero, GrapheneOS.
+  **Dalla 0.8.7 la promozione non si chiede più** (richiesta dell'utente del 31 dicembre: «dobbiamo farlo diventare tipo
+  una notifica persistente (esempio quelle di own track) e non come notifica principale»): in SystemUI di Android 17
+  qualsiasi segno accanto all'orologio (il rosso, o Roger promosso) toglie dalla barra le icone di TUTTE le altre
+  notifiche (`HomeStatusBarViewModel.isNotificationIconContainerVisible`, ramo 17 di GrapheneOS; visto negli scatti
+  `red-chip`). La notifica del viaggio resta una notifica in corso con Roger, nel canale `mycar_session` (IMPORTANCE_LOW,
+  come quello di OwnTracks: `NOTIFICATION_CHANNEL_ONGOING`, IMPORTANCE_LOW): nella tendina sotto «Silenziose»; nella barra
+  solo se l'utente spegne «Nascondi le notifiche silenziose nella barra di stato», acceso di predefinito
+  (`PreferencesHelper.DEFAULT_HIDE_SILENT_STATUS_BAR_ICONS = true`). `POST_PROMOTED_NOTIFICATIONS` è solo nel manifest della
+  build di prova, dove `StatusIcon.testChip` (aspetti `chip`, `chip-text` di `StatusIconReceiver`) la chiede ancora, per il
+  confronto.
+- **Senza computer: i due permessi col Debug wireless** (0.8.7; richiesta dell'utente del 31 dicembre: «con il comando
+  che serve per farlo, senza passare dal computer ma solo passando da my car, con tutte le possibili spiegazioni prima di
+  lanciarlo, in modo che sia l'utente che se lo lancia»; `adb/`, `ui/NoComputerScreen.kt`, `ui/NoComputerSettings.kt`, testi
+  `strings_no_computer.xml`). I due comandi che Come collegarsi dava per il computer (`appops set <pacchetto> PROJECT_MEDIA
+  allow`, `pm grant <pacchetto> android.permission.WRITE_SECURE_SETTINGS`) myCar li esegue da sé attraverso il Debug
+  wireless di Android, sul telefono stesso. **Dove**: Impostazioni > Connessione > «Permessi senza computer» (sezione
+  «Permessi di Android», con «Tocco di myCar, in Accessibilità»), e una scheda in Come collegarsi. **La schermata**: prima
+  tutto (che cosa fa ogni comando, i comandi parola per parola, che cos'è il Debug wireless, i rischi, una volta sola e come
+  tornare indietro coi due comandi opposti, che cosa ha ora il telefono), poi che cosa serve (Opzioni sviluppatore, Wi-Fi,
+  «Dispositivi nelle vicinanze» da Android 17 per la ricerca mDNS: `NsdService` la vuole, le notifiche di myCar), poi Avvia
+  e, coi permessi dati, «Ritirali». **Lo fa l'utente**: Avvia mette la notifica col campo per il codice (`SelfGrantNotice`,
+  `RemoteInput`, ricevitore non esportato `SelfGrantReceiver` con `goAsync`) e apre le Opzioni sviluppatore col Debug wireless
+  in vista (`:settings:fragment_args_key` = `toggle_adb_wireless`); l'utente accende «Usa Debug wireless», apre «Accoppia
+  dispositivo con codice di accoppiamento», abbassa le notifiche e scrive le sei cifre in quella di myCar (la finestra di
+  Android resta aperta solo con Impostazioni davanti: per questo il campo è nella notifica, come fa Shizuku). myCar non
+  preme niente nelle impostazioni di Android. **Poi myCar** (`SelfGrant`): cerca il servizio `_adb-tls-pairing._tcp` con
+  mDNS (`AdbServiceFinder`, solo se il suo indirizzo è uno di quelli del telefono), si accoppia su 127.0.0.1 (mai un altro
+  dispositivo) con una chiave RSA-2048 fatta per quella corsa e tenuta solo in memoria (`AdbKey`), cerca
+  `_adb-tls-connect._tcp` col nome (il GUID) che l'accoppiamento ha dato, si collega su 127.0.0.1, esegue quei due comandi e
+  nessun altro (`shell,v2,raw:`, coi codici d'uscita), rilegge da Android se hanno preso (`LockedAudioAsk.answeredWithoutWindow`,
+  `ScreenShareGuard.canLift`), dice che cosa ha risposto Android e che cosa fare dopo: in «Dispositivi accoppiati» myCar,
+  «Elimina», poi spegnere «Usa Debug wireless». La chiave va via con la corsa; il codice va solo nell'accoppiamento (mai nel
+  log, in un file, nelle statistiche; nel log di Android invece lo scrive Android stesso: AdbDebuggingManager
+  «updateUIPairCode»). Se il codice arriva dopo che Android ha chiuso myCar, la notifica porta il lavoro da fare
+  (`EXTRA_JOB`). Se la ricerca mDNS non trova la finestra, si può scrivere il codice, uno spazio e la porta di «Indirizzo IP e
+  porta» (`PairingText` + test). **Scritto a mano, senza librerie**: SPAKE2 come BoringSSL (`Spake2`, `Edwards25519`: M e N
+  dai loro semi, che non stanno nel sottogruppo di ordine primo, e lo scalare della password reso multiplo di 8 come fa
+  BoringSSL, il suo «password scalar hack»), la cifratura dell'accoppiamento (`PairingCipher`: HKDF-SHA256 senza sale,
+  AES-128-GCM con contatori), lo scambio (`PairingExchange`: password = codice + 64 byte esportati dalla sessione TLS 1.3 con
+  l'etichetta «adb-label\0», `android.net.ssl.SSLSockets.exportKeyingMaterial`), il protocollo di adb (`AdbProtocol`: CNXN,
+  STLS, TLS col certificato della chiave accoppiata, `SelfSignedCert.certificateFor`, poi la shell v2), la chiave nel formato
+  di adb (`AdbKey.encodePublicKey`, android_pubkey_encode). Test JVM (`Spake2Test` coi vettori di un riferimento in Python
+  scritto a parte dalle formule di RFC 8032, `PairingExchangeTest` coi vettori del pacchetto `cryptography` di Python e i due
+  lati, `AdbProtocolTest` contro un adbd finto su TLS 1.3, `PairingTextTest`). Togliere WRITE_SECURE_SETTINGS non chiude
+  myCar (in Android 17 solo i permessi runtime chiudono l'app, `PermissionService.onDevicePermissionFlagsChanged`).
+  **Nessun comando toglie il segno rosso** (fase 1, sorgenti di SystemUI del ramo 17 di GrapheneOS): il chip della
+  condivisione non ha flag né impostazione; `cmd statusbar send-disable-flag` non tocca i chip; l'aspetto alternativo
+  (`config_largeScreenPrivacyIndicator`) è una risorsa di SystemUI, cambiabile solo con un overlay, e `cmd overlay
+  fabricate` vuole root; l'esenzione per app dalla protezione delle notifiche (`RECORD_SENSITIVE_CONTENT`) è solo
+  signature. Con una proiezione solo audio il chip è a sola icona (`ProjectionChipModel.ContentType.Audio`).
+  Scatto `wireless-debug` (solo se nominato, `.github/wireless-debug.sh`): prima l'adb del runner si accoppia e si collega
+  attraverso 127.0.0.1 del telefono (`adb forward`), poi la strada di myCar intera (Avvia, finestra di Android, codice letto
+  dal dialogo e scritto nella notifica, comandi, `appops get` e `dumpsys package`, «Elimina» nei dispositivi accoppiati), poi
+  «Ritirali» allo stesso modo; il codice è coperto in quello che si pubblica. L'emulatore della CI ha `ro.adb.secure=0`
+  (immagine userdebug): lì adbd forse non controlla la chiave alla connessione, che su un telefono vero si controlla.
+  (RISULTATI: da scrivere)
 - **Tastiera dell'auto nelle lingue di myCar** (dopo la 0.8.2, branch `feature/car-keyboard-layouts`; dal forum di
   GrapheneOS, #87: la tastiera era solo QWERTY, senza accenti; `car/KeyboardLayouts.kt` + `KeyboardLayoutsTest`,
   `car/KeyboardSetting.kt`, `ui/KeyboardSettings.kt`, testi `strings_car_keyboard.xml`; chiave `car_keyboard`, del
