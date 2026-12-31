@@ -1,0 +1,28 @@
+14:11:03.721 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-141103.log (process 11479)
+14:11:03.751 I APP   last exit: stopped on request at 2026-12-31 14:11:02 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 11436
+14:11:03.802 I APP   preview: Compose's composition stack traces on
+14:11:03.890 I APP   projecting 1920x720 @ 240dpi
+14:11:03.895 I APP   preview: displayId=5
+14:11:03.898 I APP   preview: script of 4 steps, seed 7
+14:11:04.673 I APP   prefetch done in 654ms
+14:11:05.305 I APP   weather: loaded
+14:11:06.545 E APP   preview: no frame yet for step 0
+14:11:06.765 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en: available (0)
+14:11:07.048 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+14:11:07.079 I APP   host: binding to app.vela/.car.VelaCarAppService
+14:11:07.196 I APP   host: bound; requesting app info
+14:11:07.202 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+14:11:07.205 I APP   host: handshake accepted; creating the app
+14:11:07.290 I APP   host: created; starting
+14:11:07.302 I APP   host: app asked for a surface (callback=true)
+14:11:07.418 I APP   ============================================================
+14:11:07.418 I APP   VERDICT: app.vela accepted myCar as a template host
+14:11:07.418 I APP   Handshake completed at car API level 8.
+14:11:07.418 I APP   ============================================================
+14:11:07.536 I APP   stage: surface ready at 1776x720
+14:11:07.563 I APP   host: lent the app a 1776x720 @240dpi surface
+14:11:07.730 I APP   host: template = NavigationTemplate
+14:11:07.765 I APP   host: map start: NavigationTemplate counts as other
+14:11:10.802 I APP   preview: step 2: wrote car-1920x720.png
+14:11:12.983 I APP   preview: step 4: wrote car-1920x720-later.png
+14:11:12.984 I APP   preview: script done after 4 steps
