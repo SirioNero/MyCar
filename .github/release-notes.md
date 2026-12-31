@@ -1,15 +1,37 @@
-myCar 0.8.6: two fixes from drivers' logs. With "Remember my choice", switching the car's sound to Bluetooth and back during a drive no longer brings Android's question back; and when the car gives its screen back after showing its own, myCar starts the picture again as at the start of a drive. It also brings everything from 0.8.5, which came out only as test builds: a new Home on the phone with a map and a bar to look up a place and send it to the car, notifications you can read while myCar keeps Android's yes, Roger in the status bar, and Search from myGlass.
+myCar 0.8.7: the two one-time permissions of How to connect, now without a computer. Settings > Connection > "Permissions without a computer" explains them, then myCar gives them to itself through Android's Wireless debugging once you start it: Android stops asking before the car's audio, and notifications keep their text while the sound goes through myCar. Android's red sign of a shared screen stays while myCar sends the sound: no app can hide it. Roger no longer asks for a chip next to the clock, and Settings > Connection links myCar touch in Accessibility. It also brings everything from 0.8.6 and 0.8.5, which came out only as test builds.
 
-## Remember my choice, during a drive
+## Without a computer
+- How to connect has always offered two commands for a computer (adb): one stops Android's question "Share your screen with myCar?" before the car's audio (PROJECT_MEDIA), the other lets myCar keep notifications readable while it sends the sound to the car (WRITE_SECURE_SETTINGS). Settings > Connection > "Permissions without a computer" (also in How to connect) gives the same two from the phone alone.
+- First, everything: what each command does, word for word; what Wireless debugging is; the risks (while it's on, a device on the same Wi-Fi that you pair with a code can control the phone); that it's done once and stays through restarts and updates; how to go back ("Take them back" runs the two opposite commands the same way, and uninstalling myCar takes them away too).
+- Then you do it. Start puts up a notification with a field for the code and opens Wireless debugging in Android's settings. There you turn on "Use wireless debugging" (the first time, Android asks about the Wi-Fi network), open "Pair device with pairing code", pull down the notifications and type the six digits in myCar's. myCar presses nothing in Android's settings.
+- myCar then finds Android's pairing window on this phone, and only on this phone (it connects to 127.0.0.1, never to another device), pairs with a key made for this run and kept in memory only, runs exactly those two commands and no other, and reads back from Android whether they took. It shows what Android answered, and says how to forget myCar under "Paired devices" and to turn Wireless debugging off. The key is gone at the end. The code goes into the pairing and nowhere else: not into myCar's log, nor its files. (Android writes it in its own system log while its window is open, as it does for any pairing.)
+- From Android 17, myCar needs "Nearby devices" to find Wireless debugging on the phone; the screen asks for it.
+- Pairing and adb's connection are written in myCar itself, from the published protocols (SPAKE2 as BoringSSL does it, adb's pairing cipher, adb over TLS and its shell), with tests against known values: no new library, no other app.
+
+## Notifications during the car's audio
+- With the permission for protected settings, notifications now keep their text while the sound goes through myCar. Until now Android hid it all the same: myCar switched the protection off a few milliseconds before the capture started, and Android, which decides at that moment, read the setting a little later. Now the capture starts 1.5 seconds after the protection is switched off.
+
+## The red sign, Roger, and myCar touch
+- Android shows its red sign of a shared screen for as long as an app captures the phone's sound, and on Android 17 any sign next to the clock also hides every other notification's icon in the status bar. No app can remove or change the red sign: in Android's code it has no setting, and nothing a computer can run changes it either.
+- So the drive's notification no longer asks Android to promote it (from 0.8.5, Android 17 showed Roger in a chip next to the clock): that chip, too, hid the other notifications' icons. Roger stays the icon of myCar's notifications; the drive's is an ongoing notification like other apps' (OwnTracks', say), in the shade among the silent ones.
+- With the one-time permission that stops Android's question (now also without a computer) and myCar touch on in Accessibility, or a car that connects by itself, every drive gets Android's yes with no tap: myCar keeps the yes only around the drive, and the red sign goes with it. Settings > Connection now links myCar touch in Android's Accessibility, with what it's for; "Remember my choice" says when turning it on would let the red sign go with the drive.
+
+## Checked
+- (to fill)
+
+## Cars
+- Kia Telluride 2021, wired, and Toyota Yaris Cross 2026, wireless, reported by myCar drivers, are in CARS.md.
+
+## Remember my choice, during a drive, from 0.8.6
 - With the car's sound through myCar, the sound button in the player (or Car audio in the settings) puts the car on Bluetooth and back. With every car on Bluetooth after that tap, myCar let Android's yes go at once, and the tap back to myCar a few seconds later put Android's question up in the middle of the drive. A driver's log showed it twice in one drive, once with a "no" before the "yes".
 - Now myCar keeps the yes while the car is connected, and the way back starts the sound with no question. If the car is still on Bluetooth when the drive ends, the yes goes then, as before: with every car on Bluetooth, no drive would use it.
 
-## The picture after the car's own screen
+## The picture after the car's own screen, from 0.8.6
 - When the car gives its screen back after showing one of its own (its radio, its menu, a short stop), myCar now starts the picture again the way it does at the start of a drive: first the messages the car needs to decode it, then the frames from a whole picture (a keyframe) on. Before, a few frames that can't be decoded on their own could go first, and for an instant a frame could go ahead of the start.
 - **A change to try.** It comes from the log of a Volkswagen Golf 8 (MIB3) whose screen stays black after a short stop: in that log, after the car gave its screen back, it confirmed none of myCar's frames. It hasn't been tried in that car, nor in any other: CI's emulator has no head unit to take its screen back. If the screen still stays black, the log of that drive helps (Settings > Help and tools > Live logs > "Save as file").
 - A whole picture that's late doesn't hold the screen long: myCar asks for it again after half a second, and after 6 seconds it sends the frames as they come, as before.
 
-## Checked
+## Checked in 0.8.6
 - Built and unit-tested in CI: the rule that keeps the yes while the car is connected, and the order of the picture's restart (from a whole picture on; asked again after half a second; after 6 seconds, the frames as they come).
 - The yes kept during a drive, in CI's emulator with Android 17 and Android 14, with a test drive whose car says who it is: with the car connected, Bluetooth and back as the player's button does it; the yes stays and the way back starts the sound with no question (no question in that stretch); Bluetooth again and the car going: the yes goes then. The other steps of the same check as before, and no crash. Again on Android 17 on this version's last code.
 - The update, with this version signed with myCar's key: over the published 0.8.5-alpha2 on Android 17, and over the published 0.8.3-beta on Android 16. Android takes it, the settings stay file by file, the flag of an update comes up, nothing crashes, and Home Assistant and Music Assistant are reached at home.
@@ -46,7 +68,7 @@ What it does:
 
 ## Status bar, from 0.8.5
 - myCar's notifications (the drive, the car's audio and the yes kept, the position during a drive, the phone's screen shared) have the Roger icon.
-- From Android 16 the drive's notification asks Android to promote it while the car shows myCar. Android 17 then shows Roger in a chip next to the clock, hidden while myCar is on the phone's screen and while the phone is locked. The chip can be turned off in myCar's notification settings.
+- In 0.8.5 and 0.8.6, from Android 16, the drive's notification asked Android to promote it while the car showed myCar, and Android 17 showed Roger in a chip next to the clock. 0.8.7 takes that chip away again: see "The red sign, Roger, and myCar touch" above.
 
 ## Search from myGlass, from 0.8.5
 - myGlass is a Home screen (a launcher) by myCar's author. Its search can now find songs and videos in the services that are on in myCar's Music settings (Spotify, YouTube Music, SoundCloud) and on YouTube from Cinema. It needs myGlass 0.9.0 or newer; without myGlass on the phone nothing changes, and nothing new shows.
