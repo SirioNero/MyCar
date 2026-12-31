@@ -44,12 +44,10 @@
     <string name="no_computer_step_wifi">Wi-Fi</string>
     <string name="no_computer_step_wifi_on">Connected</string>
     <string name="no_computer_step_wifi_off">Connect the phone to a Wi-Fi network.</string>
-    <string name="no_computer_step_nearby">Nearby devices</string>
     <string name="no_computer_step_nearby_on">Allowed</string>
     <string name="no_computer_step_nearby_off">From Android 17, myCar needs it to find Wireless debugging on this phone.</string>
     <string name="no_computer_step_notifications">myCar\'s notifications</string>
     <string name="no_computer_step_notifications_off">The code is typed in myCar\'s notification: allow it.</string>
-    <string name="no_computer_allow">Allow</string>
     <string name="no_computer_start_how">Tap Start: myCar puts up a notification with a field for the code, and opens Wireless debugging. There, turn on Use wireless debugging (the first time Android asks about the network: Allow), then tap Pair device with pairing code. Pull down the notifications and type the six digits in myCar\'s: Android\'s window stays open meanwhile.</string>
     <string name="no_computer_start">Start</string>
     <string name="no_computer_take_back">Take them back</string>

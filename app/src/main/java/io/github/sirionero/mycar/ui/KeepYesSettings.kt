@@ -22,6 +22,7 @@ import io.github.sirionero.mycar.audio.AudioRoute
 import io.github.sirionero.mycar.audio.CarAudio
 import io.github.sirionero.mycar.audio.KeepYes
 import io.github.sirionero.mycar.audio.KeptYes
+import io.github.sirionero.mycar.audio.LockedAudioAsk
 import io.github.sirionero.mycar.audio.PrepareCarAudio
 
 /**
@@ -45,13 +46,19 @@ internal fun KeepYesRows(route: AudioRoute) {
     )
     // Android answers with no window and myCar asks over the lock: kept only around the drive (KeptYesRules.inEffect).
     val inEffect = remember(keep, kept) { KeptYes.inEffect(context) }
+    // Android answers with no window, but myCar can't ask over the lock: the yes kept is what starts the sound with
+    // the phone in a pocket, and with it Android's red sign stays. myCar touch (or a car that connects by itself) is
+    // what lets it go with the drive: said here, where the red sign is chosen.
+    val noWindowOnly = remember(keep, kept) {
+        keep != KeepYes.DRIVE && LockedAudioAsk.answeredWithoutWindow(context) && !LockedAudioAsk.mayOpenOverLock(context)
+    }
     SettingsRow(
         stringResource(R.string.keep_yes_title),
         Modifier.clickable { open = true },
-        subtitle = if (inEffect != keep) {
-            stringResource(R.string.keep_yes_no_window)
-        } else {
-            options.firstOrNull { it.value == keep }?.label
+        subtitle = when {
+            inEffect != keep -> stringResource(R.string.keep_yes_no_window)
+            noWindowOnly -> options.firstOrNull { it.value == keep }?.label.orEmpty() + "\n" + stringResource(R.string.keep_yes_no_window_touch)
+            else -> options.firstOrNull { it.value == keep }?.label
         },
     )
     if (open) {

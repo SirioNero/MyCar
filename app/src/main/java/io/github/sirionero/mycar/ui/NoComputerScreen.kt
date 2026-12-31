@@ -151,9 +151,9 @@ fun NoComputerScreen(onBack: () -> Unit) {
                 }
                 if (LocalNetwork.asked) {
                     SettingsDivider()
-                    NeedRow(R.string.no_computer_step_nearby, nearby, R.string.no_computer_step_nearby_on, R.string.no_computer_step_nearby_off) {
+                    NeedRow(R.string.setup_group_nearby_devices, nearby, R.string.no_computer_step_nearby_on, R.string.no_computer_step_nearby_off) {
                         FilledTonalButton(onClick = { askNearby.launch(LocalNetwork.PERMISSION) }) {
-                            Text(stringResource(R.string.no_computer_allow))
+                            Text(stringResource(R.string.common_allow))
                         }
                     }
                 }
@@ -161,7 +161,7 @@ fun NoComputerScreen(onBack: () -> Unit) {
                     SettingsDivider()
                     NeedRow(R.string.no_computer_step_notifications, false, R.string.no_computer_step_nearby_on, R.string.no_computer_step_notifications_off) {
                         FilledTonalButton(onClick = { askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) {
-                            Text(stringResource(R.string.no_computer_allow))
+                            Text(stringResource(R.string.common_allow))
                         }
                     }
                 }

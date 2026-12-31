@@ -29,6 +29,7 @@ and some don't say.
 | Hyundai Santa Fe | 2017 | Wired (reported by a myCar driver) |
 | Jeep Cherokee | 2019 | Uconnect 8.4 (Delphi) |
 | Jeep Cherokee | 2027 | (reported by a myCar driver) |
+| Kia Telluride | 2021 | Wired (reported by a myCar driver) |
 | Mazda | 2018 | Wired; needs the phone's Bluetooth address in Settings > Connection (reported by a myCar driver) |
 | Mazda 2 Hybrid | 2022 | Wired (reported by a myCar driver) |
 | Mazda 6 | 2015 | MZD Connect with firmware 74.00 and the newer USB hub (sold as a retrofit kit); needs the phone's Bluetooth address in Settings > Connection (reported by a myCar driver) |
@@ -44,6 +45,7 @@ and some don't say.
 | Toyota GR86 | | (reported by a myCar driver) |
 | Toyota RAV4 | 2020 | Pioneer T1 |
 | Toyota RAV4 | 2026 | Wired, with the CarService certificate; wireless doesn't work yet (reported by a myCar driver) |
+| Toyota Yaris Cross | 2026 | Wireless (reported by a myCar driver) |
 | Volkswagen | 2018 | MIB Standard2 (Delphi) |
 | Volkswagen | 2024 | ICAS3 |
 | Volkswagen Golf 8 | 2023 | With the CarService certificate (reported by a myCar driver) |

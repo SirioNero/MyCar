@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Connection -->
+    <string name="settings_android_permissions">Permessi di Android</string>
+    <string name="settings_touch_title">Tocco di myCar, in Accessibilità</string>
+    <string name="settings_touch_for">Con Tocco di myCar attivo, myCar può aprire la sua schermata sopra il blocco quando serve all\'auto: la domanda di Android per l\'audio in auto, l\'assistente. Ripete anche i tocchi dell\'auto quando condividi lo schermo del telefono. myCar non legge quello che c\'è sullo schermo.</string>
+    <string name="settings_touch_restricted">Se Android dice che è un\'impostazione con limitazioni: apri le informazioni app di myCar, tocca ⋮, poi «Consenti impostazioni con limitazioni».</string>
+    <string name="no_computer_row">Permessi senza computer</string>
+    <string name="no_computer_row_given">Dati: Android non chiede, e le notifiche restano leggibili</string>
+    <string name="no_computer_row_partly">Uno dei due è dato</string>
+    <string name="no_computer_row_not_given">Perché Android smetta di chiedere, e le notifiche restino leggibili</string>
+    <string name="no_computer_help_line">myCar può eseguire da sé questi due comandi, su questo telefono, attraverso il Debug wireless di Android: senza computer.</string>
+
+    <!-- The screen -->
+    <string name="no_computer_title">Senza computer</string>
+    <string name="no_computer_intro">Due permessi di Android rendono più semplice l\'audio in auto tramite myCar. Si danno una volta sola, con due comandi: col computer è adb, come dice Come collegarsi. Qui myCar esegue da sé gli stessi due comandi, attraverso il Debug wireless di Android, quando lo avvii tu.</string>
+    <string name="no_computer_commands_title">I due comandi</string>
+    <string name="no_computer_cmd_media">Android non chiede più «Condividere lo schermo con myCar?» prima dell\'audio in auto. Mentre il suono passa da myCar, Android mostra comunque il segno rosso dello schermo condiviso: nessuna app può toglierlo.</string>
+    <string name="no_computer_lock_note">Col telefono bloccato il suono parte da solo solo con Tocco di myCar attivo in Accessibilità, o con un\'auto che si collega da sola (Impostazioni > Connessione).</string>
+    <string name="no_computer_cmd_settings">myCar può cambiare le impostazioni protette di Android. Ne cambia una sola: mentre manda il suono all\'auto, spegne la protezione che nasconde il testo delle notifiche durante una condivisione dello schermo, poi la riaccende. Un\'app con questo permesso potrebbe cambiare altre impostazioni protette; myCar no.</string>
+    <string name="no_computer_what_title">Che cos\'è il Debug wireless</string>
+    <string name="no_computer_what">Un\'opzione sviluppatore di Android: un dispositivo accoppiato col telefono può eseguire comandi su di lui, come un computer col cavo. Qui quel dispositivo è myCar stessa, e si collega solo a questo telefono. Serve una rete Wi-Fi, anche senza internet; la prima volta Android chiede se consentirlo su quella rete.</string>
+    <string name="no_computer_risks_title">Prima di cominciare</string>
+    <string name="no_computer_risks">Finché il Debug wireless è attivo, un dispositivo sulla stessa Wi-Fi che accoppi con un codice può comandare il telefono: spegnilo quando hai finito. La chiave di accoppiamento di myCar esiste solo in memoria, per questo, e alla fine non c\'è più. Dai questi permessi solo se ti fidi di myCar: il suo codice sorgente è pubblico.</string>
+    <string name="no_computer_once_title">Una volta sola, e come tornare indietro</string>
+    <string name="no_computer_once">I permessi restano finché non li ritiri o disinstalli myCar, anche dopo i riavvii e gli aggiornamenti. «Ritirali», in fondo, esegue allo stesso modo questi due comandi:</string>
+    <string name="no_computer_held_title">Su questo telefono ora</string>
+    <string name="no_computer_held_media_yes">Android non chiede prima dell\'audio in auto</string>
+    <string name="no_computer_held_media_no">Android chiede prima dell\'audio in auto</string>
+    <string name="no_computer_held_settings_yes">Le notifiche restano leggibili durante l\'audio in auto</string>
+    <string name="no_computer_held_settings_no">Le notifiche perdono il testo durante l\'audio in auto</string>
+    <string name="no_computer_steps_title">Che cosa serve</string>
+    <string name="no_computer_step_dev">Opzioni sviluppatore</string>
+    <string name="no_computer_step_dev_on">Attive</string>
+    <string name="no_computer_step_dev_off">Spente: in Informazioni sul telefono, tocca sette volte Numero build.</string>
+    <string name="no_computer_open_about">Apri Informazioni sul telefono</string>
+    <string name="no_computer_step_wifi">Wi-Fi</string>
+    <string name="no_computer_step_wifi_on">Collegato</string>
+    <string name="no_computer_step_wifi_off">Collega il telefono a una rete Wi-Fi.</string>
+    <string name="no_computer_step_nearby_on">Consentito</string>
+    <string name="no_computer_step_nearby_off">Da Android 17 serve a myCar per trovare il Debug wireless su questo telefono.</string>
+    <string name="no_computer_step_notifications">Le notifiche di myCar</string>
+    <string name="no_computer_step_notifications_off">Il codice si scrive nella notifica di myCar: consentila.</string>
+    <string name="no_computer_start_how">Tocca Avvia: myCar mette una notifica con un campo per il codice, e apre il Debug wireless. Lì attiva «Usa Debug wireless» (la prima volta Android chiede della rete: Consenti), poi tocca «Accoppia dispositivo con codice di accoppiamento». Abbassa le notifiche e scrivi le sei cifre in quella di myCar: intanto la finestra di Android resta aperta.</string>
+    <string name="no_computer_start">Avvia</string>
+    <string name="no_computer_take_back">Ritirali</string>
+    <string name="no_computer_state_waiting">In attesa del codice, nella notifica di myCar.</string>
+    <string name="no_computer_state_given">Fatto: Android non chiede più, e le notifiche restano leggibili.</string>
+    <string name="no_computer_state_taken_back">Fatto: i due permessi sono ritirati.</string>
+    <string name="no_computer_android_said">Che cosa ha risposto Android</string>
+    <string name="no_computer_nothing_said">Niente: è così che dice fatto.</string>
+    <string name="no_computer_exit">codice di uscita %1$d</string>
+    <string name="no_computer_after_title">Poi, nel Debug wireless</string>
+    <string name="no_computer_after">In «Dispositivi accoppiati» tocca myCar, poi «Elimina». Poi spegni «Usa Debug wireless». La chiave di myCar non c\'è già più.</string>
+    <string name="no_computer_open_wireless_debugging">Apri il Debug wireless</string>
+
+    <!-- The notification -->
+    <string name="no_computer_channel">Debug wireless</string>
+    <string name="no_computer_note_type">Scrivi qui il codice di accoppiamento</string>
+    <string name="no_computer_note_type_detail">Nel Debug wireless tocca «Accoppia dispositivo con codice di accoppiamento», poi Scrivi il codice qui.</string>
+    <string name="no_computer_note_runs">myCar eseguirà:\n%1$s</string>
+    <string name="no_computer_note_type_action">Scrivi il codice</string>
+    <string name="no_computer_note_code_label">Sei cifre</string>
+    <string name="no_computer_note_finding">Cerco la finestra di accoppiamento di Android…</string>
+    <string name="no_computer_note_pairing">Accoppiamento con questo telefono…</string>
+    <string name="no_computer_note_running">Eseguo i due comandi…</string>
+    <string name="no_computer_note_given">Fatto: Android non chiede più</string>
+    <string name="no_computer_note_taken_back">Fatto: i permessi sono ritirati</string>
+    <string name="no_computer_note_done_detail">Ora nel Debug wireless: in «Dispositivi accoppiati» elimina myCar, poi spegni «Usa Debug wireless».</string>
+    <string name="no_computer_note_failed">Non è andata</string>
+
+    <!-- What went wrong -->
+    <string name="no_computer_why_not_a_code">Non sono sei cifre: scrivi il codice della finestra di Android, «Accoppia dispositivo con codice di accoppiamento».</string>
+    <string name="no_computer_why_no_window">myCar non trova la finestra di accoppiamento di Android su questo telefono. Tieni aperta «Accoppia dispositivo con codice di accoppiamento» e scrivi di nuovo il codice. Se ancora non va, scrivi il codice, uno spazio, e il numero dopo i due punti sotto «Indirizzo IP e porta».</string>
+    <string name="no_computer_why_local_network">myCar non può cercare il Debug wireless: consenti a myCar «Dispositivi nelle vicinanze», poi ricomincia.</string>
+    <string name="no_computer_why_wrong_code">Il codice non corrisponde. La finestra di Android potrebbe essersi chiusa: apri di nuovo «Accoppia dispositivo con codice di accoppiamento» e scrivi il nuovo codice.</string>
+    <string name="no_computer_why_no_connection">myCar si è accoppiata, ma il Debug wireless non risponde: controlla che «Usa Debug wireless» sia attivo, apri di nuovo «Accoppia dispositivo con codice di accoppiamento» e scrivi il nuovo codice.</string>
+    <string name="no_computer_why_refused">Android non ha fatto entrare myCar. Apri di nuovo «Accoppia dispositivo con codice di accoppiamento» e scrivi il nuovo codice.</string>
+    <string name="no_computer_why_command">Android ha risposto con un errore: quello che ha detto è in myCar, Senza computer.</string>
+    <string name="no_computer_why_broke">Il collegamento si è interrotto. Apri di nuovo «Accoppia dispositivo con codice di accoppiamento» e scrivi il nuovo codice.</string>
+</resources>
