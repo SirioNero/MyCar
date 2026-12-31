@@ -24,7 +24,7 @@ myCar 0.8.7: the two permissions that How to connect gave from a computer, now f
 - **A guess, not a sure fix**: not tried with a free account. If Play still doesn't play, the log of that drive helps (Settings > Help and tools > Live logs > "Save as file").
 
 ## The log
-- The car's serial number stays out of myCar's log also where newer head units give it a second time (in their head unit's information), and in the start-up without a cable: the car's first message there goes in field by field, with nothing it writes, instead of as bytes. Before, the first was in the log as the car sent it, and the second's bytes could hold it too.
+- myCar's log leaves out the car's serial number in two more places: where newer head units give it a second time (in their head unit's information), and in the start-up without a cable, where the car's first message (its VersionRequest) went into the log as bytes. That message now goes in field by field, without anything the car writes in it.
 
 ## Checked
 - Built and unit-tested in CI: pairing's maths against values computed apart (SPAKE2 as BoringSSL does it, against a reference written separately from RFC 8032's formulas; adb's pairing cipher, against Python's cryptography package), adb's connection and shell against a fake adbd over TLS 1.3 (a key it knows and one it doesn't), the code typed with its port.
