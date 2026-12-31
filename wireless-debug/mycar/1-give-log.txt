@@ -1,0 +1,33 @@
+--------- beginning of main
+12-31 13:12:13.730  5057  5057 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-131213.log (process 5057)
+12-31 13:12:13.739  5057  5057 I myCar   : myCar ready
+12-31 13:12:13.756  5057  5057 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:12:14.709  5057  5083 I myCar   : prefetch done in 888ms
+12-31 13:12:46.340  5057  5057 I myCar   : wireless debugging: waiting for the pairing code (give)
+12-31 13:13:38.390  5057  6048 I myCar   : wireless debugging: _adb-tls-pairing found, on this phone
+12-31 13:13:38.404  5057  6037 E myCar   : FATAL uncaught exception in thread ConnectivityThread: RejectedExecutionException: Task android.net.nsd.NsdManager$ServiceHandler$$ExternalSyntheticLambda8@5e57841 rejected from java.util.concurrent.ThreadPoolExecutor@9e31e6[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 1]
+12-31 13:13:38.406  5057  6037 E myCar   : FATAL uncaught exception in thread ConnectivityThread
+12-31 13:13:38.406  5057  6037 E myCar   : java.util.concurrent.RejectedExecutionException: Task android.net.nsd.NsdManager$ServiceHandler$$ExternalSyntheticLambda8@5e57841 rejected from java.util.concurrent.ThreadPoolExecutor@9e31e6[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 1]
+12-31 13:13:38.406  5057  6037 E myCar   : 	at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2100)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:851)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1389)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at java.util.concurrent.Executors$DelegatedExecutorService.execute(Executors.java:715)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at android.net.nsd.NsdManager$ServiceHandler.handleMessage(NsdManager.java:1151)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at android.os.Looper.loopOnce(Looper.java:248)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at android.os.Looper.loop(Looper.java:338)
+12-31 13:13:38.406  5057  6037 E myCar   : 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-31 13:13:38.408  5057  6037 E myCar   :     at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2100)
+12-31 13:13:38.408  5057  6037 E myCar   :     at java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:851)
+12-31 13:13:38.410  5057  6037 E myCar   :     at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1389)
+12-31 13:13:38.410  5057  6037 E myCar   :     at java.util.concurrent.Executors$DelegatedExecutorService.execute(Executors.java:715)
+12-31 13:13:38.410  5057  6037 E myCar   :     at android.net.nsd.NsdManager$ServiceHandler.handleMessage(NsdManager.java:1151)
+12-31 13:13:38.410  5057  6037 E myCar   :     at android.os.Handler.dispatchMessage(Handler.java:110)
+12-31 13:13:38.410  5057  6037 E myCar   :     at android.os.Looper.loopOnce(Looper.java:248)
+12-31 13:13:38.410  5057  6037 E myCar   :     at android.os.Looper.loop(Looper.java:338)
+12-31 13:13:38.410  5057  6037 E myCar   :     at android.os.HandlerThread.run(HandlerThread.java:85)
+12-31 13:14:24.997  6244  6244 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-131424.log (process 6244)
+12-31 13:14:25.002  6244  6244 I myCar   : myCar ready
+12-31 13:14:25.012  6244  6263 I myCar   : last exit: crash (Java) at 2026-12-31 13:13:38 (io.github.sirionero.mycar.dev, status 0, importance 300, pss 0 MB, rss 0 MB): crash
+12-31 13:14:25.013  6244  6244 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:14:25.449  6244  6269 I myCar   : prefetch done in 397ms
