@@ -352,8 +352,11 @@ Rispondi sempre in **italiano**.
   verde: GitHub salta i flussi `on: push` anche per il tag di un rilascio che punta a un commit con «[skip ci]» nel
   messaggio, e il Release non parte (31 dicembre 2026: `v0.8.7-alpha`, pubblicata su 2d3ca3f0, un commit di sola
   documentazione con «[skip ci]», è rimasta senza APK; nessuna corsa Release né Build per quel tag; il nome non si
-  riusa e la versione esce come `v0.8.7-alpha2`). Dallo sperimentale al normale nessun commit sul ramo: il normale
-  esce dallo stesso commit. (2) Link dello sperimentale all'utente, col
+  riusa e la versione esce come `v0.8.7-alpha2`). GitHub cerca quelle parole in tutto il messaggio, anche nel corpo:
+  un messaggio che le cita tra parentesi quadre, per spiegarle, ferma i flussi lo stesso (lo stesso giorno, 75c7db36:
+  nessuna Build). Prima di dare il link: `git log -1 --format=%B | grep -ci "skip ci\|ci skip\|no ci\|skip
+  actions\|actions skip"` deve dire 0, e la Build di quel commit dev'essere verde. Dallo sperimentale al normale
+  nessun commit sul ramo: il normale esce dallo stesso commit. (2) Link dello sperimentale all'utente, col
   pre-release già segnato (`&prerelease=1`):
   `…/releases/new?tag=v0.8.3-alpha&target=release/v0.8.3-alpha&title=myCar%200.8.3-alpha&prerelease=1`.
   (3) Dopo la pubblicazione: sulla pagina dei rilasci dev'essere «Pre-release» e «Latest» dev'essere rimasto
