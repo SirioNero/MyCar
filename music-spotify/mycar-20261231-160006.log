@@ -1,0 +1,49 @@
+16:00:06.328 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-160006.log (process 3371)
+16:00:06.822 I APP   projecting 1920x720 @ 240dpi
+16:00:06.822 I APP   preview: displayId=2
+16:00:10.272 I APP   prefetch done in 3103ms
+16:00:10.900 E APP   preview: no frame yet for step 0
+16:00:11.185 I APP   media: connecting to Spotify's library
+16:00:11.548 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+16:00:12.581 I APP   preview: the car's player: CONNECTING, active false, playing false, title 0 characters, state 0
+16:00:12.841 I APP   music: opening Spotify, laid out 1184px wide
+16:00:12.930 I APP   host: binding to app.vela/.car.VelaCarAppService
+16:00:13.484 I APP   weather: loaded
+16:00:13.883 I APP   media: connected to Spotify, root=root
+16:00:13.900 I APP   media: app buttons: none
+16:00:13.923 I APP   weather: loaded
+16:00:14.029 I APP   host: bound; requesting app info
+16:00:14.038 I APP   media: shuffle mode 0, repeat mode 0, rating type 0
+16:00:14.056 I APP   music: spotify play asked by io.github.sirionero.mycar.dev
+16:00:14.235 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+16:00:14.315 I APP   host: handshake accepted; creating the app
+16:00:15.533 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+16:00:15.588 I APP   host: created; starting
+16:00:15.639 I APP   host: app asked for a surface (callback=true)
+16:00:15.743 I APP   preview: wrote preview-0.png
+16:00:15.809 I APP   ============================================================
+16:00:15.811 I APP   VERDICT: app.vela accepted myCar as a template host
+16:00:15.812 I APP   Handshake completed at car API level 8.
+16:00:15.818 I APP   ============================================================
+16:00:15.933 I APP   stage: surface ready at 1776x720
+16:00:16.074 I APP   host: lent the app a 1776x720 @240dpi surface
+16:00:16.207 I APP   host: template = NavigationTemplate
+16:00:16.271 I APP   host: map start: NavigationTemplate counts as other
+16:00:16.470 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:00:17.715 I APP   preview: wrote preview-1.png
+16:00:20.030 I APP   preview: wrote preview-2.png
+16:00:21.493 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:00:22.896 I APP   preview: wrote preview-3.png
+16:00:26.857 I APP   preview: wrote preview-4.png
+16:00:26.858 I APP   music: spotify play: not playing yet - again
+16:00:26.907 I APP   music: spotify page loaded: https://open.spotify.com/ (Spotify – Web Player)
+16:00:26.913 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:00:27.832 I APP   preview: wrote preview-5.png
+16:00:28.327 I APP   music: spotify in the car's web engine: {"type":"probe","url":"https:\/\/open.spotify.com\/","title":"Spotify – Web Player","ua":"Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/145.0.0.0 Safari\/537.36","mobile":false,"platform":"Linux","mediaSession":"myCar stand-in","metadata":true,"width":1184,"height":480,"ratio":1.5,"widevine":"yes, com.widevine.alpha"}
+16:00:30.325 I APP   preview: wrote preview-6.png
+16:00:33.377 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:00:33.479 I APP   music: spotify play: not playing yet - again
+16:00:33.993 I APP   preview: wrote preview-7.png
+16:00:37.636 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:00:38.062 I APP   music: spotify play: not playing yet - again
+16:00:39.770 I APP   music: spotify page: {"type":"layout","url":"https:\/\/open.spotify.com\/","metadata":true,"under":["div#global-nav-bar[data-testid=global-nav-bar].EmXZMILXH0bP7U461Va6._DcYszEgDV5s7JPGo0gQ","div.PbMBx95owTmQYYdfnp3j","div[data-testid=root].Root.global-nav","div#main","body","html.encore-dark-theme.encore-layout-themes"],"ids":["root","global-nav-bar","home-button","search-icon","search-input","clear-button","browse-button","signup-button","login-button","top-sentinel","bottom-sentinel","left-sidebar-footer","left-sidebar-legal-links","language-selection-button","LayoutResizer__resize-bar","now-playing-bar","signup-bar","player-controls","general-controls","control-button-skip-back","control-button-playpause","control-button-skip-forward","control-button-repeat","playback-position","playback-progressbar","progress-bar","progress-bar-background","progress-bar-handle","playback-duration","volume-bar","volume-bar-toggle-mute-button","home-page","component-shelf","rich-title-row-shelf-header","see-all-link","carousel-scroller","card-image","play-button","carousel-previous-button","carousel-next-button","footer-div","language-selection-modal","close-button","language-option-en","language-option-af","language-option-am","language-option-ar","language-option-ar-EG","language-option-ar-MA","language-option-ar-SA","language-option-az","language-option-bg","language-option-bho","language-option-bn","language-option-bs","language-option-ca","language-option-cs","language-option-da","language-option-de","language-option-el","language-option-en-GB","language-option-es","language-option-es-419","language-option-es-AR","language-option-es-MX","language-option-et","language-option-eu","language-option-fa","language-option-fi","language-option-fil","language-option-fr","language-option-fr-CA","language-option-gl","language-option-gu","language-option-he","language-option-hi","language-option-hr","language-option-hu","language-option-id","language-option-is","language-option-it","language-option-ja","language-option-kn","language-option-ko","language-option-lt","language-option-lv","language-option-mk","language-option-ml","language-option-mr","language-option-ms","language-option-nb","language-option-ne","language-option-nl","language-option-or","language-option-pa-IN","language-option-pa-PK","language-option-pl","language-option-pt-BR","language-option-pt-PT","language-option-ro","language-option-ru","language-option-sk","language-option-sl","language-option-sr","language-option-sv","language-option-sw","language-option-ta","language-option-te","language-option-th","language-option-tr","language-option-uk","language-option-ur","language-option-vi","language-option-zh-CN","language-option-zh-HK","language-option-zh-TW","language-option-zu"],"links":["\/download [Install App] in global-nav-bar","https:\/\/www.spotify.com\/us\/premium\/#plans [Premium Individual] in footer-div","https:\/\/www.spotify.com\/us\/duo\/#ref=spotifycom_footer_premium_duo [Premium Duo] in footer-div","https:\/\/www.spotify.com\/us\/family\/#ref=spotifycom_footer_premium_family [Premium Family] in footer-div","https:\/\/www.spotify.com\/us\/student\/#ref=spotifycom_footer_premium_student [Premium Student] in footer-div"],"labels":["BUTTON:Home","BUTTON:Search","BUTTON:Clear search field","BUTTON:Browse","BUTTON:Create","BUTTON:Enable shuffle","BUTTON:Previous","BUTTON:Pause","BUTTON:Next","BUTTON:Disable repeat","BUTTON:Mute","BUTTON:Play kink (anything)","BUTTON:Play Choosin' Texas","BUTTON:Play The

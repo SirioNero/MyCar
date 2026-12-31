@@ -1,0 +1,62 @@
+16:00:44.086 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-160044.log (process 4694)
+16:00:44.184 I APP   last exit: stopped on request at 2026-12-31 16:00:41 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 4654
+16:00:44.758 I APP   projecting 1920x720 @ 240dpi
+16:00:44.760 I APP   preview: displayId=5
+16:00:47.623 I APP   prefetch done in 2590ms
+16:00:49.607 E APP   preview: no frame yet for step 0
+16:00:49.757 I APP   preview: the car's player: IDLE, active false, playing false, title 0 characters, state 0
+16:00:50.219 I APP   media: connecting to YouTube Music's library
+16:00:50.665 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+16:00:51.869 I APP   host: binding to app.vela/.car.VelaCarAppService
+16:00:51.956 I APP   music: opening YouTube Music, laid out 1184px wide
+16:00:52.983 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+16:00:53.024 I APP   media: connected to YouTube Music, root=root
+16:00:53.025 I APP   media: app buttons: none
+16:00:53.045 I APP   host: bound; requesting app info
+16:00:53.093 I APP   media: shuffle mode 0, repeat mode 0, rating type 0
+16:00:53.097 I APP   music: youtube-music play asked by io.github.sirionero.mycar.dev
+16:00:53.103 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+16:00:53.250 I APP   host: handshake accepted; creating the app
+16:00:53.602 I APP   host: created; starting
+16:00:53.645 I APP   host: app asked for a surface (callback=true)
+16:00:53.740 I APP   preview: wrote preview-0.png
+16:00:53.769 I APP   ============================================================
+16:00:53.769 I APP   VERDICT: app.vela accepted myCar as a template host
+16:00:53.769 I APP   Handshake completed at car API level 8.
+16:00:53.769 I APP   ============================================================
+16:00:53.864 I APP   stage: surface ready at 1776x720
+16:00:53.881 I APP   host: lent the app a 1776x720 @240dpi surface
+16:00:54.049 I APP   host: template = NavigationTemplate
+16:00:54.099 I APP   host: map start: NavigationTemplate counts as other
+16:00:54.268 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:00:55.741 W APP   weather fetch failed: SocketTimeoutException
+16:00:56.430 I APP   preview: wrote preview-1.png
+16:00:56.571 I APP   music: youtube-music page loaded: https://music.youtube.com/ (YouTube Music)
+16:00:58.962 I APP   preview: wrote preview-2.png
+16:00:59.376 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:01:00.405 I APP   weather: loaded
+16:01:01.394 I APP   music: youtube-music page loaded: https://music.youtube.com/ (YouTube Music)
+16:01:01.723 I APP   preview: wrote preview-3.png
+16:01:04.329 I APP   preview: wrote preview-4.png
+16:01:04.344 I APP   music: youtube-music in the car's web engine: {"type":"probe","url":"https:\/\/music.youtube.com\/","title":"YouTube Music","ua":"Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/145.0.0.0 Safari\/537.36","mobile":false,"platform":"Linux","mediaSession":"myCar stand-in","metadata":false,"width":1184,"height":480,"ratio":1.5,"widevine":"yes, com.widevine.alpha"}
+16:01:05.372 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:01:06.711 I APP   preview: wrote preview-5.png
+16:01:06.717 I APP   music: preview pressed youtube-music's first Play: "Play Ultimate New Year's Eve"
+16:01:07.537 I APP   music: youtube-music page loaded: https://music.youtube.com/ (YouTube Music)
+16:01:08.572 I APP   music: youtube-music play ("already")
+16:01:08.702 I APP   music: youtube-music says: no song, playing
+16:01:09.471 I APP   preview: wrote preview-6.png
+16:01:09.978 I APP   preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+16:01:11.149 I APP   stage: surface destroyed
+16:01:11.602 I APP   stage: surface ready at 1179x696
+16:01:13.445 I APP   preview: wrote preview-7.png
+16:01:13.448 I APP   host: took the surface back
+16:01:13.498 I APP   host: lent the app a 1179x696 @240dpi surface
+16:01:13.533 I APP   music: youtube-music says: no song, not playing, with its cover
+16:01:13.533 I APP   music: youtube-music page: {"type":"layout","url":"https:\/\/music.youtube.com\/watch?v=uvY8fdgezLQ&list=RDCLAK5uy_mUjM-lpnL0ySuA1bG9WGHOXS5V1f9CSjI","metadata":true,"under":["div#left-content.left-content.style-scope","ytmusic-nav-bar.style-scope.ytmusic-app","ytmusic-app-layout#layout.style-scope.ytmusic-app","ytmusic-app","body","html"],"ids":[],"links":[],"labels":["BUTTON:Guide","A:Home","BUTTON:Initiate search","BUTTON:Clear","BUTTON:Close","A:Home","BUTTON:Sign in","BUTTON:Previous","BUTTON:Next","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Previous","BUTTON:Next","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Let's go","BUTTON:Play","BUTTON:Show cards","BUTTON:Show cards","BUTTON:Close","BUTTON:More","BUTTON:Playlist","BUTTON:","BUTTON:"]}
+16:01:14.141 I APP   preview: wrote preview-8.png
+16:01:14.579 I APP   preview: the car's player: READY, active true, playing false, title 13 characters, state 2
+16:01:17.136 I APP   preview: wrote preview-9.png
+16:01:19.131 I APP   preview: wrote preview-10.png
+16:01:19.242 I APP   preview: the car's player: READY, active true, playing false, title 13 characters, state 2
+16:01:24.246 I APP   preview: the car's player: READY, active true, playing false, title 13 characters, state 2

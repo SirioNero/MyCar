@@ -1,0 +1,29 @@
+16:01:58.831 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-160158.log (process 6115)
+16:01:58.852 I APP   last exit: stopped on request at 2026-12-31 16:01:57 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6072
+16:01:58.928 I APP   preview: Compose's composition stack traces on
+16:01:59.050 I APP   projecting 1920x720 @ 240dpi
+16:01:59.051 I APP   preview: displayId=11
+16:01:59.054 I APP   preview: script of 4 steps, seed 7
+16:02:00.452 I APP   prefetch done in 1199ms
+16:02:02.178 E APP   preview: no frame yet for step 0
+16:02:02.534 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+16:02:02.805 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+16:02:02.857 I APP   host: binding to app.vela/.car.VelaCarAppService
+16:02:03.045 I APP   host: bound; requesting app info
+16:02:03.052 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+16:02:03.055 I APP   host: handshake accepted; creating the app
+16:02:03.103 I APP   host: created; starting
+16:02:03.157 I APP   host: app asked for a surface (callback=true)
+16:02:03.189 I APP   ============================================================
+16:02:03.189 I APP   VERDICT: app.vela accepted myCar as a template host
+16:02:03.189 I APP   Handshake completed at car API level 8.
+16:02:03.189 I APP   ============================================================
+16:02:03.319 I APP   stage: surface ready at 1776x720
+16:02:03.393 I APP   host: template = NavigationTemplate
+16:02:03.419 I APP   host: map start: NavigationTemplate counts as other
+16:02:03.511 I APP   host: lent the app a 1776x720 @240dpi surface
+16:02:06.753 I APP   preview: step 2: wrote car-1920x720.png
+16:02:08.499 W APP   weather fetch failed: SocketTimeoutException
+16:02:09.170 I APP   preview: step 4: wrote car-1920x720-later.png
+16:02:09.171 I APP   preview: script done after 4 steps
+16:02:16.595 W APP   weather fetch failed: SocketTimeoutException

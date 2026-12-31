@@ -1,0 +1,2 @@
+--------- beginning of main
+12-31 16:01:44.242  4694  4694 I myCar   : preview: the car's player: READY, active true, playing false, title 13 characters, state 2

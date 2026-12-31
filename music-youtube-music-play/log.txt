@@ -1,0 +1,63 @@
+--------- beginning of main
+12-31 16:00:44.084  4694  4694 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-160044.log (process 4694)
+12-31 16:00:44.171  4694  4738 I myCar   : last exit: stopped on request at 2026-12-31 16:00:41 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 4654
+12-31 16:00:44.757  4694  4694 I myCar   : projecting 1920x720 @ 240dpi
+12-31 16:00:44.760  4694  4694 I myCar   : preview: displayId=5
+12-31 16:00:47.622  4694  4769 I myCar   : prefetch done in 2590ms
+12-31 16:00:49.606  4694  4694 E myCar   : preview: no frame yet for step 0
+12-31 16:00:49.743  4694  4694 I myCar   : preview: the car's player: IDLE, active false, playing false, title 0 characters, state 0
+12-31 16:00:50.219  4694  4694 I myCar   : media: connecting to YouTube Music's library
+12-31 16:00:50.665  4694  4694 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-31 16:00:51.869  4694  4694 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-31 16:00:51.956  4694  4694 I myCar   : music: opening YouTube Music, laid out 1184px wide
+12-31 16:00:52.983  4694  4694 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-31 16:00:53.024  4694  4694 I myCar   : media: connected to YouTube Music, root=root
+12-31 16:00:53.025  4694  4694 I myCar   : media: app buttons: none
+12-31 16:00:53.044  4694  4694 I myCar   : host: bound; requesting app info
+12-31 16:00:53.093  4694  4694 I myCar   : media: shuffle mode 0, repeat mode 0, rating type 0
+12-31 16:00:53.096  4694  4694 I myCar   : music: youtube-music play asked by io.github.sirionero.mycar.dev
+12-31 16:00:53.102  4694  4694 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-31 16:00:53.249  4694  4694 I myCar   : host: handshake accepted; creating the app
+12-31 16:00:53.602  4694  4694 I myCar   : host: created; starting
+12-31 16:00:53.645  4694  4839 I myCar   : host: app asked for a surface (callback=true)
+12-31 16:00:53.740  4694  4694 I myCar   : preview: wrote preview-0.png
+12-31 16:00:53.769  4694  4694 I myCar   : ============================================================
+12-31 16:00:53.769  4694  4694 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-31 16:00:53.769  4694  4694 I myCar   : Handshake completed at car API level 8.
+12-31 16:00:53.769  4694  4694 I myCar   : ============================================================
+12-31 16:00:53.864  4694  4694 I myCar   : stage: surface ready at 1776x720
+12-31 16:00:53.881  4694  4694 I myCar   : host: lent the app a 1776x720 @240dpi surface
+12-31 16:00:54.049  4694  4694 I myCar   : host: template = NavigationTemplate
+12-31 16:00:54.099  4694  4694 I myCar   : host: map start: NavigationTemplate counts as other
+12-31 16:00:54.268  4694  4694 I myCar   : preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+12-31 16:00:55.741  4694  4814 W myCar   : weather fetch failed: SocketTimeoutException
+12-31 16:00:56.430  4694  4694 I myCar   : preview: wrote preview-1.png
+12-31 16:00:56.570  4694  4694 I myCar   : music: youtube-music page loaded: https://music.youtube.com/ (YouTube Music)
+12-31 16:00:58.962  4694  4694 I myCar   : preview: wrote preview-2.png
+12-31 16:00:59.376  4694  4694 I myCar   : preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+12-31 16:01:00.405  4694  4814 I myCar   : weather: loaded
+12-31 16:01:01.393  4694  4694 I myCar   : music: youtube-music page loaded: https://music.youtube.com/ (YouTube Music)
+12-31 16:01:01.723  4694  4694 I myCar   : preview: wrote preview-3.png
+12-31 16:01:04.329  4694  4694 I myCar   : preview: wrote preview-4.png
+12-31 16:01:04.344  4694  4694 I myCar   : music: youtube-music in the car's web engine: {"type":"probe","url":"https:\/\/music.youtube.com\/","title":"YouTube Music","ua":"Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/145.0.0.0 Safari\/537.36","mobile":false,"platform":"Linux","mediaSession":"myCar stand-in","metadata":false,"width":1184,"height":480,"ratio":1.5,"widevine":"yes, com.widevine.alpha"}
+12-31 16:01:05.372  4694  4694 I myCar   : preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+12-31 16:01:06.711  4694  4694 I myCar   : preview: wrote preview-5.png
+12-31 16:01:06.717  4694  4694 I myCar   : music: preview pressed youtube-music's first Play: "Play Ultimate New Year's Eve"
+12-31 16:01:07.537  4694  4694 I myCar   : music: youtube-music page loaded: https://music.youtube.com/ (YouTube Music)
+12-31 16:01:08.538  4694  4694 I myCar   : music: youtube-music play ("already")
+12-31 16:01:08.694  4694  4694 I myCar   : music: youtube-music says: no song, playing
+12-31 16:01:09.469  4694  4694 I myCar   : preview: wrote preview-6.png
+12-31 16:01:09.978  4694  4694 I myCar   : preview: the car's player: READY, active false, playing false, title 0 characters, state 0
+12-31 16:01:11.146  4694  4694 I myCar   : stage: surface destroyed
+12-31 16:01:11.602  4694  4694 I myCar   : stage: surface ready at 1179x696
+12-31 16:01:13.445  4694  4694 I myCar   : preview: wrote preview-7.png
+12-31 16:01:13.448  4694  4694 I myCar   : host: took the surface back
+12-31 16:01:13.498  4694  4694 I myCar   : host: lent the app a 1179x696 @240dpi surface
+12-31 16:01:13.527  4694  4694 I myCar   : music: youtube-music says: no song, not playing, with its cover
+12-31 16:01:13.533  4694  4694 I myCar   : music: youtube-music page: {"type":"layout","url":"https:\/\/music.youtube.com\/watch?v=uvY8fdgezLQ&list=RDCLAK5uy_mUjM-lpnL0ySuA1bG9WGHOXS5V1f9CSjI","metadata":true,"under":["div#left-content.left-content.style-scope","ytmusic-nav-bar.style-scope.ytmusic-app","ytmusic-app-layout#layout.style-scope.ytmusic-app","ytmusic-app","body","html"],"ids":[],"links":[],"labels":["BUTTON:Guide","A:Home","BUTTON:Initiate search","BUTTON:Clear","BUTTON:Close","A:Home","BUTTON:Sign in","BUTTON:Previous","BUTTON:Next","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Previous","BUTTON:Next","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Action menu","BUTTON:Let's go","BUTTON:Play","BUTTON:Show cards","BUTTON:Show cards","BUTTON:Close","BUTTON:More","BUTTON:Playlist","BUTTON:","BUTTON:"]}
+12-31 16:01:14.141  4694  4694 I myCar   : preview: wrote preview-8.png
+12-31 16:01:14.576  4694  4694 I myCar   : preview: the car's player: READY, active true, playing false, title 13 characters, state 2
+12-31 16:01:17.135  4694  4694 I myCar   : preview: wrote preview-9.png
+12-31 16:01:19.131  4694  4694 I myCar   : preview: wrote preview-10.png
+12-31 16:01:19.242  4694  4694 I myCar   : preview: the car's player: READY, active true, playing false, title 13 characters, state 2
+12-31 16:01:24.245  4694  4694 I myCar   : preview: the car's player: READY, active true, playing false, title 13 characters, state 2

@@ -1,0 +1,27 @@
+16:02:30.023 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-160230.log (process 6386)
+16:02:30.079 I APP   last exit: stopped on request at 2026-12-31 16:02:28 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6330
+16:02:30.183 I APP   preview: Compose's composition stack traces on
+16:02:30.303 I APP   projecting 800x480 @ 160dpi
+16:02:30.304 I APP   preview: displayId=14
+16:02:30.308 I APP   preview: script of 2 steps, seed 7
+16:02:31.305 I APP   prefetch done in 823ms
+16:02:31.982 I APP   weather: loaded
+16:02:33.620 E APP   preview: no frame yet for step 0
+16:02:34.102 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+16:02:34.108 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+16:02:34.172 I APP   host: binding to app.vela/.car.VelaCarAppService
+16:02:34.280 I APP   host: bound; requesting app info
+16:02:34.287 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+16:02:34.294 I APP   host: handshake accepted; creating the app
+16:02:34.381 I APP   host: created; starting
+16:02:34.424 I APP   host: app asked for a surface (callback=true)
+16:02:34.446 I APP   ============================================================
+16:02:34.446 I APP   VERDICT: app.vela accepted myCar as a template host
+16:02:34.446 I APP   Handshake completed at car API level 8.
+16:02:34.446 I APP   ============================================================
+16:02:34.501 I APP   host: template = NavigationTemplate
+16:02:34.515 I APP   host: map start: NavigationTemplate counts as other
+16:02:34.572 I APP   stage: surface ready at 704x480
+16:02:34.606 I APP   host: lent the app a 704x480 @160dpi surface
+16:02:36.652 I APP   preview: step 2: wrote car-800x480.png
+16:02:36.661 I APP   preview: script done after 2 steps
