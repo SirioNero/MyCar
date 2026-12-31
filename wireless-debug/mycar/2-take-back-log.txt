@@ -1,0 +1,7 @@
+--------- beginning of main
+12-31 13:19:30.201  6499  6499 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-131930.log (process 6499)
+12-31 13:19:30.210  6499  6499 I myCar   : myCar ready
+12-31 13:19:30.223  6499  6499 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:19:30.238  6499  6519 I myCar   : last exit: stopped on request at 2026-12-31 13:19:29 (io.github.sirionero.mycar.dev, status 0, importance 400, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 6486
+12-31 13:19:30.544  6499  6524 I myCar   : prefetch done in 266ms
+12-31 13:23:23.486  6499  6524 I myCar   : prefetch done in 147ms

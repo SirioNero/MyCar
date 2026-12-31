@@ -1,0 +1,35 @@
+--------- beginning of main
+12-31 13:13:09.719  5069  5069 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-131309.log (process 5069)
+12-31 13:13:09.724  5069  5069 I myCar   : myCar ready
+12-31 13:13:09.731  5069  5069 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:13:10.283  5069  5101 I myCar   : prefetch done in 490ms
+12-31 13:13:42.283  5069  5069 I myCar   : wireless debugging: waiting for the pairing code (give)
+12-31 13:14:27.712  5069  5700 I myCar   : wireless debugging: _adb-tls-pairing found, on this phone
+12-31 13:14:27.720  5069  5683 E myCar   : FATAL uncaught exception in thread ConnectivityThread: RejectedExecutionException: Task android.net.nsd.NsdManager$ServiceHandler$$ExternalSyntheticLambda13@9ba435e rejected from java.util.concurrent.ThreadPoolExecutor@b5bedfe[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 2]
+12-31 13:14:27.720  5069  5683 E myCar   : FATAL uncaught exception in thread ConnectivityThread
+12-31 13:14:27.720  5069  5683 E myCar   : java.util.concurrent.RejectedExecutionException: Task android.net.nsd.NsdManager$ServiceHandler$$ExternalSyntheticLambda13@9ba435e rejected from java.util.concurrent.ThreadPoolExecutor@b5bedfe[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 2]
+12-31 13:14:27.720  5069  5683 E myCar   : 	at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2050)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:797)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1338)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at java.util.concurrent.Executors$DelegatedExecutorService.execute(Executors.java:643)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at android.net.nsd.NsdManager$ServiceHandler.handleMessage(NsdManager.java:1688)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at android.os.Looper.loopOnce(Looper.java:296)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at android.os.Looper.loop(Looper.java:397)
+12-31 13:14:27.720  5069  5683 E myCar   : 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-31 13:14:27.721  5069  5683 E myCar   :     at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2050)
+12-31 13:14:27.721  5069  5683 E myCar   :     at java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:797)
+12-31 13:14:27.721  5069  5683 E myCar   :     at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1338)
+12-31 13:14:27.721  5069  5683 E myCar   :     at java.util.concurrent.Executors$DelegatedExecutorService.execute(Executors.java:643)
+12-31 13:14:27.721  5069  5683 E myCar   :     at android.net.nsd.NsdManager$ServiceHandler.handleMessage(NsdManager.java:1688)
+12-31 13:14:27.721  5069  5683 E myCar   :     at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-31 13:14:27.721  5069  5683 E myCar   :     at android.os.Handler.dispatchMessage(Handler.java:125)
+12-31 13:14:27.721  5069  5683 E myCar   :     at android.os.Looper.loopOnce(Looper.java:296)
+12-31 13:14:27.721  5069  5683 E myCar   :     at android.os.Looper.loop(Looper.java:397)
+12-31 13:14:27.721  5069  5683 E myCar   :     at android.os.HandlerThread.run(HandlerThread.java:139)
+12-31 13:15:14.258  5871  5871 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-131514.log (process 5871)
+12-31 13:15:14.264  5871  5871 I myCar   : myCar ready
+12-31 13:15:14.274  5871  5871 I myCar   : auto-connect: 0 car(s) allowed to connect by themselves
+12-31 13:15:14.291  5871  5889 I myCar   : last exit: crash (Java) at 2026-12-31 13:14:27 (io.github.sirionero.mycar.dev, status 0, importance 300, pss 0 MB, rss 0 MB): crash
+12-31 13:15:14.549  5871  5898 I myCar   : prefetch done in 206ms
