@@ -1,0 +1,35 @@
+--------- beginning of main
+12-31 16:46:06.404  5193  5193 I myCar   : log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-164606.log (process 5193)
+12-31 16:46:06.417  5193  5214 I myCar   : last exit: stopped on request at 2026-12-31 16:46:05 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 5149
+12-31 16:46:06.494  5193  5193 I myCar   : preview: Compose's composition stack traces on
+12-31 16:46:06.565  5193  5193 I myCar   : projecting 800x480 @ 160dpi
+12-31 16:46:06.565  5193  5193 I myCar   : preview: displayId=8
+12-31 16:46:06.567  5193  5193 I myCar   : preview: script of 9 steps, seed 7
+12-31 16:46:07.221  5193  5238 I myCar   : prefetch done in 526ms
+12-31 16:46:07.953  5193  5263 I myCar   : weather: loaded
+12-31 16:46:08.763  5193  5193 E myCar   : preview: no frame yet for step 0
+12-31 16:46:09.140  5193  5193 I myCar   : assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+12-31 16:46:09.148  5193  5193 I myCar   : location keep-alive: running (phone locked: false, myCar's accessibility: off)
+12-31 16:46:09.170  5193  5193 I myCar   : host: binding to app.vela/.car.VelaCarAppService
+12-31 16:46:09.248  5193  5193 I myCar   : host: bound; requesting app info
+12-31 16:46:09.250  5193  5193 I myCar   : host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+12-31 16:46:09.252  5193  5193 I myCar   : host: handshake accepted; creating the app
+12-31 16:46:09.303  5193  5193 I myCar   : host: created; starting
+12-31 16:46:09.317  5193  5206 I myCar   : host: app asked for a surface (callback=true)
+12-31 16:46:09.321  5193  5193 I myCar   : ============================================================
+12-31 16:46:09.321  5193  5193 I myCar   : VERDICT: app.vela accepted myCar as a template host
+12-31 16:46:09.321  5193  5193 I myCar   : Handshake completed at car API level 8.
+12-31 16:46:09.321  5193  5193 I myCar   : ============================================================
+12-31 16:46:09.351  5193  5193 I myCar   : stage: surface ready at 704x480
+12-31 16:46:09.372  5193  5193 I myCar   : host: lent the app a 704x480 @160dpi surface
+12-31 16:46:09.491  5193  5193 I myCar   : host: template = NavigationTemplate
+12-31 16:46:09.506  5193  5193 I myCar   : host: map start: NavigationTemplate counts as other
+12-31 16:46:12.611  5193  5235 I myCar   : preview: step 2: wrote car-800x480.png
+12-31 16:46:12.612  5193  5235 I myCar   : preview: step 3: drag (400,330) -> (400,110) in 400ms, a move every 16ms
+12-31 16:46:13.020  5193  5235 I myCar   : preview: step 3: lifted at (400,110)
+12-31 16:46:13.621  5193  5235 I myCar   : preview: step 5: drag (400,330) -> (400,110) in 400ms, a move every 16ms
+12-31 16:46:14.031  5193  5235 I myCar   : preview: step 5: lifted at (400,110)
+12-31 16:46:14.632  5193  5235 I myCar   : preview: step 7: drag (400,330) -> (400,110) in 400ms, a move every 16ms
+12-31 16:46:15.054  5193  5235 I myCar   : preview: step 7: lifted at (400,110)
+12-31 16:46:15.902  5193  5235 I myCar   : preview: step 9: wrote car-800x480-end.png
+12-31 16:46:15.903  5193  5235 I myCar   : preview: script done after 9 steps

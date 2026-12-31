@@ -1,0 +1,33 @@
+16:45:36.220 I APP   log file: /storage/emulated/0/Android/data/io.github.sirionero.mycar.dev/files/mycar-20261231-164536.log (process 4880)
+16:45:36.314 I APP   last exit: stopped on request at 2026-12-31 16:45:34 (io.github.sirionero.mycar.dev, status 0, importance 100, pss 0 MB, rss 0 MB): [FORCE STOP] stop io.github.sirionero.mycar.dev due to from pid 4813
+16:45:36.397 I APP   preview: Compose's composition stack traces on
+16:45:36.502 I APP   projecting 1920x720 @ 240dpi
+16:45:36.504 I APP   preview: displayId=5
+16:45:36.512 I APP   preview: script of 9 steps, seed 7
+16:45:38.069 I APP   prefetch done in 1217ms
+16:45:38.793 I APP   weather: loaded
+16:45:39.965 E APP   preview: no frame yet for step 0
+16:45:40.697 I APP   assistant: speech engine com.google.android.tts (Speech Recognition and Synthesis from Google; installed: com.google.android.tts), voice en-US-language - en_US: available (1)
+16:45:40.838 I APP   location keep-alive: running (phone locked: false, myCar's accessibility: off)
+16:45:40.909 I APP   host: binding to app.vela/.car.VelaCarAppService
+16:45:41.177 I APP   host: bound; requesting app info
+16:45:41.197 I APP   host: app api 1..8 (library 1.8.0-rc01), host 8 -> 8
+16:45:41.233 I APP   host: handshake accepted; creating the app
+16:45:41.347 I APP   host: created; starting
+16:45:41.381 I APP   host: app asked for a surface (callback=true)
+16:45:41.409 I APP   ============================================================
+16:45:41.409 I APP   VERDICT: app.vela accepted myCar as a template host
+16:45:41.409 I APP   Handshake completed at car API level 8.
+16:45:41.409 I APP   ============================================================
+16:45:41.467 I APP   host: template = NavigationTemplate
+16:45:41.478 I APP   host: map start: NavigationTemplate counts as other
+16:45:41.530 I APP   stage: surface ready at 1776x720
+16:45:41.575 I APP   host: lent the app a 1776x720 @240dpi surface
+16:45:43.384 I APP   preview: step 2: wrote car-1920x720.png
+16:45:45.806 I APP   preview: step 4: wrote car-1920x720-later.png
+16:45:45.808 I APP   preview: step 5: drag (960,500) -> (960,140) in 400ms, a move every 16ms
+16:45:46.231 I APP   preview: step 5: lifted at (960,140)
+16:45:46.847 I APP   preview: step 7: drag (960,500) -> (960,140) in 400ms, a move every 16ms
+16:45:47.257 I APP   preview: step 7: lifted at (960,140)
+16:45:48.200 I APP   preview: step 9: wrote car-1920x720-end.png
+16:45:48.209 I APP   preview: script done after 9 steps
