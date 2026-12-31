@@ -1,0 +1,24 @@
+--------- beginning of main
+12-31 12:13:38.959   543   569 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 12:13:38.961   543   569 I adbd    : adbwifi started on port 35061
+12-31 12:13:38.961   543   569 I adbd    : TlsServer running on port 35061
+12-31 12:13:38.961   543   569 I adbd    : adb wifi started on port 35061
+12-31 12:13:38.961   543   569 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 12:13:39.004   543   569 I adbd    : persist.adb.tls_server.enable changed to 0
+12-31 12:13:39.005   543   569 I adbd    : adb wifi stopped
+12-31 12:13:39.007   543   569 I adbd    : Waiting for persist.adb.tls_server.enable=1
+12-31 12:13:49.504   543   569 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 12:13:49.504   543   569 I adbd    : adbwifi started on port 37771
+12-31 12:13:49.505   543   569 I adbd    : TlsServer running on port 37771
+12-31 12:13:49.505   543   569 I adbd    : adb wifi started on port 37771
+12-31 12:13:49.508   543   569 I adbd    : Waiting for persist.adb.tls_server.enable=0
+--------- beginning of system
+12-31 12:13:49.509   662   682 I AdbDebuggingManager: startAdbDebuggingThread ref=2
+12-31 12:13:49.509   662   682 I AdbDebuggingManager: adb start wireless adb
+12-31 12:13:49.510   662  6548 D AdbDebuggingManager: Starting adb port property poller
+12-31 12:13:49.510   662  6548 D AdbDebuggingManager: Received tls port=37771
+12-31 12:14:00.573   662  1410 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 12:14:16.456   662   682 I AdbDebuggingManager: updateUIPairCode: 511532
+12-31 12:14:17.678   662   963 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-x6FW6c, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 12:14:22.710   662  6695 I AdbDebuggingManager: Pairing succeeded key=QAAAAA3Ax6k7cbUSAjkrKLMogNPZayZxAyfus9E7LjjBcmtOoN0RcwHHgk7Tr3/raGo0JvQX7c+8KSWkuU2xgZfMAsTtZleHCuoOtaqEy8/YAjBrjz2Su9Gomjy8uCtodmvaIxl4lAgqe2YmrN9OsWxOS3v5h7pLn7Ze39np0+3UdYi6MaWK8sjwjB7y9r0kVHZVByYCffEhsPqjUbi9cRB1Mf9laMdwQ993FYwdKlu97q2W+2wlbmwjbIR/dcO99eYpr96TeJXZJvmPQX2jv36f0+TsoMwD7xr+KYYKMm27xT3n4raCEk7vqrKji3Fq/j2ssAcR6GBr1UvunvmnMwpaEABe3+S6wpN8IGjgRa2y+r82NDLqLLHpiJo4tB5hR8va9mZVSnL/QAEz/Q3X8GEPzjbZ2Sih0nwt0ajhkL/1hVFC+4M295aD3hn2ZXkQXaEk/uvC5q6dFz3eeGG2UVwDSYUAkNA9qHalsRgu1J0VvqdwNl5XuaJcZQxYv1gXxfKl2sFfWGpZUX/pcuQZa0jeH2rANdJ5MavgdY5DBUiRVG0zMUJWCjrjInRpOjzQ1yDYQ6s49ECM4Oip+iVVTmi24d1BRmG8zJRem3Zehyl1tycqa7q6ntvVMCh++fNf6vBA0Q7/OERFRmwBZ/+rwNCiuReHoiSltQZdVUX1MQ8mRarUfycsZgEAAQA= runner@runnervmee2he
+12-31 12:14:22.712   662   963 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-x6FW6c, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 34597, network: null, expirationTime: null, txtRecord: {}
