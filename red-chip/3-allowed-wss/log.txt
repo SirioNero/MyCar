@@ -1,0 +1,71 @@
+--------- beginning of main
+12-31 12:46:43.792  5963  5963 I myCar   : debug drive: start
+12-31 12:46:43.793  5963  5963 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 12:46:43.794  5963  5963 I myCar   : audio: Android answers with no window (PROJECT_MEDIA) - asking from over the lock screen
+12-31 12:46:43.807  5963  5963 I myCar   : audio: myCar isn't on the phone's screen - the capture question waits for it
+12-31 12:46:43.826  5963  5963 I myCar   : audio: Android's question asked from over the lock screen
+12-31 12:46:43.918  5963  5963 I myCar   : audio: Android said yes over the lock screen
+12-31 12:46:43.968  5963  5963 I myCar   : audio: screen share protection off for the drive, notifications stay visible
+12-31 12:46:43.969  5963  5963 I myCar   : audio: the projection starts in 1500 ms, once SystemUI has read the notifications' protection
+12-31 12:46:45.590  5963  6078 I myCar   : audio: capturing media playback at 48000Hz x2
+12-31 12:46:45.592  5963  6078 I myCar   : audio: muted the phone's speaker for the drive
+12-31 12:46:45.592  5963  6078 I myCar   : bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 12:46:47.596  5963  6078 I myCar   : bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:48.006  5963  5963 I myCar   : touch relay connected
+12-31 12:46:48.492  5963  6078 I myCar   : audio: peak 0.000
+12-31 12:46:49.601  5963  6078 I myCar   : bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:51.500  5963  6078 I myCar   : audio: peak 0.000
+12-31 12:46:51.607  5963  6078 I myCar   : bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:53.612  5963  6078 I myCar   : bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:54.508  5963  6078 I myCar   : audio: peak 0.000
+12-31 12:46:55.617  5963  6078 I myCar   : bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:57.516  5963  6078 I myCar   : audio: peak 0.000
+12-31 12:46:57.623  5963  6078 I myCar   : bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:59.628  5963  6078 I myCar   : bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:46:59.901  5963  5963 I myCar   : touch relay connected
+12-31 12:47:00.524  5963  6078 I myCar   : audio: peak 0.000
+12-31 12:47:01.633  5963  6078 I myCar   : bench sink: 752 chunks / 3080192 bytes (16.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:47:01.775  5963  5963 I myCar   : debug drive: state
+12-31 12:47:01.776  5963  5963 I myCar   : debug drive: capture ON, kept null
+12-31 12:47:02.815  5963  5963 I myCar   : debug drive: end
+12-31 12:47:02.865  5963  6078 I myCar   : audio: gave the phone's speaker back
+12-31 12:47:02.870  5963  5963 I myCar   : audio: screen share protection back on
+12-31 12:47:02.874  5963  5963 I myCar   : audio: Android's yes is kept for 0 min after the drive - nothing is captured meanwhile
+12-31 12:47:08.518  5963  5963 I myCar   : debug drive: state
+12-31 12:47:08.519  5963  5963 I myCar   : debug drive: capture OFF, kept Kept(keep=DRIVE, goesAt=303318)
+12-31 12:47:22.829  5963  5963 I myCar   : audio: Android's yes was kept for 0 min after the drive - it goes now
+12-31 12:47:35.200  5963  5963 I myCar   : debug drive: state
+12-31 12:47:35.200  5963  5963 I myCar   : debug drive: capture OFF, kept null
+12-31 12:47:46.543  5963  5963 I myCar   : debug drive: start
+12-31 12:47:46.543  5963  5963 I myCar   : audio: the car offered a sink at 48000Hz x2
+12-31 12:47:46.543  5963  5963 I myCar   : audio: Android answers with no window (PROJECT_MEDIA) - asking from over the lock screen
+12-31 12:47:46.555  5963  5963 I myCar   : audio: Android's question asked from over the lock screen
+12-31 12:47:46.614  5963  5963 I myCar   : audio: Android said yes over the lock screen
+12-31 12:47:46.664  5963  5963 I myCar   : audio: screen share protection off for the drive, notifications stay visible
+12-31 12:47:46.664  5963  5963 I myCar   : audio: the projection starts in 1500 ms, once SystemUI has read the notifications' protection
+12-31 12:47:48.276  5963  6275 I myCar   : audio: capturing media playback at 48000Hz x2
+12-31 12:47:48.279  5963  6275 I myCar   : audio: muted the phone's speaker for the drive
+12-31 12:47:48.279  5963  6275 I myCar   : bench sink: started - pretending to be a 48000Hz x2 car sink
+12-31 12:47:50.282  5963  6275 I myCar   : bench sink: 94 chunks / 385024 bytes (2.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:47:51.178  5963  6275 I myCar   : audio: peak 0.000
+12-31 12:47:52.288  5963  6275 I myCar   : bench sink: 188 chunks / 770048 bytes (4.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:47:54.186  5963  6275 I myCar   : audio: peak 0.000
+12-31 12:47:54.293  5963  6275 I myCar   : bench sink: 282 chunks / 1155072 bytes (6.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:47:56.299  5963  6275 I myCar   : bench sink: 376 chunks / 1540096 bytes (8.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:47:57.194  5963  6275 I myCar   : audio: peak 0.000
+12-31 12:47:58.304  5963  6275 I myCar   : bench sink: 470 chunks / 1925120 bytes (10.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:48:00.202  5963  6275 I myCar   : audio: peak 0.000
+12-31 12:48:00.309  5963  6275 I myCar   : bench sink: 564 chunks / 2310144 bytes (12.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:48:01.165  5963  5963 I myCar   : debug drive: state
+12-31 12:48:01.166  5963  5963 I myCar   : debug drive: capture ON, kept null
+12-31 12:48:02.329  5963  6275 I myCar   : bench sink: 658 chunks / 2695168 bytes (14.0s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:48:03.210  5963  6275 I myCar   : audio: peak 0.000
+12-31 12:48:04.341  5963  6275 I myCar   : bench sink: 753 chunks / 3084288 bytes (16.1s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:48:06.218  5963  6275 I myCar   : audio: peak 0.000
+12-31 12:48:06.346  5963  6275 I myCar   : bench sink: 847 chunks / 3469312 bytes (18.1s of audio), peak 0.000 - SILENT, the app is not letting itself be captured
+12-31 12:48:08.104  5963  5963 I myCar   : debug drive: end
+12-31 12:48:08.147  5963  6275 I myCar   : audio: gave the phone's speaker back
+12-31 12:48:08.155  5963  5963 I myCar   : audio: screen share protection back on
+12-31 12:48:08.164  5963  5963 I myCar   : audio: Android's yes is kept for 0 min after the drive - nothing is captured meanwhile
+12-31 12:48:11.128  5963  5963 I myCar   : debug drive: stop
+12-31 12:48:11.130  5963  5963 I myCar   : audio: Stop - Android's yes for the car's audio is no longer kept

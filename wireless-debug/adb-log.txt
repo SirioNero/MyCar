@@ -1,0 +1,40 @@
+--------- beginning of main
+12-31 12:48:23.092   528   535 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 12:48:23.092   528   535 I adbd    : adbwifi started on port 37409
+12-31 12:48:23.092   528   535 I adbd    : TlsServer running on port 37409
+12-31 12:48:23.093   528   535 I adbd    : adb wifi started on port 37409
+12-31 12:48:23.095   528   535 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 12:48:23.133   528   535 I adbd    : persist.adb.tls_server.enable changed to 0
+12-31 12:48:23.133   528   535 I adbd    : adb wifi stopped
+12-31 12:48:23.136   528   535 I adbd    : Waiting for persist.adb.tls_server.enable=1
+12-31 12:48:33.444   528   535 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 12:48:33.444   528   535 I adbd    : adbwifi started on port 42765
+12-31 12:48:33.445   528   535 I adbd    : TlsServer running on port 42765
+12-31 12:48:33.445   528   535 I adbd    : adb wifi started on port 42765
+12-31 12:48:33.446   528   535 I adbd    : Waiting for persist.adb.tls_server.enable=0
+--------- beginning of system
+12-31 12:48:33.449   652   677 I AdbDebuggingManager: startAdbDebuggingThread ref=2
+12-31 12:48:33.449   652   677 I AdbDebuggingManager: adb start wireless adb
+12-31 12:48:33.449   652  6657 D AdbDebuggingManager: Starting adb port property poller
+12-31 12:48:33.449   652  6657 D AdbDebuggingManager: Received tls port=42765
+12-31 12:48:44.423   652   742 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 12:49:00.013   652   677 I AdbDebuggingManager: updateUIPairCode: <code>
+12-31 12:49:01.059   652   953 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-XzD7jm, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 12:49:06.180   652  6800 I AdbDebuggingManager: Pairing succeeded key=QAAAAKH/7jyfWxGZSlV0+0SRVFM9RcMUoqTO78Uqe88ZWw4sE5W7bsAgOyTQCp0t0aNy0x9rOlkHQaeTxWN6UxQ4leRiCdTLqmFycoXC14sMbxTtIsCqi0vFNcy9KCdRNKK4Gf2J4F2px3T3KAUi/uKF4tv+aLk/wV0vh9QK2AURlx0gTP18QpgAt7HvogS7+0FwB5f6/DXDGb2bsvcION1r6pMOk6sBPdIc+WnmAGSEpNPSYyrKQJD8HUSg3lmZBtEDbWMbnvU4zXIUJBbTBkXe4aPwPYAgDuvefnc6tqAr+mo0MSlXRtd9TYb8PNG6xDG/pNn0l4AjqkmEoEGz9VGqCmhkYUScgUjBlh6LPqJ5xhpi/C46ZP/mKIhHo1VIXnpW/zuQp6wc+fdiVG9gAmWZh9sCALdEFqkai2hRnA96Xn3UgD5LF1nVhkot3F9ium/in9mi8QnixOOXEDeycXAQ1V2xuL744dp7gwAF3n40fMTDKM20vZLR00e2j57whed8jsdQjR9Us4GMKYDJyO2qNOHiZ8TLbzOXDD8usGCQ7S+2v4BHgMxU1/FDboUXw+jy8tNrpn8oaLjg7LjUJsGiyYP1i8auqom2E9B0N1wUrbKgo0KejznM3hoKcaiWkIn4elrCv33lUEBsbtZB2usxKCbp3xGcS4CW0RqsHKfsIWSm1WTUeQEAAQA= runner@runnervmee2he
+12-31 12:49:06.183   652   953 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-XzD7jm, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 45007, network: null, expirationTime: null, txtRecord: {}
+12-31 12:49:15.758   528   528 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-31 12:49:15.906   528   540 I adbd    : jdwp connection from 6923
+12-31 12:50:03.560   652  2043 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 12:50:19.035   652   677 I AdbDebuggingManager: updateUIPairCode: <code>
+12-31 12:50:20.027   652   953 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-XzD7jm, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 12:51:27.306   652  7314 I AdbDebuggingManager: Pairing failed
+12-31 12:51:27.312   652   953 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-XzD7jm, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 40397, network: null, expirationTime: null, txtRecord: {}
+12-31 12:55:00.877   652  2050 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 12:56:08.592   528   528 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-31 12:56:08.695   528   540 I adbd    : jdwp connection from 8244
+12-31 12:56:50.238   652  2053 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
+12-31 12:57:31.686   652   677 I AdbDebuggingManager: updateUIPairCode: <code>
+12-31 12:57:32.612   652   953 I AdbDebuggingManager: Registered pairing service: name: adb-EMULATOR37X3X10X0-XzD7jm, type: null, subtypes: , hostAddresses: , hostname: null, port: 0, network: null, expirationTime: null, txtRecord: {}
+12-31 12:58:39.889   652  8731 I AdbDebuggingManager: Pairing failed
+12-31 12:58:39.891   652   953 I AdbDebuggingManager: Unregistered pairing service: name: adb-EMULATOR37X3X10X0-XzD7jm, type: _adb-tls-pairing._tcp, subtypes: , hostAddresses: , hostname: null, port: 33951, network: null, expirationTime: null, txtRecord: {}
+12-31 13:02:13.443   652  2053 W AdbDebuggingManager: Ignoring tag 'keyStore'. Not recognized.
