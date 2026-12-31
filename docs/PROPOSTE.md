@@ -12,6 +12,9 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
   senza chip accanto all'orologio, «Tocco di myCar» in Impostazioni > Connessione, Spotify con un account gratuito
   (#49), il numero di serie dell'autoradio tolto dal log, le Novità sull'auto con le sole righe della versione.
   Si pubblica come pre-release quando l'utente dice sì. Il resoconto dell'agente è in `CLAUDE.md` di quel ramo.
+- La `v0.8.7-alpha` pubblicata alle 17:05 UTC è rimasta senza APK: il Release non è partito, perché il commit del tag
+  aveva «[skip ci]» (la regola è nella «Procedura» di `CLAUDE.md`). Esce come `v0.8.7-alpha2`; la release vuota la
+  toglie il coordinatore col sì dell'utente. Nell'app l'aggiornamento salta le release senza APK.
 - `main` è indietro (734eac80): la linea delle sperimentali, dalla 0.8.4 alla 0.8.7, non è ancora unita.
   Le versioni nuove partono dall'ultimo ramo `release/*`.
 
@@ -28,8 +31,11 @@ Le regole restano quelle di `CLAUDE.md`. Decide l'utente: niente di questo si fa
 2. **Una notifica che scende da sola durante «Permessi senza computer»**, sopra la finestra del Debug wireless. Il
    supervisore UX la dava come facoltativa. Serve un servizio in primo piano nuovo, perché Android congela un'app ferma
    dopo circa 10 secondi. Per una versione dopo.
-3. **Una versione stabile e l'unione in `main`.** Dopo la prova dell'utente: una `v0.8.7-beta` (stesso versionCode
-   della alpha, con un tag nuovo) e l'unione della linea sperimentale in `main`. L'unione la fa l'utente.
+3. **La versione stabile: decisa.** La stabile è pronta, si pubblica dopo la prova dell'utente: la `v0.8.7-beta`
+   esce dallo stesso commit della `v0.8.7-alpha2` (stesso versionCode, tag nuovo), senza «Set as a pre-release». Note
+   e Novità valgono anche per chi viene dalla `v0.8.3-beta`; provata come build normale col nome 0.8.7-beta sopra la
+   `v0.8.3-beta` (Release check 53003074156, Android 17 e 16) e con lo scatto `update-channel` (53003077207).
+   L'unione della linea sperimentale in `main` resta dell'utente.
 4. **Il predefinito di «Ricorda la mia scelta».** Ancora aperto. Con i due permessi dati e «Tocco di myCar» acceso,
    «Durante il viaggio» non fa più domande e il segno rosso va via dopo ogni viaggio: da riguardare con l'utente.
 5. **La voce in italiano dell'assistente.** I fatti verificati: tra i modelli di myCar solo Parakeet multilingue

@@ -348,7 +348,12 @@ Rispondi sempre in **italiano**.
   «smartname» confronta solo la parte standard del nome, e due rilasci della stessa versione («alpha» e
   «alpha2», o «alpha2» e «beta») possono risultare pari: lì l'ordine non è garantito. Letto nel sorgente di
   Obtainium (`lib/app_sources/github.dart`, ramo main, 22/12/2026); non provato su un telefono.
-  **Procedura**: (1) ramo `release/v<versione>` verde. (2) Link dello sperimentale all'utente, col
+  **Procedura**: (1) ramo `release/v<versione>` verde, e **in cima un commit senza «[skip ci]»**, con la sua Build
+  verde: GitHub salta i flussi `on: push` anche per il tag di un rilascio che punta a un commit con «[skip ci]» nel
+  messaggio, e il Release non parte (31 dicembre 2026: `v0.8.7-alpha`, pubblicata su 2d3ca3f0, un commit di sola
+  documentazione con «[skip ci]», è rimasta senza APK; nessuna corsa Release né Build per quel tag; il nome non si
+  riusa e la versione esce come `v0.8.7-alpha2`). Dallo sperimentale al normale nessun commit sul ramo: il normale
+  esce dallo stesso commit. (2) Link dello sperimentale all'utente, col
   pre-release già segnato (`&prerelease=1`):
   `…/releases/new?tag=v0.8.3-alpha&target=release/v0.8.3-alpha&title=myCar%200.8.3-alpha&prerelease=1`.
   (3) Dopo la pubblicazione: sulla pagina dei rilasci dev'essere «Pre-release» e «Latest» dev'essere rimasto
