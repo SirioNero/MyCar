@@ -68,6 +68,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import io.github.sirionero.mycar.LocalNetwork
 import io.github.sirionero.mycar.R
 import io.github.sirionero.mycar.adb.SelfGrant
@@ -105,7 +107,12 @@ fun NoComputerScreen(onBack: () -> Unit) {
         notificationsRefused = !granted
         looked++
     }
-    LaunchedEffect(state) { if (state is SelfGrant.State.Done) SelfGrant.seen(context) }
+    // The result seen on the screen takes the notification away: only with the screen in front. Behind Android's
+    // settings this screen is still composed, and the Done notification went the moment it came (CI).
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    LaunchedEffect(state, lifecycleState) {
+        if (state is SelfGrant.State.Done && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) SelfGrant.seen(context)
+    }
     // A wait whose notification has had its time is over.
     val shown = remember(state, looked) {
         val s = state
