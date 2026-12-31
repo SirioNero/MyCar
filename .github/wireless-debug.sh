@@ -11,6 +11,15 @@
 # reaches them: here the runner's adb, through adb forward (the forwarded port lands on the phone's
 # 127.0.0.1). In wireless-debug/: the screens (*.png, *.xml), what each step says.
 WD=previews/wireless-debug
+# myCar's screen is long: down to its buttons at the bottom, a bigger step at a time than scroll_to's.
+wd_scroll_to() {   # wd_scroll_to <text>
+    local i
+    for i in $(seq 1 30); do
+        has_text "$1" && return 0
+        adb shell input swipe 160 520 160 200 300; sleep 1
+    done
+    echo "wireless-debug: $1 never came into sight"; return 1
+}
 wd_dev_options() {
     adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS --es ":settings:fragment_args_key" toggle_adb_wireless >/dev/null
     sleep 4
@@ -74,11 +83,11 @@ wireless_debug_runner() {
     sleep 5
     echo "wireless-debug: adb_wifi_enabled=$(adb shell settings get global adb_wifi_enabled | tr -d '\r'), TLS port=$(adb shell getprop service.adb.tls.port | tr -d '\r')"
     wd_dev_options
-    tap_text "Wireless debugging" || { scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
+    tap_text "Wireless debugging" || { wd_scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
     sleep 4
     kp_shot $WD/03-wireless-debugging
     echo "wireless-debug: on the screen: $(grep -oE 'text="[^"]+"' $WD/03-wireless-debugging.xml | sed 's/^text=//' | tr '\n' ' ' | cut -c1-500)"
-    tap_text "Pair device with pairing code" || { scroll_to "Pair device with pairing code" && tap_text "Pair device with pairing code"; }
+    tap_text "Pair device with pairing code" || { wd_scroll_to "Pair device with pairing code" && tap_text "Pair device with pairing code"; }
     sleep 4
     kp_shot $WD/04-pairing-code
     code=$(wd_code $WD/04-pairing-code.xml)
@@ -122,10 +131,10 @@ wd_held() {
 wd_open_pairing() {   # wd_open_pairing <dir> <step>
     local d=$1
     wd_dev_options
-    tap_text "Wireless debugging" || { scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
+    tap_text "Wireless debugging" || { wd_scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
     sleep 4
     kp_shot $d/$2-wireless-debugging
-    tap_text "Pair device with pairing code" || { scroll_to "Pair device with pairing code" && tap_text "Pair device with pairing code"; }
+    tap_text "Pair device with pairing code" || { wd_scroll_to "Pair device with pairing code" && tap_text "Pair device with pairing code"; }
     sleep 4
     kp_shot $d/$2-pairing-window
 }
@@ -143,15 +152,6 @@ wd_type_code() {   # wd_type_code <dir> <step> <code>
     sleep 2
     kp_shot $d/$2-sent
     wd_cover $d/$2-sent "$3"
-}
-# myCar's screen is long: down to its buttons at the bottom, a bigger step at a time than scroll_to's.
-wd_scroll_to() {   # wd_scroll_to <text>
-    local i
-    for i in $(seq 1 30); do
-        has_text "$1" && return 0
-        adb shell input swipe 160 520 160 200 300; sleep 1
-    done
-    echo "wireless-debug: $1 never came into sight"; return 1
 }
 # myCar's notification, its actions in sight: the shade may show it folded.
 wd_note_actions() {
@@ -217,7 +217,7 @@ wd_mycar() {   # wd_mycar <step> <button text>
     rm -f $d/$1-files-log.txt
     # The paired devices, and myCar forgotten as the screen says.
     wd_dev_options
-    tap_text "Wireless debugging" || { scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
+    tap_text "Wireless debugging" || { wd_scroll_to "Wireless debugging" && tap_text "Wireless debugging"; }
     sleep 3
     scroll_to "myCar" >/dev/null 2>&1
     kp_shot $d/$1-07-paired-devices
