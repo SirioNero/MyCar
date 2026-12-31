@@ -62,6 +62,19 @@ object SelfSignedCert {
         return Result(keyStore, certificate)
     }
 
+    /**
+     * A self-signed certificate for a key made elsewhere (the key Wireless debugging pairs, adb/AdbKey):
+     * parsed back and verified, as [generate] does.
+     */
+    fun certificateFor(keyPair: KeyPair, commonName: String, organisation: String = "myCar"): X509Certificate {
+        val now = System.currentTimeMillis()
+        val der = buildCertificate(keyPair, commonName, organisation, Date(now - 86_400_000L), Date(now + 365L * 86_400_000L))
+        val certificate = CertificateFactory.getInstance("X.509")
+            .generateCertificate(ByteArrayInputStream(der)) as X509Certificate
+        certificate.verify(keyPair.public)
+        return certificate
+    }
+
     private fun buildCertificate(
         keyPair: KeyPair,
         commonName: String,
