@@ -11,11 +11,12 @@ import io.github.sirionero.mycar.adb.SelfGrant
  */
 internal object NoComputerPreview {
 
-    fun apply(activity: Activity?) {
+    fun apply(from: Activity?) {
         if (!BuildConfig.DEBUG) return
-        val name = activity?.intent?.getStringExtra("noComputerState") ?: return
+        val activity = from ?: return
+        val name = activity.intent?.getStringExtra("noComputerState") ?: return
         val give = SelfGrant.Job.GIVE
-        val commands = activity.let { SelfGrant.commands(it, give) }
+        val commands = SelfGrant.commands(activity, give)
         val ran = commands.map { SelfGrant.Ran(it, 0, "") }
         val state = when (name) {
             "waiting" -> SelfGrant.State.Waiting(give, SystemClock.elapsedRealtime())
