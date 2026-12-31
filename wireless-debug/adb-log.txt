@@ -1,0 +1,11 @@
+--------- beginning of main
+12-31 13:57:51.078   414   422 I adbd    : persist.adb.tls_server.enable changed to 1
+12-31 13:57:51.078   414   422 I adbd    : adbwifi started on port 46071
+12-31 13:57:51.082   414   422 I adbd    : TlsServer running on port 46071
+12-31 13:57:51.084   414   422 I adbd    : adb wifi started on port 46071
+12-31 13:57:51.084   414  5999 I adbd    : Registering secure_connect service (adb-EMULATOR37X3X10X0-nvtmDt)
+12-31 13:57:51.084   414   422 I adbd    : Waiting for persist.adb.tls_server.enable=0
+12-31 13:57:51.086   414  5999 I adbd    : adbd mDNS service _adb-tls-connect._tcp registered: 1
+12-31 13:59:10.890   414   427 I adbd    : jdwp connection from 6692
+12-31 13:59:11.187   414   427 I adbd    : jdwp connection from 6727
+12-31 14:01:03.441   414   427 I adbd    : jdwp connection from 7568
